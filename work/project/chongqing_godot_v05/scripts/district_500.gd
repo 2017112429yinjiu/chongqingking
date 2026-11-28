@@ -298,6 +298,10 @@ static func install(city: Node3D) -> Dictionary:
 		var arcade: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ZHONGXING_ARCADE10_SITE))
 		retired_bridge_plots.append_array(arcade.retired_plots)
 	var acceptance := install_acceptance(district)
+	# Each review layer removes geometry from the currently installed parent meshes.
+	if acceptance.has("north") and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
+		var room_layer := "res://assets/district_500/return22-rooms"
+		install_street_group(district, room_layer + ".glb", room_layer + ".json", "PlayerReturnRooms")
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))
@@ -727,6 +731,19 @@ static func start_exploration(scene: Node3D) -> void:
 	bike.safe_park_position = bike.global_position
 	bike.rotation.y = -0.87
 	scene.explorer.set_walk_origin(shoulder.position + Vector3.UP * 0.035, bike.global_position + Vector3.UP)
+	for option: String in OS.get_cmdline_user_args():
+		if option.begins_with("--player-return="):
+			var views: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/district_500/return22-views.json"))
+			var view: Dictionary = views.get(option.trim_prefix("--player-return="), {})
+			if not view.is_empty():
+				var eye := enu(view.eye_enu)
+				var target := enu(view.target_enu)
+				var forward := Vector3(target.x-eye.x, 0, target.z-eye.z).normalized()
+				var support := collision.raycast_ground(scene, eye - Vector3.UP * .95 - forward * .14, 1.65)
+				if not support.is_empty():
+					scene.explorer.set_walk_origin(support.position + Vector3.UP * .035, target)
+					scene.explorer.camera.fov = float(view.fov_deg)
+					return
 	var acceptance_points: Dictionary = scene.get_node("City/OuterDistrict500").get_meta("acceptance_player_points", {})
 	for option: String in OS.get_cmdline_user_args():
 		if option.begins_with("--refresh-plot="):
