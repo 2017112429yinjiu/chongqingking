@@ -1,0 +1,252 @@
+{
+  "production_parent": "cb36b07c1128acdd871923610bf6704c6ac5d57a",
+  "played_release": "6c81955e9eacc35396fcdef726abf36ec0757817",
+  "verified_runtime_files": {
+    "commit": "6c81955e9eacc35396fcdef726abf36ec0757817",
+    "git_files": 866,
+    "lfs_checked": 464,
+    "lfs_bytes": 4405832914,
+    "unhydrated": []
+  },
+  "godot": "4.6.3-stable (official)",
+  "physics_iterations_per_second": 60,
+  "arguments": [
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "work/scene_r24/district_500/routes.gd",
+    "--",
+    "--day-one-test",
+    "--qa-still-frames"
+  ],
+  "environment": {
+    "CQ_ROUTE": "south",
+    "CQ_QA_DIR": "separate fresh directory per checkout"
+  },
+  "scene_collision_bodies_at_ready": {
+    "production-parent": 625,
+    "release": 631
+  },
+  "routes_gd_sha256": "833aac6f56dd0b281c72d44ec6e0b6a8c0c399cb54a83118616f061c59dd9808",
+  "two_exact_trees": [
+    {
+      "mode": "walk",
+      "direction": "out",
+      "targets": 6,
+      "parent_reached": 5,
+      "published_reached": 5,
+      "parent_stop_enu_m": [
+        66.2061614990234,
+        -136.199340820312,
+        4.54963254928589
+      ],
+      "published_stop_enu_m": [
+        66.2061767578125,
+        -136.19921875,
+        4.5496506690979
+      ],
+      "parent_path_m": 105.910021978896,
+      "published_path_m": 105.909133390989,
+      "stop_difference_m": 0.00012434757456906956,
+      "parent_last_contact": {},
+      "published_last_contact": {}
+    },
+    {
+      "mode": "ride",
+      "direction": "out",
+      "targets": 6,
+      "parent_reached": 5,
+      "published_reached": 5,
+      "parent_stop_enu_m": [
+        65.8297576904297,
+        -136.211959838867,
+        4.5580358505249
+      ],
+      "published_stop_enu_m": [
+        65.8298263549805,
+        -136.211990356445,
+        4.5571231842041
+      ],
+      "parent_path_m": 106.765656365722,
+      "published_path_m": 106.824955563119,
+      "stop_difference_m": 0.0009157543099685813,
+      "parent_last_contact": {
+        "body": "COL_Binjiang_1128648941_Podium",
+        "normal": "(-0.854574, 0.0, -0.51933)",
+        "position": "(66.5235, 4.83874, 136.2235)"
+      },
+      "published_last_contact": {
+        "body": "COL_Outer500_Surface_06_02",
+        "normal": "(-0.046698, 0.988882, 0.141177)",
+        "position": "(66.29123, 4.559799, 136.0339)"
+      }
+    },
+    {
+      "mode": "walk",
+      "direction": "back",
+      "targets": 6,
+      "parent_reached": 0,
+      "published_reached": 0,
+      "parent_stop_enu_m": [
+        98.1202087402344,
+        -126.565185546875,
+        7.60609483718872
+      ],
+      "published_stop_enu_m": [
+        98.1202087402344,
+        -126.565185546875,
+        7.60609483718872
+      ],
+      "parent_path_m": 7.81365173496306,
+      "published_path_m": 7.81365173496306,
+      "stop_difference_m": 0.0,
+      "parent_last_contact": {},
+      "published_last_contact": {}
+    },
+    {
+      "mode": "ride",
+      "direction": "back",
+      "targets": 6,
+      "parent_reached": 0,
+      "published_reached": 0,
+      "parent_stop_enu_m": [
+        98.5402145385742,
+        -126.446090698242,
+        7.64515542984009
+      ],
+      "published_stop_enu_m": [
+        98.5429840087891,
+        -126.446495056152,
+        7.64519739151001
+      ],
+      "parent_path_m": 11.4609848709079,
+      "published_path_m": 11.0033405355643,
+      "stop_difference_m": 0.002799148329821686,
+      "parent_last_contact": {
+        "body": "COL_Outer500_Surface_06_02",
+        "normal": "(-0.043506, 0.99805, 0.044767)",
+        "position": "(99.01089, 7.645665, 126.3099)"
+      },
+      "published_last_contact": {
+        "body": "COL_Outer500_Surface_06_02",
+        "normal": "(-0.043506, 0.99805, 0.044767)",
+        "position": "(99.01089, 7.64566, 126.31)"
+      }
+    }
+  ],
+  "registered_south_rides_on_same_game_assets": {
+    "mapped_1189963552_into_176034697": {
+      "out": {
+        "pass": true,
+        "distance_m": 60.2057928484282,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      },
+      "back": {
+        "pass": true,
+        "distance_m": 60.2301125630038,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      }
+    },
+    "mapped_16_into_176034697": {
+      "out": {
+        "pass": true,
+        "distance_m": 50.9142243450624,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      },
+      "back": {
+        "pass": true,
+        "distance_m": 50.9126584554324,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      }
+    },
+    "west_edge_to_original_lane": {
+      "out": {
+        "pass": true,
+        "distance_m": 63.2036606490146,
+        "reached": 13,
+        "targets": 13,
+        "airborne_frames": 0
+      },
+      "back": {
+        "pass": true,
+        "distance_m": 63.1825159743312,
+        "reached": 13,
+        "targets": 13,
+        "airborne_frames": 0
+      }
+    }
+  },
+  "tyre_checks_passed": 13,
+  "same_eye_original_matrix": true,
+  "changed_pixels_over_12_of_400000": 35498,
+  "exported_clearances_m": {
+    "previous_min_signed_column_gap_m": -0.42500629966275283,
+    "tabletop_min_column_gap_m": 0.719914471289401,
+    "four_leg_min_gaps_m": [
+      1.597379067000393,
+      1.8610456602191794,
+      0.7931765026990785,
+      1.2413746011135351
+    ],
+    "accessories_min_gaps_m": {
+      "Review00_ViseCastBaseJawsScrewAndGuides": 1.1484576595856528,
+      "Review00_OpenEndWrench": 1.6545722714324125,
+      "Review00_PliersWithGripsAndPivot": 1.3405230231724963,
+      "Review00_RibbedScrewdriver": 1.0172210013928527
+    },
+    "center_aisle_band_width_m": 3.689988068113386,
+    "table_to_original_counter_gap_m": 0.554999730326904
+  },
+  "blender_version": "4.3.2",
+  "reopened_parts": {
+    "Review00_BayWorkbench": {
+      "faces": 140,
+      "uv_loops": 672
+    },
+    "Review00_OpenEndWrench": {
+      "faces": 104,
+      "uv_loops": 420
+    },
+    "Review00_PliersWithGripsAndPivot": {
+      "faces": 134,
+      "uv_loops": 620
+    },
+    "Review00_RibbedScrewdriver": {
+      "faces": 272,
+      "uv_loops": 1172
+    },
+    "Review00_ViseCastBaseJawsScrewAndGuides": {
+      "faces": 526,
+      "uv_loops": 2304
+    }
+  },
+  "live_window": {
+    "display": ":0",
+    "size": [
+      800,
+      450
+    ],
+    "window_id": "0x200003",
+    "title": "重庆外卖王 · 梯坎里 R24 构建 25b (DEBUG)",
+    "linux_pid": 333347,
+    "mapped": true,
+    "launch": "bash work/scene_r24/district_500/play.sh --software -- --explore-500 --refresh-plot=00-tool-eye",
+    "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+    "sha256": "c5c39ef8a2741219f0a96083926b4d2498da9b54c4ba0b87a96d83e8ced30e6a"
+  },
+  "source_run_directory": "/workspace/work/runtime/district-refresh/final-twenty.YZvMkn65/published-repair-check.kZdvGeBS",
+  "first_failed_attempt": {
+    "stage": "clean snapshot missing importer-extracted textures",
+    "log": "first-incomplete-import.log",
+    "archive": "/workspace/work/runtime/district-refresh/final-twenty.YZvMkn65/published-repair-check.kZdvGeBS/tyres-first-missing-imports"
+  }
+}

@@ -37,6 +37,16 @@ bash work/scene_r24/district_500/play.sh --software -- --explore-500 --refresh-p
 
 有图形硬件时，可用 Godot 4.6.3 打开正常的 `first_shift.tscn` 并传入同样的游戏参数。原生 Linux 返图使用 Compatibility 和 Mesa llvmpipe。 [20 个定位键、实测承托和两个快捷入口](combined/plot-entries.json)。 [联合实测](combined/README.md) · [本次打开的试玩画面](combined/playable-window.png) · [04 六站梁罩](../street_groups/nanqu_rail_grade/evidence/six_station_edge_to_edge/README.md)
 
+## 南线玩家入口及旧路线
+
+| 路线 | 试玩位置与实测 |
+|---|---|
+| 可玩的南区路接头 | 西端接原车道，东端有 176968735 和 1189963552 两条接入 176034697 的路。三个接头去、回 6/6。用 `--explore-500 --nanqu-riverwalk` 进入南区路一带。 |
+| 早期 500 米固定南线 | 旧采点路线在制作前与发布版均有四项停走或停骑。步行、骑行去程各达 5/6，返程各达 0/6。全五线矩阵为 16/20。 |
+| 00 修车铺 | 用 `--explore-500 --repair-court` 从街上进铺给车打气。用 `--explore-500 --refresh-plot=00-tool-eye` 直接站在能看见工具和柱脚的位置。 |
+
+[两次精确提交的实测与现有接头](combined/published-replay/README.md) · [修车工作台同眼及斜近景](south/repair-evidence/README.md)
+
 ## 最后的同机位复查
 
 | 区域 | 修改与登记 | 原生固定机位 |
