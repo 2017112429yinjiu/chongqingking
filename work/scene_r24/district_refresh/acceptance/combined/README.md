@@ -2,6 +2,8 @@
 
 正常首班场景加载五个增量图层。Godot 4.6.3 下 18 条公共路线分别原地折返，36 个方向都通过。34 新街肩接入原巷去 11.95 米、回 11.99 米。52 的高低两层、53 石梯、54–56 共巷、00 修车和 01 实际取送各留专项记录。 [联合走测](acceptance-walks.json) · [分组验收与试玩入口](../README.md) · [南片专测](../south/refinement)
 
+换成柱间工作台后，在 `6c81955e` 的独立检出重跑了上述 18 条路线和三个南区路骑行接头。南片加载指纹、逐线去回里程和两个精确提交的旧南线停点均随原始输出保存。[修车台版联合实测](published-replay/release-checks.json) · [现场命令和引擎输出](published-replay/release-run.tar.gz)
+
 凉亭子全长去 172.43 米、回 172.42 米，各 61 个目标点。马蹄街、凉亭子、管家巷各自去回均完成，三巷连续去 413.75 米、回 414.31 米，各 152 个目标点。34 初版墙脚曾卡住马蹄街长线，保留实际失败。复测把墙脚移到高侧，栏顶仍保留在登记位置。 [三巷原始记录](../north/refinement/43-long-street_group_profiles.json) · [34 原失败](../west/refinement/34-original-wall-blockage.json) · [34 栏顶投影](../west/registered-rail-projection.json)
 
 43 南街中心像素仍命中原门台支承，距 4.166 米，固定眼里的横匾局部被挡。走进檐下可见绿色横匾、窗栏和错层立面。22 个原踏面与平台上表面逐顶点相同。56 旧私门保留被挡的失败，共巷去回继续通过。 [43 眼位及台阶](../north/refinement) · [56 已知缺口](../south/FRONTAGES.md)

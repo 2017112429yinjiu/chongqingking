@@ -31,6 +31,8 @@
 
 在仓库根目录运行以下命令，从 43 的公开接头进入。把 `43` 改为表内编号可直接定位，`34-street` 从街肩走进马蹄街。01 的正常取送入口使用 `--explore-500 --outer-market`，00 的修车入口使用 `--explore-500 --repair-court`，使用 `--explore-500 --refresh-plot=00-tool-eye` 可定位到柱间工作台。进入 01 后，按 E 在摊主处取货并向另一柜台交接。
 
+Windows 检出中已有 Godot 4.6.3 时，双击脚本即可从街口开始修车。看向打气台按 E，穿过工位可进后院，沿原路可回街。[进修理院给车充气.cmd](../../../进修理院给车充气.cmd)
+
 ```sh
 bash work/scene_r24/district_500/play.sh --software -- --explore-500 --refresh-plot=43
 ```
@@ -41,11 +43,14 @@ bash work/scene_r24/district_500/play.sh --software -- --explore-500 --refresh-p
 
 | 路线 | 试玩位置与实测 |
 |---|---|
-| 可玩的南区路接头 | 西端接原车道，东端有 176968735 和 1189963552 两条接入 176034697 的路。三个接头去、回 6/6。用 `--explore-500 --nanqu-riverwalk` 进入南区路一带。 |
-| 早期 500 米固定南线 | 旧采点路线在制作前与发布版均有四项停走或停骑。步行、骑行去程各达 5/6，返程各达 0/6。全五线矩阵为 16/20。 |
+| 可玩 · 南区路西端接原车道 | 去 63.20 米、回 63.18 米，各到 13/13 点。用 `--explore-500 --nanqu-riverwalk` 进入南区路一带。 |
+| 可玩 · 东端 176968735 接 176034697 | 去 50.91 米、回 50.91 米，各到 12/12 点。 |
+| 可玩 · 东端 1189963552 接 176034697 | 去 60.21 米、回 60.23 米，各到 12/12 点。三处接头的往返均为连续实骑，记录的离地帧均为零。 |
+| 历史南线 · 去程 | 制作前和发布版均为步行 5/6、骑行 5/6。发布版停点为步行 E66.21／N−136.20，骑行 E65.83／N−136.21。 |
+| 历史南线 · 返程 | 两版均为步行 0/6、骑行 0/6。发布版停点为步行 E98.12／N−126.57，骑行 E98.54／N−126.45。早期五线总矩阵为 16/20。 |
 | 00 修车铺 | 用 `--explore-500 --repair-court` 从街上进铺给车打气。用 `--explore-500 --refresh-plot=00-tool-eye` 直接站在能看见工具和柱脚的位置。 |
 
-[两次精确提交的实测与现有接头](combined/published-replay/README.md) · [修车工作台同眼及斜近景](south/repair-evidence/README.md)
+[两个精确提交的南线对照和三个现有接头](combined/published-replay/README.md) · [修车台发布版的逐线实测、净距与窗口](combined/published-replay/release-checks.json) · [修车工作台同眼及斜近景](south/repair-evidence/README.md)
 
 ## 最后的同机位复查
 

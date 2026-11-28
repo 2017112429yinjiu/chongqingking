@@ -25,3 +25,33 @@ CQ_QA_DIR="$qa" CQ_ROUTE=south XDG_DATA_HOME="$qa/data" XDG_CONFIG_HOME="$qa/con
   godot --headless --path work/project/chongqing_godot_v05 --fixed-fps 60 \
   --script "$PWD/work/scene_r24/district_500/routes.gd" -- --day-one-test --qa-still-frames
 ```
+
+## 在修车台发布版复走全区接头
+
+在 `6c81955e` 的正常首班场景读到南片 GLB 的 SHA-256 为 `350a108db0c7ab777f6a56ec6f444ff5b247642c3f58a3ac28e104efacbd60c5`。18 条公共路线去回 36/36，95 项检查通过，各线折返点两程间传送数为零。西片原 8 线都可往返。34 从街肩进马蹄街走了 11.95 米，原路回街 11.99 米。
+
+同次修车实走中，玩家抵达工具斜近景的脚点距新台面平面边缘 0.881 米，距最近柱脚包边 1.174 米。扣除站立胶囊 0.30 米半径，净距分别为 0.581 米和 0.874 米。玩家由街口走 14.88 米到打气处，按 E 充到 2.4 bar。从服务点去看工具 2.56 米、回 2.61 米，再进后院 12.87 米、回同一街口 28.10 米。工作台、台钳和三件手工具在 Blender 4.3.2 重开时都带 UV。运行中的 12 个表面均查到色图、法线和粗糙度。[本次净距、逐线结果和游戏窗口](release-checks.json) · [命令、日志和轨迹](release-run.tar.gz)
+
+正常试玩打开在工具斜近景，X11 窗口为 800×450。此次从窗口读取的 PNG 与上次公开原图的 SHA-256 相同。软件后端为 Mesa llvmpipe，音频回落到 Dummy。本次打气、历史南线两版和三个现有接头的原始 JSON 也分别重现了已公开文件的完整字节，复跑记录列出了对应路径和 SHA-256。[正常玩家窗口原图](repair-play.png)
+
+首次联合步测漏传 `--qa-dir`，18 条线走完后写 JSON 失败。原日志在压缩包的 `registered-walks-missing-qa-argument` 中。下列命令将输出写入新建的两个目录。
+
+从仓库根目录运行，使用 Godot 4.6.3。18 条步行线读取本次实跑的登记点。每条到终点后由同一个角色原地转身。骑行另从南区路三个接头各自的真实车面起步。[步行采点](registered-walk-plan.json)
+
+```bash
+scene="$PWD/work/scene_r24"
+project="$PWD/work/project/chongqing_godot_v05"
+survey="$scene/district_refresh/acceptance"
+plan="$survey/combined/published-replay/registered-walk-plan.json"
+qa=$(mktemp -d)
+mkdir -p "$qa/walks" "$qa/rides"
+
+CQ_QA_DIR="$qa/walks" XDG_DATA_HOME="$qa/walks/data" XDG_CONFIG_HOME="$qa/walks/config" \
+  godot --headless --fixed-fps 60 --path "$project" --script "$survey/verify.gd" \
+  -- --day-one-test --qa-still-frames --explore-500 "--qa-dir=$qa/walks" "--acceptance-routes=$plan"
+
+CQ_QA_DIR="$qa/rides" XDG_DATA_HOME="$qa/rides/data" XDG_CONFIG_HOME="$qa/rides/config" \
+  godot --headless --fixed-fps 60 --path "$project" \
+  --script "$scene/district_refresh/street_groups/nanqu_rail_grade/through_joins.gd" \
+  -- --day-one-test --qa-still-frames --explore-500 "--qa-dir=$qa/rides"
+```

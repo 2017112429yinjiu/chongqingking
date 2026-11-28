@@ -1,0 +1,537 @@
+{
+  "tested_game_commit": "6c81955e9eacc35396fcdef726abf36ec0757817",
+  "workshop_art_commit": "034207b30a1f759dd9cb14287fc0e56dcca1a6a4",
+  "production_parent_commit": "cb36b07c1128acdd871923610bf6704c6ac5d57a",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "blender": "4.3.2",
+  "storage_local_run": "/workspace/work/runtime/district-refresh/final-twenty.YZvMkn65/workshop-live-recheck.fBrbNMQu",
+  "verified_public_assets": [
+    {
+      "path": "work/scene_r24/district_refresh/acceptance/acceptance-south.blend",
+      "sha256": "515e0a4cc1a96e364471cf55ec91f2421be5ad79115c49d32ade8917a3a1e9e4",
+      "size": 1383828,
+      "http": 200
+    },
+    {
+      "path": "work/project/chongqing_godot_v05/assets/district_500/acceptance-south.glb",
+      "sha256": "350a108db0c7ab777f6a56ec6f444ff5b247642c3f58a3ac28e104efacbd60c5",
+      "size": 1582164,
+      "http": 200
+    },
+    {
+      "path": "work/project/chongqing_godot_v05/assets/district_500/acceptance_textures/repair-workshop-steel-albedo.jpg",
+      "sha256": "a93dc7ff1901d17a5ff10f1e923a26b97de67730e09120df5e99e6693456a13b",
+      "size": 25565,
+      "http": 200
+    }
+  ],
+  "active_glb_sha256": {
+    "east": "9f6627f1ec1cc229a5c8ef71503bf6027b35946042c70815da4748903abd1425",
+    "west": "51e0388bea759c165829021ce67c25bcf3614396e318aedd162d09ff7a485a13",
+    "jiefang": "cb0d8f61b3b5dd19fd321ed33db5775a0f5ca3416122336c4598b06714ade888",
+    "north": "cfee138b939f8bb448c11d3467728be46294b998a712d8dc4985164c7842e86e",
+    "south": "350a108db0c7ab777f6a56ec6f444ff5b247642c3f58a3ac28e104efacbd60c5"
+  },
+  "workshop": {
+    "passed": 13,
+    "pressure_bar": 2.4,
+    "material_surface_count": 12,
+    "front_walk_m": 14.881474413909,
+    "towards_tool_eye_m": 2.56013832427561,
+    "tool_eye_return_m": 2.60529583506286,
+    "court_walk_m": 12.865641547367,
+    "court_to_street_m": 28.0985303092748,
+    "clearances": {
+      "previous_min_signed_column_gap_m": -0.42500629966275283,
+      "tabletop_min_column_gap_m": 0.719914471289401,
+      "four_leg_min_gaps_m": [
+        1.597379067000393,
+        1.8610456602191794,
+        0.7931765026990785,
+        1.2413746011135351
+      ],
+      "accessories_min_gaps_m": {
+        "Review00_ViseCastBaseJawsScrewAndGuides": 1.1484576595856528,
+        "Review00_OpenEndWrench": 1.6545722714324125,
+        "Review00_PliersWithGripsAndPivot": 1.3405230231724963,
+        "Review00_RibbedScrewdriver": 1.0172210013928527
+      },
+      "center_aisle_band_width_m": 3.689988068113386,
+      "collision_meshes_verified_byte_identical": [
+        "COL_Outer500_53_LowLanding",
+        "COL_Outer500_Frame_56"
+      ],
+      "visible_floor_in_bay_m": [
+        0.03899955749511719,
+        0.03899955749511719
+      ],
+      "table_to_original_counter_gap_m": 0.554999730326904
+    },
+    "standing_clearances": {
+      "actual_standing_foot_ENU": [
+        -186.675750732422,
+        -11.8906850814819,
+        16.4890480041504
+      ],
+      "plot_uv": [
+        -1.6236398672475998,
+        0.4020901441490369
+      ],
+      "body_radius_m": 0.3,
+      "body_radius_source": "scripts/explorer.gd, StandingCapsule",
+      "foot_plan_distance_to_tabletop_m": 0.8814712925930528,
+      "foot_plan_distance_to_nearest_column_foot_m": 1.17396472283856,
+      "standing_body_clearance_to_tabletop_m": 0.5814712925930527,
+      "standing_body_clearance_to_nearest_column_foot_m": 0.8739647228385599
+    }
+  },
+  "original_camera": {
+    "public_downloads": [
+      {
+        "view": "before",
+        "commit": "acd6198575587a6d9bab842a2b6ee6cf704fd9b1",
+        "sha256": "a310706017532b28f7a3476f99befe85c5d4d73ea4cb2fdb0b8124e68a07a18b",
+        "bytes": 542689,
+        "http": 200
+      },
+      {
+        "view": "after",
+        "commit": "6c81955e9eacc35396fcdef726abf36ec0757817",
+        "sha256": "b8e95e5a774e48fbaf7862b893d56542b97032fb09736369d82589720a66b562",
+        "bytes": 543031,
+        "http": 200
+      },
+      {
+        "view": "diagonal",
+        "commit": "6c81955e9eacc35396fcdef726abf36ec0757817",
+        "sha256": "68705ee605d7a604af49035c5d68d18d72684a45899a526a722d06963138e10b",
+        "bytes": 538206,
+        "http": 200
+      }
+    ],
+    "changed_pixels_over_12": 35498,
+    "same_native_matrix_and_resolution": true,
+    "pixel_count": 400000,
+    "matrices": "../../south/repair-evidence/fixed-views.json"
+  },
+  "public_walks": {
+    "12": {
+      "out": {
+        "metres": 6.07816850952804,
+        "reached": 5
+      },
+      "back": {
+        "metres": 6.1527761304751,
+        "reached": 5
+      }
+    },
+    "22": {
+      "out": {
+        "metres": 18.2031889846548,
+        "reached": 12
+      },
+      "back": {
+        "metres": 18.0993543509394,
+        "reached": 12
+      }
+    },
+    "26": {
+      "out": {
+        "metres": 17.6800971282646,
+        "reached": 5
+      },
+      "back": {
+        "metres": 17.7197408499196,
+        "reached": 5
+      }
+    },
+    "30": {
+      "out": {
+        "metres": 9.37008517142385,
+        "reached": 6
+      },
+      "back": {
+        "metres": 9.42722554132342,
+        "reached": 6
+      }
+    },
+    "30-garden": {
+      "out": {
+        "metres": 11.827206870541,
+        "reached": 6
+      },
+      "back": {
+        "metres": 11.7554688584059,
+        "reached": 6
+      }
+    },
+    "31": {
+      "out": {
+        "metres": 10.0946613270789,
+        "reached": 6
+      },
+      "back": {
+        "metres": 10.0649880282581,
+        "reached": 6
+      }
+    },
+    "31-garden": {
+      "out": {
+        "metres": 7.14372785575688,
+        "reached": 6
+      },
+      "back": {
+        "metres": 7.10659293923527,
+        "reached": 6
+      }
+    },
+    "34": {
+      "out": {
+        "metres": 12.0343306083232,
+        "reached": 5
+      },
+      "back": {
+        "metres": 12.1056881677359,
+        "reached": 5
+      }
+    },
+    "34_from_street_shoulder_to_old_lane": {
+      "out": {
+        "metres": 11.948251019232,
+        "reached": 4
+      },
+      "back": {
+        "metres": 11.9944654926658,
+        "reached": 4
+      }
+    },
+    "35": {
+      "out": {
+        "metres": 10.6447085943073,
+        "reached": 5
+      },
+      "back": {
+        "metres": 10.5607050070539,
+        "reached": 5
+      }
+    },
+    "40": {
+      "out": {
+        "metres": 18.3219363382086,
+        "reached": 5
+      },
+      "back": {
+        "metres": 18.3675302239135,
+        "reached": 5
+      }
+    },
+    "41": {
+      "out": {
+        "metres": 19.6600826140493,
+        "reached": 6
+      },
+      "back": {
+        "metres": 19.6966944430023,
+        "reached": 6
+      }
+    },
+    "42": {
+      "out": {
+        "metres": 8.04614457115531,
+        "reached": 2
+      },
+      "back": {
+        "metres": 8.00205146148801,
+        "reached": 2
+      }
+    },
+    "42-school-lane": {
+      "out": {
+        "metres": 3.6016505965963,
+        "reached": 1
+      },
+      "back": {
+        "metres": 3.6015266366303,
+        "reached": 1
+      }
+    },
+    "43-south-street": {
+      "out": {
+        "metres": 3.10284642037004,
+        "reached": 2
+      },
+      "back": {
+        "metres": 3.0309424996376,
+        "reached": 2
+      }
+    },
+    "45": {
+      "out": {
+        "metres": 11.3968997253105,
+        "reached": 5
+      },
+      "back": {
+        "metres": 11.4318978008814,
+        "reached": 5
+      }
+    },
+    "46": {
+      "out": {
+        "metres": 10.4675363469869,
+        "reached": 5
+      },
+      "back": {
+        "metres": 10.5184269314632,
+        "reached": 5
+      }
+    },
+    "49": {
+      "out": {
+        "metres": 9.65529028233141,
+        "reached": 6
+      },
+      "back": {
+        "metres": 9.58127486798912,
+        "reached": 6
+      }
+    }
+  },
+  "public_walk_passed_checks": 95,
+  "registered_southern_rides": {
+    "mapped_1189963552_into_176034697": {
+      "out": {
+        "distance_m": 60.2057928484282,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      },
+      "back": {
+        "distance_m": 60.2301125630038,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      }
+    },
+    "mapped_16_into_176034697": {
+      "out": {
+        "distance_m": 50.9142243450624,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      },
+      "back": {
+        "distance_m": 50.9126584554324,
+        "reached": 12,
+        "targets": 12,
+        "airborne_frames": 0
+      }
+    },
+    "west_edge_to_original_lane": {
+      "out": {
+        "distance_m": 63.2036606490146,
+        "reached": 13,
+        "targets": 13,
+        "airborne_frames": 0
+      },
+      "back": {
+        "distance_m": 63.1825159743312,
+        "reached": 13,
+        "targets": 13,
+        "airborne_frames": 0
+      }
+    }
+  },
+  "historical_south_route": {
+    "script_sha256": "833aac6f56dd0b281c72d44ec6e0b6a8c0c399cb54a83118616f061c59dd9808",
+    "fixed_fps": 60,
+    "CQ_ROUTE": "south",
+    "cases": [
+      {
+        "mode": "walking",
+        "direction": "outward",
+        "parent": {
+          "reached": 5,
+          "targets": 6,
+          "distance_m": 105.910021978896,
+          "stop_enu_m": [
+            66.2061614990234,
+            -136.199340820312,
+            4.54963254928589
+          ],
+          "passed": false,
+          "last_contact": {}
+        },
+        "release": {
+          "reached": 5,
+          "targets": 6,
+          "distance_m": 105.909133390989,
+          "stop_enu_m": [
+            66.2061767578125,
+            -136.19921875,
+            4.5496506690979
+          ],
+          "passed": false,
+          "last_contact": {}
+        },
+        "stop_displacement_m": 0.00012434757456906956
+      },
+      {
+        "mode": "riding",
+        "direction": "outward",
+        "parent": {
+          "reached": 5,
+          "targets": 6,
+          "distance_m": 106.765656365722,
+          "stop_enu_m": [
+            65.8297576904297,
+            -136.211959838867,
+            4.5580358505249
+          ],
+          "passed": false,
+          "last_contact": {
+            "body": "COL_Binjiang_1128648941_Podium",
+            "normal": "(-0.854574, 0.0, -0.51933)",
+            "position": "(66.5235, 4.83874, 136.2235)"
+          }
+        },
+        "release": {
+          "reached": 5,
+          "targets": 6,
+          "distance_m": 106.824955563119,
+          "stop_enu_m": [
+            65.8298263549805,
+            -136.211990356445,
+            4.5571231842041
+          ],
+          "passed": false,
+          "last_contact": {
+            "body": "COL_Outer500_Surface_06_02",
+            "normal": "(-0.046698, 0.988882, 0.141177)",
+            "position": "(66.29123, 4.559799, 136.0339)"
+          }
+        },
+        "stop_displacement_m": 0.0009157543099685813
+      },
+      {
+        "mode": "walking",
+        "direction": "return",
+        "parent": {
+          "reached": 0,
+          "targets": 6,
+          "distance_m": 7.81365173496306,
+          "stop_enu_m": [
+            98.1202087402344,
+            -126.565185546875,
+            7.60609483718872
+          ],
+          "passed": false,
+          "last_contact": {}
+        },
+        "release": {
+          "reached": 0,
+          "targets": 6,
+          "distance_m": 7.81365173496306,
+          "stop_enu_m": [
+            98.1202087402344,
+            -126.565185546875,
+            7.60609483718872
+          ],
+          "passed": false,
+          "last_contact": {}
+        },
+        "stop_displacement_m": 0.0
+      },
+      {
+        "mode": "riding",
+        "direction": "return",
+        "parent": {
+          "reached": 0,
+          "targets": 6,
+          "distance_m": 11.4609848709079,
+          "stop_enu_m": [
+            98.5402145385742,
+            -126.446090698242,
+            7.64515542984009
+          ],
+          "passed": false,
+          "last_contact": {
+            "body": "COL_Outer500_Surface_06_02",
+            "normal": "(-0.043506, 0.99805, 0.044767)",
+            "position": "(99.01089, 7.645665, 126.3099)"
+          }
+        },
+        "release": {
+          "reached": 0,
+          "targets": 6,
+          "distance_m": 11.0033405355643,
+          "stop_enu_m": [
+            98.5429840087891,
+            -126.446495056152,
+            7.64519739151001
+          ],
+          "passed": false,
+          "last_contact": {
+            "body": "COL_Outer500_Surface_06_02",
+            "normal": "(-0.043506, 0.99805, 0.044767)",
+            "position": "(99.01089, 7.64566, 126.31)"
+          }
+        },
+        "stop_displacement_m": 0.002799148329821686
+      }
+    ]
+  },
+  "identical_raw_outputs": {
+    "registered-routes.json": {
+      "public_relative_file": "registered-walk-plan.json",
+      "sha256": "bcd221f8594c5ffd14bbc3f5a297d0b09a13d1312e81d720cf9687fffeeda88b",
+      "bytes": 12562
+    },
+    "workshop/walk.json": {
+      "public_relative_file": "repair.json",
+      "sha256": "091ba4e8b79dc9798c38725bb611e259985464c13ce75f92cff2673f280277df",
+      "bytes": 10635
+    },
+    "south-parent/routes.json": {
+      "public_relative_file": "south-production-parent.json",
+      "sha256": "ee254e6bfa555a018072179bb1cac562304d6420c80990edd0490f8ab40c6e89",
+      "bytes": 25834
+    },
+    "south-release/routes.json": {
+      "public_relative_file": "south-release.json",
+      "sha256": "3105db8624ff8e2e9e88607e49451f502c96422b9cd9eb77fba77f144ef826fb",
+      "bytes": 26115
+    },
+    "mapped-rides/join-rides.json": {
+      "public_relative_file": "../southern-mapped-join-rides.json",
+      "sha256": "54a12ed5be21a479ca471ed35f2d178481cd54cc03406d5ef744b50d70b3018a",
+      "bytes": 2040648
+    }
+  },
+  "first_combined_attempt": {
+    "stage": "registered-walks-missing-qa-argument",
+    "failure": "qa_context.directory() fell back to res://verification_r18 because the CLI lacked --qa-dir. The test reached all 18 returns, could not write JSON, and was stopped after the logged error. A fresh directory and explicit CLI argument were used for the recorded result."
+  },
+  "plot_ledger": "../../../evidence/plots.tsv",
+  "window": {
+    "display": ":0",
+    "x_id": "0x200003",
+    "title": "重庆外卖王 · 梯坎里 R24 构建 25b (DEBUG)",
+    "linux_pid": 337198,
+    "frame": "repair-play.png",
+    "sha256": "c5c39ef8a2741219f0a96083926b4d2498da9b54c4ba0b87a96d83e8ced30e6a",
+    "width": 800,
+    "height": 450,
+    "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+    "audio": "Dummy",
+    "sun_shadows": "disabled by play.sh --software",
+    "graphical_control_in_chat": "browser runtime unavailable; X11 map state and the game frame were checked on the host",
+    "command": "bash work/scene_r24/district_500/play.sh --software -- --explore-500 --refresh-plot=00-tool-eye",
+    "checked_at": "2026-11-29T05:16:22+08:00"
+  },
+  "archive": {
+    "file": "release-run.tar.gz",
+    "sha256": "4ed51585bbd6e34480a5d673d265c33256b71da6cd19e0c6383f56174eb45aa0",
+    "bytes": 42582,
+    "members": 53
+  }
+}
