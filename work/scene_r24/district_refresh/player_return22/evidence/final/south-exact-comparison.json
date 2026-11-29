@@ -1,0 +1,99 @@
+{
+  "test_commit": "a5423470a5e67624476c14dbb706015fe21c4822",
+  "published_control": "6c81955e9eacc35396fcdef726abf36ec0757817",
+  "production_parent": "cb36b07c1128acdd871923610bf6704c6ac5d57a",
+  "script": "work/scene_r24/district_500/routes.gd",
+  "command": "godot --headless --path /workspace/chongqing-refresh/work/project/chongqing_godot_v05 --fixed-fps 60 --script /workspace/chongqing-refresh/work/scene_r24/district_500/routes.gd -- --day-one-test --qa-still-frames ",
+  "CQ_ROUTE": "south",
+  "exit": 1,
+  "results": [
+    {
+      "mode": "walk",
+      "direction": "out",
+      "target_count": 6,
+      "old_count": 5,
+      "released_count": 5,
+      "current_count": 5,
+      "current_completed": false,
+      "distance_m": 106.003655747976,
+      "current_enu": [
+        66.2059326171875,
+        -136.201461791992,
+        4.54931163787842
+      ],
+      "released_enu": [
+        66.2061767578125,
+        -136.19921875,
+        4.5496506690979
+      ],
+      "shift_from_released_m": 0.0022816187653466294,
+      "shift_from_old_m": 0.002157288087764236
+    },
+    {
+      "mode": "ride",
+      "direction": "out",
+      "target_count": 6,
+      "old_count": 5,
+      "released_count": 5,
+      "current_count": 5,
+      "current_completed": false,
+      "distance_m": 106.824165450002,
+      "current_enu": [
+        65.8298263549805,
+        -136.211990356445,
+        4.55712270736694
+      ],
+      "released_enu": [
+        65.8298263549805,
+        -136.211990356445,
+        4.5571231842041
+      ],
+      "shift_from_released_m": 4.768371599794818e-07,
+      "shift_from_old_m": 0.0009162295400348909
+    },
+    {
+      "mode": "walk",
+      "direction": "back",
+      "target_count": 6,
+      "old_count": 0,
+      "released_count": 0,
+      "current_count": 0,
+      "current_completed": false,
+      "distance_m": 7.81867000296461,
+      "current_enu": [
+        98.1139221191406,
+        -126.563934326172,
+        7.59196138381958
+      ],
+      "released_enu": [
+        98.1202087402344,
+        -126.565185546875,
+        7.60609483718872
+      ],
+      "shift_from_released_m": 0.015519074139985062,
+      "shift_from_old_m": 0.015519074139985062
+    },
+    {
+      "mode": "ride",
+      "direction": "back",
+      "target_count": 6,
+      "old_count": 0,
+      "released_count": 0,
+      "current_count": 0,
+      "current_completed": false,
+      "distance_m": 11.0033405355643,
+      "current_enu": [
+        98.5429840087891,
+        -126.446495056152,
+        7.64519739151001
+      ],
+      "released_enu": [
+        98.5429840087891,
+        -126.446495056152,
+        7.64519739151001
+      ],
+      "shift_from_released_m": 0.0,
+      "shift_from_old_m": 0.002799148329821686
+    }
+  ]
+}
