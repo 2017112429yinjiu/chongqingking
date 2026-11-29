@@ -63,3 +63,7 @@
 ## 09 住宅悬空与 15 窗外草坡
 
 09 的 262 个边界点量得楼板最高离地 5.593 米。沿旧楼南立面的 11 条眼高射线全部命中新石基。15 的三排重复住宅窗分别做了原生配准，草线和外机共同确定玩家所见的那一层。按可见窗台高程 31.347 米疏开窗前，最大地形调整 1.252 米。窗边覆盖 137 个断面。原相机前后各拍一帧，物理输入实走四段，七项通过。[09 对照](evidence/terrain/09-undercroft-after.png) · [15 对照](evidence/terrain/15-elevation-2-after.png) · [去回和截线](evidence/terrain/house-footings.json) · [误配留档](evidence/terrain/first-floor-registration)
+
+## 17 铁路北桥台
+
+玩家图与原生实拍有 222 个三维／图像对应点。两股铁路的明暗线交接控制保留在独立源中。11 条截线首撞新承托，原铁路双墩仍在，玩家沿桥脚公共侧步行 17.637 米后折返 17.482 米。原生画面退出时 Mesa 报两项释放纹理提示，前后图与矩阵均已写出。[登记眼改前](evidence/rail/17-rail-abutment-before.png) · [改后](evidence/rail/17-rail-abutment-after.png) · [实走](evidence/rail/rail-portal-walk.json) · [公路平面核对](evidence/rail/public-road-clearance.json)
