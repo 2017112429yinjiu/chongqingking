@@ -22,13 +22,13 @@ def area(points):
     a=points[0][1]
     return sum((points[i][1]-a).cross(points[i+1][1]-a).length*.5 for i in range(1,len(points)-1))
 
-def subtract_faces(part, edge, low, high):
+def subtract_faces(part, edge, low, high, vertical_only=True):
     mesh=bmesh.new();mesh.from_mesh(part.data)
-    layer=mesh.loops.layers.uv.active
+    layer=mesh.loops.layers.uv.verify()
     matrix=part.matrix_world
     changed=[]
     for face in list(mesh.faces):
-        if abs(face.normal.z)>.10:continue
+        if vertical_only and abs(face.normal.z)>.10:continue
         orig=[]
         for loop in face.loops:
             co=loop.vert.co.copy()

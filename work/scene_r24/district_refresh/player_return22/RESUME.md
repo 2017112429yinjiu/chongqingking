@@ -47,3 +47,9 @@
 原 200 米城的北边界在 N=100 处把住栋 809889604 拦腰截断，留下实装的两块平三角。用同一项目控制点投影开放房屋轮廓，补回缺失的 447.629 平方米，与邻屋 809889603 的实际平面交叠为零。六层窗洞、窗台与框采用试作排布，未证实的私宅内部沿用原作。五处屋顶实撞检查通过；角色沿建筑外脚去回走了 28.753/28.822 米。
 
 [原眼改前](evidence/core_wing/10-core-end-wall-before.png) · [改后](evidence/core_wing/10-core-end-wall-after.png) · [地图来源和面积](core_crossing/footprint.json) · [屋面与步行](evidence/core_wing/mapped-604-walk.json)
+
+## 05 山城巷临街两窗
+
+原先两块石铺地形填到了窗格内；第一版降低原顶点时出现锯齿形侧坡。按两窗长度重新裁出窄的采光院，铺低位石板、做闭合侧挡和压顶。首测图随档保留。原眼同矩阵复拍有 46,246 个像素的最大通道差超过 12。玩家沿两窗去回走了 6.643/6.569 米，12 个运行断面逐点量了真窗台到步面的净高。
+
+[改前](evidence/mapped_window/05-mapped-window-before.png) · [改后](evidence/mapped_window/05-mapped-window-after.png) · [窗前实走](evidence/mapped_window/window-verge.json) · [逐窗断面](evidence/mapped_window/built-sections.json) · [原街门洞](evidence/mapped_window/doors.json)

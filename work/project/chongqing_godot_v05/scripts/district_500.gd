@@ -330,6 +330,9 @@ static func install(city: Node3D) -> Dictionary:
 	if not "--qa-parent-player-core" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var wing := "res://assets/district_500/return22-core-wing"
 		install_street_group(district, wing + ".glb", wing + ".json", "PlayerReturnCoreResidence")
+	if not "--qa-parent-player-window" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
+		var window_verge := "res://assets/district_500/return22-mapped-window"
+		install_street_group(district, window_verge + ".glb", window_verge + ".json", "PlayerReturnMappedWindow")
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))

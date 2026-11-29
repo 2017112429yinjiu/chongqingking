@@ -1,0 +1,430 @@
+{
+  "checks": [
+    {
+      "detail": 0.803036999999996,
+      "name": "sill_above_actual_walk_0",
+      "pass": true
+    },
+    {
+      "detail": 0.799036999999998,
+      "name": "sill_above_actual_walk_1",
+      "pass": true
+    },
+    {
+      "detail": 0.795036999999994,
+      "name": "sill_above_actual_walk_2",
+      "pass": true
+    },
+    {
+      "detail": 0.791036999999996,
+      "name": "sill_above_actual_walk_3",
+      "pass": true
+    },
+    {
+      "detail": 0.788036999999996,
+      "name": "sill_above_actual_walk_4",
+      "pass": true
+    },
+    {
+      "detail": 0.784036999999998,
+      "name": "sill_above_actual_walk_5",
+      "pass": true
+    },
+    {
+      "detail": 0.780036999999993,
+      "name": "sill_above_actual_walk_6",
+      "pass": true
+    },
+    {
+      "detail": 0.776036999999995,
+      "name": "sill_above_actual_walk_7",
+      "pass": true
+    },
+    {
+      "detail": 0.773036999999995,
+      "name": "sill_above_actual_walk_8",
+      "pass": true
+    },
+    {
+      "detail": 0.769036999999997,
+      "name": "sill_above_actual_walk_9",
+      "pass": true
+    },
+    {
+      "detail": 0.765037,
+      "name": "sill_above_actual_walk_10",
+      "pass": true
+    },
+    {
+      "detail": 0.761036999999995,
+      "name": "sill_above_actual_walk_11",
+      "pass": true
+    },
+    {
+      "detail": {
+        "distance_m": 6.64349729008973,
+        "end": "(-195.2247, 43.5241, -234.2227)",
+        "goals": 11,
+        "max_frame_displacement_m": 0.0700373500585556,
+        "name": "beside_both_mapped_windows",
+        "pass": true,
+        "reached": 11,
+        "stall_contacts": []
+      },
+      "name": "beside_both_mapped_windows",
+      "pass": true
+    },
+    {
+      "detail": {
+        "distance_m": 6.56922833248973,
+        "end": "(-199.9312, 43.48442, -229.3365)",
+        "goals": 11,
+        "max_frame_displacement_m": 0.0716247782111168,
+        "name": "return_on_same_drainage_flags",
+        "pass": true,
+        "reached": 11,
+        "stall_contacts": []
+      },
+      "name": "return_on_same_drainage_flags",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "back_at_start",
+      "pass": true
+    }
+  ],
+  "sections": [
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.469,
+          1.0
+        ]
+      ],
+      "en": [
+        -199.986267089844,
+        229.286407470703
+      ],
+      "sill_above_support_m": 0.803036999999996
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.473,
+          1.0
+        ]
+      ],
+      "en": [
+        -199.548583984375,
+        229.739532470703
+      ],
+      "sill_above_support_m": 0.799036999999998
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.477,
+          1.0
+        ]
+      ],
+      "en": [
+        -199.110885620117,
+        230.192657470703
+      ],
+      "sill_above_support_m": 0.795036999999994
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.481,
+          1.0
+        ]
+      ],
+      "en": [
+        -198.673187255859,
+        230.645782470703
+      ],
+      "sill_above_support_m": 0.791036999999996
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.484,
+          1.0
+        ]
+      ],
+      "en": [
+        -198.235488891602,
+        231.098907470703
+      ],
+      "sill_above_support_m": 0.788036999999996
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.488,
+          1.0
+        ]
+      ],
+      "en": [
+        -197.797805786133,
+        231.552032470703
+      ],
+      "sill_above_support_m": 0.784036999999998
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.492,
+          1.0
+        ]
+      ],
+      "en": [
+        -197.360107421875,
+        232.005157470703
+      ],
+      "sill_above_support_m": 0.780036999999993
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.496,
+          1.0
+        ]
+      ],
+      "en": [
+        -196.922409057617,
+        232.458297729492
+      ],
+      "sill_above_support_m": 0.776036999999995
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.499,
+          1.0
+        ]
+      ],
+      "en": [
+        -196.484710693359,
+        232.911422729492
+      ],
+      "sill_above_support_m": 0.773036999999995
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.503,
+          1.0
+        ]
+      ],
+      "en": [
+        -196.047012329102,
+        233.364547729492
+      ],
+      "sill_above_support_m": 0.769036999999997
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.507,
+          1.0
+        ]
+      ],
+      "en": [
+        -195.609329223633,
+        233.817672729492
+      ],
+      "sill_above_support_m": 0.765037
+    },
+    {
+      "contacts": [
+        [
+          "COL_Player05_WindowSideDrainageFlags",
+          43.511,
+          1.0
+        ]
+      ],
+      "en": [
+        -195.171630859375,
+        234.270797729492
+      ],
+      "sill_above_support_m": 0.761036999999995
+    }
+  ],
+  "walks": [
+    {
+      "finish_enu": [
+        -195.224731445312,
+        234.222717285156,
+        43.524097442627
+      ],
+      "id": "beside_both_mapped_windows",
+      "result": {
+        "distance_m": 6.64349729008973,
+        "end": "(-195.2247, 43.5241, -234.2227)",
+        "goals": 11,
+        "max_frame_displacement_m": 0.0700373500585556,
+        "name": "beside_both_mapped_windows",
+        "pass": true,
+        "reached": 11,
+        "stall_contacts": []
+      },
+      "start_enu": [
+        -199.986267089844,
+        229.286407470703,
+        43.4718894958496
+      ],
+      "trace_enu": [
+        [
+          -199.986267089844,
+          229.286407470703,
+          43.4718894958496
+        ],
+        [
+          -199.550827026367,
+          229.733673095703,
+          43.4855918884277
+        ],
+        [
+          -198.968734741211,
+          230.339080810547,
+          43.49072265625
+        ],
+        [
+          -198.385498046875,
+          230.943496704102,
+          43.4949378967285
+        ],
+        [
+          -197.802032470703,
+          231.547653198242,
+          43.500057220459
+        ],
+        [
+          -197.218566894531,
+          232.151763916016,
+          43.5071029663086
+        ],
+        [
+          -196.635025024414,
+          232.755844116211,
+          43.5122451782227
+        ],
+        [
+          -196.051528930664,
+          233.359954833984,
+          43.5173263549805
+        ],
+        [
+          -195.468002319336,
+          233.96403503418,
+          43.5220947265625
+        ],
+        [
+          -195.224731445312,
+          234.222717285156,
+          43.524097442627
+        ],
+        [
+          -195.224731445312,
+          234.222717285156,
+          43.524097442627
+        ]
+      ]
+    },
+    {
+      "finish_enu": [
+        -199.931167602539,
+        229.336486816406,
+        43.4844207763672
+      ],
+      "id": "return_on_same_drainage_flags",
+      "result": {
+        "distance_m": 6.56922833248973,
+        "end": "(-199.9312, 43.48442, -229.3365)",
+        "goals": 11,
+        "max_frame_displacement_m": 0.0716247782111168,
+        "name": "return_on_same_drainage_flags",
+        "pass": true,
+        "reached": 11,
+        "stall_contacts": []
+      },
+      "start_enu": [
+        -195.224731445312,
+        234.222717285156,
+        43.524097442627
+      ],
+      "trace_enu": [
+        [
+          -195.224731445312,
+          234.222717285156,
+          43.524097442627
+        ],
+        [
+          -195.658630371094,
+          233.77458190918,
+          43.5208702087402
+        ],
+        [
+          -196.238540649414,
+          233.16813659668,
+          43.5152549743652
+        ],
+        [
+          -196.821136474609,
+          232.563659667969,
+          43.4968376159668
+        ],
+        [
+          -197.40412902832,
+          231.959976196289,
+          43.5063781738281
+        ],
+        [
+          -197.986953735352,
+          231.356536865234,
+          43.4997711181641
+        ],
+        [
+          -198.570358276367,
+          230.75244140625,
+          43.4965896606445
+        ],
+        [
+          -199.153381347656,
+          230.14892578125,
+          43.4909133911133
+        ],
+        [
+          -199.736770629883,
+          229.545028686523,
+          43.4844207763672
+        ],
+        [
+          -199.931167602539,
+          229.336486816406,
+          43.4844207763672
+        ],
+        [
+          -199.931167602539,
+          229.336486816406,
+          43.4844207763672
+        ]
+      ]
+    }
+  ],
+  "way": 704006741
+}
