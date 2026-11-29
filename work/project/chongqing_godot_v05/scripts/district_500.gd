@@ -357,6 +357,13 @@ static func install(city: Node3D) -> Dictionary:
 	if not "--qa-parent-player-garden" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var garden := "res://assets/district_500/return22-garden"
 		install_street_group(district, garden + ".glb", garden + ".json", "Player14WestGardenPaving")
+	if acceptance.has("south"):
+		var grid_review := "res://assets/district_500/return-grid-public"
+		install_street_group(district, grid_review + ".glb", grid_review + ".json", "PublicGridReview")
+		var grid_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(grid_review + ".json"))
+		var grid_points: Dictionary = district.get_meta("acceptance_player_points")
+		grid_points.merge(grid_plan.player_points)
+		preload("res://scripts/grid07_pavement.gd").install(city)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))
