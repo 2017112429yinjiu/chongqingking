@@ -1,0 +1,196 @@
+{
+ "source": "residential-734116595.blend",
+ "blender": "4.3.2",
+ "checks": {
+  "version_4_3_2": true,
+  "road_mouth_and_footway": true,
+  "only_affected_terrain": true,
+  "all_meshes_have_uv": true,
+  "three_map_controls": true,
+  "all_relative_maps_readable": true,
+  "metric": true
+ },
+ "objects": {
+  "COL_Residential734_Kerb": {
+   "bounds_enu_m": [
+    [
+     97.87548828125,
+     -29.148677825927734,
+     18.35607147216797
+    ],
+    [
+     122.00499725341797,
+     -1.5039340257644653,
+     22.389423370361328
+    ]
+   ],
+   "vertices": 2066,
+   "faces": 1546,
+   "uv_layers": 1
+  },
+  "COL_Residential734_Road": {
+   "bounds_enu_m": [
+    [
+     97.98421478271484,
+     -27.805767059326172,
+     18.656681060791016
+    ],
+    [
+     120.89131164550781,
+     -1.595229983329773,
+     22.199234008789062
+    ]
+   ],
+   "vertices": 1708,
+   "faces": 1573,
+   "uv_layers": 1
+  },
+  "COL_Residential734_Flags": {
+   "bounds_enu_m": [
+    [
+     97.12220764160156,
+     -29.63645362854004,
+     18.33656883239746
+    ],
+    [
+     122.61621856689453,
+     -0.882457971572876,
+     22.29923439025879
+    ]
+   ],
+   "vertices": 516,
+   "faces": 256,
+   "uv_layers": 1
+  },
+  "COL_Residential734_Bank": {
+   "bounds_enu_m": [
+    [
+     97.12220764160156,
+     -29.624313354492188,
+     18.328943252563477
+    ],
+    [
+     122.45059204101562,
+     -0.882457971572876,
+     22.29923439025879
+    ]
+   ],
+   "vertices": 837,
+   "faces": 417,
+   "uv_layers": 1
+  },
+  "COL_Residential734_Mouth": {
+   "bounds_enu_m": [
+    [
+     116.8268814086914,
+     -29.083717346191406,
+     18.373525619506836
+    ],
+    [
+     121.91114807128906,
+     -24.562246322631836,
+     19.27458953857422
+    ]
+   ],
+   "vertices": 140,
+   "faces": 117,
+   "uv_layers": 1
+  },
+  "COL_Outer500_Surface_07_04": {
+   "bounds_enu_m": [
+    [
+     100.0,
+     -50.0,
+     14.947120666503906
+    ],
+    [
+     150.0,
+     0.0,
+     22.94686508178711
+    ]
+   ],
+   "vertices": 2160,
+   "faces": 3418,
+   "uv_layers": 1
+  }
+ },
+ "controls_enu": {
+  "Eastern original section": [
+   100.0,
+   -3.286790609359741,
+   22.199234008789062
+  ],
+  "Footpath node 6875055527": [
+   113.0634994506836,
+   -18.921600341796875,
+   19.94587516784668
+  ],
+  "Zhongxing node 6875055485": [
+   119.85710144042969,
+   -27.434600830078125,
+   18.822010040283203
+  ]
+ },
+ "images": {
+  "chongqing_district_asphalt_02_diff_1k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_diff_1k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_asphalt_02_nor_gl_1k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_asphalt_02_rough_1k.png": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_rough_1k.png",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_concrete_wall_006_diff_2k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_concrete_wall_006_nor_gl_2k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_concrete_wall_006_rough_2k.png": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_leaf_scattered_gravel_diff_2k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_leaf_scattered_gravel_rough_2k.png": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_stone_floor_diff_2k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_diff_2k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_stone_floor_nor_gl_2k.jpg": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "relative": true,
+   "present": true
+  },
+  "chongqing_district_stone_floor_rough_2k.png": {
+   "path": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_rough_2k.png",
+   "relative": true,
+   "present": true
+  }
+ }
+}

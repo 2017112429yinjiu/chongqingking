@@ -1,0 +1,55 @@
+{
+ "source": "玩家转述的 Windows 修前原生实骑，正常首班与探索各一次，按到达目标判定",
+ "runs_per_mode": 1,
+ "original_six_directions_arrived_per_run": 2,
+ "unchanged_result_between_default_and_explore": true,
+ "lower_approaches": {
+  "zhongxing_south": {
+   "out": "arrived",
+   "back_stop_e": 115.34
+  },
+  "nanqu": {
+   "out": "arrived",
+   "back_stop_e": 113.63
+  },
+  "zhongxing_north": {
+   "out_stop_e": 104.06,
+   "back_stop_e": 100.57
+  }
+ },
+ "core_edges_reviewed_endpoints": 21,
+ "residential": {
+  "way": 734116595,
+  "from_enu": [
+   100,
+   -3.287,
+   22.2
+  ],
+  "outer_ground_up": 21.98,
+  "osm_endpoint_en": [
+   119.86,
+   -27.43
+  ],
+  "arrived": [
+   "out",
+   "back"
+  ],
+  "return_contact_enu": [
+   100,
+   -3.287,
+   22.199
+  ],
+  "max_contiguous_airborne_ticks_out_back": [
+   7,
+   13
+  ]
+ },
+ "ramp": {
+  "way": 1256840008,
+  "historical_lower_gap_m": 0.81,
+  "current_wearing_face_up": [
+   8.93,
+   8.96
+  ]
+ }
+}

@@ -1,0 +1,1044 @@
+{
+ "tested_game": "1a4e1ad7ffa5aada818e5fba6cb34b2bf5fc671a",
+ "before_game": "de60bd1d7466dc49818e933c7a47e361bc415d8b",
+ "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "engine": "4.6.3-stable (official)",
+ "source_predecessor": "bac537bd8d5da03491e235c239c70162fb8f0acf",
+ "residential": {
+  "before_first_shift": {
+   "back": {
+    "arrived": true,
+    "pass": false,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 901,
+    "distance_m": 44.1951480576536,
+    "airborne_ticks": 11,
+    "longest_contiguous_airborne_ticks": 11,
+    "airborne_at_old_seam": 11,
+    "old_asphalt_end_wall_contacts": 17,
+    "controller_obstacles_at_seam": [
+     {
+      "body_enu": [
+       100.510139465332,
+       -3.89750695228577,
+       21.9828777313232
+      ],
+      "controller_obstacle": {
+       "body": "COL_Road_734116595_0_asphalt",
+       "normal": "(0.624055, 0.229671, 0.746864)",
+       "position": "(100.0004, 22.1992, 3.286175)"
+      },
+      "tick": 614
+     },
+     {
+      "body_enu": [
+       100.482765197754,
+       -3.8659405708313,
+       21.9836139678955
+      ],
+      "controller_obstacle": {
+       "body": "COL_Outer500_Surface_07_04",
+       "normal": "(0.001301, 0.999723, 0.023499)",
+       "position": "(100.1761, 21.98211, 3.491628)"
+      },
+      "tick": 625
+     }
+    ],
+    "other_or_soil_wheel_ticks": 572,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 1314,
+     "COL_Road_734116595_0_asphalt": 312,
+     "COL_Yard20_CornerSurface": 176
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": 0.218851150512695,
+      "max_tick_change_m": 0.214405059814453,
+      "min": 0.0009060516357422,
+      "samples": 175
+     },
+     "rear": {
+      "max": 0.217357696533203,
+      "max_tick_change_m": 0.210733413696289,
+      "min": 0.000915588378906262,
+      "samples": 175
+     }
+    },
+    "start_enu": [
+     119.85710144043,
+     -27.4346008300781,
+     18.8725509643555
+    ],
+    "stop_enu": [
+     91.6593551635742,
+     6.69635629653931,
+     23.6477394104004
+    ],
+    "last_obstacle": {
+     "body": "COL_Outer500_Surface_07_04",
+     "normal": "(0.001301, 0.999723, 0.023499)",
+     "position": "(100.1761, 21.98211, 3.491628)"
+    },
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   },
+   "out": {
+    "arrived": true,
+    "pass": false,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 860,
+    "distance_m": 44.1818716777489,
+    "airborne_ticks": 7,
+    "longest_contiguous_airborne_ticks": 7,
+    "airborne_at_old_seam": 7,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 533,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 1166,
+     "COL_Road_734116595_0_asphalt": 298,
+     "COL_Yard20_CornerSurface": 256
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": 0.00429731750488282,
+      "max_tick_change_m": 0.0094451904296875,
+      "min": -0.0113524780273437,
+      "samples": 139
+     },
+     "rear": {
+      "max": 0.204523147583008,
+      "max_tick_change_m": 0.211660385131836,
+      "min": -0.0181922302246094,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     91.6660079956055,
+     6.69041395187378,
+     23.6416492462158
+    ],
+    "stop_enu": [
+     119.842819213867,
+     -27.4265670776367,
+     18.8790588378906
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   }
+  },
+  "before_explore": {
+   "back": {
+    "arrived": true,
+    "pass": false,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 901,
+    "distance_m": 44.1951480576536,
+    "airborne_ticks": 11,
+    "longest_contiguous_airborne_ticks": 11,
+    "airborne_at_old_seam": 11,
+    "old_asphalt_end_wall_contacts": 17,
+    "controller_obstacles_at_seam": [
+     {
+      "body_enu": [
+       100.510139465332,
+       -3.89750695228577,
+       21.9828777313232
+      ],
+      "controller_obstacle": {
+       "body": "COL_Road_734116595_0_asphalt",
+       "normal": "(0.624055, 0.229671, 0.746864)",
+       "position": "(100.0004, 22.1992, 3.286175)"
+      },
+      "tick": 614
+     },
+     {
+      "body_enu": [
+       100.482765197754,
+       -3.8659405708313,
+       21.9836139678955
+      ],
+      "controller_obstacle": {
+       "body": "COL_Outer500_Surface_07_04",
+       "normal": "(0.001301, 0.999723, 0.023499)",
+       "position": "(100.1761, 21.98211, 3.491628)"
+      },
+      "tick": 625
+     }
+    ],
+    "other_or_soil_wheel_ticks": 572,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 1314,
+     "COL_Road_734116595_0_asphalt": 312,
+     "COL_Yard20_CornerSurface": 176
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": 0.218851150512695,
+      "max_tick_change_m": 0.214405059814453,
+      "min": 0.0009060516357422,
+      "samples": 175
+     },
+     "rear": {
+      "max": 0.217357696533203,
+      "max_tick_change_m": 0.210733413696289,
+      "min": 0.000915588378906262,
+      "samples": 175
+     }
+    },
+    "start_enu": [
+     119.85710144043,
+     -27.4346008300781,
+     18.8725509643555
+    ],
+    "stop_enu": [
+     91.6593551635742,
+     6.69635629653931,
+     23.6477394104004
+    ],
+    "last_obstacle": {
+     "body": "COL_Outer500_Surface_07_04",
+     "normal": "(0.001301, 0.999723, 0.023499)",
+     "position": "(100.1761, 21.98211, 3.491628)"
+    },
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   },
+   "out": {
+    "arrived": true,
+    "pass": false,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 860,
+    "distance_m": 44.1818716777489,
+    "airborne_ticks": 7,
+    "longest_contiguous_airborne_ticks": 7,
+    "airborne_at_old_seam": 7,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 533,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 1166,
+     "COL_Road_734116595_0_asphalt": 298,
+     "COL_Yard20_CornerSurface": 256
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": 0.00429731750488282,
+      "max_tick_change_m": 0.0094451904296875,
+      "min": -0.0113524780273437,
+      "samples": 139
+     },
+     "rear": {
+      "max": 0.204523147583008,
+      "max_tick_change_m": 0.211660385131836,
+      "min": -0.0181922302246094,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     91.6660079956055,
+     6.69041395187378,
+     23.6416492462158
+    ],
+    "stop_enu": [
+     119.842819213867,
+     -27.4265670776367,
+     18.8790588378906
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   }
+  },
+  "after_first_shift": {
+   "back": {
+    "arrived": true,
+    "pass": true,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 864,
+    "distance_m": 44.0074402808968,
+    "airborne_ticks": 0,
+    "longest_contiguous_airborne_ticks": 0,
+    "airborne_at_old_seam": 0,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 0,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 39,
+     "COL_Residential734_Mouth": 86,
+     "COL_Residential734_Road": 1128,
+     "COL_Road_734116595_0_asphalt": 300,
+     "COL_Yard20_CornerSurface": 175
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": 0.00680166625976564,
+      "max_tick_change_m": 2.86102294921875e-05,
+      "min": 0.00662046813964845,
+      "samples": 139
+     },
+     "rear": {
+      "max": 0.00681692504882814,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": 0.00662428283691407,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     119.85710144043,
+     -27.4346008300781,
+     18.8725814819336
+    ],
+    "stop_enu": [
+     91.663200378418,
+     6.69171810150146,
+     23.6472911834717
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   },
+   "out": {
+    "arrived": true,
+    "pass": true,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 861,
+    "distance_m": 44.0656781038269,
+    "airborne_ticks": 0,
+    "longest_contiguous_airborne_ticks": 0,
+    "airborne_at_old_seam": 0,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 0,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 3,
+     "COL_Residential734_Mouth": 41,
+     "COL_Residential734_Road": 1123,
+     "COL_Road_734116595_0_asphalt": 299,
+     "COL_Yard20_CornerSurface": 256
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": -0.00189012145996093,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": -0.00194543457031249,
+      "samples": 139
+     },
+     "rear": {
+      "max": -0.00188821411132811,
+      "max_tick_change_m": 1.71661376953125e-05,
+      "min": -0.00196641540527343,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     91.6660079956055,
+     6.69041395187378,
+     23.6416492462158
+    ],
+    "stop_enu": [
+     119.85587310791,
+     -27.4394969940186,
+     18.877721786499
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   }
+  },
+  "after_explore": {
+   "back": {
+    "arrived": true,
+    "pass": true,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 864,
+    "distance_m": 44.0074402808968,
+    "airborne_ticks": 0,
+    "longest_contiguous_airborne_ticks": 0,
+    "airborne_at_old_seam": 0,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 0,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 39,
+     "COL_Residential734_Mouth": 86,
+     "COL_Residential734_Road": 1128,
+     "COL_Road_734116595_0_asphalt": 300,
+     "COL_Yard20_CornerSurface": 175
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": 0.00680166625976564,
+      "max_tick_change_m": 2.86102294921875e-05,
+      "min": 0.00662046813964845,
+      "samples": 139
+     },
+     "rear": {
+      "max": 0.00681692504882814,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": 0.00662428283691407,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     119.85710144043,
+     -27.4346008300781,
+     18.8725814819336
+    ],
+    "stop_enu": [
+     91.663200378418,
+     6.69171810150146,
+     23.6472911834717
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   },
+   "out": {
+    "arrived": true,
+    "pass": true,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 861,
+    "distance_m": 44.0656781038269,
+    "airborne_ticks": 0,
+    "longest_contiguous_airborne_ticks": 0,
+    "airborne_at_old_seam": 0,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 0,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 3,
+     "COL_Residential734_Mouth": 41,
+     "COL_Residential734_Road": 1123,
+     "COL_Road_734116595_0_asphalt": 299,
+     "COL_Yard20_CornerSurface": 256
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": -0.00189012145996093,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": -0.00194543457031249,
+      "samples": 139
+     },
+     "rear": {
+      "max": -0.00188821411132811,
+      "max_tick_change_m": 1.71661376953125e-05,
+      "min": -0.00196641540527343,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     91.6660079956055,
+     6.69041395187378,
+     23.6416492462158
+    ],
+    "stop_enu": [
+     119.85587310791,
+     -27.4394969940186,
+     18.877721786499
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   }
+  },
+  "after_full_detail": {
+   "back": {
+    "arrived": true,
+    "pass": true,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 864,
+    "distance_m": 44.0074402808968,
+    "airborne_ticks": 0,
+    "longest_contiguous_airborne_ticks": 0,
+    "airborne_at_old_seam": 0,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 0,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 39,
+     "COL_Residential734_Mouth": 86,
+     "COL_Residential734_Road": 1128,
+     "COL_Road_734116595_0_asphalt": 300,
+     "COL_Yard20_CornerSurface": 175
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": 0.00680166625976564,
+      "max_tick_change_m": 2.86102294921875e-05,
+      "min": 0.00662046813964845,
+      "samples": 139
+     },
+     "rear": {
+      "max": 0.00681692504882814,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": 0.00662428283691407,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     119.85710144043,
+     -27.4346008300781,
+     18.8725814819336
+    ],
+    "stop_enu": [
+     91.663200378418,
+     6.69171810150146,
+     23.6472911834717
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   },
+   "out": {
+    "arrived": true,
+    "pass": true,
+    "stable_start": true,
+    "targets": 24,
+    "reached": 24,
+    "ticks": 861,
+    "distance_m": 44.0656781038269,
+    "airborne_ticks": 0,
+    "longest_contiguous_airborne_ticks": 0,
+    "airborne_at_old_seam": 0,
+    "old_asphalt_end_wall_contacts": 0,
+    "controller_obstacles_at_seam": [],
+    "other_or_soil_wheel_ticks": 0,
+    "wheel_support_owners": {
+     "COL_Outer500_Surface_07_04": 3,
+     "COL_Residential734_Mouth": 41,
+     "COL_Residential734_Road": 1123,
+     "COL_Road_734116595_0_asphalt": 299,
+     "COL_Yard20_CornerSurface": 256
+    },
+    "max_vertical_tyre_change_and_clearance_at_seam_m": {
+     "front": {
+      "max": -0.00189012145996093,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": -0.00194543457031249,
+      "samples": 139
+     },
+     "rear": {
+      "max": -0.00188821411132811,
+      "max_tick_change_m": 1.71661376953125e-05,
+      "min": -0.00196641540527343,
+      "samples": 139
+     }
+    },
+    "start_enu": [
+     91.6660079956055,
+     6.69041395187378,
+     23.6416492462158
+    ],
+    "stop_enu": [
+     119.85587310791,
+     -27.4394969940186,
+     18.877721786499
+    ],
+    "last_obstacle": {},
+    "crossings_e100": {
+     "front": 1,
+     "rear": 1
+    }
+   }
+  }
+ },
+ "pedestrian": {
+  "checks": [
+   9,
+   9
+  ],
+  "positions_during_round_trip": 0,
+  "metres": [
+   13.7306948192418,
+   13.7065659025684
+  ]
+ },
+ "other_three_centres": {
+  "existing-upper-bridge": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 28,
+    "targets": 28,
+    "distance_m": 68.7838015204179
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 28,
+    "targets": 28,
+    "distance_m": 68.7889286952559
+   }
+  },
+  "jiefang-to-east-edge": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 57,
+    "targets": 57,
+    "distance_m": 144.225682624616
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 57,
+    "targets": 57,
+    "distance_m": 144.188845223049
+   }
+  },
+  "nanqu-across-100": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 23,
+    "targets": 23,
+    "distance_m": 56.4316748764832
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 23,
+    "targets": 23,
+    "distance_m": 56.396532478102
+   }
+  },
+  "zhongxing-north-across-100": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 29,
+    "targets": 29,
+    "distance_m": 68.1645289605949
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 29,
+    "targets": 29,
+    "distance_m": 67.9454410454782
+   }
+  },
+  "zhongxing-south-across-100": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 24,
+    "targets": 24,
+    "distance_m": 54.0090554550989
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 24,
+    "targets": 24,
+    "distance_m": 53.9892400525277
+   }
+  }
+ },
+ "other_three_exploration": {
+  "existing-upper-bridge": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 28,
+    "targets": 28,
+    "distance_m": 68.783561843622
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 28,
+    "targets": 28,
+    "distance_m": 68.787214320153
+   }
+  },
+  "jiefang-to-east-edge": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 57,
+    "targets": 57,
+    "distance_m": 144.237476856972
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 57,
+    "targets": 57,
+    "distance_m": 144.193714518333
+   }
+  },
+  "nanqu-across-100": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 23,
+    "targets": 23,
+    "distance_m": 56.4316748764832
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 23,
+    "targets": 23,
+    "distance_m": 56.396532478102
+   }
+  },
+  "zhongxing-north-across-100": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 29,
+    "targets": 29,
+    "distance_m": 68.1588967435528
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 29,
+    "targets": 29,
+    "distance_m": 67.9459432332369
+   }
+  },
+  "zhongxing-south-across-100": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 24,
+    "targets": 24,
+    "distance_m": 54.0058957122965
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 24,
+    "targets": 24,
+    "distance_m": 53.9901256620651
+   }
+  }
+ },
+ "other_three_edges": {
+  "nanqu-inner": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 8,
+    "targets": 8,
+    "distance_m": 17.7974452209892
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 8,
+    "targets": 8,
+    "distance_m": 17.8120924346149
+   }
+  },
+  "north-tie-downhill-side": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 9,
+    "targets": 9,
+    "distance_m": 22.9801906784996
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 9,
+    "targets": 9,
+    "distance_m": 22.9386222669273
+   }
+  },
+  "north-tie-uphill-side": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 9,
+    "targets": 9,
+    "distance_m": 22.9761937356088
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 9,
+    "targets": 9,
+    "distance_m": 22.9370194244257
+   }
+  },
+  "zhongxing-north-inner": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 8,
+    "targets": 8,
+    "distance_m": 20.6384880241239
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 8,
+    "targets": 8,
+    "distance_m": 20.5901169414283
+   }
+  },
+  "zhongxing-south-inner": {
+   "back": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 9,
+    "targets": 9,
+    "distance_m": 18.4260055131745
+   },
+   "out": {
+    "pass": true,
+    "airborne_frames": 0,
+    "either_wheel_off_named_road_ticks": 0,
+    "reached": 9,
+    "targets": 9,
+    "distance_m": 18.4450551079353
+   }
+  }
+ },
+ "previous_footway": {
+  "checks": [
+   6,
+   6
+  ],
+  "distances": [
+   37.8836004985496,
+   37.9096426237375
+  ]
+ },
+ "ramp_1256840008": {
+  "rides": [
+   {
+    "name": "mapped_downhill",
+    "pass": true,
+    "distance_m": 70.7625329759903,
+    "max_consecutive_airborne_frames": 0,
+    "max_consecutive_unsupported_frames": 0,
+    "max_step_m": 0.0722081065177917
+   },
+   {
+    "name": "closed_uphill",
+    "pass": true,
+    "distance_m": 71.7219450813136,
+    "max_consecutive_airborne_frames": 0,
+    "max_consecutive_unsupported_frames": 0,
+    "max_step_m": 0.0719852447509766
+   }
+  ],
+  "ramp_samples": 360,
+  "ramp_misses": 0,
+  "adjacent_samples": 45,
+  "adjacent_misses": 0
+ },
+ "cell_cache": {
+  "observations": 35,
+  "failures": [],
+  "errors": [],
+  "peak_resident": 8
+ },
+ "surface_checks": {
+  "all_231_signed_width_contacts": true,
+  "no_vertical_cap_in_half_step_pair": true,
+  "per_125mm_slope_continuous": true,
+  "same_all_upper_and_lower_ramp_contacts": true,
+  "whole_new_carriageway_wheel_tracks": true,
+  "same_level_at_mapped_host": true,
+  "same_nearby_existing_static_objects": true,
+  "all_five_active_meshes_have_uv_and_maps": true
+ },
+ "tree_and_structure_count": 7,
+ "legacy_south": [
+  {
+   "ride": false,
+   "reverse": false,
+   "passed": false,
+   "reached": 5,
+   "targets": 6,
+   "stop_enu": [
+    66.2061767578125,
+    -136.199310302734,
+    4.54963731765747
+   ],
+   "previous_reached": 5,
+   "change_in_stop_m": 0.0
+  },
+  {
+   "ride": true,
+   "reverse": false,
+   "passed": false,
+   "reached": 5,
+   "targets": 6,
+   "stop_enu": [
+    65.8297576904297,
+    -136.211959838867,
+    4.5580358505249
+   ],
+   "previous_reached": 5,
+   "change_in_stop_m": 0.00054
+  },
+  {
+   "ride": false,
+   "reverse": true,
+   "passed": false,
+   "reached": 0,
+   "targets": 6,
+   "stop_enu": [
+    98.1206283569336,
+    -126.558883666992,
+    7.60538578033447
+   ],
+   "previous_reached": 0,
+   "change_in_stop_m": 0.0
+  },
+  {
+   "ride": true,
+   "reverse": true,
+   "passed": false,
+   "reached": 0,
+   "targets": 6,
+   "stop_enu": [
+    98.5431060791016,
+    -126.446685791016,
+    7.64595127105713
+   ],
+   "previous_reached": 0,
+   "change_in_stop_m": 0.00217
+  }
+ ],
+ "camera_comparison": {
+  "light_and_mode_equal": true,
+  "before_after": [
+   {
+    "id": "approach-from-the-core",
+    "identical_camera": true,
+    "pixels_over_12": 34110,
+    "size": [
+     1280,
+     720
+    ]
+   },
+   {
+    "id": "return-to-the-old-road",
+    "identical_camera": true,
+    "pixels_over_12": 320916,
+    "size": [
+     1280,
+     720
+    ]
+   },
+   {
+    "id": "junction-and-footpath",
+    "identical_camera": true,
+    "pixels_over_12": 305799,
+    "size": [
+     1280,
+     720
+    ]
+   },
+   {
+    "id": "low-wheel-seam",
+    "identical_camera": true,
+    "pixels_over_12": 329872,
+    "size": [
+     1280,
+     720
+    ]
+   }
+  ]
+ },
+ "native_frame_review": {
+  "reviewed_original_fixed_eyes": [
+   "approach-from-the-core",
+   "return-to-the-old-road",
+   "junction-and-footpath",
+   "low-wheel-seam"
+  ],
+  "reviewed_walking_eyes": [
+   "street",
+   "inside_look_back",
+   "street_return"
+  ],
+  "inspected": "Godot 4.6.3 real llvmpipe native PNGs, with the registered pairs and 1:1 near/far curb crops. All four before/after cameras and lighting match.",
+  "fixed_views": "由原街朝外，旧路石带和沥青原先在草地前收头，现顺坡接向中兴路。反向可见道路在原楼和草坡之间接回核心。交叉步道一眼可见接收道路、步带和新接头。",
+  "low_curb": "初次车道修通后，近侧石条仍露白色截面，远侧有一处竖向断口。最终相同低机位可见近石纹理延续，远侧暗色立缘连续，原草坡、远景楼体和旧路裂纹仍可辨。",
+  "walk": "核过实际步行起点、对侧回望、返回街边三帧。去程穿过顺坡沥青和两道石缘，在对侧见现有高架和楼树。期间没有重设位置。接头外侧仍有原有大块草、碎石土坡和较简单的远景楼面。",
+  "physical_walk": {
+   "checks": 9,
+   "passed": 9,
+   "out_m": 13.7306948192418,
+   "back_m": 13.7065659025684
+  },
+  "renderer_shutdown": "四机位录图和步行录图进程均退出 0，各在关闭后报告两个 349524 字节的 GL 纹理未释放，严格日志检查为 2。"
+ }
+}

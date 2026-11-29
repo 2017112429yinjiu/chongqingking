@@ -1,0 +1,32 @@
+{
+ "sources": {
+  "eyes-v1": "ce32e20cbbc4d863a30cbcefe9465703b0475fde713120f5971a632412ee3eb5",
+  "eyes-v3": "8e319e691a72cbf047d28acd2e9a89d46c22aa5e042a46918b1022b28196dc43"
+ },
+ "crops": [
+  {
+   "label": "near",
+   "source_pixel_box": [
+    110,
+    395,
+    465,
+    590
+   ],
+   "pixels": 69225,
+   "over_12": 16486,
+   "max_change": 160
+  },
+  {
+   "label": "far",
+   "source_pixel_box": [
+    645,
+    246,
+    1000,
+    441
+   ],
+   "pixels": 69225,
+   "over_12": 1301,
+   "max_change": 151
+  }
+ ]
+}

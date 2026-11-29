@@ -2,7 +2,7 @@
 
 ## 东界住宅路
 
-住宅路 734116595 可从原城接头骑至中兴路；游戏定位点为 `residential734`、`residential734-return` 和 `residential734-footpath`。[沿线地图、可编辑源与实测入口](east_residential_seam/README.md)
+住宅路 734116595 可从原城接头骑至中兴路；游戏定位点为 `residential734`、`residential734-return` 和 `residential734-footpath`。[沿线地图、可编辑源与实测入口](east_residential_seam/README.md) · [住宅路固定前后图、双向实骑与车轮剖面](evidence/grid-return/residential-734116595/README.md)
 
 ## 09b 东界道路
 
