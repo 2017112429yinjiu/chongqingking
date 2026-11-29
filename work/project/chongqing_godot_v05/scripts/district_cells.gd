@@ -35,6 +35,8 @@ var async_ms: Array = []
 var peak_resident := 0
 var peak_bytes := 0
 var peak_attached := 0
+var source_cells_reused := 0
+var streamed_cells := 0
 
 static func archive_path() -> String:
 	for arg in OS.get_cmdline_user_args():
@@ -52,6 +54,7 @@ func install(scene: Node3D) -> bool:
 	# Resolve all paths before changing a single mesh. An incompatible pack leaves authored art available.
 	for spec: Dictionary in guide.cells:
 		var instances: Array=[]
+		var source_slots: Array[WeakRef] = []
 		var render_bounds := AABB()
 		for row: Array in spec.instances:
 			var part:=scene.get_node_or_null(NodePath(row[0])) as MeshInstance3D
@@ -65,7 +68,10 @@ func install(scene: Node3D) -> bool:
 			for s in part.mesh.get_surface_count():
 				base.append(part.mesh.surface_get_material(s))
 				overrides.append(part.get_surface_override_material(s))
-			instances.append([part,int(row[1]),base,overrides])
+			var slot := int(row[1])
+			if slot >= source_slots.size():source_slots.resize(slot+1)
+			if not source_slots[slot]:source_slots[slot]=weakref(part.mesh)
+			instances.append([part,slot,base,overrides])
 		var proxy:=MeshInstance3D.new()
 		proxy.name="FarCell%02d"%int(spec.id)
 		add_child(proxy)
@@ -79,7 +85,7 @@ func install(scene: Node3D) -> bool:
 				proxy.set_surface_override_material(s,owner_part.get_active_material(int(ref[1])))
 		proxy.hide()
 		cells.append({"id":int(spec.id),"nodes":instances,"proxy":proxy,"bytes":int(spec.geometry_bytes),
-			"bounds":render_bounds,"center":Vector2(-200+(int(spec.id)%5)*100,-200+floori(float(spec.id)/5)*100)})
+			"source_slots":source_slots,"bounds":render_bounds,"center":Vector2(-200+(int(spec.id)%5)*100,-200+floori(float(spec.id)/5)*100)})
 	set_process(true)
 	return true
 
@@ -183,6 +189,16 @@ func trim_cache(incoming:int=0, extra:int=0) -> bool:
 		evictions+=1
 	return true
 
+# PackedScene resources and shared meshes can survive detaching the visible instances.
+# Reuse an entire surviving cell without uploading the same vertex buffers twice.
+func surviving_cell(c: Dictionary) -> Asset:
+	var asset := Asset.new()
+	for ref: WeakRef in c.source_slots:
+		var mesh := ref.get_ref() as ArrayMesh
+		if not mesh:return null
+		asset.meshes.append(mesh)
+	return asset
+
 func tick_cache() -> void:
 	for id: int in pending.keys():
 		var path:=ROOT+"near%d.res"%id
@@ -197,8 +213,15 @@ func tick_cache() -> void:
 		pending.erase(id)
 	for id: int in active:
 		if resident.has(id) or pending.has(id) or pending.size()>=LOAD_LIMIT:continue
+		var keep := surviving_cell(cells[id])
+		if keep and trim_cache(cells[id].bytes,1):
+			resident[id]=keep
+			source_cells_reused+=1
+			continue
 		var result:=ResourceLoader.load_threaded_request(ROOT+"near%d.res"%id,"Resource",false)
-		if result==OK:pending[id]=Time.get_ticks_usec()
+		if result==OK:
+			pending[id]=Time.get_ticks_usec()
+			streamed_cells+=1
 		else:errors.append([id,int(result)])
 	var attached:=0
 	var start:=Time.get_ticks_usec()
@@ -210,9 +233,10 @@ func tick_cache() -> void:
 		while index<c.nodes.size() and attached<ATTACH_PER_FRAME and (attached==0 or Time.get_ticks_usec()-start<ATTACH_BUDGET_US):
 			var item: Array=c.nodes[index]
 			var part: MeshInstance3D=item[0]
-			var mesh: ArrayMesh=source.meshes[item[1]]
+			var mesh := (c.source_slots[item[1]] as WeakRef).get_ref() as ArrayMesh
+			if not mesh:mesh=source.meshes[item[1]]
 			if not initial_authored.has(id):part.hide()
-			part.mesh=mesh
+			if part.mesh!=mesh:part.mesh=mesh
 			for s in mesh.get_surface_count():
 				if mesh.surface_get_material(s)!=item[2][s]:mesh.surface_set_material(s,item[2][s])
 				if item[3][s]:part.set_surface_override_material(s,item[3][s])
@@ -244,5 +268,6 @@ func _process(_delta:float)->void:
 func snapshot() -> Dictionary:
 	return {"high":high.keys(),"wanted":active.duplicate(),"resident":resident.keys(),"pending":pending.keys(),
 		"ranking":ranking.duplicate(true),"cache_hits":hits,"cache_misses":misses,"evictions":evictions,"resident_geometry_estimate_bytes":resident_bytes(),
+		"source_cells_reused":source_cells_reused,"streamed_cells":streamed_cells,
 		"peak_bytes":peak_bytes,"peak_resident":peak_resident,"peak_high_limit":HIGH_LIMIT,
 		"peak_attached_in_frame":peak_attached,"loads_ms":async_ms.duplicate(),"errors":errors.duplicate()}

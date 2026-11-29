@@ -1,0 +1,40 @@
+{
+  "source": "Windows workstation measurement supplied by project reviewer",
+  "candidate": "e9738a78232d906a2290787561714b347c9d2267",
+  "engine": "Godot 4.6.3",
+  "renderer": "Forward+",
+  "device": "NVIDIA GeForce RTX 4070 Laptop",
+  "resolution": [
+    1280,
+    720
+  ],
+  "frames_per_eye": 72,
+  "paged_waited_for_five_high_cells": true,
+  "gpu_median_ms": [
+    {
+      "camera": "18",
+      "paged": 25.66,
+      "full": 6.54
+    },
+    {
+      "camera": "20",
+      "paged": 41.18,
+      "full": 8.85
+    },
+    {
+      "camera": "21",
+      "paged": 34.22,
+      "full": 4.3
+    }
+  ],
+  "other_observations": [
+    "At 21 the reported primitives and draw calls agreed between the two modes.",
+    "The cross-cell return was slower in this round."
+  ],
+  "pending": [
+    "Interleaved workstation samples",
+    "VRAM",
+    "GPU clocks"
+  ],
+  "provenance": "This file preserves the supplied first-round summary. Individual frame samples were not supplied in this message."
+}

@@ -45,7 +45,10 @@ func prepare(mesh: ArrayMesh) -> Dictionary:
 	var path:=CACHE+"g%d.res"%handle
 	var imp:=ImporterMesh.from_mesh(mesh)
 	var high:=mesh.duplicate(false) as ArrayMesh
-	high.shadow_mesh=null
+	# The imported resource uses position-only vertices for eligible depth/shadow passes.
+	# Keep it independent of the imported GLB scene in the portable archive.
+	if mesh.shadow_mesh:
+		high.shadow_mesh = mesh.shadow_mesh.duplicate(false) as ArrayMesh
 	var approximate_bytes:=0
 	for s in high.get_surface_count():
 		high.surface_set_material(s,null)
@@ -98,14 +101,20 @@ func append_far(cell: Dictionary, part: MeshInstance3D, path: String, source: Di
 			var st:=SurfaceTool.new()
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
 			cell.batches[key]=st
+			var depth := SurfaceTool.new()
+			depth.begin(Mesh.PRIMITIVE_TRIANGLES)
+			cell.depth_batches[key]=depth
 			cell.slots[key]=[path,s]
 		var builder: SurfaceTool=cell.batches[key]
+		var depth_builder: SurfaceTool=cell.depth_batches[key]
 		for idx: int in view.i:
 			var normal: Vector3=normal_basis*view.n[idx] if view.n.size() else Vector3.UP
 			builder.set_normal(normal.normalized())
 			builder.set_uv(view.uv[idx] if view.uv.size() else Vector2.ZERO)
 			builder.set_color(view.c[idx] if view.c.size() else Color.WHITE)
-			builder.add_vertex(transform*view.v[idx])
+			var world_position: Vector3=transform*view.v[idx]
+			builder.add_vertex(world_position)
+			depth_builder.add_vertex(world_position)
 		cell.far_triangles+=view.i.size()/3
 
 func bake() -> void:
@@ -117,7 +126,7 @@ func bake() -> void:
 	while not scene.get("gameplay"):await physics_frame
 	for i in 12:await physics_frame
 	for i in 25:
-		cells.append({"instances":[],"bundle":Bundle.new(),"local_ids":{},"slots":{},"batches":{},
+		cells.append({"instances":[],"bundle":Bundle.new(),"local_ids":{},"slots":{},"batches":{},"depth_batches":{},
 			"far_triangles":0,"bytes":0,"rects":[]})
 	for part: MeshInstance3D in scene.find_children("*","MeshInstance3D",true,false):
 		var path:=str(scene.get_path_to(part))
@@ -143,14 +152,20 @@ func bake() -> void:
 	for id in 25:
 		var cell: Dictionary=cells[id]
 		var low:=ArrayMesh.new()
+		var shadow:=ArrayMesh.new()
 		var slots: Array=[]
 		for key in cell.batches:
 			var builder: SurfaceTool=cell.batches[key]
 			builder.index()
 			builder.commit(low)
+			var depth: SurfaceTool=cell.depth_batches[key]
+			depth.index()
+			depth.commit(shadow)
 			slots.append(cell.slots[key])
 		assert(not cell.instances.is_empty(),"Cell %d has no geometry"%id)
-		if low.get_surface_count()>0:store_asset(low,CACHE+"far%d.res"%id)
+		if low.get_surface_count()>0:
+			low.shadow_mesh=shadow
+			store_asset(low,CACHE+"far%d.res"%id)
 		store_asset(cell.bundle,CACHE+"near%d.res"%id)
 		manifest.cells.append({"id":id,"instances":cell.instances,"geometry_bytes":cell.bytes,
 			"footprints":cell.rects,"far_slots":slots,"far_triangles":cell.far_triangles})
