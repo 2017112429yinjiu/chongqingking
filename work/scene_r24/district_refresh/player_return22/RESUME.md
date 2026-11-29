@@ -17,3 +17,9 @@
 以八个信箱框角恢复原图的 68° 镜头。在原墙厚内补了 0.401 米宽的石灰抹面墙垛和下部墙裙。首班场景分三个横向位置、四个标高量得 12/12 条射线先撞新墙。角色走完两跑上梯 6.917 米，再走回 6.975 米，去回各过四个点。固定图有 46,452 个像素的最大通道差超过 12。首测的其他树层加载报错及独立复测均保留。
 
 [原机位改前](evidence/mail/12-mailboxes-before.png) · [原机位改后](evidence/mail/12-mailboxes-after.png) · [截线与实走](evidence/mail/walk-and-sections.json) · [相机控制点](registration/mail-12.json)
+
+## 02 杏林中学门口与 22 凉亭子南廊店
+
+在实装的两块地形上分别修整 2,776 及 1,569 个顶点，把街侧铺面接到两处各三级的门前踏步。43 号首测被上方旧侧挡卡住；逐面检查后局部开至 2.445 米，22 个后梯踏面及原楼体 4,077 个水平顶面保留。实走从门前上阶，再从同一点下阶，另走后梯两跑往返，共 9/9 项。三个往返的去回路程依次为 2.862/2.843 米、1.542/1.523 米、17.704/17.579 米。照片在 960×540 同矩阵同日照下重拍，首轮取像时另一个树层导入的报错留在原日志；分层发布设置的物理复测正常退出。
+
+[校门改前](evidence/public/02-school-approach-before.png) · [校门改后](evidence/public/02-school-approach-after.png) · [南廊店改前](evidence/public/22-south-shop-before.png) · [南廊店改后](evidence/public/22-south-shop-after.png) · [路线和断面](evidence/public/walk-and-sections.json) · [首次卡点](evidence/public/first-clearance-failure.json)
