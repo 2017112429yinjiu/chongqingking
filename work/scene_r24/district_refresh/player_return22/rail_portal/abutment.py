@@ -54,26 +54,58 @@ def build(out):
     sweep(deck,[-1.45,.04,2.,4.1,6.6],[(-10.72,2.78),(-10.72,4.70),(-10.15,5.68),(-8.92,6.43),(-6.50,6.7),(6.5,6.7),(8.92,6.43),(10.15,5.68),(10.72,4.7),(10.72,2.78)],concrete)
     # Old piers remain visible in front of the grounded backwall. Extend both ends down to real terrain.
     for side in [-1,1]:
-        for l,r in [(0.,2.1),(2.1,5.6),(5.6,9.1),(9.1,12.4)]:
+        for l,r in [(0.,2.1),(2.1,5.6),(5.6,9.1),(9.1,12.46)]:
             a,b=side*l,side*r
             panel(bank,[p(4.94,a,floor(4.94,a)-.16),p(4.94,b,floor(4.94,b)-.16),p(4.94,b,base+.20),p(4.94,a,base+.20)],rock,toward)
+        end=side*12.46
+        panel(bank,[p(4.94,end,floor(4.94,end)-.16),p(5.38,end,floor(5.38,end)-.16),
+                    p(5.38,end,base+.20),p(4.94,end,base+.20)],rock,(*list(side*right),0.))
         sweep(metal,[1.3,1.61,4.90],[(side*5.95,-.13),(side*5.95,.018),(side*6.35,.018)],steel)
     for vi in range(-12,13):
         lo,hi=vi-.25,vi+.75
         if hi<-12.4 or lo>12.4:continue
         lo=max(lo,-12.4);hi=min(hi,12.4)
         panel(face,[p(4.88,lo,base+.20),p(4.88,hi,base+.20),p(4.88,hi,base+.65),p(4.88,lo,base+.65)],concrete,toward)
+    protected=json.loads((here/'protected-walks.json').read_text())['ways']
+    lines=[np.array(q['en']) for q in protected]
+    ends=np.concatenate([q[:-1] for q in lines]);vectors=np.concatenate([np.diff(q,axis=0) for q in lines])
+    lens2=np.einsum('ij,ij->i',vectors,vectors)
+    def road_distance(s,v):
+        delta=en(s,v)-ends
+        fraction=np.clip(np.einsum('ij,ij->i',delta,vectors)/np.maximum(lens2,.000001),0,1)
+        return float(np.linalg.norm(delta-fraction[:,None]*vectors,axis=1).min())
     def roof(s,v):
         land=floor(s,v)
         along=np.clip((s-12.)/39.,0.,1.);along=along*along*(3.-2.*along)
         cross=np.clip((abs(v)-10.5)/7.2,0,1)
         crown=base+7.65-.033*abs(v)-.08*np.maximum(s-7.,0)
-        return land+.018+(1.-along)*(1.-cross)*max(0.,crown-land)
+        r=np.clip((road_distance(s,v)-4.65)/5.30,0.,1.)
+        return land+.018+r*r*(3.-2.*r)*(1.-along)*(1.-cross)*max(0.,crown-land)
     spans=np.array([5.,7.8,10.7,14.,18.,22.,27.,32.,38.,44.,51.]);across=np.array([-17.7,-15.4,-12.4,-10.5,-8.,-5.,-2.,0.,2.,5.,8.,10.5,12.4,15.4,17.7])
-    for a,b in zip(spans,spans[1:]):
-        for l,r in zip(across,across[1:]):
+    band_s=np.unique(np.r_[spans,np.arange(5.,51.01,.85)])
+    band_v=np.unique(np.r_[across,np.arange(-17.7,17.71,.85)])
+    min_kept=float('inf')
+    for a,b in zip(band_s,band_s[1:]):
+        for l,r in zip(band_v,band_v[1:]):
+            dist=road_distance((a+b)/2,(l+r)/2)
+            # The half-diagonal is less than 0.65 m. Keep the full width of the existing lane open.
+            if dist<4.05:continue
+            min_kept=min(min_kept,dist)
             pnt=[p(s,v,roof(s,v)) for s,v in [(a,l),(b,l),(b,r),(a,r)]]
-            panel(bank,pnt,gravel if abs((l+r)*.5)>15.2 else grass,(0,0,1))
+            # Only shallow ground carries turf. Steeper cuts beside the preserved paths
+            # expose dressed rock and ballast with continuous world-scale UVs across faces.
+            xyz=np.asarray(pnt)
+            surface_normal=np.cross(xyz[1]-xyz[0],xyz[2]-xyz[0])
+            surface_normal/=max(.000001,np.linalg.norm(surface_normal))
+            if surface_normal[2]<0:surface_normal=-surface_normal
+            if surface_normal[2]<.72:
+                material=rock
+                along=right if abs(surface_normal[:2]@tangent)>abs(surface_normal[:2]@right) else tangent
+                uv=[(float(q[:2]@along)/2.4,float(q[2])/2.4) for q in xyz]
+            else:
+                material=gravel if surface_normal[2]<.87 or abs((l+r)*.5)>15.2 else grass
+                uv=[(float(q[0])/2.2,float(q[1])/2.2) for q in xyz]
+            orient(bank,pnt,material,uv,surface_normal)
     for l,r in zip(across,across[1:]):
         if min(abs(l),abs(r))>=12.4:
             panel(bank,[p(5,l,floor(5,l)-.15),p(5,r,floor(5,r)-.15),p(5,r,roof(5,r)),p(5,l,roof(5,l))],rock,toward)
@@ -89,6 +121,8 @@ def build(out):
     group.save(out)
     ctl['front_sections_enu']=[{'v':float(v),'toe':p(4.94,v,floor(4.94,v)),'bearing':p(4.94,v,base+.2)} for v in across if abs(v)<=12.4]
     ctl['approach_ground_enu']=[p(s,-15.1,floor(s,-15.1)) for s in [-14.,-10.,-7.,-4.,-1.,1.8,3.85]]
+    ctl['protected_ways']=[q['way'] for q in protected]
+    ctl['minimum_kept_face_center_to_public_centerline_m']=min_kept
     ctl['alignment_limit']='The plan and the original decks constrain this portal. The width of the vegetated shoulders and the stone finish are gameplay fits.'
     (out/'portal-sections.json').write_text(json.dumps(ctl,indent=1,ensure_ascii=False)+'\n')
 if __name__=='__main__':build(Path(sys.argv[sys.argv.index('--')+1]).resolve())
