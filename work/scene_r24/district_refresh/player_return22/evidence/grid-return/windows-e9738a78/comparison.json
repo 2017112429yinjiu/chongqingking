@@ -1,0 +1,3642 @@
+{
+ "windows_parent": "e9738a78232d906a2290787561714b347c9d2267",
+ "tested_candidate": "07aaf97b804fc32e76026c3283db31e403ed059e",
+ "cells": 25,
+ "windows_frames": 50,
+ "linux_candidate_frames": 50,
+ "linux_parent_frames": 50,
+ "cloud_grounded_after_12_ticks": 50,
+ "distinct_candidate_pngs": 50,
+ "windows_grounded": 50,
+ "windows_settled": 50,
+ "cloud_five_near_cells_ready": 50,
+ "candidate_support_matches_windows_selected": 48,
+ "matrix_identical_parent_candidate": 50,
+ "ray_eyes": 8,
+ "rays": 19,
+ "sections_per_ray_eye": 13,
+ "parent_first_matches": 19,
+ "candidate_first_matches": 16,
+ "old_roof_rays": 3,
+ "candidate_roof_rays": 0,
+ "focus_pixels_over_12": {
+  "05a": 0,
+  "05b": 0,
+  "07a": 25964,
+  "11a": 0,
+  "11b": 0
+ },
+ "identical_linux_images": 14,
+ "window_11a_pitch_deg": -2.004525419541307,
+ "07a_roof": {
+  "id": "07a",
+  "uv": [
+   0.432,
+   0.262
+  ],
+  "windows": {
+   "owner": "City/OuterDistrict500/Outer500_Facades_and_storefronts",
+   "enu": [
+    -118.614486694336,
+    -131.850875854492,
+    22.4212512969971
+   ],
+   "m": 59.9561729431152
+  },
+  "observed_pixel_xy": [
+   553,
+   189
+  ],
+  "windows_rgb": [
+   88,
+   77,
+   66
+  ],
+  "linux-parent": {
+   "visible": {
+    "owner": "City/OuterDistrict500/Outer500_Facades_and_storefronts",
+    "enu": [
+     -118.614486694336,
+     -131.850875854492,
+     22.4212512969971
+    ],
+    "m": 59.9561729431152,
+    "mesh_face": 5295
+   },
+   "physical": null,
+   "same_first_mesh_as_windows": true,
+   "first_hit_distance_to_windows_m": 0.0,
+   "native_rgb": [
+    89,
+    78,
+    68
+   ]
+  },
+  "current-native": {
+   "visible": null,
+   "physical": null,
+   "same_first_mesh_as_windows": false,
+   "native_rgb": [
+    103,
+    111,
+    130
+   ]
+  }
+ },
+ "07a_pavement": {
+  "id": "07a",
+  "uv": [
+   0.8,
+   0.72
+  ],
+  "windows": {
+   "owner": "City/COL_Terrain_200m_pavement",
+   "enu": [
+    -78.0756301879883,
+    -96.9861221313477,
+    4.57537651062012
+   ],
+   "m": 6.56837320327759
+  },
+  "observed_pixel_xy": [
+   1024,
+   518
+  ],
+  "windows_rgb": [
+   87,
+   80,
+   70
+  ],
+  "linux-parent": {
+   "visible": {
+    "owner": "City/COL_Terrain_200m_pavement",
+    "enu": [
+     -78.0756301879883,
+     -96.9861221313477,
+     4.57537651062012
+    ],
+    "m": 6.56837320327759,
+    "mesh_face": 801,
+    "surface": 0,
+    "surface_material": "R19_CQ03_PBR_pavement",
+    "surface_shader": "res://shaders/street_surface_r19.gdshader"
+   },
+   "physical": {
+    "owner": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+    "enu": [
+     -78.0756301879883,
+     -96.9861221313477,
+     4.57537651062012
+    ],
+    "m": 6.56837320327759
+   },
+   "same_first_mesh_as_windows": true,
+   "first_hit_distance_to_windows_m": 0.0,
+   "native_rgb": [
+    94,
+    83,
+    68
+   ]
+  },
+  "current-native": {
+   "visible": {
+    "owner": "City/COL_Terrain_200m_pavement",
+    "enu": [
+     -78.0756301879883,
+     -96.9861221313477,
+     4.57537651062012
+    ],
+    "m": 6.56837320327759,
+    "mesh_face": 801,
+    "surface": 0,
+    "surface_material": "Original paving with the southern gravel verge",
+    "surface_shader": "res://shaders/grid07_pavement.gdshader"
+   },
+   "physical": {
+    "owner": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+    "enu": [
+     -78.0756301879883,
+     -96.9861221313477,
+     4.57537651062012
+    ],
+    "m": 6.56837320327759
+   },
+   "same_first_mesh_as_windows": true,
+   "first_hit_distance_to_windows_m": 0.0,
+   "native_rgb": [
+    94,
+    83,
+    68
+   ]
+  },
+  "local_pavement_shader_at_hit": {
+   "edge_north_m": -97.95062780985647,
+   "gravel_weight": 0,
+   "surface": 0,
+   "bound_material": "Original paving with the southern gravel verge",
+   "actual_sampler_paths": {
+    "grid07_albedo": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+    "grid07_normal": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+    "grid07_rough": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png"
+   }
+  }
+ },
+ "render_settings": {
+  "linux-parent": {
+   "engine": "4.6.3-stable (official)",
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "renderer": "gl_compatibility",
+   "sun_shadows": true,
+   "window_pixels": [
+    1280,
+    720
+   ],
+   "root_3d_scale": 1.0,
+   "content_scale_mode": 0,
+   "sun_rotation_rad": [
+    -0.498543679714203,
+    1.08210408687592,
+    0.0
+   ],
+   "sun_energy": 0.819999992847443,
+   "run_paths": {
+    "command.txt": "linux-parent/command.txt",
+    "engine.log": "linux-parent/engine.log",
+    "exit.txt": "linux-parent/exit.txt",
+    "matrices.json": "linux-parent/matrices.json",
+    "native-settings.json": "linux-parent/native-settings.json",
+    "engine-errors.txt": "linux-parent/engine-errors.txt",
+    "capture-exit-review.json": "linux-parent/capture-exit-review.json"
+   },
+   "frames": 50
+  },
+  "current-native": {
+   "engine": "4.6.3-stable (official)",
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "renderer": "gl_compatibility",
+   "sun_shadows": true,
+   "window_pixels": [
+    1280,
+    720
+   ],
+   "root_3d_scale": 1.0,
+   "content_scale_mode": 0,
+   "sun_rotation_rad": [
+    -0.498543679714203,
+    1.08210408687592,
+    0.0
+   ],
+   "sun_energy": 0.819999992847443,
+   "run_paths": {
+    "command.txt": "current-native/command.txt",
+    "engine.log": "current-native/engine.log",
+    "exit.txt": "current-native/exit.txt",
+    "matrices.json": "current-native/matrices.json",
+    "native-settings.json": "current-native/native-settings.json",
+    "engine-errors.txt": "current-native/engine-errors.txt",
+    "capture-exit-review.json": "current-native/capture-exit-review.json",
+    "process-exit.txt": "current-native/process-exit.txt"
+   },
+   "frames": 50
+  }
+ },
+ "frame_stats": {
+  "01a": {
+   "linux-parent": {
+    "sha256": "2cf82ddce7546431963523481657183b1b670518996cf6ccaad5b3d002a62d53",
+    "bytes": 1091640,
+    "matrix_eye_roundtrip_m": 2.957614424196754e-06,
+    "settled_player_foot_enu": [
+     -151.639144897461,
+     -169.230010986328,
+     -4.13210725784302
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_01/CQ_StaticCollision",
+     "hit_enu": [
+      -151.639144897461,
+      -169.230010986328,
+      -4.15181970596313
+     ],
+     "owner": "COL_Outer500_Surface_01_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 199,
+     "mean_abs_channel": 19.53444842303241,
+     "changed_pixels": 908028,
+     "pixels_over_12": 630134
+    }
+   },
+   "current-native": {
+    "sha256": "2cf82ddce7546431963523481657183b1b670518996cf6ccaad5b3d002a62d53",
+    "bytes": 1091640,
+    "matrix_eye_roundtrip_m": 2.957614424196754e-06,
+    "settled_player_foot_enu": [
+     -151.639144897461,
+     -169.230010986328,
+     -4.13210725784302
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_01/CQ_StaticCollision",
+     "hit_enu": [
+      -151.639144897461,
+      -169.230010986328,
+      -4.15181970596313
+     ],
+     "owner": "COL_Outer500_Surface_01_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 199,
+     "mean_abs_channel": 19.53444842303241,
+     "changed_pixels": 908028,
+     "pixels_over_12": 630134
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "01b": {
+   "linux-parent": {
+    "sha256": "34db6e289bf33da607fe67df2bcef7d1e7690b941662a5cea6a1aa6846b0a765",
+    "bytes": 1331177,
+    "matrix_eye_roundtrip_m": 9.016203275267405e-06,
+    "settled_player_foot_enu": [
+     -151.639144897461,
+     -169.230010986328,
+     -4.13210725784302
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_01/CQ_StaticCollision",
+     "hit_enu": [
+      -151.639144897461,
+      -169.230010986328,
+      -4.15181970596313
+     ],
+     "owner": "COL_Outer500_Surface_01_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 152,
+     "mean_abs_channel": 28.844575014467594,
+     "changed_pixels": 921276,
+     "pixels_over_12": 621798
+    }
+   },
+   "current-native": {
+    "sha256": "8a2dba1716f3ea81f70775f40f6e3cc82456d35564bddc1d6af0031ca37bed3b",
+    "bytes": 1331244,
+    "matrix_eye_roundtrip_m": 9.016203275267405e-06,
+    "settled_player_foot_enu": [
+     -151.639144897461,
+     -169.230010986328,
+     -4.13210725784302
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_01/CQ_StaticCollision",
+     "hit_enu": [
+      -151.639144897461,
+      -169.230010986328,
+      -4.15181970596313
+     ],
+     "owner": "COL_Outer500_Surface_01_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 152,
+     "mean_abs_channel": 28.850180483217592,
+     "changed_pixels": 921276,
+     "pixels_over_12": 621611
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 140,
+    "mean_abs_channel": 0.0818041087962963,
+    "changed_pixels": 1379,
+    "pixels_over_12": 1332
+   }
+  },
+  "02a": {
+   "linux-parent": {
+    "sha256": "c9c58eeb7b42e1745c28b7558426e4c3259aa4009ef0f8852e54c750c9bd6e82",
+    "bytes": 1248529,
+    "matrix_eye_roundtrip_m": 1.4491027874266186e-05,
+    "settled_player_foot_enu": [
+     -98.5017395019531,
+     -200.000381469727,
+     -3.23507380485535
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_03_00/CQ_StaticCollision",
+     "hit_enu": [
+      -98.5017395019531,
+      -200.000381469727,
+      -3.25358819961548
+     ],
+     "owner": "COL_Outer500_Surface_03_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_03_01",
+    "windows_selected_support_matches_settled": false,
+    "windows_vs_gl": {
+     "max_channel": 196,
+     "mean_abs_channel": 15.012888093171297,
+     "changed_pixels": 907494,
+     "pixels_over_12": 376310
+    }
+   },
+   "current-native": {
+    "sha256": "c0f9d50d9840b7fb4918a0d238ad183f00bd71ebe8aae9993f02fecf22e89a96",
+    "bytes": 1248529,
+    "matrix_eye_roundtrip_m": 1.4491027874266186e-05,
+    "settled_player_foot_enu": [
+     -98.5017395019531,
+     -200.000381469727,
+     -3.23507380485535
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_03_00/CQ_StaticCollision",
+     "hit_enu": [
+      -98.5017395019531,
+      -200.000381469727,
+      -3.25358819961548
+     ],
+     "owner": "COL_Outer500_Surface_03_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_03_01",
+    "windows_selected_support_matches_settled": false,
+    "windows_vs_gl": {
+     "max_channel": 196,
+     "mean_abs_channel": 15.012887008101853,
+     "changed_pixels": 907494,
+     "pixels_over_12": 376310
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 1,
+    "mean_abs_channel": 1.8084490740740741e-06,
+    "changed_pixels": 5,
+    "pixels_over_12": 0
+   }
+  },
+  "02b": {
+   "linux-parent": {
+    "sha256": "eab3b3e597b1e3f906e68c15b12861122ccb6157eaa60b6b27cf6b5d8ba5aa6e",
+    "bytes": 1153878,
+    "matrix_eye_roundtrip_m": 6.53898474687174e-06,
+    "settled_player_foot_enu": [
+     -98.5017395019531,
+     -200.000381469727,
+     -3.23507380485535
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_03_00/CQ_StaticCollision",
+     "hit_enu": [
+      -98.5017395019531,
+      -200.000381469727,
+      -3.25358819961548
+     ],
+     "owner": "COL_Outer500_Surface_03_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_03_01",
+    "windows_selected_support_matches_settled": false,
+    "windows_vs_gl": {
+     "max_channel": 122,
+     "mean_abs_channel": 38.1714427806713,
+     "changed_pixels": 921207,
+     "pixels_over_12": 694214
+    }
+   },
+   "current-native": {
+    "sha256": "5366cbc698476d0f4e969bfcdb4aa5a30a614139917bfcd5129d8a6f76264eb9",
+    "bytes": 1153800,
+    "matrix_eye_roundtrip_m": 6.53898474687174e-06,
+    "settled_player_foot_enu": [
+     -98.5017395019531,
+     -200.000381469727,
+     -3.23507380485535
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_03_00/CQ_StaticCollision",
+     "hit_enu": [
+      -98.5017395019531,
+      -200.000381469727,
+      -3.25358819961548
+     ],
+     "owner": "COL_Outer500_Surface_03_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_03_01",
+    "windows_selected_support_matches_settled": false,
+    "windows_vs_gl": {
+     "max_channel": 122,
+     "mean_abs_channel": 38.17074182581018,
+     "changed_pixels": 921207,
+     "pixels_over_12": 694218
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 127,
+    "mean_abs_channel": 0.005875289351851852,
+    "changed_pixels": 129,
+    "pixels_over_12": 120
+   }
+  },
+  "03a": {
+   "linux-parent": {
+    "sha256": "206c3b1f2ac3c5bff3a54d5c86dcba502a205a2cc09ac3d06d5347ae209c27d1",
+    "bytes": 1255724,
+    "matrix_eye_roundtrip_m": 9.427820946538103e-06,
+    "settled_player_foot_enu": [
+     -0.39300000667572,
+     -207.25,
+     -4.17820739746094
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_00/CQ_StaticCollision",
+     "hit_enu": [
+      -0.39300000667572,
+      -207.25,
+      -4.17820692062378
+     ],
+     "owner": "COL_Outer500_Surface_04_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_00",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 170,
+     "mean_abs_channel": 15.226926359953703,
+     "changed_pixels": 907840,
+     "pixels_over_12": 360631
+    }
+   },
+   "current-native": {
+    "sha256": "6ecf1eb38f742d796f6094c899bd9242993a6f77bc3ab04848a5807c57debb80",
+    "bytes": 1255735,
+    "matrix_eye_roundtrip_m": 9.427820946538103e-06,
+    "settled_player_foot_enu": [
+     -0.39300000667572,
+     -207.25,
+     -4.17820739746094
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_00/CQ_StaticCollision",
+     "hit_enu": [
+      -0.39300000667572,
+      -207.25,
+      -4.17820692062378
+     ],
+     "owner": "COL_Outer500_Surface_04_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_00",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 170,
+     "mean_abs_channel": 15.22708984375,
+     "changed_pixels": 907840,
+     "pixels_over_12": 360638
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 25,
+    "mean_abs_channel": 0.0002980324074074074,
+    "changed_pixels": 197,
+    "pixels_over_12": 10
+   }
+  },
+  "03b": {
+   "linux-parent": {
+    "sha256": "e2ee56e1f3eba52e6d9275bb8d2d368874e305981ec3acb3729165800a3205ec",
+    "bytes": 1342293,
+    "matrix_eye_roundtrip_m": 6.565013263818013e-06,
+    "settled_player_foot_enu": [
+     -0.39300000667572,
+     -207.25,
+     -4.17820739746094
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_00/CQ_StaticCollision",
+     "hit_enu": [
+      -0.39300000667572,
+      -207.25,
+      -4.17820692062378
+     ],
+     "owner": "COL_Outer500_Surface_04_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_00",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 112,
+     "mean_abs_channel": 26.957123480902776,
+     "changed_pixels": 921440,
+     "pixels_over_12": 515416
+    }
+   },
+   "current-native": {
+    "sha256": "ec01f9071013773736c46da321457a563d71a20dd4b39554d90ff8f4cf1e1364",
+    "bytes": 1342324,
+    "matrix_eye_roundtrip_m": 6.565013263818013e-06,
+    "settled_player_foot_enu": [
+     -0.39300000667572,
+     -207.25,
+     -4.17820739746094
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_00/CQ_StaticCollision",
+     "hit_enu": [
+      -0.39300000667572,
+      -207.25,
+      -4.17820692062378
+     ],
+     "owner": "COL_Outer500_Surface_04_00"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_00",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 112,
+     "mean_abs_channel": 26.956772280092594,
+     "changed_pixels": 921440,
+     "pixels_over_12": 515421
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 95,
+    "mean_abs_channel": 0.003324291087962963,
+    "changed_pixels": 91,
+    "pixels_over_12": 81
+   }
+  },
+  "04a": {
+   "linux-parent": {
+    "sha256": "2f62b7834b8a186ec97ef9bb3a112cf6aaeeead7550fc01ec63279eefbb069bc",
+    "bytes": 1200054,
+    "matrix_eye_roundtrip_m": 1.336100341773512e-05,
+    "settled_player_foot_enu": [
+     99.6010818481445,
+     -197.105911254883,
+     -8.50204563140869
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_06_01/CQ_StaticCollision",
+     "hit_enu": [
+      99.6010818481445,
+      -197.105911254883,
+      -8.52494430541992
+     ],
+     "owner": "COL_Outer500_Surface_06_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_06_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 138,
+     "mean_abs_channel": 10.69388671875,
+     "changed_pixels": 920772,
+     "pixels_over_12": 236975
+    }
+   },
+   "current-native": {
+    "sha256": "082bc18827591ae2e0bf9310263457f6a0918c902fd8988bf8b2801895b0891c",
+    "bytes": 1200087,
+    "matrix_eye_roundtrip_m": 1.336100341773512e-05,
+    "settled_player_foot_enu": [
+     99.6010818481445,
+     -197.105911254883,
+     -8.50204563140869
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_06_01/CQ_StaticCollision",
+     "hit_enu": [
+      99.6010818481445,
+      -197.105911254883,
+      -8.52494430541992
+     ],
+     "owner": "COL_Outer500_Surface_06_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_06_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 138,
+     "mean_abs_channel": 10.693948206018518,
+     "changed_pixels": 920772,
+     "pixels_over_12": 236976
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 20,
+    "mean_abs_channel": 0.00015190972222222222,
+    "changed_pixels": 35,
+    "pixels_over_12": 9
+   }
+  },
+  "04b": {
+   "linux-parent": {
+    "sha256": "0bbb5b33af25ac8f717e732fed82d43ba79f2989e679c74f198af94891f778c2",
+    "bytes": 1116793,
+    "matrix_eye_roundtrip_m": 6.718449805865373e-06,
+    "settled_player_foot_enu": [
+     99.6010818481445,
+     -197.105911254883,
+     -8.50204563140869
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_06_01/CQ_StaticCollision",
+     "hit_enu": [
+      99.6010818481445,
+      -197.105911254883,
+      -8.52494430541992
+     ],
+     "owner": "COL_Outer500_Surface_06_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_06_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 123,
+     "mean_abs_channel": 32.34705765335648,
+     "changed_pixels": 921181,
+     "pixels_over_12": 495065
+    }
+   },
+   "current-native": {
+    "sha256": "3579ca204eccff33be54a57c7fe6795dee7e189421fbbf6c17d12fef6d586f36",
+    "bytes": 1116818,
+    "matrix_eye_roundtrip_m": 6.718449805865373e-06,
+    "settled_player_foot_enu": [
+     99.6010818481445,
+     -197.105911254883,
+     -8.50204563140869
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_06_01/CQ_StaticCollision",
+     "hit_enu": [
+      99.6010818481445,
+      -197.105911254883,
+      -8.52494430541992
+     ],
+     "owner": "COL_Outer500_Surface_06_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_06_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 123,
+     "mean_abs_channel": 32.34609302662037,
+     "changed_pixels": 921181,
+     "pixels_over_12": 495056
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 81,
+    "mean_abs_channel": 0.001491970486111111,
+    "changed_pixels": 41,
+    "pixels_over_12": 36
+   }
+  },
+  "05a": {
+   "linux-parent": {
+    "sha256": "39d59548cb8776de5f8ca73f24325ff80d11b1fc9366dfb49869686757053b45",
+    "bytes": 1203509,
+    "matrix_eye_roundtrip_m": 4.003028397565721e-06,
+    "settled_player_foot_enu": [
+     197.935485839844,
+     -160.500503540039,
+     5.64530086517334
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_01/CQ_StaticCollision",
+     "hit_enu": [
+      197.935485839844,
+      -160.500503540039,
+      5.62909460067749
+     ],
+     "owner": "COL_Outer500_Surface_08_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 79,
+     "mean_abs_channel": 23.52623806423611,
+     "changed_pixels": 921265,
+     "pixels_over_12": 627276
+    }
+   },
+   "current-native": {
+    "sha256": "39d59548cb8776de5f8ca73f24325ff80d11b1fc9366dfb49869686757053b45",
+    "bytes": 1203509,
+    "matrix_eye_roundtrip_m": 4.003028397565721e-06,
+    "settled_player_foot_enu": [
+     197.935485839844,
+     -160.500503540039,
+     5.64530086517334
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_01/CQ_StaticCollision",
+     "hit_enu": [
+      197.935485839844,
+      -160.500503540039,
+      5.62909460067749
+     ],
+     "owner": "COL_Outer500_Surface_08_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 79,
+     "mean_abs_channel": 23.52623806423611,
+     "changed_pixels": 921265,
+     "pixels_over_12": 627276
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "05b": {
+   "linux-parent": {
+    "sha256": "0076562075a444a7b3516bea1f58a707fd6a38f2a376be114e99b98d3edb2392",
+    "bytes": 1134060,
+    "matrix_eye_roundtrip_m": 1.0705980084466396e-05,
+    "settled_player_foot_enu": [
+     197.935485839844,
+     -160.500503540039,
+     5.64530086517334
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_01/CQ_StaticCollision",
+     "hit_enu": [
+      197.935485839844,
+      -160.500503540039,
+      5.62909460067749
+     ],
+     "owner": "COL_Outer500_Surface_08_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 77,
+     "mean_abs_channel": 20.189993851273147,
+     "changed_pixels": 921588,
+     "pixels_over_12": 466690
+    }
+   },
+   "current-native": {
+    "sha256": "0076562075a444a7b3516bea1f58a707fd6a38f2a376be114e99b98d3edb2392",
+    "bytes": 1134060,
+    "matrix_eye_roundtrip_m": 1.0705980084466396e-05,
+    "settled_player_foot_enu": [
+     197.935485839844,
+     -160.500503540039,
+     5.64530086517334
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_01/CQ_StaticCollision",
+     "hit_enu": [
+      197.935485839844,
+      -160.500503540039,
+      5.62909460067749
+     ],
+     "owner": "COL_Outer500_Surface_08_01"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_01",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 77,
+     "mean_abs_channel": 20.189993851273147,
+     "changed_pixels": 921588,
+     "pixels_over_12": 466690
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "06a": {
+   "linux-parent": {
+    "sha256": "ff5af9f5f2796d22f865732a281776f0adc04e6f41f3d43a4e368515ec0a04bb",
+    "bytes": 1485257,
+    "matrix_eye_roundtrip_m": 9.757985381012934e-06,
+    "settled_player_foot_enu": [
+     -175.17073059082,
+     -94.8521041870117,
+     10.7800741195679
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_03/CQ_StaticCollision",
+     "hit_enu": [
+      -175.17073059082,
+      -94.8521041870117,
+      10.7516431808472
+     ],
+     "owner": "COL_Outer500_Surface_01_03"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_03",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 192,
+     "mean_abs_channel": 19.288863208912037,
+     "changed_pixels": 921538,
+     "pixels_over_12": 640599
+    }
+   },
+   "current-native": {
+    "sha256": "3226c4a2d3e8477815119c218b44b5e844ab37841ba6b0a6b98ebf471895467d",
+    "bytes": 1485361,
+    "matrix_eye_roundtrip_m": 9.757985381012934e-06,
+    "settled_player_foot_enu": [
+     -175.17073059082,
+     -94.8521041870117,
+     10.7800741195679
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_03/CQ_StaticCollision",
+     "hit_enu": [
+      -175.17073059082,
+      -94.8521041870117,
+      10.7516431808472
+     ],
+     "owner": "COL_Outer500_Surface_01_03"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_03",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 192,
+     "mean_abs_channel": 19.291126302083335,
+     "changed_pixels": 921538,
+     "pixels_over_12": 640603
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 159,
+    "mean_abs_channel": 0.01170970775462963,
+    "changed_pixels": 526,
+    "pixels_over_12": 304
+   }
+  },
+  "06b": {
+   "linux-parent": {
+    "sha256": "cb2cf0f8cbc7e0ee13361f1be9de941fb4020e64deb803d4ccd04eb5f36983e8",
+    "bytes": 1288832,
+    "matrix_eye_roundtrip_m": 9.279530537930718e-06,
+    "settled_player_foot_enu": [
+     -175.17073059082,
+     -94.8521041870117,
+     10.7800741195679
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_03/CQ_StaticCollision",
+     "hit_enu": [
+      -175.17073059082,
+      -94.8521041870117,
+      10.7516431808472
+     ],
+     "owner": "COL_Outer500_Surface_01_03"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_03",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 104,
+     "mean_abs_channel": 16.585610894097222,
+     "changed_pixels": 920350,
+     "pixels_over_12": 457711
+    }
+   },
+   "current-native": {
+    "sha256": "cb2cf0f8cbc7e0ee13361f1be9de941fb4020e64deb803d4ccd04eb5f36983e8",
+    "bytes": 1288832,
+    "matrix_eye_roundtrip_m": 9.279530537930718e-06,
+    "settled_player_foot_enu": [
+     -175.17073059082,
+     -94.8521041870117,
+     10.7800741195679
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_03/CQ_StaticCollision",
+     "hit_enu": [
+      -175.17073059082,
+      -94.8521041870117,
+      10.7516431808472
+     ],
+     "owner": "COL_Outer500_Surface_01_03"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_03",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 104,
+     "mean_abs_channel": 16.585610894097222,
+     "changed_pixels": 920350,
+     "pixels_over_12": 457711
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "07a": {
+   "linux-parent": {
+    "sha256": "94b708ab59919d6433b3d4f058ca6693aabfdd29b9b251cb87bcfb86851c346f",
+    "bytes": 1344481,
+    "matrix_eye_roundtrip_m": 1.8291059076927782e-06,
+    "settled_player_foot_enu": [
+     -71.8205261230469,
+     -98.0158462524414,
+     4.66052055358887
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -71.8205261230469,
+      -98.0158462524414,
+      4.64382839202881
+     ],
+     "owner": "COL_Terrain_200m_pavement"
+    },
+    "windows_selected_support": "COL_Terrain_200m_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 113,
+     "mean_abs_channel": 27.26273292824074,
+     "changed_pixels": 921541,
+     "pixels_over_12": 666980
+    }
+   },
+   "current-native": {
+    "sha256": "277b4fff1d1341387a67beea49ebfd25bc10f323c573108c4debdb554ffab445",
+    "bytes": 1379551,
+    "matrix_eye_roundtrip_m": 1.8291059076927782e-06,
+    "settled_player_foot_enu": [
+     -71.8205261230469,
+     -98.0158462524414,
+     4.66052055358887
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -71.8205261230469,
+      -98.0158462524414,
+      4.64382839202881
+     ],
+     "owner": "COL_Terrain_200m_pavement"
+    },
+    "windows_selected_support": "COL_Terrain_200m_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 128,
+     "mean_abs_channel": 27.660628255208334,
+     "changed_pixels": 921536,
+     "pixels_over_12": 684494
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 155,
+    "mean_abs_channel": 0.8697507957175926,
+    "changed_pixels": 39478,
+    "pixels_over_12": 25964,
+    "roof": {
+     "rect_xyxy": [
+      493,
+      169,
+      646,
+      222
+     ],
+     "max_channel": 155,
+     "mean_abs_channel": 31.874583795782463,
+     "changed_pixels": 4351,
+     "pixels_over_12": 4338
+    },
+    "foreground": {
+     "rect_xyxy": [
+      666,
+      403,
+      1254,
+      713
+     ],
+     "max_channel": 133,
+     "mean_abs_channel": 2.4719223173140223,
+     "changed_pixels": 32542,
+     "pixels_over_12": 19598
+    }
+   }
+  },
+  "07b": {
+   "linux-parent": {
+    "sha256": "6ed3d47f3798038132938ebb6cf5ebde0e1233adb8d03aab4e48c8ed7b96c72f",
+    "bytes": 1206890,
+    "matrix_eye_roundtrip_m": 4.760112700489187e-06,
+    "settled_player_foot_enu": [
+     -71.8205261230469,
+     -98.0158462524414,
+     4.66052055358887
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -71.8205261230469,
+      -98.0158462524414,
+      4.64382839202881
+     ],
+     "owner": "COL_Terrain_200m_pavement"
+    },
+    "windows_selected_support": "COL_Terrain_200m_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 221,
+     "mean_abs_channel": 20.39998119212963,
+     "changed_pixels": 921017,
+     "pixels_over_12": 574883
+    }
+   },
+   "current-native": {
+    "sha256": "e0f47c89b061ba48dbd35807f752373cb22364b64e62026d47888a2f38272d7c",
+    "bytes": 1248675,
+    "matrix_eye_roundtrip_m": 4.760112700489187e-06,
+    "settled_player_foot_enu": [
+     -71.8205261230469,
+     -98.0158462524414,
+     4.66052055358887
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -71.8205261230469,
+      -98.0158462524414,
+      4.64382839202881
+     ],
+     "owner": "COL_Terrain_200m_pavement"
+    },
+    "windows_selected_support": "COL_Terrain_200m_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 233,
+     "mean_abs_channel": 21.447157118055557,
+     "changed_pixels": 921060,
+     "pixels_over_12": 599071
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 235,
+    "mean_abs_channel": 1.330363136574074,
+    "changed_pixels": 32316,
+    "pixels_over_12": 30975
+   }
+  },
+  "08a": {
+   "linux-parent": {
+    "sha256": "33cca17c7d4f3efcd2833834bf431ade8e3d837e38abff0745a0c6ba43f59336",
+    "bytes": 1121645,
+    "matrix_eye_roundtrip_m": 1.1041900738829086e-06,
+    "settled_player_foot_enu": [
+     -0.340000003576279,
+     -77.931999206543,
+     8.79169273376465
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_OSM_734116598_0_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -0.340000003576279,
+      -77.931999206543,
+      8.79169654846191
+     ],
+     "owner": "COL_Walk_OSM_734116598_0_pavement"
+    },
+    "windows_selected_support": "COL_Walk_OSM_734116598_0_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 248,
+     "mean_abs_channel": 22.299550419560184,
+     "changed_pixels": 919254,
+     "pixels_over_12": 648398
+    }
+   },
+   "current-native": {
+    "sha256": "5fb869f117a16134da46397b006f4ab4a79d8cdde1a3e9cabb0cfb0451503116",
+    "bytes": 1124516,
+    "matrix_eye_roundtrip_m": 1.1041900738829086e-06,
+    "settled_player_foot_enu": [
+     -0.340000003576279,
+     -77.931999206543,
+     8.79169273376465
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_OSM_734116598_0_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -0.340000003576279,
+      -77.931999206543,
+      8.79169654846191
+     ],
+     "owner": "COL_Walk_OSM_734116598_0_pavement"
+    },
+    "windows_selected_support": "COL_Walk_OSM_734116598_0_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 248,
+     "mean_abs_channel": 23.303125361689816,
+     "changed_pixels": 919256,
+     "pixels_over_12": 660812
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 254,
+    "mean_abs_channel": 1.1470240162037038,
+    "changed_pixels": 22220,
+    "pixels_over_12": 21156
+   }
+  },
+  "08b": {
+   "linux-parent": {
+    "sha256": "efdf3adb32e1fdffa708816f757037b582c80d099bada957081513b8f896c71c",
+    "bytes": 1310542,
+    "matrix_eye_roundtrip_m": 7.696209600576116e-07,
+    "settled_player_foot_enu": [
+     -0.340000003576279,
+     -77.931999206543,
+     8.79169273376465
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_OSM_734116598_0_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -0.340000003576279,
+      -77.931999206543,
+      8.79169654846191
+     ],
+     "owner": "COL_Walk_OSM_734116598_0_pavement"
+    },
+    "windows_selected_support": "COL_Walk_OSM_734116598_0_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 208,
+     "mean_abs_channel": 27.953225911458333,
+     "changed_pixels": 921293,
+     "pixels_over_12": 594153
+    }
+   },
+   "current-native": {
+    "sha256": "b0b41fd6319f272ca5e6cfad7c51dccff033175341b570b9114d4acb5e7e03dd",
+    "bytes": 1310396,
+    "matrix_eye_roundtrip_m": 7.696209600576116e-07,
+    "settled_player_foot_enu": [
+     -0.340000003576279,
+     -77.931999206543,
+     8.79169273376465
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_OSM_734116598_0_pavement/CQ_StaticCollision",
+     "hit_enu": [
+      -0.340000003576279,
+      -77.931999206543,
+      8.79169654846191
+     ],
+     "owner": "COL_Walk_OSM_734116598_0_pavement"
+    },
+    "windows_selected_support": "COL_Walk_OSM_734116598_0_pavement",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 207,
+     "mean_abs_channel": 28.034751880787038,
+     "changed_pixels": 921296,
+     "pixels_over_12": 596067
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 240,
+    "mean_abs_channel": 0.30312319155092593,
+    "changed_pixels": 7644,
+    "pixels_over_12": 6721
+   }
+  },
+  "09a": {
+   "linux-parent": {
+    "sha256": "c3e76a73c04e8f6cb925e39e510418cca73723e5bfa312d5e935f99ad5ec9eb3",
+    "bytes": 1309283,
+    "matrix_eye_roundtrip_m": 4.24271917288457e-06,
+    "settled_player_foot_enu": [
+     99.5940017700195,
+     -90.447998046875,
+     9.17602157592773
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_1189963547_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      99.5940017700195,
+      -90.447998046875,
+      9.17602252960205
+     ],
+     "owner": "COL_Road_1189963547_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_1189963547_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 154,
+     "mean_abs_channel": 13.800465133101852,
+     "changed_pixels": 910204,
+     "pixels_over_12": 403808
+    }
+   },
+   "current-native": {
+    "sha256": "f7cc2630fa57236e9efb7edf513ef270fdc832f3148a171e013275fd38d43b3e",
+    "bytes": 1309281,
+    "matrix_eye_roundtrip_m": 4.24271917288457e-06,
+    "settled_player_foot_enu": [
+     99.5940017700195,
+     -90.447998046875,
+     9.17602157592773
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_1189963547_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      99.5940017700195,
+      -90.447998046875,
+      9.17602252960205
+     ],
+     "owner": "COL_Road_1189963547_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_1189963547_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 154,
+     "mean_abs_channel": 13.800468388310184,
+     "changed_pixels": 910204,
+     "pixels_over_12": 403808
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 4,
+    "mean_abs_channel": 6.872106481481481e-06,
+    "changed_pixels": 5,
+    "pixels_over_12": 0
+   }
+  },
+  "09b": {
+   "linux-parent": {
+    "sha256": "9f8e5e8e0bfcec22ad5c4d38a10651742541da6390bd11c9164108a28c8869a5",
+    "bytes": 1282134,
+    "matrix_eye_roundtrip_m": 5.697725520559088e-06,
+    "settled_player_foot_enu": [
+     99.5940017700195,
+     -90.447998046875,
+     9.17602157592773
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_1189963547_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      99.5940017700195,
+      -90.447998046875,
+      9.17602252960205
+     ],
+     "owner": "COL_Road_1189963547_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_1189963547_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 198,
+     "mean_abs_channel": 34.37229962384259,
+     "changed_pixels": 921303,
+     "pixels_over_12": 587419
+    }
+   },
+   "current-native": {
+    "sha256": "61403a608e839c25aa543ea5b16cb0d67b6f5a578455885693620076214620ce",
+    "bytes": 1271758,
+    "matrix_eye_roundtrip_m": 5.697725520559088e-06,
+    "settled_player_foot_enu": [
+     99.5940017700195,
+     -90.447998046875,
+     9.17602157592773
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_1189963547_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      99.5940017700195,
+      -90.447998046875,
+      9.17602252960205
+     ],
+     "owner": "COL_Road_1189963547_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_1189963547_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 224,
+     "mean_abs_channel": 35.24577220775463,
+     "changed_pixels": 921405,
+     "pixels_over_12": 596288
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 234,
+    "mean_abs_channel": 2.1960065827546296,
+    "changed_pixels": 37451,
+    "pixels_over_12": 29519
+   }
+  },
+  "10a": {
+   "linux-parent": {
+    "sha256": "bd96fa28c9f36d31ef74372c9c1635e56b99aa67baf82d87c8289356353f4ca3",
+    "bytes": 1344087,
+    "matrix_eye_roundtrip_m": 7.007893416713656e-06,
+    "settled_player_foot_enu": [
+     216.445129394531,
+     -105.638473510742,
+     12.8877210617065
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision",
+     "hit_enu": [
+      216.445129394531,
+      -105.638473510742,
+      12.8687534332275
+     ],
+     "owner": "COL_Outer500_Surface_09_02"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_02",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 119,
+     "mean_abs_channel": 28.47141384548611,
+     "changed_pixels": 921497,
+     "pixels_over_12": 681140
+    }
+   },
+   "current-native": {
+    "sha256": "1fdf8d7e11981166071a92485c38730b11389bee860d06515419ef5beae13d98",
+    "bytes": 1344091,
+    "matrix_eye_roundtrip_m": 7.007893416713656e-06,
+    "settled_player_foot_enu": [
+     216.445129394531,
+     -105.638473510742,
+     12.8877210617065
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision",
+     "hit_enu": [
+      216.445129394531,
+      -105.638473510742,
+      12.8687534332275
+     ],
+     "owner": "COL_Outer500_Surface_09_02"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_02",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 119,
+     "mean_abs_channel": 28.471407696759258,
+     "changed_pixels": 921497,
+     "pixels_over_12": 681140
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 5,
+    "mean_abs_channel": 2.4956597222222224e-05,
+    "changed_pixels": 34,
+    "pixels_over_12": 0
+   }
+  },
+  "10b": {
+   "linux-parent": {
+    "sha256": "0e2e13567830e8aa106d3a279d99bb1493c124e70c775204b2cb2d5d657a4983",
+    "bytes": 1244129,
+    "matrix_eye_roundtrip_m": 6.126390549830918e-06,
+    "settled_player_foot_enu": [
+     216.445129394531,
+     -105.638473510742,
+     12.8877210617065
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision",
+     "hit_enu": [
+      216.445129394531,
+      -105.638473510742,
+      12.8687534332275
+     ],
+     "owner": "COL_Outer500_Surface_09_02"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_02",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 165,
+     "mean_abs_channel": 26.021260850694443,
+     "changed_pixels": 921594,
+     "pixels_over_12": 691488
+    }
+   },
+   "current-native": {
+    "sha256": "9c6ddf714d1742432906d51dba1b65239a21ae6e02945c4f6f2faf1548ae46d9",
+    "bytes": 1244126,
+    "matrix_eye_roundtrip_m": 6.126390549830918e-06,
+    "settled_player_foot_enu": [
+     216.445129394531,
+     -105.638473510742,
+     12.8877210617065
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision",
+     "hit_enu": [
+      216.445129394531,
+      -105.638473510742,
+      12.8687534332275
+     ],
+     "owner": "COL_Outer500_Surface_09_02"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_02",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 165,
+     "mean_abs_channel": 26.02126121238426,
+     "changed_pixels": 921594,
+     "pixels_over_12": 691488
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 2,
+    "mean_abs_channel": 1.193576388888889e-05,
+    "changed_pixels": 22,
+    "pixels_over_12": 0
+   }
+  },
+  "11a": {
+   "linux-parent": {
+    "sha256": "bde2cca17233c97ff1b012e78bb4f723234268275c329a807a57dd8a8ebdf6b9",
+    "bytes": 1373202,
+    "matrix_eye_roundtrip_m": 2.0247692382771962e-07,
+    "settled_player_foot_enu": [
+     -218.0,
+     0.300000011920929,
+     19.6295261383057
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_00_05/CQ_StaticCollision",
+     "hit_enu": [
+      -218.0,
+      0.300000011920929,
+      19.6295261383057
+     ],
+     "owner": "COL_Outer500_Surface_00_05"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_00_05",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 76,
+     "mean_abs_channel": 17.247507957175927,
+     "changed_pixels": 921600,
+     "pixels_over_12": 718136
+    }
+   },
+   "current-native": {
+    "sha256": "bde2cca17233c97ff1b012e78bb4f723234268275c329a807a57dd8a8ebdf6b9",
+    "bytes": 1373202,
+    "matrix_eye_roundtrip_m": 2.0247692382771962e-07,
+    "settled_player_foot_enu": [
+     -218.0,
+     0.300000011920929,
+     19.6295261383057
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_00_05/CQ_StaticCollision",
+     "hit_enu": [
+      -218.0,
+      0.300000011920929,
+      19.6295261383057
+     ],
+     "owner": "COL_Outer500_Surface_00_05"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_00_05",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 76,
+     "mean_abs_channel": 17.247507957175927,
+     "changed_pixels": 921600,
+     "pixels_over_12": 718136
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "11b": {
+   "linux-parent": {
+    "sha256": "5fccbbfe8c0e16ca2a6d6c82a405ad025193de8767abfae82edd804ce0098b43",
+    "bytes": 1300637,
+    "matrix_eye_roundtrip_m": 5.359692709634779e-07,
+    "settled_player_foot_enu": [
+     -218.0,
+     0.300000011920929,
+     19.6295261383057
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_00_05/CQ_StaticCollision",
+     "hit_enu": [
+      -218.0,
+      0.300000011920929,
+      19.6295261383057
+     ],
+     "owner": "COL_Outer500_Surface_00_05"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_00_05",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 131,
+     "mean_abs_channel": 20.00236400462963,
+     "changed_pixels": 921600,
+     "pixels_over_12": 823541
+    }
+   },
+   "current-native": {
+    "sha256": "5fccbbfe8c0e16ca2a6d6c82a405ad025193de8767abfae82edd804ce0098b43",
+    "bytes": 1300637,
+    "matrix_eye_roundtrip_m": 5.359692709634779e-07,
+    "settled_player_foot_enu": [
+     -218.0,
+     0.300000011920929,
+     19.6295261383057
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_00_05/CQ_StaticCollision",
+     "hit_enu": [
+      -218.0,
+      0.300000011920929,
+      19.6295261383057
+     ],
+     "owner": "COL_Outer500_Surface_00_05"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_00_05",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 131,
+     "mean_abs_channel": 20.00236400462963,
+     "changed_pixels": 921600,
+     "pixels_over_12": 823541
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "12a": {
+   "linux-parent": {
+    "sha256": "9f6ce8d38e6669454894bce7928c9f1951e48ac97590a2a28692aaf03c2f403c",
+    "bytes": 1186039,
+    "matrix_eye_roundtrip_m": 3.6148334379900313e-06,
+    "settled_player_foot_enu": [
+     -74.338996887207,
+     -3.16100001335144,
+     18.2520999908447
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_West_residential_link_step_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -74.338996887207,
+      -3.16100001335144,
+      18.2520999908447
+     ],
+     "owner": "COL_Walk_West_residential_link_step_concrete"
+    },
+    "windows_selected_support": "COL_Walk_West_residential_link_step_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 156,
+     "mean_abs_channel": 29.924103370949073,
+     "changed_pixels": 921580,
+     "pixels_over_12": 802049
+    }
+   },
+   "current-native": {
+    "sha256": "f41ac2f7fa1da7ee14791c260138648fa19b183a0491ec743440b2664857f775",
+    "bytes": 1177149,
+    "matrix_eye_roundtrip_m": 3.6148334379900313e-06,
+    "settled_player_foot_enu": [
+     -74.338996887207,
+     -3.16100001335144,
+     18.2520999908447
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_West_residential_link_step_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -74.338996887207,
+      -3.16100001335144,
+      18.2520999908447
+     ],
+     "owner": "COL_Walk_West_residential_link_step_concrete"
+    },
+    "windows_selected_support": "COL_Walk_West_residential_link_step_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 154,
+     "mean_abs_channel": 29.49017578125,
+     "changed_pixels": 921579,
+     "pixels_over_12": 801468
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 161,
+    "mean_abs_channel": 0.5123831741898148,
+    "changed_pixels": 16018,
+    "pixels_over_12": 14556
+   }
+  },
+  "12b": {
+   "linux-parent": {
+    "sha256": "ca37a5a1fa88cd08b7589edcbfbaa049b76e401ba01e1ba014058086b78d05a2",
+    "bytes": 1364583,
+    "matrix_eye_roundtrip_m": 3.52859659328787e-06,
+    "settled_player_foot_enu": [
+     -74.338996887207,
+     -3.16100001335144,
+     18.2520999908447
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_West_residential_link_step_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -74.338996887207,
+      -3.16100001335144,
+      18.2520999908447
+     ],
+     "owner": "COL_Walk_West_residential_link_step_concrete"
+    },
+    "windows_selected_support": "COL_Walk_West_residential_link_step_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 223,
+     "mean_abs_channel": 29.19716218171296,
+     "changed_pixels": 921449,
+     "pixels_over_12": 703290
+    }
+   },
+   "current-native": {
+    "sha256": "39f0f66f9c9a0355cb7a256084f642f75ff3c8e09b61ceea7fa415ba083739ee",
+    "bytes": 1381095,
+    "matrix_eye_roundtrip_m": 3.52859659328787e-06,
+    "settled_player_foot_enu": [
+     -74.338996887207,
+     -3.16100001335144,
+     18.2520999908447
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Walk_West_residential_link_step_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -74.338996887207,
+      -3.16100001335144,
+      18.2520999908447
+     ],
+     "owner": "COL_Walk_West_residential_link_step_concrete"
+    },
+    "windows_selected_support": "COL_Walk_West_residential_link_step_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 223,
+     "mean_abs_channel": 29.471336082175927,
+     "changed_pixels": 921449,
+     "pixels_over_12": 707340
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 231,
+    "mean_abs_channel": 2.5383043981481483,
+    "changed_pixels": 77449,
+    "pixels_over_12": 67575
+   }
+  },
+  "13a": {
+   "linux-parent": {
+    "sha256": "e8422e1f0c4f9fcfd96ea64203f8b69b68872aa5c7bc9d36b76bc5da6dbbd0ad",
+    "bytes": 1332184,
+    "matrix_eye_roundtrip_m": 8.723368471315977e-07,
+    "settled_player_foot_enu": [
+     -0.000363664701581001,
+     -5.00183582305908,
+     19.5310115814209
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -0.000363664701581001,
+      -5.00183582305908,
+      19.5133113861084
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 159,
+     "mean_abs_channel": 26.138813657407407,
+     "changed_pixels": 921473,
+     "pixels_over_12": 734788
+    }
+   },
+   "current-native": {
+    "sha256": "e8422e1f0c4f9fcfd96ea64203f8b69b68872aa5c7bc9d36b76bc5da6dbbd0ad",
+    "bytes": 1332184,
+    "matrix_eye_roundtrip_m": 8.723368471315977e-07,
+    "settled_player_foot_enu": [
+     -0.000363664701581001,
+     -5.00183582305908,
+     19.5310115814209
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -0.000363664701581001,
+      -5.00183582305908,
+      19.5133113861084
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 159,
+     "mean_abs_channel": 26.138813657407407,
+     "changed_pixels": 921473,
+     "pixels_over_12": 734788
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "13b": {
+   "linux-parent": {
+    "sha256": "d28044d602d82cbd558d67ac5e26e09529241e906b8838a4af659136b5eee653",
+    "bytes": 1513788,
+    "matrix_eye_roundtrip_m": 8.723368471315977e-07,
+    "settled_player_foot_enu": [
+     -0.000363664701581001,
+     -5.00183582305908,
+     19.5310115814209
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -0.000363664701581001,
+      -5.00183582305908,
+      19.5133113861084
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 226,
+     "mean_abs_channel": 38.36250723379629,
+     "changed_pixels": 921503,
+     "pixels_over_12": 763953
+    }
+   },
+   "current-native": {
+    "sha256": "73d4e3612eaaf2693d4eacefce21da725f6238c40a5dea68233d067bcd522ffc",
+    "bytes": 1514237,
+    "matrix_eye_roundtrip_m": 8.723368471315977e-07,
+    "settled_player_foot_enu": [
+     -0.000363664701581001,
+     -5.00183582305908,
+     19.5310115814209
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      -0.000363664701581001,
+      -5.00183582305908,
+      19.5133113861084
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 226,
+     "mean_abs_channel": 38.366098451967595,
+     "changed_pixels": 921503,
+     "pixels_over_12": 763985
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 212,
+    "mean_abs_channel": 0.043140552662037035,
+    "changed_pixels": 1781,
+    "pixels_over_12": 1066
+   }
+  },
+  "14a": {
+   "linux-parent": {
+    "sha256": "e156cade937647171218293a54c34e45760d7bbc0aae38e16f322b28a785856b",
+    "bytes": 1516268,
+    "matrix_eye_roundtrip_m": 3.5582695632231586e-06,
+    "settled_player_foot_enu": [
+     98.3119964599609,
+     1.26699995994568,
+     22.689733505249
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_734116595_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      98.3119964599609,
+      1.26699995994568,
+      22.689733505249
+     ],
+     "owner": "COL_Road_734116595_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_734116595_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 138,
+     "mean_abs_channel": 18.251742983217593,
+     "changed_pixels": 921456,
+     "pixels_over_12": 637279
+    }
+   },
+   "current-native": {
+    "sha256": "b234021206026d8526df35e6ee37358754715d5eea0f9d0353ebcb8c1f872aee",
+    "bytes": 1516265,
+    "matrix_eye_roundtrip_m": 3.5582695632231586e-06,
+    "settled_player_foot_enu": [
+     98.3119964599609,
+     1.26699995994568,
+     22.689733505249
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_734116595_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      98.3119964599609,
+      1.26699995994568,
+      22.689733505249
+     ],
+     "owner": "COL_Road_734116595_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_734116595_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 138,
+     "mean_abs_channel": 18.251736472800925,
+     "changed_pixels": 921456,
+     "pixels_over_12": 637277
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 6,
+    "mean_abs_channel": 1.6637731481481482e-05,
+    "changed_pixels": 13,
+    "pixels_over_12": 0
+   }
+  },
+  "14b": {
+   "linux-parent": {
+    "sha256": "7778c6cdd8bf346b9fbcc9c6a71c38c376b35a151d1760008afb312cb76b2cd6",
+    "bytes": 1365544,
+    "matrix_eye_roundtrip_m": 2.186215746007654e-06,
+    "settled_player_foot_enu": [
+     98.3119964599609,
+     1.26699995994568,
+     22.689733505249
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_734116595_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      98.3119964599609,
+      1.26699995994568,
+      22.689733505249
+     ],
+     "owner": "COL_Road_734116595_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_734116595_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 150,
+     "mean_abs_channel": 27.235476345486113,
+     "changed_pixels": 921522,
+     "pixels_over_12": 649978
+    }
+   },
+   "current-native": {
+    "sha256": "d04b2cbf147c0b4cb3845b43ab7137b6f9a0a0331342c6c8848655ace277f428",
+    "bytes": 1365136,
+    "matrix_eye_roundtrip_m": 2.186215746007654e-06,
+    "settled_player_foot_enu": [
+     98.3119964599609,
+     1.26699995994568,
+     22.689733505249
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Road_734116595_0_asphalt/CQ_StaticCollision",
+     "hit_enu": [
+      98.3119964599609,
+      1.26699995994568,
+      22.689733505249
+     ],
+     "owner": "COL_Road_734116595_0_asphalt"
+    },
+    "windows_selected_support": "COL_Road_734116595_0_asphalt",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 136,
+     "mean_abs_channel": 27.234452039930556,
+     "changed_pixels": 921521,
+     "pixels_over_12": 649953
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 190,
+    "mean_abs_channel": 0.011948061342592593,
+    "changed_pixels": 443,
+    "pixels_over_12": 359
+   }
+  },
+  "15a": {
+   "linux-parent": {
+    "sha256": "6bffc85cfa458fe8991b9a0f87f69360797082c73eb2d053cf9abc10d257525c",
+    "bytes": 1048648,
+    "matrix_eye_roundtrip_m": 2.944755348694754e-06,
+    "settled_player_foot_enu": [
+     189.945007324219,
+     -18.1189994812012,
+     16.1071472167969
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_04/CQ_StaticCollision",
+     "hit_enu": [
+      189.945007324219,
+      -18.1189994812012,
+      16.1071758270264
+     ],
+     "owner": "COL_Outer500_Surface_08_04"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_04",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 133,
+     "mean_abs_channel": 23.958659577546296,
+     "changed_pixels": 920535,
+     "pixels_over_12": 445293
+    }
+   },
+   "current-native": {
+    "sha256": "6bffc85cfa458fe8991b9a0f87f69360797082c73eb2d053cf9abc10d257525c",
+    "bytes": 1048648,
+    "matrix_eye_roundtrip_m": 2.944755348694754e-06,
+    "settled_player_foot_enu": [
+     189.945007324219,
+     -18.1189994812012,
+     16.1071472167969
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_04/CQ_StaticCollision",
+     "hit_enu": [
+      189.945007324219,
+      -18.1189994812012,
+      16.1071758270264
+     ],
+     "owner": "COL_Outer500_Surface_08_04"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_04",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 133,
+     "mean_abs_channel": 23.958659577546296,
+     "changed_pixels": 920535,
+     "pixels_over_12": 445293
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "15b": {
+   "linux-parent": {
+    "sha256": "d192890fc44f37595fe788ef854be4e957af3a6ca2fe727e944efb028b210eee",
+    "bytes": 1145311,
+    "matrix_eye_roundtrip_m": 1.117281456049928e-05,
+    "settled_player_foot_enu": [
+     189.945007324219,
+     -18.1189994812012,
+     16.1071472167969
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_04/CQ_StaticCollision",
+     "hit_enu": [
+      189.945007324219,
+      -18.1189994812012,
+      16.1071758270264
+     ],
+     "owner": "COL_Outer500_Surface_08_04"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_04",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 145,
+     "mean_abs_channel": 15.227441767939816,
+     "changed_pixels": 907630,
+     "pixels_over_12": 427371
+    }
+   },
+   "current-native": {
+    "sha256": "201698139fdda8bc5b7cbc80507fbbb9a719506772aa353aa9dbc96a4046fec2",
+    "bytes": 1145314,
+    "matrix_eye_roundtrip_m": 1.117281456049928e-05,
+    "settled_player_foot_enu": [
+     189.945007324219,
+     -18.1189994812012,
+     16.1071472167969
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_04/CQ_StaticCollision",
+     "hit_enu": [
+      189.945007324219,
+      -18.1189994812012,
+      16.1071758270264
+     ],
+     "owner": "COL_Outer500_Surface_08_04"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_04",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 145,
+     "mean_abs_channel": 15.227436342592593,
+     "changed_pixels": 907630,
+     "pixels_over_12": 427372
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 2,
+    "mean_abs_channel": 1.5552662037037038e-05,
+    "changed_pixels": 18,
+    "pixels_over_12": 0
+   }
+  },
+  "16a": {
+   "linux-parent": {
+    "sha256": "8b545e0ee5dda61c0679b0c42c6fd06765809cff4af582e291d028105e32d234",
+    "bytes": 1755020,
+    "matrix_eye_roundtrip_m": 6.53069195726831e-06,
+    "settled_player_foot_enu": [
+     -195.766998291016,
+     92.2149963378906,
+     27.1804809570312
+    ],
+    "player_foot_delta_from_windows_m": 9.947598300641403e-14,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_06/CQ_StaticCollision",
+     "hit_enu": [
+      -195.766998291016,
+      92.2149963378906,
+      27.1804866790771
+     ],
+     "owner": "COL_Outer500_Surface_01_06"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_06",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 186,
+     "mean_abs_channel": 17.72409107349537,
+     "changed_pixels": 920985,
+     "pixels_over_12": 539006
+    }
+   },
+   "current-native": {
+    "sha256": "bbac36e6d80705fefc58bc4f9088e6de9c7c27aeab5fe8f0ba32aa7393c195ba",
+    "bytes": 1754604,
+    "matrix_eye_roundtrip_m": 6.53069195726831e-06,
+    "settled_player_foot_enu": [
+     -195.766998291016,
+     92.2149963378906,
+     27.1804809570312
+    ],
+    "player_foot_delta_from_windows_m": 9.947598300641403e-14,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_06/CQ_StaticCollision",
+     "hit_enu": [
+      -195.766998291016,
+      92.2149963378906,
+      27.1804866790771
+     ],
+     "owner": "COL_Outer500_Surface_01_06"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_06",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 186,
+     "mean_abs_channel": 17.74647099247685,
+     "changed_pixels": 920988,
+     "pixels_over_12": 539188
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 147,
+    "mean_abs_channel": 0.07491174768518519,
+    "changed_pixels": 4542,
+    "pixels_over_12": 1548
+   }
+  },
+  "16b": {
+   "linux-parent": {
+    "sha256": "c629f714650b3daca969760206e5103e51f6b0a154279285fe14797efd8cb0f9",
+    "bytes": 1745248,
+    "matrix_eye_roundtrip_m": 1.213882281312272e-05,
+    "settled_player_foot_enu": [
+     -195.766998291016,
+     92.2149963378906,
+     27.1804809570312
+    ],
+    "player_foot_delta_from_windows_m": 9.947598300641403e-14,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_06/CQ_StaticCollision",
+     "hit_enu": [
+      -195.766998291016,
+      92.2149963378906,
+      27.1804866790771
+     ],
+     "owner": "COL_Outer500_Surface_01_06"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_06",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 141,
+     "mean_abs_channel": 20.270278501157406,
+     "changed_pixels": 921453,
+     "pixels_over_12": 608167
+    }
+   },
+   "current-native": {
+    "sha256": "6f1bab023c3fa28a7b626157490320302bb27497678c2ad05f82187cc2df9c25",
+    "bytes": 1745224,
+    "matrix_eye_roundtrip_m": 1.213882281312272e-05,
+    "settled_player_foot_enu": [
+     -195.766998291016,
+     92.2149963378906,
+     27.1804809570312
+    ],
+    "player_foot_delta_from_windows_m": 9.947598300641403e-14,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_06/CQ_StaticCollision",
+     "hit_enu": [
+      -195.766998291016,
+      92.2149963378906,
+      27.1804866790771
+     ],
+     "owner": "COL_Outer500_Surface_01_06"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_06",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 141,
+     "mean_abs_channel": 20.269870153356482,
+     "changed_pixels": 921453,
+     "pixels_over_12": 608162
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 102,
+    "mean_abs_channel": 0.0007389322916666667,
+    "changed_pixels": 57,
+    "pixels_over_12": 24
+   }
+  },
+  "17a": {
+   "linux-parent": {
+    "sha256": "712b5f0b7522528fc0a2f19444645006e1624c4c865d170b2f30b5eae3d593bd",
+    "bytes": 1089631,
+    "matrix_eye_roundtrip_m": 2.25647776788513e-06,
+    "settled_player_foot_enu": [
+     -107.0,
+     107.0,
+     32.9882965087891
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_07/CQ_StaticCollision",
+     "hit_enu": [
+      -107.0,
+      107.0,
+      32.9883003234863
+     ],
+     "owner": "COL_Outer500_Surface_02_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 185,
+     "mean_abs_channel": 31.538669343171296,
+     "changed_pixels": 921579,
+     "pixels_over_12": 835691
+    }
+   },
+   "current-native": {
+    "sha256": "f97f1198dae0d95ef9d2748b79e1355809d95c1bda9a956e5bc8e5fe88571b0c",
+    "bytes": 1089441,
+    "matrix_eye_roundtrip_m": 2.25647776788513e-06,
+    "settled_player_foot_enu": [
+     -107.0,
+     107.0,
+     32.9882965087891
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_07/CQ_StaticCollision",
+     "hit_enu": [
+      -107.0,
+      107.0,
+      32.9883003234863
+     ],
+     "owner": "COL_Outer500_Surface_02_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 185,
+     "mean_abs_channel": 31.53875144675926,
+     "changed_pixels": 921579,
+     "pixels_over_12": 835740
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 44,
+    "mean_abs_channel": 0.0011787471064814816,
+    "changed_pixels": 94,
+    "pixels_over_12": 65
+   }
+  },
+  "17b": {
+   "linux-parent": {
+    "sha256": "77d5f3fc0211ca28e47790f34d8924ecf48e49542eb79e9eaadf542674a815f4",
+    "bytes": 1358817,
+    "matrix_eye_roundtrip_m": 2.570336579297699e-06,
+    "settled_player_foot_enu": [
+     -107.0,
+     107.0,
+     32.9882965087891
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_07/CQ_StaticCollision",
+     "hit_enu": [
+      -107.0,
+      107.0,
+      32.9883003234863
+     ],
+     "owner": "COL_Outer500_Surface_02_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 119,
+     "mean_abs_channel": 36.32019169560185,
+     "changed_pixels": 921274,
+     "pixels_over_12": 721219
+    }
+   },
+   "current-native": {
+    "sha256": "e9aa338ca8c69753de7de167c84be9eb22f46494925a709c961dcb32c31370dd",
+    "bytes": 1358340,
+    "matrix_eye_roundtrip_m": 2.570336579297699e-06,
+    "settled_player_foot_enu": [
+     -107.0,
+     107.0,
+     32.9882965087891
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_07/CQ_StaticCollision",
+     "hit_enu": [
+      -107.0,
+      107.0,
+      32.9883003234863
+     ],
+     "owner": "COL_Outer500_Surface_02_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 119,
+     "mean_abs_channel": 36.3253783275463,
+     "changed_pixels": 921271,
+     "pixels_over_12": 721370
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 108,
+    "mean_abs_channel": 0.01443431712962963,
+    "changed_pixels": 4595,
+    "pixels_over_12": 349
+   }
+  },
+  "18a": {
+   "linux-parent": {
+    "sha256": "d6178ade924c8d0f4df6969cf1f40a836cacbfd60f9ea5a4d91ffcab488443ec",
+    "bytes": 1006615,
+    "matrix_eye_roundtrip_m": 2.3431326595366175e-06,
+    "settled_player_foot_enu": [
+     -7.0,
+     107.0,
+     34.9113922119141
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_07/CQ_StaticCollision",
+     "hit_enu": [
+      -7.0,
+      107.0,
+      34.9113998413086
+     ],
+     "owner": "COL_Outer500_Surface_04_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 160,
+     "mean_abs_channel": 36.98191478587963,
+     "changed_pixels": 921600,
+     "pixels_over_12": 920648
+    }
+   },
+   "current-native": {
+    "sha256": "d6178ade924c8d0f4df6969cf1f40a836cacbfd60f9ea5a4d91ffcab488443ec",
+    "bytes": 1006615,
+    "matrix_eye_roundtrip_m": 2.3431326595366175e-06,
+    "settled_player_foot_enu": [
+     -7.0,
+     107.0,
+     34.9113922119141
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_07/CQ_StaticCollision",
+     "hit_enu": [
+      -7.0,
+      107.0,
+      34.9113998413086
+     ],
+     "owner": "COL_Outer500_Surface_04_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 160,
+     "mean_abs_channel": 36.98191478587963,
+     "changed_pixels": 921600,
+     "pixels_over_12": 920648
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "18b": {
+   "linux-parent": {
+    "sha256": "df7492110e242e3184580c0dd638d6e4bed002d92b314bfcff1e2eaaefbff471",
+    "bytes": 1241464,
+    "matrix_eye_roundtrip_m": 2.774156466099541e-06,
+    "settled_player_foot_enu": [
+     -7.0,
+     107.0,
+     34.9113922119141
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_07/CQ_StaticCollision",
+     "hit_enu": [
+      -7.0,
+      107.0,
+      34.9113998413086
+     ],
+     "owner": "COL_Outer500_Surface_04_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 102,
+     "mean_abs_channel": 44.91639359085648,
+     "changed_pixels": 921484,
+     "pixels_over_12": 805169
+    }
+   },
+   "current-native": {
+    "sha256": "6133e334a0f34a06d4e9b7b401a40c3873d6489a1f0aeac6775a12f9a4909535",
+    "bytes": 1241381,
+    "matrix_eye_roundtrip_m": 2.774156466099541e-06,
+    "settled_player_foot_enu": [
+     -7.0,
+     107.0,
+     34.9113922119141
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_07/CQ_StaticCollision",
+     "hit_enu": [
+      -7.0,
+      107.0,
+      34.9113998413086
+     ],
+     "owner": "COL_Outer500_Surface_04_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 182,
+     "mean_abs_channel": 44.94618200231481,
+     "changed_pixels": 921489,
+     "pixels_over_12": 805709
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 186,
+    "mean_abs_channel": 0.05126048900462963,
+    "changed_pixels": 4521,
+    "pixels_over_12": 1167
+   }
+  },
+  "19a": {
+   "linux-parent": {
+    "sha256": "a2258e5b1767dff435aba171037c6263b9ce5a44e2233507b91c21042d3153bd",
+    "bytes": 1442423,
+    "matrix_eye_roundtrip_m": 2.46557494943869e-06,
+    "settled_player_foot_enu": [
+     100.0,
+     100.0,
+     37.2531127929688
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      100.0,
+      100.0,
+      37.2530975341797
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 130,
+     "mean_abs_channel": 25.874010054976853,
+     "changed_pixels": 921492,
+     "pixels_over_12": 554202
+    }
+   },
+   "current-native": {
+    "sha256": "a154377a8a8f140dbf0b84f996dc91f486791e0ab2c67d49a5b34c13b26e0eff",
+    "bytes": 1442407,
+    "matrix_eye_roundtrip_m": 2.46557494943869e-06,
+    "settled_player_foot_enu": [
+     100.0,
+     100.0,
+     37.2531127929688
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      100.0,
+      100.0,
+      37.2530975341797
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 130,
+     "mean_abs_channel": 25.87495044849537,
+     "changed_pixels": 921492,
+     "pixels_over_12": 554225
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 90,
+    "mean_abs_channel": 0.001987847222222222,
+    "changed_pixels": 110,
+    "pixels_over_12": 65
+   }
+  },
+  "19b": {
+   "linux-parent": {
+    "sha256": "514b89bac34623489beb9cf3d4c1a9999931d8495254511f38d29283d3e283ed",
+    "bytes": 1537858,
+    "matrix_eye_roundtrip_m": 8.839094671199145e-06,
+    "settled_player_foot_enu": [
+     100.0,
+     100.0,
+     37.2531127929688
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      100.0,
+      100.0,
+      37.2530975341797
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 107,
+     "mean_abs_channel": 20.797109013310184,
+     "changed_pixels": 921513,
+     "pixels_over_12": 720020
+    }
+   },
+   "current-native": {
+    "sha256": "514b89bac34623489beb9cf3d4c1a9999931d8495254511f38d29283d3e283ed",
+    "bytes": 1537858,
+    "matrix_eye_roundtrip_m": 8.839094671199145e-06,
+    "settled_player_foot_enu": [
+     100.0,
+     100.0,
+     37.2531127929688
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/COL_Terrain_200m_yard_concrete/CQ_StaticCollision",
+     "hit_enu": [
+      100.0,
+      100.0,
+      37.2530975341797
+     ],
+     "owner": "COL_Terrain_200m_yard_concrete"
+    },
+    "windows_selected_support": "COL_Terrain_200m_yard_concrete",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 107,
+     "mean_abs_channel": 20.797109013310184,
+     "changed_pixels": 921513,
+     "pixels_over_12": 720020
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "20a": {
+   "linux-parent": {
+    "sha256": "1696c571366c6c3d0a428a814d9b8e28518460f662939368ef103965a8ffe5f3",
+    "bytes": 1886365,
+    "matrix_eye_roundtrip_m": 9.297850656288554e-06,
+    "settled_player_foot_enu": [
+     191.371994018555,
+     106.203002929688,
+     35.2142944335938
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_07/CQ_StaticCollision",
+     "hit_enu": [
+      191.371994018555,
+      106.203002929688,
+      35.2142944335938
+     ],
+     "owner": "COL_Outer500_Surface_08_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 161,
+     "mean_abs_channel": 22.867183159722224,
+     "changed_pixels": 921394,
+     "pixels_over_12": 588939
+    }
+   },
+   "current-native": {
+    "sha256": "c33be71c82bdf5a6412663e04e1557cae7e1d47e652272164567f37d7b3541f6",
+    "bytes": 1886372,
+    "matrix_eye_roundtrip_m": 9.297850656288554e-06,
+    "settled_player_foot_enu": [
+     191.371994018555,
+     106.203002929688,
+     35.2142944335938
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_07/CQ_StaticCollision",
+     "hit_enu": [
+      191.371994018555,
+      106.203002929688,
+      35.2142944335938
+     ],
+     "owner": "COL_Outer500_Surface_08_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 161,
+     "mean_abs_channel": 22.86717628761574,
+     "changed_pixels": 921394,
+     "pixels_over_12": 588939
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 4,
+    "mean_abs_channel": 4.304108796296296e-05,
+    "changed_pixels": 40,
+    "pixels_over_12": 0
+   }
+  },
+  "20b": {
+   "linux-parent": {
+    "sha256": "6d4a1c4296803fdafaf7edfd88fc885e4b04e1d0d7fadaabbe1ade1b7f964848",
+    "bytes": 1381087,
+    "matrix_eye_roundtrip_m": 6.335069754513239e-06,
+    "settled_player_foot_enu": [
+     191.371994018555,
+     106.203002929688,
+     35.2142944335938
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_07/CQ_StaticCollision",
+     "hit_enu": [
+      191.371994018555,
+      106.203002929688,
+      35.2142944335938
+     ],
+     "owner": "COL_Outer500_Surface_08_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 162,
+     "mean_abs_channel": 19.24029984085648,
+     "changed_pixels": 912816,
+     "pixels_over_12": 640462
+    }
+   },
+   "current-native": {
+    "sha256": "947a7a0f78895e3491ba8b3520365314c0901794fe7cadf579a575fe1724a1b3",
+    "bytes": 1381091,
+    "matrix_eye_roundtrip_m": 6.335069754513239e-06,
+    "settled_player_foot_enu": [
+     191.371994018555,
+     106.203002929688,
+     35.2142944335938
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_08_07/CQ_StaticCollision",
+     "hit_enu": [
+      191.371994018555,
+      106.203002929688,
+      35.2142944335938
+     ],
+     "owner": "COL_Outer500_Surface_08_07"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_08_07",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 162,
+     "mean_abs_channel": 19.240295500578704,
+     "changed_pixels": 912816,
+     "pixels_over_12": 640462
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 2,
+    "mean_abs_channel": 2.242476851851852e-05,
+    "changed_pixels": 35,
+    "pixels_over_12": 0
+   }
+  },
+  "21a": {
+   "linux-parent": {
+    "sha256": "8ff8c4d394270289c8d158299fe4d95f3865ebff9f25f037784b63a9c2cc91a6",
+    "bytes": 1400430,
+    "matrix_eye_roundtrip_m": 1.8902874637017993e-05,
+    "settled_player_foot_enu": [
+     -179.591003417969,
+     157.091003417969,
+     32.8744812011719
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_08/CQ_StaticCollision",
+     "hit_enu": [
+      -179.591003417969,
+      157.091003417969,
+      32.8744964599609
+     ],
+     "owner": "COL_Outer500_Surface_01_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 180,
+     "mean_abs_channel": 16.995653935185185,
+     "changed_pixels": 921482,
+     "pixels_over_12": 456233
+    }
+   },
+   "current-native": {
+    "sha256": "8ff8c4d394270289c8d158299fe4d95f3865ebff9f25f037784b63a9c2cc91a6",
+    "bytes": 1400430,
+    "matrix_eye_roundtrip_m": 1.8902874637017993e-05,
+    "settled_player_foot_enu": [
+     -179.591003417969,
+     157.091003417969,
+     32.8744812011719
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_08/CQ_StaticCollision",
+     "hit_enu": [
+      -179.591003417969,
+      157.091003417969,
+      32.8744964599609
+     ],
+     "owner": "COL_Outer500_Surface_01_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 180,
+     "mean_abs_channel": 16.995653935185185,
+     "changed_pixels": 921482,
+     "pixels_over_12": 456233
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "21b": {
+   "linux-parent": {
+    "sha256": "2fa052e8bf1803817beb1d94e10a861664610bcefd7eabcd915f33339ebbdb9a",
+    "bytes": 1119492,
+    "matrix_eye_roundtrip_m": 6.376832543327133e-06,
+    "settled_player_foot_enu": [
+     -179.591003417969,
+     157.091003417969,
+     32.8744812011719
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_08/CQ_StaticCollision",
+     "hit_enu": [
+      -179.591003417969,
+      157.091003417969,
+      32.8744964599609
+     ],
+     "owner": "COL_Outer500_Surface_01_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 131,
+     "mean_abs_channel": 35.75225441261574,
+     "changed_pixels": 921133,
+     "pixels_over_12": 598461
+    }
+   },
+   "current-native": {
+    "sha256": "e5f3f9dd4e608bb4bef66fa2164e240937e524b21b90eff34497d3f6f5cb5c1c",
+    "bytes": 1119481,
+    "matrix_eye_roundtrip_m": 6.376832543327133e-06,
+    "settled_player_foot_enu": [
+     -179.591003417969,
+     157.091003417969,
+     32.8744812011719
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_01_08/CQ_StaticCollision",
+     "hit_enu": [
+      -179.591003417969,
+      157.091003417969,
+      32.8744964599609
+     ],
+     "owner": "COL_Outer500_Surface_01_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_01_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 131,
+     "mean_abs_channel": 35.751890914351854,
+     "changed_pixels": 921133,
+     "pixels_over_12": 598454
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 85,
+    "mean_abs_channel": 0.001689453125,
+    "changed_pixels": 52,
+    "pixels_over_12": 44
+   }
+  },
+  "22a": {
+   "linux-parent": {
+    "sha256": "f126eceb2d29a6a776f450f3db26e3881ce287fb16e3cc2b78707760cba2639e",
+    "bytes": 1226212,
+    "matrix_eye_roundtrip_m": 1.0402964653013385e-05,
+    "settled_player_foot_enu": [
+     -104.154304504395,
+     177.495269775391,
+     42.9813270568848
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_08/CQ_StaticCollision",
+     "hit_enu": [
+      -104.154304504395,
+      177.495269775391,
+      42.9611167907715
+     ],
+     "owner": "COL_Outer500_Surface_02_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 135,
+     "mean_abs_channel": 17.498207103587962,
+     "changed_pixels": 907435,
+     "pixels_over_12": 539350
+    }
+   },
+   "current-native": {
+    "sha256": "88edab72ab4975f23903b3153332c8d0996518f3e7b37801db7199b880a1dd73",
+    "bytes": 1226250,
+    "matrix_eye_roundtrip_m": 1.0402964653013385e-05,
+    "settled_player_foot_enu": [
+     -104.154304504395,
+     177.495269775391,
+     42.9813270568848
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_08/CQ_StaticCollision",
+     "hit_enu": [
+      -104.154304504395,
+      177.495269775391,
+      42.9611167907715
+     ],
+     "owner": "COL_Outer500_Surface_02_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 135,
+     "mean_abs_channel": 17.49615017361111,
+     "changed_pixels": 907435,
+     "pixels_over_12": 539302
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 77,
+    "mean_abs_channel": 0.030434389467592592,
+    "changed_pixels": 746,
+    "pixels_over_12": 475
+   }
+  },
+  "22b": {
+   "linux-parent": {
+    "sha256": "d38fb0cf61ea19c0ad8e2dbf5bc70f8087dd3a690f37c981350e8eb72385394a",
+    "bytes": 1565628,
+    "matrix_eye_roundtrip_m": 3.1204001095020916e-06,
+    "settled_player_foot_enu": [
+     -104.154304504395,
+     177.495269775391,
+     42.9813270568848
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_08/CQ_StaticCollision",
+     "hit_enu": [
+      -104.154304504395,
+      177.495269775391,
+      42.9611167907715
+     ],
+     "owner": "COL_Outer500_Surface_02_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 103,
+     "mean_abs_channel": 19.47666449652778,
+     "changed_pixels": 920930,
+     "pixels_over_12": 649497
+    }
+   },
+   "current-native": {
+    "sha256": "d38fb0cf61ea19c0ad8e2dbf5bc70f8087dd3a690f37c981350e8eb72385394a",
+    "bytes": 1565628,
+    "matrix_eye_roundtrip_m": 3.1204001095020916e-06,
+    "settled_player_foot_enu": [
+     -104.154304504395,
+     177.495269775391,
+     42.9813270568848
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_02_08/CQ_StaticCollision",
+     "hit_enu": [
+      -104.154304504395,
+      177.495269775391,
+      42.9611167907715
+     ],
+     "owner": "COL_Outer500_Surface_02_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_02_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 103,
+     "mean_abs_channel": 19.47666449652778,
+     "changed_pixels": 920930,
+     "pixels_over_12": 649497
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "23a": {
+   "linux-parent": {
+    "sha256": "1de5e125123d2fe4ed809aa82b55f185c9c59bb27960025ecd4914841b93acf0",
+    "bytes": 1361544,
+    "matrix_eye_roundtrip_m": 8.592913748503694e-06,
+    "settled_player_foot_enu": [
+     -13.9468297958374,
+     172.526184082031,
+     45.1899452209473
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_08/CQ_StaticCollision",
+     "hit_enu": [
+      -13.9468297958374,
+      172.526184082031,
+      45.1320343017578
+     ],
+     "owner": "COL_Outer500_Surface_04_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 168,
+     "mean_abs_channel": 54.704815538194445,
+     "changed_pixels": 921534,
+     "pixels_over_12": 842385
+    }
+   },
+   "current-native": {
+    "sha256": "ca9d2ce39729e102482fe158db54f0c6083b6fe15cc6772582c484b7c39d080d",
+    "bytes": 1361566,
+    "matrix_eye_roundtrip_m": 8.592913748503694e-06,
+    "settled_player_foot_enu": [
+     -13.9468297958374,
+     172.526184082031,
+     45.1899452209473
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_08/CQ_StaticCollision",
+     "hit_enu": [
+      -13.9468297958374,
+      172.526184082031,
+      45.1320343017578
+     ],
+     "owner": "COL_Outer500_Surface_04_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 168,
+     "mean_abs_channel": 54.704989149305554,
+     "changed_pixels": 921534,
+     "pixels_over_12": 842400
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 39,
+    "mean_abs_channel": 0.00030164930555555555,
+    "changed_pixels": 24,
+    "pixels_over_12": 16
+   }
+  },
+  "23b": {
+   "linux-parent": {
+    "sha256": "6d1bcfbde0c94fd11cd4cf34c5bfe8e724f618d49e4a47307826ae369a3d1739",
+    "bytes": 878388,
+    "matrix_eye_roundtrip_m": 6.77065980401249e-06,
+    "settled_player_foot_enu": [
+     -13.9468297958374,
+     172.526184082031,
+     45.1899452209473
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_08/CQ_StaticCollision",
+     "hit_enu": [
+      -13.9468297958374,
+      172.526184082031,
+      45.1320343017578
+     ],
+     "owner": "COL_Outer500_Surface_04_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 131,
+     "mean_abs_channel": 35.57362630208333,
+     "changed_pixels": 921591,
+     "pixels_over_12": 871441
+    }
+   },
+   "current-native": {
+    "sha256": "6d1bcfbde0c94fd11cd4cf34c5bfe8e724f618d49e4a47307826ae369a3d1739",
+    "bytes": 878388,
+    "matrix_eye_roundtrip_m": 6.77065980401249e-06,
+    "settled_player_foot_enu": [
+     -13.9468297958374,
+     172.526184082031,
+     45.1899452209473
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_04_08/CQ_StaticCollision",
+     "hit_enu": [
+      -13.9468297958374,
+      172.526184082031,
+      45.1320343017578
+     ],
+     "owner": "COL_Outer500_Surface_04_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_04_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 131,
+     "mean_abs_channel": 35.57362630208333,
+     "changed_pixels": 921591,
+     "pixels_over_12": 871441
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "24a": {
+   "linux-parent": {
+    "sha256": "bb79680e4011ffe082366ab13ba4282e2431378a4379d0f9faf3ed36ca8e0a1d",
+    "bytes": 1273950,
+    "matrix_eye_roundtrip_m": 1.0614432045344288e-05,
+    "settled_player_foot_enu": [
+     103.582473754883,
+     187.369216918945,
+     43.3068733215332
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_07_08/CQ_StaticCollision",
+     "hit_enu": [
+      103.582473754883,
+      187.369216918945,
+      43.2842407226562
+     ],
+     "owner": "COL_Outer500_Surface_07_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_07_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 158,
+     "mean_abs_channel": 18.802951027199075,
+     "changed_pixels": 919513,
+     "pixels_over_12": 450467
+    }
+   },
+   "current-native": {
+    "sha256": "7225c6ea5fb31edf7a17506460294210138f5bd51cdfa8daeeac8607e9e747d1",
+    "bytes": 1273947,
+    "matrix_eye_roundtrip_m": 1.0614432045344288e-05,
+    "settled_player_foot_enu": [
+     103.582473754883,
+     187.369216918945,
+     43.3068733215332
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_07_08/CQ_StaticCollision",
+     "hit_enu": [
+      103.582473754883,
+      187.369216918945,
+      43.2842407226562
+     ],
+     "owner": "COL_Outer500_Surface_07_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_07_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 158,
+     "mean_abs_channel": 18.802950665509258,
+     "changed_pixels": 919513,
+     "pixels_over_12": 450467
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 1,
+    "mean_abs_channel": 2.5318287037037036e-06,
+    "changed_pixels": 4,
+    "pixels_over_12": 0
+   }
+  },
+  "24b": {
+   "linux-parent": {
+    "sha256": "f37203f50872d837296e528d3bb2c540b1af675491b1f62284aaec33dfe30073",
+    "bytes": 1308850,
+    "matrix_eye_roundtrip_m": 2.7273610017544944e-06,
+    "settled_player_foot_enu": [
+     103.582473754883,
+     187.369216918945,
+     43.3068733215332
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_07_08/CQ_StaticCollision",
+     "hit_enu": [
+      103.582473754883,
+      187.369216918945,
+      43.2842407226562
+     ],
+     "owner": "COL_Outer500_Surface_07_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_07_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 123,
+     "mean_abs_channel": 30.662108289930554,
+     "changed_pixels": 921463,
+     "pixels_over_12": 672239
+    }
+   },
+   "current-native": {
+    "sha256": "7383dc2bb803899293379e90a71dd111cc0955142fe145e643c2399aa11b8cb8",
+    "bytes": 1308427,
+    "matrix_eye_roundtrip_m": 2.7273610017544944e-06,
+    "settled_player_foot_enu": [
+     103.582473754883,
+     187.369216918945,
+     43.3068733215332
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_07_08/CQ_StaticCollision",
+     "hit_enu": [
+      103.582473754883,
+      187.369216918945,
+      43.2842407226562
+     ],
+     "owner": "COL_Outer500_Surface_07_08"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_07_08",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 131,
+     "mean_abs_channel": 30.72204788773148,
+     "changed_pixels": 921462,
+     "pixels_over_12": 672648
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 131,
+    "mean_abs_channel": 0.08495189525462964,
+    "changed_pixels": 6045,
+    "pixels_over_12": 2103
+   }
+  },
+  "25a": {
+   "linux-parent": {
+    "sha256": "f175cf966105e5a1a5845f8e8e52924c0d4e4ce6a889821118f07b6dd96311a5",
+    "bytes": 1043658,
+    "matrix_eye_roundtrip_m": 1.0144959148875283e-05,
+    "settled_player_foot_enu": [
+     204.559005737305,
+     202.169006347656,
+     52.294319152832
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_09/CQ_StaticCollision",
+     "hit_enu": [
+      204.559005737305,
+      202.169006347656,
+      52.2943115234375
+     ],
+     "owner": "COL_Outer500_Surface_09_09"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_09",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 152,
+     "mean_abs_channel": 19.72538447627315,
+     "changed_pixels": 921593,
+     "pixels_over_12": 566739
+    }
+   },
+   "current-native": {
+    "sha256": "f175cf966105e5a1a5845f8e8e52924c0d4e4ce6a889821118f07b6dd96311a5",
+    "bytes": 1043658,
+    "matrix_eye_roundtrip_m": 1.0144959148875283e-05,
+    "settled_player_foot_enu": [
+     204.559005737305,
+     202.169006347656,
+     52.294319152832
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_09/CQ_StaticCollision",
+     "hit_enu": [
+      204.559005737305,
+      202.169006347656,
+      52.2943115234375
+     ],
+     "owner": "COL_Outer500_Surface_09_09"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_09",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 152,
+     "mean_abs_channel": 19.72538447627315,
+     "changed_pixels": 921593,
+     "pixels_over_12": 566739
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 0,
+    "mean_abs_channel": 0.0,
+    "changed_pixels": 0,
+    "pixels_over_12": 0
+   }
+  },
+  "25b": {
+   "linux-parent": {
+    "sha256": "7554dffce6a2e6d4323d8c1275a1c288961de7ea1c06ba0508772d1a9052221f",
+    "bytes": 1424474,
+    "matrix_eye_roundtrip_m": 4.572556141193016e-06,
+    "settled_player_foot_enu": [
+     204.559005737305,
+     202.169006347656,
+     52.294319152832
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_09/CQ_StaticCollision",
+     "hit_enu": [
+      204.559005737305,
+      202.169006347656,
+      52.2943115234375
+     ],
+     "owner": "COL_Outer500_Surface_09_09"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_09",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 125,
+     "mean_abs_channel": 30.76967086226852,
+     "changed_pixels": 921056,
+     "pixels_over_12": 540963
+    }
+   },
+   "current-native": {
+    "sha256": "d5e4341973420e945545939adebb67296d21085dae890e455e0fa0593431f2ff",
+    "bytes": 1424837,
+    "matrix_eye_roundtrip_m": 4.572556141193016e-06,
+    "settled_player_foot_enu": [
+     204.559005737305,
+     202.169006347656,
+     52.294319152832
+    ],
+    "player_foot_delta_from_windows_m": 0.0,
+    "grounded": true,
+    "settled_foot_support": {
+     "collider": "City/OuterDistrict500/COL_Outer500_Surface_09_09/CQ_StaticCollision",
+     "hit_enu": [
+      204.559005737305,
+      202.169006347656,
+      52.2943115234375
+     ],
+     "owner": "COL_Outer500_Surface_09_09"
+    },
+    "windows_selected_support": "COL_Outer500_Surface_09_09",
+    "windows_selected_support_matches_settled": true,
+    "windows_vs_gl": {
+     "max_channel": 173,
+     "mean_abs_channel": 30.774001012731482,
+     "changed_pixels": 921055,
+     "pixels_over_12": 541090
+    }
+   },
+   "linux_parent_vs_current": {
+    "max_channel": 187,
+    "mean_abs_channel": 0.008308015046296297,
+    "changed_pixels": 513,
+    "pixels_over_12": 195
+   }
+  }
+ },
+ "windows_profile_columns": {
+  "linux-parent": {
+   "total": 104,
+   "same_layer_order": 104,
+   "same_layers_within_2mm": 104,
+   "largest_height_difference_same_layer_order_m": 0.0
+  },
+  "current-native": {
+   "total": 104,
+   "same_layer_order": 104,
+   "same_layers_within_2mm": 104,
+   "largest_height_difference_same_layer_order_m": 0.0
+  }
+ },
+ "capture_exit_reviews": {
+  "linux-parent": {
+   "strict_exit": 2,
+   "process_exit": null,
+   "pngs_decoded": 50,
+   "last_complete_frame": "25b",
+   "gles3_teardown_textures": [
+    {
+     "gl_id": 752,
+     "bytes": 349524
+    },
+    {
+     "gl_id": 753,
+     "bytes": 349524
+    }
+   ],
+   "teardown_leak_bytes": 699048
+  },
+  "current-native": {
+   "strict_exit": 2,
+   "process_exit": 0,
+   "pngs_decoded": 50,
+   "last_complete_frame": "25b",
+   "gles3_teardown_textures": [
+    {
+     "gl_id": 752,
+     "bytes": 349524
+    },
+    {
+     "gl_id": 753,
+     "bytes": 349524
+    }
+   ],
+   "teardown_leak_bytes": 699048
+  }
+ },
+ "parent_capture_pause": {
+  "paused_at": "2026-11-29T22:13:03.330594+08:00",
+  "resumed_at": "2026-11-30T00:30:10.089885+08:00",
+  "last_before_pause": "08a",
+  "next_after_resume": "08b",
+  "verified_parent_frames": {
+   "01a": "2cf82ddce7546431963523481657183b1b670518996cf6ccaad5b3d002a62d53",
+   "01b": "34db6e289bf33da607fe67df2bcef7d1e7690b941662a5cea6a1aa6846b0a765",
+   "02a": "c9c58eeb7b42e1745c28b7558426e4c3259aa4009ef0f8852e54c750c9bd6e82",
+   "02b": "eab3b3e597b1e3f906e68c15b12861122ccb6157eaa60b6b27cf6b5d8ba5aa6e",
+   "03a": "206c3b1f2ac3c5bff3a54d5c86dcba502a205a2cc09ac3d06d5347ae209c27d1",
+   "03b": "e2ee56e1f3eba52e6d9275bb8d2d368874e305981ec3acb3729165800a3205ec",
+   "04a": "2f62b7834b8a186ec97ef9bb3a112cf6aaeeead7550fc01ec63279eefbb069bc",
+   "04b": "0bbb5b33af25ac8f717e732fed82d43ba79f2989e679c74f198af94891f778c2",
+   "05a": "39d59548cb8776de5f8ca73f24325ff80d11b1fc9366dfb49869686757053b45",
+   "05b": "0076562075a444a7b3516bea1f58a707fd6a38f2a376be114e99b98d3edb2392",
+   "06a": "ff5af9f5f2796d22f865732a281776f0adc04e6f41f3d43a4e368515ec0a04bb",
+   "06b": "cb2cf0f8cbc7e0ee13361f1be9de941fb4020e64deb803d4ccd04eb5f36983e8",
+   "07a": "94b708ab59919d6433b3d4f058ca6693aabfdd29b9b251cb87bcfb86851c346f",
+   "07b": "6ed3d47f3798038132938ebb6cf5ebde0e1233adb8d03aab4e48c8ed7b96c72f",
+   "08a": "33cca17c7d4f3efcd2833834bf431ade8e3d837e38abff0745a0c6ba43f59336"
+  }
+ }
+}

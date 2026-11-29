@@ -1,0 +1,60 @@
+{
+  "core_district_glb_sha256": "eb568cb1b592d1bd634f6567ce429be2b66132bef4dddf8d4f14f72490bbc179",
+  "raster_step_m": 0.025,
+  "samples": 310080,
+  "east_interval_m": [
+    -100,
+    -62
+  ],
+  "north_interval_m": [
+    -100,
+    -94.9
+  ],
+  "feather_m": 0.035,
+  "changed_paved_area_m2": 21.387500000000003,
+  "max_changed_cross_section_width_m": 1.375,
+  "existing_gravel_beyond_feather_m2": 0.0,
+  "surfaces": {
+    "COL_Terrain_200m_pavement": {
+      "triangles": 301,
+      "uv_residual": 0.0,
+      "metres_per_uv_repeat": 3.2,
+      "geometry": [
+        {
+          "material": "CQ03_PBR_pavement",
+          "COLOR_0": "65cf1d21af4a7efd75a66b6c2391ad61e92fbb2dd19e73bbc0dcbbfc63b0d586",
+          "COLOR_1": "9dbd8be6f8673d87c540b9c8cfe745e64b57c323d62efc97468f6e11f099fc4b",
+          "NORMAL": "ef80c1d735085cf34482cb719e4e78baf6df18880e997c9381872223c9d081d8",
+          "POSITION": "1a4035c58f04a77c2e03d83d9d30f35ed4543c18f585b1272730fb7d03631d4c",
+          "TEXCOORD_0": "5df156d4c00c7e566e1362f65c24f25f8224beb79babc3aeb4e755b0991d215f",
+          "indices": "b73636486b7073370bd8400ae968b08bd232dc9e18361e3d134ab0a1f8f08b80"
+        },
+        {
+          "material": "Terrace21_floor",
+          "COLOR_0": "e8ef25ded0dfde1a9aadcd29a75b85356c5912defb7a2b56c93835d5ee506436",
+          "COLOR_1": "9e089c7651a924ae69debd3896a9b04d8317d7cc70118cfd232cb3b55cd25d67",
+          "NORMAL": "36466d85e6745e91fd607e0b31a269479dc88bf149cdba7416c120ba76556a08",
+          "POSITION": "8f862af34d3685fe9978aa80f89aa6ffa8c7a11be8bccd59e705eb43c4272060",
+          "TEXCOORD_0": "4c4ba5a192d7d868931399c3d4e86b80ca976fa0152a62cfe2e649e55ffb20eb",
+          "indices": "f16bd17f1819f8f51f4a2ab483f25e5b74bc9b02ae7508f75065bf5a8da51186"
+        }
+      ]
+    },
+    "COL_Terrain_200m_gravel_ground": {
+      "triangles": 155,
+      "uv_residual": 1.6954210053654606e-06,
+      "metres_per_uv_repeat": 1.8,
+      "geometry": [
+        {
+          "material": "CQ03_PBR_gravel_ground",
+          "COLOR_0": "4b05dd73d3b5b500a4bedaf6b493fbe36f73c7464076c6d1d5063ddee092f4a4",
+          "COLOR_1": "f9d39d01cc087ff8013ef9bfe0f789c12a8bafa3e32d5a34739b05daadaf870c",
+          "NORMAL": "8451f347eb99977cf056025e583e055014722db71fa152b7494b9dea1b7d8026",
+          "POSITION": "62f2769ab73192914baa0cbcff21432a04c0313b5f2601e3e0c79ab551599a63",
+          "TEXCOORD_0": "06ee127466665abbe755df2e89fd32a22871f11c47888f1de95060740fa8c120",
+          "indices": "12bc48d7ec64c6e746ee3a1fa74dae0f9f45936bff998ae5f7b8a8e20a50d3c3"
+        }
+      ]
+    }
+  }
+}

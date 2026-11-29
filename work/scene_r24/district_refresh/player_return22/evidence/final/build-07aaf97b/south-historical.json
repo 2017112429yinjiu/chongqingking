@@ -1,0 +1,75 @@
+{
+ "candidate": "07aaf97b804fc32e76026c3283db31e403ed059e",
+ "exit": 1,
+ "command": "godot --headless --path /workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final-git/work/project/chongqing_godot_v05 --fixed-fps 60 --script /workspace/chongqing-refresh/work/scene_r24/district_500/routes.gd -- --day-one-test --qa-still-frames ",
+ "routes": [
+  {
+   "direction": "out",
+   "mode": "walk",
+   "old_reached": 5,
+   "published_reached": 5,
+   "current_reached": 5,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 106.003655747976,
+   "current_stop_enu": [
+    66.2059326171875,
+    -136.201461791992,
+    4.54931163787842
+   ],
+   "published_stop_delta_m": 0.0022816187653466294,
+   "old_stop_delta_m": 0.002157288087764236
+  },
+  {
+   "direction": "out",
+   "mode": "bike",
+   "old_reached": 5,
+   "published_reached": 5,
+   "current_reached": 5,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 106.824165450002,
+   "current_stop_enu": [
+    65.8298263549805,
+    -136.211990356445,
+    4.55712270736694
+   ],
+   "published_stop_delta_m": 4.768371599794818e-07,
+   "old_stop_delta_m": 0.0009162295400348909
+  },
+  {
+   "direction": "back",
+   "mode": "walk",
+   "old_reached": 0,
+   "published_reached": 0,
+   "current_reached": 0,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 7.81867000296461,
+   "current_stop_enu": [
+    98.1139221191406,
+    -126.563934326172,
+    7.59196138381958
+   ],
+   "published_stop_delta_m": 0.015519074139985062,
+   "old_stop_delta_m": 0.015519074139985062
+  },
+  {
+   "direction": "back",
+   "mode": "bike",
+   "old_reached": 0,
+   "published_reached": 0,
+   "current_reached": 0,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 11.0033405355643,
+   "current_stop_enu": [
+    98.5429840087891,
+    -126.446495056152,
+    7.64519739151001
+   ],
+   "published_stop_delta_m": 0.0,
+   "old_stop_delta_m": 0.002799148329821686
+  }
+ ]
+}

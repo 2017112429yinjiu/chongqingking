@@ -1,0 +1,6537 @@
+{
+ "tested": "07aaf97b804fc32e76026c3283db31e403ed059e",
+ "run": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final",
+ "godot": "4.6.3.stable.official.7d41c59c4",
+ "blender": "Blender 4.3.2",
+ "signed_runtime": {
+  "tested": "07aaf97b804fc32e76026c3283db31e403ed059e",
+  "selected_project_files": 1411,
+  "ordinary_files": 924,
+  "lfs_pointers": 487,
+  "total_lfs_bytes": 4639915160,
+  "missing_or_wrong_lfs": [],
+  "locally_different_non_lfs": []
+ },
+ "official_cases": {
+  "bridge": {
+   "exit": 0,
+   "native_pngs": 12,
+   "passed": 42,
+   "count": 42,
+   "failed": [],
+   "engine_errors": []
+  },
+  "counter": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 7,
+   "count": 7,
+   "failed": [],
+   "engine_errors": []
+  },
+  "ground": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "home": {
+   "exit": 0,
+   "native_pngs": 3,
+   "passed": 13,
+   "count": 13,
+   "failed": [],
+   "engine_errors": []
+  },
+  "junction_profiles": {
+   "exit": 0,
+   "native_pngs": 4,
+   "passed": 67,
+   "count": 67,
+   "failed": [],
+   "engine_errors": []
+  },
+  "lunch": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 35,
+   "count": 35,
+   "failed": [],
+   "engine_errors": []
+  },
+  "market": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 5,
+   "count": 5,
+   "failed": [],
+   "engine_errors": []
+  },
+  "north": {
+   "exit": 2,
+   "native_pngs": 2,
+   "passed": 45,
+   "count": 305,
+   "failed": [
+    {
+     "detail": {
+      "old_height": 10.725,
+      "point": [
+       -43.777,
+       100.0
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_0",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.7156,
+      "point": [
+       44.592,
+       95.094
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_1",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.7203,
+      "point": [
+       44.482,
+       94.68
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_2",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.7206,
+      "point": [
+       44.335,
+       94.307
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_3",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.5543,
+      "point": [
+       42.574,
+       94.998
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_4",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.721,
+      "point": [
+       44.189,
+       93.933
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_5",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.5547,
+      "point": [
+       42.428,
+       94.625
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_6",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.7213,
+      "point": [
+       44.043,
+       93.56
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_7",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.555,
+      "point": [
+       42.281,
+       94.251
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_8",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.3917,
+      "point": [
+       40.52,
+       94.943
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_9",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.7217,
+      "point": [
+       43.896,
+       93.187
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_10",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.5554,
+      "point": [
+       42.135,
+       93.878
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_11",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.3921,
+      "point": [
+       40.374,
+       94.569
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_12",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.4649,
+      "point": [
+       61.394,
+       87.118
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_13",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.4227,
+      "point": [
+       60.958,
+       87.189
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_14",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.3805,
+      "point": [
+       60.523,
+       87.261
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_15",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.3384,
+      "point": [
+       60.087,
+       87.333
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_16",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.2963,
+      "point": [
+       59.651,
+       87.405
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_17",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.2542,
+      "point": [
+       59.216,
+       87.476
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_18",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.2123,
+      "point": [
+       58.78,
+       87.548
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_19",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.1703,
+      "point": [
+       58.345,
+       87.62
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_20",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.1285,
+      "point": [
+       57.909,
+       87.692
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_21",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.0866,
+      "point": [
+       57.473,
+       87.763
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_22",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.0449,
+      "point": [
+       57.038,
+       87.835
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_23",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.0032,
+      "point": [
+       56.602,
+       87.907
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_24",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.9616,
+      "point": [
+       56.166,
+       87.979
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_25",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.9921,
+      "point": [
+       55.731,
+       88.05
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_26",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.7711,
+      "point": [
+       43.497,
+       93.009
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_27",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.6556,
+      "point": [
+       43.106,
+       93.227
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_28",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.6166,
+      "point": [
+       42.716,
+       93.445
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_29",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.5778,
+      "point": [
+       42.326,
+       93.663
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_30",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.5907,
+      "point": [
+       42.454,
+       93.585
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_31",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.5543,
+      "point": [
+       42.1,
+       93.822
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_32",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.518,
+      "point": [
+       41.745,
+       94.059
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_33",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.4818,
+      "point": [
+       41.39,
+       94.297
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_34",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.4458,
+      "point": [
+       41.036,
+       94.534
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_35",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.41,
+      "point": [
+       40.681,
+       94.771
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_36",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.3743,
+      "point": [
+       40.326,
+       95.008
+      ],
+      "support": []
+     },
+     "name": "recheck_sections_37",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.667,
+      "point": [
+       -63.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_48",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.618,
+      "point": [
+       -61.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_49",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.638,
+      "point": [
+       -59.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_50",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.656,
+      "point": [
+       -57.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_51",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.672,
+      "point": [
+       -55.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_52",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.694,
+      "point": [
+       -53.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_53",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.717,
+      "point": [
+       -51.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_54",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.739,
+      "point": [
+       -49.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_55",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.887,
+      "point": [
+       -47.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_56",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.801,
+      "point": [
+       -45.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_57",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.684,
+      "point": [
+       -43.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_58",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.756,
+      "point": [
+       -41.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_59",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.811,
+      "point": [
+       -39.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_60",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.818,
+      "point": [
+       -37.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_61",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.824,
+      "point": [
+       -35.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_62",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.828,
+      "point": [
+       -33.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_63",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.829,
+      "point": [
+       -31.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_64",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.829,
+      "point": [
+       -29.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_65",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.826,
+      "point": [
+       -27.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_66",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.822,
+      "point": [
+       -25.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_67",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.817,
+      "point": [
+       -23.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_68",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.81,
+      "point": [
+       -21.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_69",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.815,
+      "point": [
+       -19.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_70",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.824,
+      "point": [
+       -17.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_71",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.833,
+      "point": [
+       -15.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_72",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.843,
+      "point": [
+       -13.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_73",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.852,
+      "point": [
+       -11.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_74",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.862,
+      "point": [
+       -9.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_75",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.871,
+      "point": [
+       -7.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_76",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.88,
+      "point": [
+       -5.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_77",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.89,
+      "point": [
+       -3.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_78",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.899,
+      "point": [
+       -1.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_79",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.909,
+      "point": [
+       1.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_80",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.918,
+      "point": [
+       3.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_81",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.928,
+      "point": [
+       5.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_82",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.937,
+      "point": [
+       7.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_83",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.946,
+      "point": [
+       9.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_84",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.956,
+      "point": [
+       11.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_85",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.965,
+      "point": [
+       13.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_86",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.975,
+      "point": [
+       15.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_87",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.984,
+      "point": [
+       17.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_88",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.993,
+      "point": [
+       19.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_89",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.004,
+      "point": [
+       21.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_90",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.013,
+      "point": [
+       23.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_91",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.124,
+      "point": [
+       25.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_92",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.259,
+      "point": [
+       27.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_93",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.399,
+      "point": [
+       29.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_94",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.544,
+      "point": [
+       31.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_95",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.693,
+      "point": [
+       33.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_96",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.848,
+      "point": [
+       35.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_97",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.994,
+      "point": [
+       37.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_98",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.145,
+      "point": [
+       39.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_99",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.3,
+      "point": [
+       41.0,
+       99.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_100",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.341,
+      "point": [
+       -79.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_101",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.378,
+      "point": [
+       -77.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_102",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.414,
+      "point": [
+       -75.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_103",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.449,
+      "point": [
+       -73.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_104",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.481,
+      "point": [
+       -71.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_105",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.512,
+      "point": [
+       -69.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_106",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.541,
+      "point": [
+       -67.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_107",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.568,
+      "point": [
+       -65.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_108",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.593,
+      "point": [
+       -63.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_109",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.615,
+      "point": [
+       -61.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_110",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.636,
+      "point": [
+       -59.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_111",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.654,
+      "point": [
+       -57.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_112",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.67,
+      "point": [
+       -55.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_113",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.692,
+      "point": [
+       -53.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_114",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.716,
+      "point": [
+       -51.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_115",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.737,
+      "point": [
+       -49.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_116",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.888,
+      "point": [
+       -47.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_117",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.81,
+      "point": [
+       -45.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_118",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.693,
+      "point": [
+       -43.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_119",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.744,
+      "point": [
+       -41.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_120",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.81,
+      "point": [
+       -39.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_121",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.818,
+      "point": [
+       -37.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_122",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.824,
+      "point": [
+       -35.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_123",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.827,
+      "point": [
+       -33.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_124",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.829,
+      "point": [
+       -31.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_125",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.829,
+      "point": [
+       -29.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_126",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.827,
+      "point": [
+       -27.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_127",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.351,
+      "point": [
+       27.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_128",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.416,
+      "point": [
+       29.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_129",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.561,
+      "point": [
+       31.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_130",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.712,
+      "point": [
+       33.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_131",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.867,
+      "point": [
+       35.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_132",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.035,
+      "point": [
+       37.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_133",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.208,
+      "point": [
+       39.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_134",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.364,
+      "point": [
+       41.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_135",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.523,
+      "point": [
+       43.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_136",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.686,
+      "point": [
+       45.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_137",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.851,
+      "point": [
+       47.0,
+       97.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_138",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.104,
+      "point": [
+       -93.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_139",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.117,
+      "point": [
+       -91.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_140",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.131,
+      "point": [
+       -89.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_141",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.173,
+      "point": [
+       -87.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_142",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.216,
+      "point": [
+       -85.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_143",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.257,
+      "point": [
+       -83.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_144",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.298,
+      "point": [
+       -81.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_145",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.337,
+      "point": [
+       -79.0,
+       95.0
+      ],
+      "support": [
+       [
+        10.7582674026489,
+        "COL_R24_LinkPiers_R24_link_concrete"
+       ]
+      ]
+     },
+     "name": "recheck_grid_146",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.374,
+      "point": [
+       -77.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_147",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.41,
+      "point": [
+       -75.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_148",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.445,
+      "point": [
+       -73.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_149",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.478,
+      "point": [
+       -71.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_150",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.509,
+      "point": [
+       -69.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_151",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.538,
+      "point": [
+       -67.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_152",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.565,
+      "point": [
+       -65.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_153",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.59,
+      "point": [
+       -63.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_154",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.613,
+      "point": [
+       -61.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_155",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.634,
+      "point": [
+       -59.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_156",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.652,
+      "point": [
+       -57.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_157",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.669,
+      "point": [
+       -55.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_158",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.767,
+      "point": [
+       -53.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_159",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.27,
+      "point": [
+       39.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_160",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.428,
+      "point": [
+       41.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_161",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.589,
+      "point": [
+       43.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_162",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.752,
+      "point": [
+       45.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_163",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.919,
+      "point": [
+       47.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_164",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.087,
+      "point": [
+       49.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_165",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.258,
+      "point": [
+       51.0,
+       95.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_166",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.063,
+      "point": [
+       -99.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_167",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.076,
+      "point": [
+       -97.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_168",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.089,
+      "point": [
+       -95.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_169",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.102,
+      "point": [
+       -93.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_170",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.114,
+      "point": [
+       -91.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_171",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.126,
+      "point": [
+       -89.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_172",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.168,
+      "point": [
+       -87.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_173",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.211,
+      "point": [
+       -85.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_174",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.252,
+      "point": [
+       -83.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_175",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.293,
+      "point": [
+       -81.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_176",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.332,
+      "point": [
+       -79.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_177",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.37,
+      "point": [
+       -77.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_178",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.406,
+      "point": [
+       -75.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_179",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.441,
+      "point": [
+       -73.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_180",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.474,
+      "point": [
+       -71.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_181",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.819,
+      "point": [
+       45.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_182",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 12.986,
+      "point": [
+       47.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_183",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.156,
+      "point": [
+       49.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_184",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.328,
+      "point": [
+       51.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_185",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.502,
+      "point": [
+       53.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_186",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.678,
+      "point": [
+       55.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_187",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.855,
+      "point": [
+       57.0,
+       93.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_188",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.06,
+      "point": [
+       -99.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_189",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.073,
+      "point": [
+       -97.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_190",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.086,
+      "point": [
+       -95.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_191",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.099,
+      "point": [
+       -93.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_192",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.111,
+      "point": [
+       -91.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_193",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.123,
+      "point": [
+       -89.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_194",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.225,
+      "point": [
+       49.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_195",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.398,
+      "point": [
+       51.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_196",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.573,
+      "point": [
+       53.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_197",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.749,
+      "point": [
+       55.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_198",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.927,
+      "point": [
+       57.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_199",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.106,
+      "point": [
+       59.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_200",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.287,
+      "point": [
+       61.0,
+       91.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_201",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 10.057,
+      "point": [
+       -99.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_202",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 11.143,
+      "point": [
+       -97.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_203",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.821,
+      "point": [
+       55.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_204",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 13.999,
+      "point": [
+       57.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_205",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.179,
+      "point": [
+       59.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_206",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.36,
+      "point": [
+       61.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_207",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.542,
+      "point": [
+       63.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_208",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.707,
+      "point": [
+       65.0,
+       89.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_209",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.252,
+      "point": [
+       59.0,
+       87.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_210",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.433,
+      "point": [
+       61.0,
+       87.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_211",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.616,
+      "point": [
+       63.0,
+       87.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_212",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.787,
+      "point": [
+       65.0,
+       87.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_213",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.959,
+      "point": [
+       67.0,
+       87.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_214",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.119,
+      "point": [
+       69.0,
+       87.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_215",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 14.914,
+      "point": [
+       65.0,
+       85.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_216",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.075,
+      "point": [
+       67.0,
+       85.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_217",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.235,
+      "point": [
+       69.0,
+       85.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_218",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.396,
+      "point": [
+       71.0,
+       85.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_219",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.19,
+      "point": [
+       67.0,
+       83.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_220",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.351,
+      "point": [
+       69.0,
+       83.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_221",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.511,
+      "point": [
+       71.0,
+       83.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_222",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.672,
+      "point": [
+       73.0,
+       83.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_223",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.466,
+      "point": [
+       69.0,
+       81.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_224",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.627,
+      "point": [
+       71.0,
+       81.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_225",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.787,
+      "point": [
+       73.0,
+       81.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_226",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.946,
+      "point": [
+       75.0,
+       81.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_227",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.105,
+      "point": [
+       77.0,
+       81.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_228",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 15.902,
+      "point": [
+       73.0,
+       79.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_229",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.061,
+      "point": [
+       75.0,
+       79.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_230",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.219,
+      "point": [
+       77.0,
+       79.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_231",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.377,
+      "point": [
+       79.0,
+       79.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_232",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.175,
+      "point": [
+       75.0,
+       77.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_233",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.333,
+      "point": [
+       77.0,
+       77.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_234",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.49,
+      "point": [
+       79.0,
+       77.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_235",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.646,
+      "point": [
+       81.0,
+       77.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_236",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.801,
+      "point": [
+       83.0,
+       77.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_237",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.603,
+      "point": [
+       79.0,
+       75.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_238",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.758,
+      "point": [
+       81.0,
+       75.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_239",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.912,
+      "point": [
+       83.0,
+       75.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_240",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.064,
+      "point": [
+       85.0,
+       75.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_241",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 16.869,
+      "point": [
+       81.0,
+       73.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_242",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.022,
+      "point": [
+       83.0,
+       73.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_243",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.173,
+      "point": [
+       85.0,
+       73.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_244",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.323,
+      "point": [
+       87.0,
+       73.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_245",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.131,
+      "point": [
+       83.0,
+       71.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_246",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.281,
+      "point": [
+       85.0,
+       71.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_247",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.43,
+      "point": [
+       87.0,
+       71.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_248",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.577,
+      "point": [
+       89.0,
+       71.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_249",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.721,
+      "point": [
+       91.0,
+       71.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_250",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.536,
+      "point": [
+       87.0,
+       69.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_251",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.681,
+      "point": [
+       89.0,
+       69.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_252",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.824,
+      "point": [
+       91.0,
+       69.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_253",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.966,
+      "point": [
+       93.0,
+       69.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_254",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.785,
+      "point": [
+       89.0,
+       67.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_255",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 17.926,
+      "point": [
+       91.0,
+       67.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_256",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.066,
+      "point": [
+       93.0,
+       67.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_257",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.203,
+      "point": [
+       95.0,
+       67.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_258",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 19.408,
+      "point": [
+       97.0,
+       67.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_259",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.027,
+      "point": [
+       91.0,
+       65.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_260",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.165,
+      "point": [
+       93.0,
+       65.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_261",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.3,
+      "point": [
+       95.0,
+       65.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_262",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.433,
+      "point": [
+       97.0,
+       65.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_263",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.558,
+      "point": [
+       99.0,
+       65.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_264",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.396,
+      "point": [
+       95.0,
+       63.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_265",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.528,
+      "point": [
+       97.0,
+       63.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_266",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.653,
+      "point": [
+       99.0,
+       63.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_267",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.626,
+      "point": [
+       97.0,
+       61.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_268",
+     "pass": false
+    },
+    {
+     "detail": {
+      "old_height": 18.748,
+      "point": [
+       99.0,
+       61.0
+      ],
+      "support": []
+     },
+     "name": "recheck_grid_269",
+     "pass": false
+    }
+   ],
+   "engine_errors": []
+  },
+  "older_crossings": {
+   "exit": 0,
+   "native_pngs": 12,
+   "passed": 19,
+   "count": 19,
+   "failed": [],
+   "engine_errors": []
+  },
+  "pavement": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 10,
+   "count": 10,
+   "failed": [],
+   "engine_errors": []
+  },
+  "repair": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 10,
+   "count": 10,
+   "failed": [],
+   "engine_errors": []
+  },
+  "restore": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 5,
+   "count": 5,
+   "failed": [],
+   "engine_errors": []
+  },
+  "ride": {
+   "exit": 0,
+   "native_pngs": 14,
+   "engine_errors": []
+  },
+  "save_resume": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 4,
+   "count": 4,
+   "failed": [],
+   "engine_errors": []
+  },
+  "sections": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 3,
+   "count": 3,
+   "failed": [],
+   "engine_errors": []
+  },
+  "single": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 8,
+   "count": 8,
+   "failed": [],
+   "engine_errors": []
+  },
+  "sites": {
+   "exit": 0,
+   "native_pngs": 13,
+   "passed": 15,
+   "count": 15,
+   "failed": [],
+   "engine_errors": []
+  },
+  "software-frame-intervals": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "teaching": {
+   "exit": 0,
+   "native_pngs": 0,
+   "passed": 85,
+   "count": 85,
+   "failed": [],
+   "engine_errors": []
+  },
+  "timing": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "turns": {
+   "exit": 0,
+   "native_pngs": 3,
+   "passed": 7,
+   "count": 7,
+   "failed": [],
+   "engine_errors": []
+  },
+  "player_out_0": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "player_out_1": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "player_out_2": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "player_back_0": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "player_back_1": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  },
+  "player_back_2": {
+   "exit": 0,
+   "native_pngs": 0,
+   "engine_errors": []
+  }
+ },
+ "strict_exit": 1,
+ "roads": {
+  "out": {
+   "batches": [
+    9,
+    9,
+    8
+   ],
+   "passed": 26,
+   "total": 26,
+   "unique": 26,
+   "failed": []
+  },
+  "back": {
+   "batches": [
+    9,
+    9,
+    8
+   ],
+   "passed": 26,
+   "total": 26,
+   "unique": 26,
+   "failed": []
+  }
+ },
+ "shape_samples": {
+  "sections": 16004,
+  "grid": 10000
+ },
+ "patrol": {
+  "routes": 14,
+  "directions": 28,
+  "complete": 28,
+  "metres": 3453.99
+ },
+ "north": {
+  "checks": 305,
+  "passed": 45,
+  "new_failed": 0,
+  "removed": 0,
+  "changed": 0
+ },
+ "legacy_south": [
+  {
+   "direction": "out",
+   "mode": "walk",
+   "old_reached": 5,
+   "published_reached": 5,
+   "current_reached": 5,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 106.003655747976,
+   "current_stop_enu": [
+    66.2059326171875,
+    -136.201461791992,
+    4.54931163787842
+   ],
+   "published_stop_delta_m": 0.0022816187653466294,
+   "old_stop_delta_m": 0.002157288087764236
+  },
+  {
+   "direction": "out",
+   "mode": "bike",
+   "old_reached": 5,
+   "published_reached": 5,
+   "current_reached": 5,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 106.824165450002,
+   "current_stop_enu": [
+    65.8298263549805,
+    -136.211990356445,
+    4.55712270736694
+   ],
+   "published_stop_delta_m": 4.768371599794818e-07,
+   "old_stop_delta_m": 0.0009162295400348909
+  },
+  {
+   "direction": "back",
+   "mode": "walk",
+   "old_reached": 0,
+   "published_reached": 0,
+   "current_reached": 0,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 7.81867000296461,
+   "current_stop_enu": [
+    98.1139221191406,
+    -126.563934326172,
+    7.59196138381958
+   ],
+   "published_stop_delta_m": 0.015519074139985062,
+   "old_stop_delta_m": 0.015519074139985062
+  },
+  {
+   "direction": "back",
+   "mode": "bike",
+   "old_reached": 0,
+   "published_reached": 0,
+   "current_reached": 0,
+   "targets": 6,
+   "current_pass": false,
+   "current_travel_m": 11.0033405355643,
+   "current_stop_enu": [
+    98.5429840087891,
+    -126.446495056152,
+    7.64519739151001
+   ],
+   "published_stop_delta_m": 0.0,
+   "old_stop_delta_m": 0.002799148329821686
+  }
+ ],
+ "signed_south_joins": {
+  "passed": 9,
+  "count": 9,
+  "failed": []
+ },
+ "workshop": {
+  "passed": 13,
+  "count": 13,
+  "failed": []
+ },
+ "registered_walks": {
+  "routes": 18,
+  "directions": 36,
+  "complete": 36,
+  "passed": 95,
+  "count": 95,
+  "failed": []
+ },
+ "school_and_storefront": {
+  "passed": 9,
+  "count": 9,
+  "failed": []
+ },
+ "plot46_stairs": {
+  "passed": 6,
+  "count": 6,
+  "failed": []
+ },
+ "public_footway": {
+  "passed": 4,
+  "count": 4,
+  "failed": []
+ },
+ "room_player_entries": {
+  "engine": "4.6.3-stable (official)",
+  "failures": [],
+  "rows": [
+   {
+    "actual_eye_enu": [
+     85.2175064086914,
+     196.848205566406,
+     47.2666206359863
+    ],
+    "bearing_error_deg": 3.6222542382962e-06,
+    "close_to_reference_en_m": 0.140003725886345,
+    "eye_elevation_difference_m": -0.0215823640136747,
+    "grounded": true,
+    "id": "01",
+    "placed": true,
+    "requested_eye": [
+     85.217505,
+     196.848199,
+     47.288203
+    ],
+    "settled_feet_enu": [
+     85.1223297119141,
+     196.950881958008,
+     45.6166191101074
+    ],
+    "shift_after_settling_m": 0.0348777770996094,
+    "support": "COL_Outer500_Building_envelopes"
+   },
+   {
+    "actual_eye_enu": [
+     90.0803756713867,
+     182.980392456055,
+     43.5117797851562
+    ],
+    "bearing_error_deg": 8.79807010474784e-06,
+    "close_to_reference_en_m": 0.139998331665993,
+    "eye_elevation_difference_m": -0.0152558625575878,
+    "grounded": true,
+    "id": "02",
+    "placed": true,
+    "requested_eye": [
+     90.080377493033,
+     182.98038823746,
+     43.5270356477138
+    ],
+    "settled_feet_enu": [
+     90.1096572875977,
+     182.843490600586,
+     41.8617782592773
+    ],
+    "shift_after_settling_m": 0.02685546875,
+    "support": "COL_Outer500_Surface_06_08"
+   },
+   {
+    "actual_eye_enu": [
+     81.5350112915039,
+     176.042861938477,
+     41.9557342529297
+    ],
+    "bearing_error_deg": 3.02820853453186e-05,
+    "close_to_reference_en_m": 0.139997571706772,
+    "eye_elevation_difference_m": -0.0520716666773993,
+    "grounded": true,
+    "id": "03",
+    "placed": true,
+    "requested_eye": [
+     81.5350099472582,
+     176.042860755645,
+     42.0078059196071
+    ],
+    "settled_feet_enu": [
+     81.6708374023438,
+     176.076782226562,
+     40.3057327270508
+    ],
+    "shift_after_settling_m": 0.0283203125,
+    "support": "COL_Outer500_Surface_06_08"
+   },
+   {
+    "actual_eye_enu": [
+     66.1996688842773,
+     185.938354492188,
+     43.3176879882812
+    ],
+    "bearing_error_deg": 1.90909593844616e-06,
+    "close_to_reference_en_m": 0.139996632933617,
+    "eye_elevation_difference_m": 0.0550076879062615,
+    "grounded": true,
+    "id": "04",
+    "placed": true,
+    "requested_eye": [
+     66.1996686166197,
+     185.938354217663,
+     43.262680300375
+    ],
+    "settled_feet_enu": [
+     66.0658950805664,
+     185.897079467773,
+     41.6676864624023
+    ],
+    "shift_after_settling_m": 0.03125,
+    "support": "COL_Outer500_Surface_06_08"
+   },
+   {
+    "actual_eye_enu": [
+     -198.652542114258,
+     227.990692138672,
+     46.334789276123
+    ],
+    "bearing_error_deg": 4.71994754409065e-05,
+    "close_to_reference_en_m": 0.140003830194473,
+    "eye_elevation_difference_m": -0.109495805419911,
+    "grounded": true,
+    "id": "05",
+    "placed": true,
+    "requested_eye": [
+     -198.652547756422,
+     227.990697409437,
+     46.444285081543
+    ],
+    "settled_feet_enu": [
+     -198.677017211914,
+     227.852844238281,
+     44.6847877502441
+    ],
+    "shift_after_settling_m": 0.0,
+    "support": "COL_Outer500_Surface_01_09"
+   },
+   {
+    "actual_eye_enu": [
+     159.529754638672,
+     157.177444458008,
+     40.972770690918
+    ],
+    "bearing_error_deg": 0.0,
+    "close_to_reference_en_m": 0.140006259083748,
+    "eye_elevation_difference_m": -0.13102567734397,
+    "grounded": true,
+    "id": "06",
+    "placed": true,
+    "requested_eye": [
+     159.529753969184,
+     157.17745170653,
+     41.1037963682619
+    ],
+    "settled_feet_enu": [
+     159.517990112305,
+     157.037933349609,
+     39.3227691650391
+    ],
+    "shift_after_settling_m": 0.02978515625,
+    "support": "COL_Player06_ShadedPavedLink"
+   },
+   {
+    "actual_eye_enu": [
+     150.612380981445,
+     151.151504516602,
+     39.4063262939453
+    ],
+    "bearing_error_deg": 4.01591388299806e-05,
+    "close_to_reference_en_m": 0.140005707740784,
+    "eye_elevation_difference_m": -0.1787908171951,
+    "grounded": true,
+    "id": "07",
+    "placed": true,
+    "requested_eye": [
+     150.61237747702,
+     151.151502384587,
+     39.5851171111404
+    ],
+    "settled_feet_enu": [
+     150.493362426758,
+     151.077774047852,
+     37.7563247680664
+    ],
+    "shift_after_settling_m": 0.03125,
+    "support": "COL_Outer500_Surface_08_08"
+   },
+   {
+    "actual_eye_enu": [
+     149.764450073242,
+     168.726150512695,
+     42.8506202697754
+    ],
+    "bearing_error_deg": 4.34083177699179e-05,
+    "close_to_reference_en_m": 0.140004068613052,
+    "eye_elevation_difference_m": 0.0356642338962772,
+    "grounded": true,
+    "id": "08",
+    "placed": true,
+    "requested_eye": [
+     149.764453944506,
+     168.726146434899,
+     42.8149560358791
+    ],
+    "settled_feet_enu": [
+     149.653335571289,
+     168.640975952148,
+     41.2006187438965
+    ],
+    "shift_after_settling_m": 0.0341796875,
+    "support": "COL_Outer500_Building_envelopes"
+   },
+   {
+    "actual_eye_enu": [
+     184.827621459961,
+     45.9387016296387,
+     27.0646572113037
+    ],
+    "bearing_error_deg": 6.87030018832262e-06,
+    "close_to_reference_en_m": 0.140001103281975,
+    "eye_elevation_difference_m": -0.930628144867885,
+    "grounded": true,
+    "id": "09",
+    "placed": true,
+    "requested_eye": [
+     184.827616824606,
+     45.9387011050946,
+     27.9952853561716
+    ],
+    "settled_feet_enu": [
+     184.83024597168,
+     45.7987251281738,
+     25.4146575927734
+    ],
+    "shift_after_settling_m": 0.0283203125,
+    "support": "COL_Outer500_Surface_08_05"
+   },
+   {
+    "actual_eye_enu": [
+     46.3259658813477,
+     112.040237426758,
+     37.7988433837891
+    ],
+    "bearing_error_deg": 1.64669917980347e-05,
+    "close_to_reference_en_m": 0.139998823404312,
+    "eye_elevation_difference_m": 0.00914340031302174,
+    "grounded": true,
+    "id": "10",
+    "placed": true,
+    "requested_eye": [
+     46.32596630729,
+     112.040239434706,
+     37.789699983476
+    ],
+    "settled_feet_enu": [
+     46.2311515808105,
+     112.143241882324,
+     36.1488418579102
+    ],
+    "shift_after_settling_m": 0.0341796875,
+    "support": "COL_Outer500_Surface_05_07"
+   },
+   {
+    "actual_eye_enu": [
+     -61.7684669494629,
+     88.3598403930664,
+     33.3900680541992
+    ],
+    "bearing_error_deg": 8.61476186356975e-06,
+    "close_to_reference_en_m": 0.140002757310867,
+    "eye_elevation_difference_m": 0.0189268386282819,
+    "grounded": true,
+    "id": "11",
+    "placed": true,
+    "requested_eye": [
+     -61.7684677548369,
+     88.3598366776957,
+     33.3711412155709
+    ],
+    "settled_feet_enu": [
+     -61.8202323913574,
+     88.2297592163086,
+     31.7400665283203
+    ],
+    "shift_after_settling_m": 0.03125,
+    "support": "COL_Player11_PublicCourtToMatiStreet"
+   },
+   {
+    "actual_eye_enu": [
+     -55.1760673522949,
+     -20.1405925750732,
+     18.1742038726807
+    ],
+    "bearing_error_deg": 1.01250728333893e-05,
+    "close_to_reference_en_m": 0.142971649765968,
+    "eye_elevation_difference_m": -0.000291697728954432,
+    "grounded": true,
+    "id": "12",
+    "placed": true,
+    "requested_eye": [
+     -55.2209923281584,
+     -20.1405922243398,
+     18.1744955704096
+    ],
+    "settled_feet_enu": [
+     -55.1891708374023,
+     -20.2799777984619,
+     16.5242042541504
+    ],
+    "shift_after_settling_m": 0.0609600245952606,
+    "support": "COL_Unit22_Stairhall"
+   },
+   {
+    "actual_eye_enu": [
+     -120.566871643066,
+     50.6960144042969,
+     28.100118637085
+    ],
+    "bearing_error_deg": 3.72762840667021e-06,
+    "close_to_reference_en_m": 0.140002503991127,
+    "eye_elevation_difference_m": -0.0770512190280925,
+    "grounded": true,
+    "id": "13",
+    "placed": true,
+    "requested_eye": [
+     -120.566874971653,
+     50.6960137172361,
+     28.1771698561131
+    ],
+    "settled_feet_enu": [
+     -120.431869506836,
+     50.733097076416,
+     26.4501190185547
+    ],
+    "shift_after_settling_m": 0.0341796875,
+    "support": "COL_Court_jinma_classrooms"
+   },
+   {
+    "actual_eye_enu": [
+     -214.699508666992,
+     102.15055847168,
+     31.844841003418
+    ],
+    "bearing_error_deg": 2.30242032724016e-05,
+    "close_to_reference_en_m": 0.140001475811005,
+    "eye_elevation_difference_m": -0.00742346616291201,
+    "grounded": true,
+    "id": "14",
+    "placed": true,
+    "requested_eye": [
+     -214.699511087475,
+     102.15055636926,
+     31.8522644695809
+    ],
+    "settled_feet_enu": [
+     -214.673385620117,
+     102.288101196289,
+     30.1948413848877
+    ],
+    "shift_after_settling_m": 0.0341796875,
+    "support": "COL_Outer500_Surface_00_07"
+   },
+   {
+    "actual_eye_enu": [
+     -238.737976074219,
+     84.7156600952148,
+     33.0069465637207
+    ],
+    "bearing_error_deg": 3.75684635597375e-05,
+    "close_to_reference_en_m": 0.14000740647316,
+    "eye_elevation_difference_m": -0.0300749665529878,
+    "grounded": true,
+    "id": "15",
+    "placed": true,
+    "requested_eye": [
+     -238.737969488016,
+     84.7156579770626,
+     33.0370215302737
+    ],
+    "settled_feet_enu": [
+     -238.60612487793,
+     84.7627487182617,
+     31.3569469451904
+    ],
+    "shift_after_settling_m": 0.0341796875,
+    "support": "COL_Outer500_Surface_00_06"
+   },
+   {
+    "actual_eye_enu": [
+     -173.751281738281,
+     -59.230224609375,
+     17.0486240386963
+    ],
+    "bearing_error_deg": 5.21588625508379e-05,
+    "close_to_reference_en_m": 0.139996349811554,
+    "eye_elevation_difference_m": -0.00482286786913733,
+    "grounded": true,
+    "id": "16",
+    "placed": true,
+    "requested_eye": [
+     -173.751275418161,
+     -59.2302253817456,
+     17.0534469065654
+    ],
+    "settled_feet_enu": [
+     -173.805755615234,
+     -59.101261138916,
+     15.3986234664917
+    ],
+    "shift_after_settling_m": 0.0341796875,
+    "support": "COL_Outer500_Surface_01_03"
+   },
+   {
+    "actual_eye_enu": [
+     -156.969207763672,
+     -64.3943023681641,
+     15.7724828720093
+    ],
+    "bearing_error_deg": 1.80911415881242e-05,
+    "close_to_reference_en_m": 0.140003859996796,
+    "eye_elevation_difference_m": -0.0162009660683644,
+    "grounded": true,
+    "id": "17",
+    "placed": true,
+    "requested_eye": [
+     -156.969202101258,
+     -64.3942986984719,
+     15.7886838380776
+    ],
+    "settled_feet_enu": [
+     -157.080169677734,
+     -64.4796752929688,
+     14.122483253479
+    ],
+    "shift_after_settling_m": 0.03125,
+    "support": "COL_Outer500_Surface_01_03"
+   },
+   {
+    "actual_eye_enu": [
+     38.8401870727539,
+     -138.630630493164,
+     14.5092782974243
+    ],
+    "bearing_error_deg": 2.81227425503129e-05,
+    "close_to_reference_en_m": 0.471437394618988,
+    "eye_elevation_difference_m": -0.331643035344666,
+    "grounded": true,
+    "id": "18",
+    "placed": true,
+    "requested_eye": [
+     39.0749110875183,
+     -138.866211172785,
+     14.840921332769
+    ],
+    "settled_feet_enu": [
+     38.7573623657227,
+     -138.517761230469,
+     12.859278678894
+    ],
+    "shift_after_settling_m": 0.401406079530716,
+    "support": "COL_Raijiapo_Ramp_1256839997"
+   },
+   {
+    "actual_eye_enu": [
+     91.6379547119141,
+     -187.739120483398,
+     -3.34357976913452
+    ],
+    "bearing_error_deg": 1.80760214856129e-05,
+    "close_to_reference_en_m": 0.139997735619545,
+    "eye_elevation_difference_m": 0.319936631870628,
+    "grounded": true,
+    "id": "19",
+    "placed": true,
+    "requested_eye": [
+     91.6379574179622,
+     -187.739115603915,
+     -3.66351640100515
+    ],
+    "settled_feet_enu": [
+     91.504768371582,
+     -187.782257080078,
+     -4.99357986450195
+    ],
+    "shift_after_settling_m": 0.03125,
+    "support": "COL_EastRoad_1324001436"
+   },
+   {
+    "actual_eye_enu": [
+     194.078704833984,
+     -50.5724411010742,
+     18.8414707183838
+    ],
+    "bearing_error_deg": 5.57001411900548e-06,
+    "close_to_reference_en_m": 0.140000998973846,
+    "eye_elevation_difference_m": -1.14462322319894,
+    "grounded": true,
+    "id": "20",
+    "placed": true,
+    "requested_eye": [
+     194.078700298138,
+     -50.5724420670914,
+     19.9860939415827
+    ],
+    "settled_feet_enu": [
+     194.095031738281,
+     -50.4333953857422,
+     17.1914710998535
+    ],
+    "shift_after_settling_m": 0.03125,
+    "support": "COL_Outer500_Surface_08_03"
+   },
+   {
+    "actual_eye_enu": [
+     235.257431030273,
+     161.401214599609,
+     49.8990364074707
+    ],
+    "bearing_error_deg": 3.48483514184001e-06,
+    "close_to_reference_en_m": 0.140004500746727,
+    "eye_elevation_difference_m": 0.200322183274622,
+    "grounded": true,
+    "id": "21",
+    "placed": true,
+    "requested_eye": [
+     235.257430736792,
+     161.401215095902,
+     49.6987142241961
+    ],
+    "settled_feet_enu": [
+     235.118316650391,
+     161.385452270508,
+     48.2490348815918
+    ],
+    "shift_after_settling_m": 0.0283203125,
+    "support": "COL_Zhongxing10_ContinuedShoulder"
+   },
+   {
+    "actual_eye_enu": [
+     101.800094604492,
+     155.482284545898,
+     37.1578407287598
+    ],
+    "bearing_error_deg": 2.56132093875478e-06,
+    "close_to_reference_en_m": 0.139996394515038,
+    "eye_elevation_difference_m": -0.74610952741692,
+    "grounded": true,
+    "id": "22",
+    "placed": true,
+    "requested_eye": [
+     101.800096674272,
+     155.482284397271,
+     37.9039502561767
+    ],
+    "settled_feet_enu": [
+     101.735359191895,
+     155.358154296875,
+     35.5078392028809
+    ],
+    "shift_after_settling_m": 0.0341796875,
+    "support": "COL_Outer500_Surface_07_08"
+   }
+  ]
+ },
+ "grid35_checks": {
+  "cases": 35,
+  "failures": []
+ },
+ "timing": {
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "viewport": "(692.0, 389.0)",
+  "views": [
+   {
+    "gpu_p50_ms": 17075.59765625,
+    "gpu_p95_ms": 22013.859375,
+    "samples": 150,
+    "view": "switchback",
+    "wall_p95_ms": 22063.754
+   },
+   {
+    "gpu_p50_ms": 23478.87109375,
+    "gpu_p95_ms": 29574.607421875,
+    "samples": 150,
+    "view": "crossing",
+    "wall_p95_ms": 29656.296
+   },
+   {
+    "gpu_p50_ms": 20957.46484375,
+    "gpu_p95_ms": 26077.162109375,
+    "samples": 150,
+    "view": "301",
+    "wall_p95_ms": 26051.438
+   }
+  ],
+  "window": "(1152, 648)"
+ },
+ "software": {
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "viewport": "(692.0, 389.0)",
+  "views": [
+   {
+    "median_ms": 16627.9285,
+    "samples": 8,
+    "view": "switchback",
+    "wall_frame_intervals_ms": [
+     15903.427,
+     16710.6,
+     16297.903,
+     16590.88,
+     16833.256,
+     17157.44,
+     16664.977,
+     16470.353
+    ]
+   },
+   {
+    "median_ms": 21927.989,
+    "samples": 8,
+    "view": "crossing",
+    "wall_frame_intervals_ms": [
+     22383.81,
+     21988.303,
+     21716.992,
+     21867.675,
+     21128.793,
+     22654.427,
+     21637.475,
+     28089.762
+    ]
+   },
+   {
+    "median_ms": 20891.0855,
+    "samples": 8,
+    "view": "301",
+    "wall_frame_intervals_ms": [
+     22111.954,
+     20539.067,
+     20018.659,
+     19923.398,
+     21243.104,
+     19713.304,
+     25281.036,
+     25066.828
+    ]
+   }
+  ],
+  "warm_frames_per_view": 4,
+  "window": "(1152, 648)"
+ },
+ "window": {
+  "game_pid": 155440,
+  "window_id": "0x200003",
+  "display": ":0",
+  "map_state": "IsViewable",
+  "resolution": [
+   800,
+   450
+  ],
+  "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+  "entry": [
+   "--explore-500",
+   "--refresh-plot=00-tool-eye"
+  ],
+  "engine_ready": true,
+  "alive_at_capture": true,
+  "most_frequent_reduced_pixel_fraction": 0.015486111111111112,
+  "workshop_pixel_correlations": {
+   "vise": 1.0,
+   "bench_leg": 1.0,
+   "column": 0.99997
+  },
+  "reference_sha256": "c5c39ef8a2741219f0a96083926b4d2498da9b54c4ba0b87a96d83e8ced30e6a",
+  "elapsed_to_observation_s": 131.12264744800632
+ },
+ "raw_start": "2026-11-29T15:16:00+08:00",
+ "raw_end": "2026-11-29T22:01:22+08:00",
+ "grid_physics": {
+  "paged": {
+   "cells": 25,
+   "samples": 2500,
+   "contacts": 2484,
+   "empty": [
+    [
+     -245,
+     -245
+    ],
+    [
+     -235,
+     -245
+    ],
+    [
+     -225,
+     -245
+    ],
+    [
+     -215,
+     -245
+    ],
+    [
+     -205,
+     -245
+    ],
+    [
+     -195,
+     -245
+    ],
+    [
+     -185,
+     -245
+    ],
+    [
+     -175,
+     -245
+    ],
+    [
+     -165,
+     -245
+    ],
+    [
+     -155,
+     -245
+    ],
+    [
+     -245,
+     -235
+    ],
+    [
+     -235,
+     -235
+    ],
+    [
+     -225,
+     -235
+    ],
+    [
+     -215,
+     -235
+    ],
+    [
+     -205,
+     -235
+    ],
+    [
+     -145,
+     -245
+    ]
+   ]
+  },
+  "full": {
+   "cells": 25,
+   "samples": 2500,
+   "contacts": 2484,
+   "empty": [
+    [
+     -245,
+     -245
+    ],
+    [
+     -235,
+     -245
+    ],
+    [
+     -225,
+     -245
+    ],
+    [
+     -215,
+     -245
+    ],
+    [
+     -205,
+     -245
+    ],
+    [
+     -195,
+     -245
+    ],
+    [
+     -185,
+     -245
+    ],
+    [
+     -175,
+     -245
+    ],
+    [
+     -165,
+     -245
+    ],
+    [
+     -155,
+     -245
+    ],
+    [
+     -245,
+     -235
+    ],
+    [
+     -235,
+     -235
+    ],
+    [
+     -225,
+     -235
+    ],
+    [
+     -215,
+     -235
+    ],
+    [
+     -205,
+     -235
+    ],
+    [
+     -145,
+     -245
+    ]
+   ]
+  },
+  "identical_layers_at_all_stations": true
+ },
+ "blender_reopened": {
+  "workshop": {
+   "exact_game_commit": "07aaf97b804fc32e76026c3283db31e403ed059e",
+   "source": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final-git/work/scene_r24/district_refresh/acceptance/acceptance-south.blend",
+   "sha256": "515e0a4cc1a96e364471cf55ec91f2421be5ad79115c49d32ade8917a3a1e9e4",
+   "blender": "4.3.2",
+   "objects": [
+    {
+     "name": "Review00_BayWorkbench",
+     "polygons": 140,
+     "vertices": 672,
+     "uv_layers": [
+      "UVMap"
+     ],
+     "material_slots": [
+      "South review workshop painted cast iron",
+      "South review workshop darkened hardware",
+      "South review workshop worn hardwood grain"
+     ]
+    },
+    {
+     "name": "Review00_OpenEndWrench",
+     "polygons": 104,
+     "vertices": 420,
+     "uv_layers": [
+      "UVMap"
+     ],
+     "material_slots": [
+      "South review workshop worn steel"
+     ]
+    },
+    {
+     "name": "Review00_PliersWithGripsAndPivot",
+     "polygons": 134,
+     "vertices": 620,
+     "uv_layers": [
+      "UVMap"
+     ],
+     "material_slots": [
+      "South review workshop worn steel",
+      "South review workshop worn grip",
+      "South review workshop darkened hardware"
+     ]
+    },
+    {
+     "name": "Review00_RibbedScrewdriver",
+     "polygons": 272,
+     "vertices": 1172,
+     "uv_layers": [
+      "UVMap"
+     ],
+     "material_slots": [
+      "South review workshop worn grip",
+      "South review workshop darkened hardware",
+      "South review workshop worn steel"
+     ]
+    },
+    {
+     "name": "Review00_ViseCastBaseJawsScrewAndGuides",
+     "polygons": 526,
+     "vertices": 2304,
+     "uv_layers": [
+      "UVMap"
+     ],
+     "material_slots": [
+      "South review workshop painted cast iron",
+      "South review workshop worn steel"
+     ]
+    }
+   ]
+  },
+  "rooftop": {
+   "exact_game_commit": "07aaf97b804fc32e76026c3283db31e403ed059e",
+   "source": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final-git/work/scene_r24/district_refresh/player_return22/grid_review/return-grid-public.blend",
+   "sha256": "fdde13b039010e3e4540c6cc7f3f7ec944c0cdb5d3e94a25d5ca61aeb2b418e8",
+   "blender": "4.3.2",
+   "objects": [
+    {
+     "name": "Outer500_Facades_and_storefronts",
+     "polygons": 51250,
+     "vertices": 204982,
+     "uv_layers": [
+      "UVMap"
+     ],
+     "material_slots": [
+      "CQEastParentSlot022",
+      "CQEastParentSlot023",
+      "CQEastParentSlot024",
+      "CQEastParentSlot025",
+      "CQEastParentSlot026",
+      "CQEastParentSlot027",
+      "CQEastParentSlot028",
+      "CQEastParentSlot029",
+      "CQEastParentSlot030",
+      "CQEastParentSlot031"
+     ]
+    }
+   ]
+  }
+ },
+ "terrain_footprint": {
+  "glb-footprint.json": {
+   "tested": "07aaf97b804fc32e76026c3283db31e403ed059e",
+   "runtime_path": "work/project/chongqing_godot_v05/assets/district_500/outer_district.glb",
+   "sha256": "b0180ce3a8d821253181725ad4516c04f58fe057529680e22a081f89fdd62122",
+   "tile_count": 84,
+   "exported_vertex_records": 638955,
+   "min_enu_m": [
+    -250.0,
+    -250.0,
+    -16.649999618530273
+   ],
+   "max_enu_m": [
+    250.0,
+    250.0,
+    62.36692810058594
+   ],
+   "extent_enu_m": [
+    500.0,
+    500.0,
+    79.01692771911621
+   ],
+   "tiles": [
+    {
+     "node": "COL_Outer500_Surface_00_00",
+     "exported_vertex_records": 2280,
+     "minimum_enu_m": [
+      -250.0,
+      -234.0,
+      -16.649999618530273
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      -200.0,
+      -14.002177238464355
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_01",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      -250.0,
+      -200.0,
+      -15.474102973937988
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      -150.0,
+      -5.454763889312744
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_02",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      -250.0,
+      -150.0,
+      -6.6435394287109375
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      -100.0,
+      9.354704856872559
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_03",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      -250.0,
+      -100.0,
+      0.9256609678268433
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      -50.0,
+      13.650384902954102
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_04",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      -250.0,
+      -50.0,
+      10.207830429077148
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      0.0,
+      19.632469177246094
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_05",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      -250.0,
+      0.0,
+      17.54226303100586
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      50.0,
+      28.60208511352539
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_06",
+     "exported_vertex_records": 7650,
+     "minimum_enu_m": [
+      -250.0,
+      50.0,
+      23.778839111328125
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      100.0,
+      32.109127044677734
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_07",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      -250.0,
+      100.0,
+      27.94818687438965
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      150.0,
+      31.190460205078125
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_08",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      -250.0,
+      150.0,
+      28.166610717773438
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      200.0,
+      37.267730712890625
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_00_09",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      -250.0,
+      200.0,
+      35.435768127441406
+     ],
+     "maximum_enu_m": [
+      -200.0,
+      250.0,
+      51.653160095214844
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_00",
+     "exported_vertex_records": 2952,
+     "minimum_enu_m": [
+      -200.0,
+      -244.0,
+      -16.649999618530273
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      -200.0,
+      -8.963837623596191
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_01",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      -200.0,
+      -200.0,
+      -14.09196949005127
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      -150.0,
+      -0.6012806296348572
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_02",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      -200.0,
+      -150.0,
+      -6.642509460449219
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      -100.0,
+      9.95798397064209
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_03",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      -200.0,
+      -100.0,
+      7.17343807220459
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      -50.0,
+      15.545707702636719
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_04",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      -200.0,
+      -50.0,
+      13.650384902954102
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      0.0,
+      19.220989227294922
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_05",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      -200.0,
+      0.0,
+      16.220882415771484
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      50.0,
+      23.778839111328125
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_06",
+     "exported_vertex_records": 9135,
+     "minimum_enu_m": [
+      -200.0,
+      50.0,
+      21.64413070678711
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      100.0,
+      29.58418083190918
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_07",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      -200.0,
+      100.0,
+      27.065811157226562
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      150.0,
+      34.601959228515625
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_08",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      -200.0,
+      150.0,
+      30.406103134155273
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      200.0,
+      41.8046760559082
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_01_09",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      -200.0,
+      200.0,
+      35.43359375
+     ],
+     "maximum_enu_m": [
+      -150.0,
+      250.0,
+      53.09532165527344
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_00",
+     "exported_vertex_records": 4488,
+     "minimum_enu_m": [
+      -150.0,
+      -250.0,
+      -16.649999618530273
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      -200.0,
+      -3.4690375328063965
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_01",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      -150.0,
+      -200.0,
+      -8.963837623596191
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      -150.0,
+      3.281324863433838
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_02",
+     "exported_vertex_records": 5766,
+     "minimum_enu_m": [
+      -150.0,
+      -150.0,
+      -0.6012806296348572
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      -100.0,
+      7.17343807220459
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_03",
+     "exported_vertex_records": 9858,
+     "minimum_enu_m": [
+      -150.0,
+      -100.0,
+      3.2725799083709717
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      -50.0,
+      14.42106819152832
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_04",
+     "exported_vertex_records": 9672,
+     "minimum_enu_m": [
+      -150.0,
+      -50.0,
+      10.657010078430176
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      0.0,
+      18.096370697021484
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_05",
+     "exported_vertex_records": 36624,
+     "minimum_enu_m": [
+      -150.0,
+      0.0,
+      16.20319175720215
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      50.0,
+      25.44502067565918
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_06",
+     "exported_vertex_records": 64134,
+     "minimum_enu_m": [
+      -150.0,
+      50.0,
+      21.763317108154297
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      100.0,
+      33.01317596435547
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_07",
+     "exported_vertex_records": 5766,
+     "minimum_enu_m": [
+      -150.0,
+      100.0,
+      29.463769912719727
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      150.0,
+      37.00555419921875
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_08",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      -150.0,
+      150.0,
+      34.601959228515625
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      200.0,
+      47.25677490234375
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_02_09",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      -150.0,
+      200.0,
+      41.8046760559082
+     ],
+     "maximum_enu_m": [
+      -100.0,
+      250.0,
+      53.09532165527344
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_03_00",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      -100.0,
+      -250.0,
+      -10.723007202148438
+     ],
+     "maximum_enu_m": [
+      -50.0,
+      -200.0,
+      1.4850572347640991
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_03_01",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      -100.0,
+      -200.0,
+      -3.4690375328063965
+     ],
+     "maximum_enu_m": [
+      -50.0,
+      -150.0,
+      2.8866357803344727
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_03_02",
+     "exported_vertex_records": 9858,
+     "minimum_enu_m": [
+      -100.0,
+      -150.0,
+      1.8985096216201782
+     ],
+     "maximum_enu_m": [
+      -50.0,
+      -100.0,
+      4.954470157623291
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_03_07",
+     "exported_vertex_records": 9858,
+     "minimum_enu_m": [
+      -100.0,
+      100.0,
+      32.75364303588867
+     ],
+     "maximum_enu_m": [
+      -50.0,
+      150.0,
+      40.877708435058594
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_03_08",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      -100.0,
+      150.0,
+      37.00555419921875
+     ],
+     "maximum_enu_m": [
+      -50.0,
+      200.0,
+      48.68476104736328
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_03_09",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      -100.0,
+      200.0,
+      46.29191970825195
+     ],
+     "maximum_enu_m": [
+      -50.0,
+      250.0,
+      52.87290954589844
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_04_00",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      -50.0,
+      -250.0,
+      -9.589688301086426
+     ],
+     "maximum_enu_m": [
+      0.0,
+      -200.0,
+      1.4831501245498657
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_04_01",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      -50.0,
+      -200.0,
+      -3.385399580001831
+     ],
+     "maximum_enu_m": [
+      0.0,
+      -150.0,
+      3.0067787170410156
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_04_02",
+     "exported_vertex_records": 9672,
+     "minimum_enu_m": [
+      -50.0,
+      -150.0,
+      2.004521369934082
+     ],
+     "maximum_enu_m": [
+      0.0,
+      -100.0,
+      5.460539817810059
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_04_07",
+     "exported_vertex_records": 9672,
+     "minimum_enu_m": [
+      -50.0,
+      100.0,
+      33.842288970947266
+     ],
+     "maximum_enu_m": [
+      0.0,
+      150.0,
+      40.877708435058594
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_04_08",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      -50.0,
+      150.0,
+      38.881099700927734
+     ],
+     "maximum_enu_m": [
+      0.0,
+      200.0,
+      49.122676849365234
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_04_09",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      -50.0,
+      200.0,
+      44.974422454833984
+     ],
+     "maximum_enu_m": [
+      0.0,
+      250.0,
+      48.40933609008789
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_05_00",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      0.0,
+      -250.0,
+      -12.732198715209961
+     ],
+     "maximum_enu_m": [
+      50.0,
+      -200.0,
+      -3.385399580001831
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_05_01",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      0.0,
+      -200.0,
+      -6.9087090492248535
+     ],
+     "maximum_enu_m": [
+      50.0,
+      -150.0,
+      2.9987592697143555
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_05_02",
+     "exported_vertex_records": 9300,
+     "minimum_enu_m": [
+      0.0,
+      -150.0,
+      1.5401215553283691
+     ],
+     "maximum_enu_m": [
+      50.0,
+      -100.0,
+      5.956500053405762
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_05_07",
+     "exported_vertex_records": 9300,
+     "minimum_enu_m": [
+      0.0,
+      100.0,
+      35.049190521240234
+     ],
+     "maximum_enu_m": [
+      50.0,
+      150.0,
+      38.881099700927734
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_05_08",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      0.0,
+      150.0,
+      36.93086624145508
+     ],
+     "maximum_enu_m": [
+      50.0,
+      200.0,
+      47.453887939453125
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_05_09",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      0.0,
+      200.0,
+      43.203895568847656
+     ],
+     "maximum_enu_m": [
+      50.0,
+      250.0,
+      49.257652282714844
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_06_00",
+     "exported_vertex_records": 7650,
+     "minimum_enu_m": [
+      50.0,
+      -250.0,
+      -15.443254470825195
+     ],
+     "maximum_enu_m": [
+      100.0,
+      -200.0,
+      -6.830344200134277
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_06_01",
+     "exported_vertex_records": 7650,
+     "minimum_enu_m": [
+      50.0,
+      -200.0,
+      -9.325721740722656
+     ],
+     "maximum_enu_m": [
+      100.0,
+      -150.0,
+      5.170375823974609
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_06_02",
+     "exported_vertex_records": 9486,
+     "minimum_enu_m": [
+      50.0,
+      -150.0,
+      0.8974941968917847
+     ],
+     "maximum_enu_m": [
+      100.0,
+      -100.0,
+      8.133414268493652
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_06_07",
+     "exported_vertex_records": 9486,
+     "minimum_enu_m": [
+      50.0,
+      100.0,
+      35.11164855957031
+     ],
+     "maximum_enu_m": [
+      100.0,
+      150.0,
+      37.24974060058594
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_06_08",
+     "exported_vertex_records": 7650,
+     "minimum_enu_m": [
+      50.0,
+      150.0,
+      35.533287048339844
+     ],
+     "maximum_enu_m": [
+      100.0,
+      200.0,
+      46.190025329589844
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_06_09",
+     "exported_vertex_records": 7650,
+     "minimum_enu_m": [
+      50.0,
+      200.0,
+      43.225467681884766
+     ],
+     "maximum_enu_m": [
+      100.0,
+      250.0,
+      53.93977737426758
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_00",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      100.0,
+      -250.0,
+      -15.178454399108887
+     ],
+     "maximum_enu_m": [
+      150.0,
+      -200.0,
+      -6.283269882202148
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_01",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      100.0,
+      -200.0,
+      -10.034073829650879
+     ],
+     "maximum_enu_m": [
+      150.0,
+      -150.0,
+      6.966911315917969
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_02",
+     "exported_vertex_records": 5766,
+     "minimum_enu_m": [
+      100.0,
+      -150.0,
+      5.170375823974609
+     ],
+     "maximum_enu_m": [
+      150.0,
+      -100.0,
+      13.335972785949707
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_03",
+     "exported_vertex_records": 9858,
+     "minimum_enu_m": [
+      100.0,
+      -100.0,
+      7.862192153930664
+     ],
+     "maximum_enu_m": [
+      150.0,
+      -50.0,
+      16.46205711364746
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_04",
+     "exported_vertex_records": 9672,
+     "minimum_enu_m": [
+      100.0,
+      -50.0,
+      14.78693962097168
+     ],
+     "maximum_enu_m": [
+      150.0,
+      0.0,
+      22.94686508178711
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_05",
+     "exported_vertex_records": 9300,
+     "minimum_enu_m": [
+      100.0,
+      0.0,
+      22.230146408081055
+     ],
+     "maximum_enu_m": [
+      150.0,
+      50.0,
+      29.91826629638672
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_06",
+     "exported_vertex_records": 9486,
+     "minimum_enu_m": [
+      100.0,
+      50.0,
+      28.17028045654297
+     ],
+     "maximum_enu_m": [
+      150.0,
+      100.0,
+      37.24974060058594
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_07",
+     "exported_vertex_records": 5766,
+     "minimum_enu_m": [
+      100.0,
+      100.0,
+      34.056556701660156
+     ],
+     "maximum_enu_m": [
+      150.0,
+      150.0,
+      37.5816764831543
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_08",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      100.0,
+      150.0,
+      34.29209899902344
+     ],
+     "maximum_enu_m": [
+      150.0,
+      200.0,
+      47.886962890625
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_07_09",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      100.0,
+      200.0,
+      46.190025329589844
+     ],
+     "maximum_enu_m": [
+      150.0,
+      250.0,
+      62.043270111083984
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_00",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      150.0,
+      -250.0,
+      -12.334007263183594
+     ],
+     "maximum_enu_m": [
+      200.0,
+      -200.0,
+      0.9767834544181824
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_01",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      150.0,
+      -200.0,
+      -6.283269882202148
+     ],
+     "maximum_enu_m": [
+      200.0,
+      -150.0,
+      7.598455905914307
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_02",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      150.0,
+      -150.0,
+      6.888006210327148
+     ],
+     "maximum_enu_m": [
+      200.0,
+      -100.0,
+      17.993162155151367
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_03",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      150.0,
+      -100.0,
+      13.335972785949707
+     ],
+     "maximum_enu_m": [
+      200.0,
+      -50.0,
+      19.056291580200195
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_04",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      150.0,
+      -50.0,
+      15.800159454345703
+     ],
+     "maximum_enu_m": [
+      200.0,
+      0.0,
+      22.32392692565918
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_05",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      150.0,
+      0.0,
+      16.384374618530273
+     ],
+     "maximum_enu_m": [
+      200.0,
+      50.0,
+      28.17028045654297
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_06",
+     "exported_vertex_records": 7650,
+     "minimum_enu_m": [
+      150.0,
+      50.0,
+      26.28140640258789
+     ],
+     "maximum_enu_m": [
+      200.0,
+      100.0,
+      35.64604187011719
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_07",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      150.0,
+      100.0,
+      33.598697662353516
+     ],
+     "maximum_enu_m": [
+      200.0,
+      150.0,
+      44.45085525512695
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_08",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      150.0,
+      150.0,
+      37.5816764831543
+     ],
+     "maximum_enu_m": [
+      200.0,
+      200.0,
+      51.5767822265625
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_08_09",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      150.0,
+      200.0,
+      47.86387252807617
+     ],
+     "maximum_enu_m": [
+      200.0,
+      250.0,
+      62.36692810058594
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_00",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      200.0,
+      -250.0,
+      -8.344660758972168
+     ],
+     "maximum_enu_m": [
+      250.0,
+      -200.0,
+      2.9384613037109375
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_01",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      200.0,
+      -200.0,
+      0.9767834544181824
+     ],
+     "maximum_enu_m": [
+      250.0,
+      -150.0,
+      8.552799224853516
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_02",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      200.0,
+      -150.0,
+      6.394781112670898
+     ],
+     "maximum_enu_m": [
+      250.0,
+      -100.0,
+      15.821959495544434
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_03",
+     "exported_vertex_records": 7950,
+     "minimum_enu_m": [
+      200.0,
+      -100.0,
+      11.267553329467773
+     ],
+     "maximum_enu_m": [
+      250.0,
+      -50.0,
+      18.339229583740234
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_04",
+     "exported_vertex_records": 7800,
+     "minimum_enu_m": [
+      200.0,
+      -50.0,
+      15.350014686584473
+     ],
+     "maximum_enu_m": [
+      250.0,
+      0.0,
+      19.841426849365234
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_05",
+     "exported_vertex_records": 7500,
+     "minimum_enu_m": [
+      200.0,
+      0.0,
+      15.571362495422363
+     ],
+     "maximum_enu_m": [
+      250.0,
+      50.0,
+      27.810258865356445
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_06",
+     "exported_vertex_records": 7650,
+     "minimum_enu_m": [
+      200.0,
+      50.0,
+      26.3465576171875
+     ],
+     "maximum_enu_m": [
+      250.0,
+      100.0,
+      42.54305648803711
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_07",
+     "exported_vertex_records": 4650,
+     "minimum_enu_m": [
+      200.0,
+      100.0,
+      35.64604187011719
+     ],
+     "maximum_enu_m": [
+      250.0,
+      150.0,
+      48.58485794067383
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_08",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      200.0,
+      150.0,
+      44.45085525512695
+     ],
+     "maximum_enu_m": [
+      250.0,
+      200.0,
+      53.26654815673828
+     ]
+    },
+    {
+     "node": "COL_Outer500_Surface_09_09",
+     "exported_vertex_records": 3750,
+     "minimum_enu_m": [
+      200.0,
+      200.0,
+      51.310630798339844
+     ],
+     "maximum_enu_m": [
+      250.0,
+      250.0,
+      60.45855712890625
+     ]
+    }
+   ]
+  },
+  "blender_footprint.json": {
+   "blender": "4.3.2",
+   "source": "outer_district.blend",
+   "terrain_bounds_east_north_up_m": [
+    [
+     -250.0,
+     -250.0,
+     -16.649999618530273
+    ],
+    [
+     250.0,
+     250.0,
+     62.36692810058594
+    ]
+   ],
+   "extent_m": [
+    500.0,
+    500.0,
+    79.01692771911621
+   ],
+   "terrain_objects": 84,
+   "terrain_triangles": 212985,
+   "mesh_objects": 970,
+   "unpacked_images": []
+  }
+ },
+ "source_lfs": {
+  "branch": "prototype/district-500",
+  "public_tip": "07aaf97b804fc32e76026c3283db31e403ed059e",
+  "from_commit": "8bd6a3cb55a6cc28036ba0e500f12271f4ef3dcf",
+  "checked_commit": "07aaf97b804fc32e76026c3283db31e403ed059e",
+  "verified_files": 2,
+  "bytes": 10202862,
+  "objects": [
+   {
+    "path": "work/project/chongqing_godot_v05/assets/district_500/return-grid-public.glb",
+    "oid": "cabdabec0a669056cbbba1288456cf7b6a6004867b48411d8dfd449faefb66c2",
+    "bytes": 7650016
+   },
+   {
+    "path": "work/scene_r24/district_refresh/player_return22/grid_review/return-grid-public.blend",
+    "oid": "fdde13b039010e3e4540c6cc7f3f7ec944c0cdb5d3e94a25d5ca61aeb2b418e8",
+    "bytes": 2552846
+   }
+  ]
+ },
+ "grid_return": {
+  "board": {
+   "old_ray_hits": 40,
+   "new_ray_hits": 0,
+   "rays": 54,
+   "marked_first_hit_old": {
+    "at_enu": [
+     -118.745590209961,
+     -131.441009521484,
+     22.0245132446289
+    ],
+    "bounds_world": [
+     [
+      -245.181274414062,
+      223.649932861328,
+      16.9671421051025
+     ],
+     [
+      210.816467285156,
+      -148.942535400391,
+      104.840194702148
+     ]
+    ],
+    "m": 59.722900390625,
+    "mesh_face": 5247,
+    "normal_enu": [
+     0.663183629512787,
+     0.748456716537476,
+     0.0
+    ],
+    "owner": "City/OuterDistrict500/Outer500_Facades_and_storefronts"
+   },
+   "marked_first_hit_new": [],
+   "foreground": [
+    {
+     "pixel01": [
+      0.73,
+      0.62
+     ],
+     "contact_enu": [
+      -83.3909301757812,
+      -97.5410232543945,
+      4.28897380828857
+     ],
+     "normal_enu": [
+      -0.0451421365141869,
+      -0.133941814303398,
+      0.989960491657257
+     ],
+     "change_m": 0.0
+    },
+    {
+     "pixel01": [
+      0.85,
+      0.77
+     ],
+     "contact_enu": [
+      -77.0145568847656,
+      -96.748046875,
+      4.64713573455811
+     ],
+     "normal_enu": [
+      -0.034016489982605,
+      -0.144965916872025,
+      0.98885178565979
+     ],
+     "change_m": 0.0
+    },
+    {
+     "pixel01": [
+      0.62,
+      0.85
+     ],
+     "contact_enu": [
+      -75.5653839111328,
+      -98.6995620727539,
+      4.40954065322876
+     ],
+     "normal_enu": [
+      -0.0408717952668667,
+      -0.137658461928368,
+      0.989636123180389
+     ],
+     "change_m": 0.0
+    }
+   ]
+  },
+  "fixed_frames": {
+   "07-board-and-road": {
+    "matrix_max_abs": 0.0,
+    "changed_over_12": 26019,
+    "sha256": [
+     "2e6d3fcf47661dbbf4b2164380fa70734dd8aaa2a0c16fe15c861bf963d51d97",
+     "3b75331aaf3af2fb82712cf3e1826cec77b454a95d3058c65e0a2dddb93596d8"
+    ],
+    "reported_pixel_xy": [
+     557,
+     192
+    ],
+    "reported_pixel_before_after": [
+     [
+      108,
+      96,
+      87
+     ],
+     [
+      103,
+      111,
+      130
+     ]
+    ],
+    "board_patch_xyxy": [
+     531,
+     173,
+     582,
+     207
+    ],
+    "board_patch_pixels_over_12": 1096,
+    "foreground_rectangle_xyxy": [
+     670,
+     395,
+     1000,
+     700
+    ],
+    "foreground_pixels_over_12": 18155,
+    "foreground_rectangle_pixels": 100650,
+    "foreground_mean_channel_difference": 4.106514323563504
+   },
+   "11-west-north": {
+    "matrix_max_abs": 0.0,
+    "changed_over_12": 0,
+    "sha256": [
+     "8afdeb6137756b69e0de4cb1444bb334cc5c36deb2cff5bb372e3f6a326831a3",
+     "8afdeb6137756b69e0de4cb1444bb334cc5c36deb2cff5bb372e3f6a326831a3"
+    ]
+   },
+   "11-west-south": {
+    "matrix_max_abs": 0.0,
+    "changed_over_12": 0,
+    "sha256": [
+     "e770d9f7ee28358497e5247faafccbccb45048f7e83d0fc986cd53c4ffb83eca",
+     "e770d9f7ee28358497e5247faafccbccb45048f7e83d0fc986cd53c4ffb83eca"
+    ]
+   },
+   "05-lane78": {
+    "matrix_max_abs": 0.0,
+    "changed_over_12": 0,
+    "sha256": [
+     "e447245422201f61684f6b65ad8310547c424084c489c0d4fb57dae999de602c",
+     "e447245422201f61684f6b65ad8310547c424084c489c0d4fb57dae999de602c"
+    ]
+   }
+  },
+  "gravel_donor": {
+   "base_bound": true,
+   "base_texture": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+   "material": "CQ03_PBR_gravel_ground",
+   "material_class": "StandardMaterial3D",
+   "normal_texture": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "roughness_texture": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   "surface": 0,
+   "uv_bounds": [
+    -55.5555572509766,
+    -54.5555572509766,
+    55.5555572509766,
+    56.5555572509766
+   ],
+   "uv_vertices": 35872,
+   "vertices": 35872
+  },
+  "paving_reuses_exact_runtime_pbr": {
+   "grid07_albedo": {
+    "path": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "grid07_normal": {
+    "path": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "grid07_rough": {
+    "path": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+    "size": [
+     2048,
+     2048
+    ]
+   }
+  },
+  "public_player_entries": {
+   "grid05-frontage": {
+    "engine": "4.6.3-stable (official)",
+    "entry": "grid05-frontage",
+    "expected_foot_enu": [
+     201.47868,
+     -146.1456,
+     8.35349
+    ],
+    "eye_enu": [
+     201.451232910156,
+     -146.28288269043,
+     10.0016288757324
+    ],
+    "foot_distance_m": 0.00186061859130859,
+    "on_floor": true,
+    "scene": "res://first_shift.tscn",
+    "settled_foot_enu": [
+     201.47868347168,
+     -146.145599365234,
+     8.35162925720215
+    ],
+    "support": "COL_Outer500_Surface_09_02",
+    "walking": true
+   },
+   "grid07-paving": {
+    "engine": "4.6.3-stable (official)",
+    "entry": "grid07-paving",
+    "expected_foot_enu": [
+     -71.78413,
+     -98.10133,
+     4.64293
+    ],
+    "eye_enu": [
+     -71.9092025756836,
+     -98.1642227172852,
+     6.29891109466553
+    ],
+    "foot_distance_m": 0.0059809684753418,
+    "on_floor": true,
+    "scene": "res://first_shift.tscn",
+    "settled_foot_enu": [
+     -71.7841262817383,
+     -98.1013336181641,
+     4.6489109992981
+    ],
+    "support": "COL_Terrain_200m_pavement",
+    "walking": true
+   },
+   "grid11-bank-north": {
+    "engine": "4.6.3-stable (official)",
+    "entry": "grid11-bank-north",
+    "expected_foot_enu": [
+     -218.04294,
+     0.26542,
+     21.89515
+    ],
+    "eye_enu": [
+     -218.049423217773,
+     0.407448172569275,
+     23.5394763946533
+    ],
+    "foot_distance_m": 0.00885128509253263,
+    "on_floor": true,
+    "scene": "res://first_shift.tscn",
+    "settled_foot_enu": [
+     -218.049423217773,
+     0.267448157072067,
+     21.889476776123
+    ],
+    "support": "COL_NanquLandside_Bank",
+    "walking": true
+   },
+   "grid11-bank-south": {
+    "engine": "4.6.3-stable (official)",
+    "entry": "grid11-bank-south",
+    "expected_foot_enu": [
+     -218.05795,
+     0.31715,
+     21.88066
+    ],
+    "eye_enu": [
+     -218.064895629883,
+     0.179507032036781,
+     23.525707244873
+    ],
+    "foot_distance_m": 0.00884728785604239,
+    "on_floor": true,
+    "scene": "res://first_shift.tscn",
+    "settled_foot_enu": [
+     -218.064895629883,
+     0.319507032632828,
+     21.8757076263428
+    ],
+    "support": "COL_NanquLandside_Bank",
+    "walking": true
+   }
+  }
+ },
+ "existing_200m_editor_frame": {
+  "commit": "07aaf97b804fc32e76026c3283db31e403ed059e",
+  "path": "work/scene_r24/city_frame_11864101/city_frame.glb",
+  "existing_pointer_bytes": 132,
+  "actual_lfs_bytes": 1214552,
+  "sha256": "bd97c3835606b6ebc5f23cc12bd7ae44224a9f9acc60a01912cb3f40595368de",
+  "worktrees": [
+   "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final-git",
+   "/workspace/chongqing-refresh"
+  ],
+  "resolved_utc": "2026-11-29T07:33:35Z",
+  "affected_logs_at_discovery": {
+   "current": [
+    "sections"
+   ],
+   "prior_0e": [
+    "counter",
+    "sections",
+    "single",
+    "save_resume"
+   ]
+  },
+  "scope": "Existing editor-only 200m historical background in main.gd (not district_500_enabled). Local inspection under existing project rights only. This file is outside the signed res:// project audit. No new mesh or rebroadcast of historical source."
+ },
+ "rechecked_200m_section": {
+  "case": "sections",
+  "previous_attempt": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final/retained-first-sections-local-frame",
+  "effective_attempt": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final/r24/sections",
+  "new_qa_directory_at_execution": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final/sections-rechecked-local-frame",
+  "first_error_lines": [
+   "6:ERROR: glTF: Error parsing .gltf JSON data: Expected 'true', 'false', or 'null', got 'version' at line: 0",
+   "12:ERROR: Condition \"err != OK\" is true. Returning: err"
+  ],
+  "effective_error_lines": [],
+  "identical_section_results": true,
+  "checks": 3,
+  "passed": 3
+ },
+ "memory_retries": {
+  "teaching-recovered.json": {
+   "old_exit": 137,
+   "previous": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final/retained-first-teaching-memory",
+   "actual_primary_script": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final-git/work/scene_r24/district_patrol/../indoor_delivery/verify_shift.gd",
+   "same_arguments": true,
+   "current": "/workspace/work/runtime/district-refresh/player-return-6c81955e/survey-grid-05-07-11/final/r24/teaching",
+   "new_exit": 0,
+   "passed": 85,
+   "error_lines": [],
+   "saved": [
+    "after_door.cfg",
+    "carrying.cfg",
+    "completed.cfg",
+    "knocked.cfg",
+    "last_mile.cfg",
+    "shop.cfg",
+    "test_checkpoint.cfg"
+   ],
+   "finished_utc": "2026-11-29T07:49:00Z"
+  },
+  "player-routes-recovered.json": {
+   "first_exit": 137,
+   "first_completed_routes": 3,
+   "first_complete_native_frames": 9,
+   "first_partial_frames": 1,
+   "staging_scope": "Four Git UID sidecars were absent from the visual staging worktree. All published player frames in the current directory were recaptured using the signed cold-imported worktree.",
+   "replay_exit": 0,
+   "replayed_route": "07-pavement-across-right-foreground",
+   "replay_frames": 3,
+   "exact_other_three_exit": 0,
+   "exact_other_three_frames": 9,
+   "returned_routes": 4,
+   "native_frames": 12,
+   "signed_source": "07aaf97b804fc32e76026c3283db31e403ed059e"
+  },
+  "drain-first.json": {
+   "active_pids": [
+    [
+     117034,
+     "3666333"
+    ],
+    [
+     117461,
+     "3677705"
+    ]
+   ],
+   "previous_ooms": [
+    115137,
+    116543
+   ],
+   "memory_limit_bytes": 17179869184,
+   "actual_binary": "/workspace/work/runtime/.cloud-dev/tools/bin/godot-4.6.3-cq-exact",
+   "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+   "path_before": "/workspace/work/runtime/.cloud-dev/tools/bin/godot"
+  },
+  "engine-restored.json": {
+   "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+   "version": "4.6.3.stable.official.7d41c59c4",
+   "canonical_binary": "/workspace/work/runtime/.cloud-dev/tools/bin/godot"
+  }
+ },
+ "normal_original_checkout": {
+  "tested": "07aaf97b804fc32e76026c3283db31e403ed059e",
+  "project_files": 1411,
+  "same_inode": 131,
+  "files_compared_sha256": 1280,
+  "full_content_matches": true
+ },
+ "repair_walk": {
+  "start_on_734116598": "(-193.8725, 16.0236, 26.5521)",
+  "underinflated_scooter_parked": "(-185.2189, 16.44909, 20.1647)",
+  "all_stone_treads_exposed_across_lane": [
+   {
+    "offset": -1.3,
+    "step": 0,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 0.0,
+    "step": 0,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 1.3,
+    "step": 0,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": -1.3,
+    "step": 1,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 0.0,
+    "step": 1,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 1.3,
+    "step": 1,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": -1.3,
+    "step": 2,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 0.0,
+    "step": 2,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 1.3,
+    "step": 2,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": -1.3,
+    "step": 3,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 0.0,
+    "step": 3,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 1.3,
+    "step": 3,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": -1.3,
+    "step": 4,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 0.0,
+    "step": 4,
+    "support": "COL_Outer500_RepairCourt"
+   },
+   {
+    "offset": 1.3,
+    "step": 4,
+    "support": "COL_Outer500_RepairCourt"
+   }
+  ],
+  "walk_in_through_front": {
+   "distance_m": 14.881474413909,
+   "end": "(-185.9177, 16.48905, 13.70511)",
+   "goals": 2,
+   "max_frame_displacement_m": 0.0750535055994987,
+   "name": "public_walk_to_repair_counter",
+   "pass": true,
+   "reached": 2,
+   "stall_contacts": []
+  },
+  "workbench_within_reach": "@Node3D@892:<Node3D#731251759724>",
+  "E_inflates_player_scooter": 2.4,
+  "repeat_check_preserves_bike_and_wallet": "",
+  "tool_eye_reached_on_workshop_floor": {
+   "actual_foot": [
+    -186.675750732422,
+    -11.8906850814819,
+    16.4890480041504
+   ],
+   "eye_foot": [
+    -186.695297241211,
+    -11.81227684021,
+    16.4901695251465
+   ],
+   "movement": {
+    "distance_m": 2.56013832427561,
+    "end": "(-186.6758, 16.48905, 11.89069)",
+    "goals": 2,
+    "max_frame_displacement_m": 0.0700061544775963,
+    "name": "service_to_reachable_tool_eye",
+    "pass": true,
+    "reached": 2,
+    "stall_contacts": []
+   },
+   "supports": [
+    {
+     "height_m": 16.4750003814697,
+     "mesh": "COL_Outer500_Building_envelopes"
+    },
+    {
+     "height_m": 16.4750003814697,
+     "mesh": "COL_Outer500_Building_envelopes"
+    },
+    {
+     "height_m": 16.4750003814697,
+     "mesh": "COL_Outer500_Building_envelopes"
+    },
+    {
+     "height_m": 16.4750003814697,
+     "mesh": "COL_Outer500_Building_envelopes"
+    },
+    {
+     "height_m": 16.4750003814697,
+     "mesh": "COL_Outer500_Building_envelopes"
+    }
+   ]
+  },
+  "return_from_tool_eye": {
+   "distance_m": 2.60529583506286,
+   "end": "(-185.8231, 16.48905, 13.64204)",
+   "goals": 2,
+   "max_frame_displacement_m": 0.0700067356228828,
+   "name": "tool_eye_to_service",
+   "pass": true,
+   "reached": 2,
+   "stall_contacts": []
+  },
+  "reach_inner_court": {
+   "distance_m": 12.8642468433827,
+   "end": "(-179.889, 16.45858, 1.966797)",
+   "goals": 2,
+   "max_frame_displacement_m": 0.0756425634026527,
+   "name": "workshop_to_court",
+   "pass": true,
+   "reached": 2,
+   "stall_contacts": []
+  },
+  "walk_back_from_court": {
+   "distance_m": 28.0972083006054,
+   "end": "(-193.8265, 16.031, 26.56919)",
+   "goals": 4,
+   "max_frame_displacement_m": 0.099425196647644,
+   "name": "return_to_same_street",
+   "pass": true,
+   "reached": 4,
+   "stall_contacts": []
+  },
+  "back_at_start": "(-193.8265, 16.031, 26.56919)"
+ },
+ "public_south_route_ids": [
+  "mapped_1189963552_into_176034697",
+  "mapped_16_into_176034697",
+  "west_edge_to_original_lane"
+ ],
+ "playable_south_routes": {
+  "mapped_1189963552_into_176034697": {
+   "back": {
+    "distance_m": 60.2292914047139,
+    "reached": 12,
+    "pass": true
+   },
+   "out": {
+    "distance_m": 60.2049136457499,
+    "reached": 12,
+    "pass": true
+   }
+  },
+  "mapped_16_into_176034697": {
+   "back": {
+    "distance_m": 50.9129757458577,
+    "reached": 12,
+    "pass": true
+   },
+   "out": {
+    "distance_m": 50.9152705271845,
+    "reached": 12,
+    "pass": true
+   }
+  },
+  "west_edge_to_original_lane": {
+   "back": {
+    "distance_m": 63.1818711428787,
+    "reached": 13,
+    "pass": true
+   },
+   "out": {
+    "distance_m": 63.2056333690416,
+    "reached": 13,
+    "pass": true
+   }
+  }
+ },
+ "r24_invocations": {
+  "windows_defined_labels": [
+   "bridge",
+   "counter",
+   "ground",
+   "home",
+   "junction_profiles",
+   "lunch",
+   "north",
+   "older_crossings",
+   "pavement",
+   "restore",
+   "ride",
+   "sections",
+   "single",
+   "sites",
+   "teaching",
+   "timing",
+   "turns",
+   "player_out_0",
+   "player_out_1",
+   "player_out_2",
+   "player_back_0",
+   "player_back_1",
+   "player_back_2"
+  ],
+  "additional_linux_labels": [
+   "save_resume",
+   "market",
+   "repair",
+   "software-frame-intervals"
+  ],
+  "linux_native_sun_shadows": false,
+  "native_renderer": "gl_compatibility, Mesa llvmpipe"
+ },
+ "windows_native_grid": {
+  "windows_parent": "e9738a78232d906a2290787561714b347c9d2267",
+  "tested_candidate": "07aaf97b804fc32e76026c3283db31e403ed059e",
+  "cells": 25,
+  "windows_frames": 50,
+  "linux_candidate_frames": 50,
+  "linux_parent_frames": 50,
+  "cloud_grounded_after_12_ticks": 50,
+  "distinct_candidate_pngs": 50,
+  "windows_grounded": 50,
+  "windows_settled": 50,
+  "cloud_five_near_cells_ready": 50,
+  "candidate_support_matches_windows_selected": 48,
+  "matrix_identical_parent_candidate": 50,
+  "ray_eyes": 8,
+  "rays": 19,
+  "sections_per_ray_eye": 13,
+  "parent_first_matches": 19,
+  "candidate_first_matches": 16,
+  "old_roof_rays": 3,
+  "candidate_roof_rays": 0,
+  "focus_pixels_over_12": {
+   "05a": 0,
+   "05b": 0,
+   "07a": 25964,
+   "11a": 0,
+   "11b": 0
+  },
+  "identical_linux_images": 14,
+  "window_11a_pitch_deg": -2.004525419541307,
+  "07a_roof": {
+   "id": "07a",
+   "uv": [
+    0.432,
+    0.262
+   ],
+   "windows": {
+    "owner": "City/OuterDistrict500/Outer500_Facades_and_storefronts",
+    "enu": [
+     -118.614486694336,
+     -131.850875854492,
+     22.4212512969971
+    ],
+    "m": 59.9561729431152
+   },
+   "observed_pixel_xy": [
+    553,
+    189
+   ],
+   "windows_rgb": [
+    88,
+    77,
+    66
+   ],
+   "linux-parent": {
+    "visible": {
+     "owner": "City/OuterDistrict500/Outer500_Facades_and_storefronts",
+     "enu": [
+      -118.614486694336,
+      -131.850875854492,
+      22.4212512969971
+     ],
+     "m": 59.9561729431152,
+     "mesh_face": 5295
+    },
+    "physical": null,
+    "same_first_mesh_as_windows": true,
+    "first_hit_distance_to_windows_m": 0.0,
+    "native_rgb": [
+     89,
+     78,
+     68
+    ]
+   },
+   "current-native": {
+    "visible": null,
+    "physical": null,
+    "same_first_mesh_as_windows": false,
+    "native_rgb": [
+     103,
+     111,
+     130
+    ]
+   }
+  },
+  "07a_pavement": {
+   "id": "07a",
+   "uv": [
+    0.8,
+    0.72
+   ],
+   "windows": {
+    "owner": "City/COL_Terrain_200m_pavement",
+    "enu": [
+     -78.0756301879883,
+     -96.9861221313477,
+     4.57537651062012
+    ],
+    "m": 6.56837320327759
+   },
+   "observed_pixel_xy": [
+    1024,
+    518
+   ],
+   "windows_rgb": [
+    87,
+    80,
+    70
+   ],
+   "linux-parent": {
+    "visible": {
+     "owner": "City/COL_Terrain_200m_pavement",
+     "enu": [
+      -78.0756301879883,
+      -96.9861221313477,
+      4.57537651062012
+     ],
+     "m": 6.56837320327759,
+     "mesh_face": 801,
+     "surface": 0,
+     "surface_material": "R19_CQ03_PBR_pavement",
+     "surface_shader": "res://shaders/street_surface_r19.gdshader"
+    },
+    "physical": {
+     "owner": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+     "enu": [
+      -78.0756301879883,
+      -96.9861221313477,
+      4.57537651062012
+     ],
+     "m": 6.56837320327759
+    },
+    "same_first_mesh_as_windows": true,
+    "first_hit_distance_to_windows_m": 0.0,
+    "native_rgb": [
+     94,
+     83,
+     68
+    ]
+   },
+   "current-native": {
+    "visible": {
+     "owner": "City/COL_Terrain_200m_pavement",
+     "enu": [
+      -78.0756301879883,
+      -96.9861221313477,
+      4.57537651062012
+     ],
+     "m": 6.56837320327759,
+     "mesh_face": 801,
+     "surface": 0,
+     "surface_material": "Original paving with the southern gravel verge",
+     "surface_shader": "res://shaders/grid07_pavement.gdshader"
+    },
+    "physical": {
+     "owner": "City/COL_Terrain_200m_pavement/CQ_StaticCollision",
+     "enu": [
+      -78.0756301879883,
+      -96.9861221313477,
+      4.57537651062012
+     ],
+     "m": 6.56837320327759
+    },
+    "same_first_mesh_as_windows": true,
+    "first_hit_distance_to_windows_m": 0.0,
+    "native_rgb": [
+     94,
+     83,
+     68
+    ]
+   },
+   "local_pavement_shader_at_hit": {
+    "edge_north_m": -97.95062780985647,
+    "gravel_weight": 0,
+    "surface": 0,
+    "bound_material": "Original paving with the southern gravel verge",
+    "actual_sampler_paths": {
+     "grid07_albedo": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+     "grid07_normal": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+     "grid07_rough": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png"
+    }
+   }
+  },
+  "windows_profile_columns": {
+   "linux-parent": {
+    "total": 104,
+    "same_layer_order": 104,
+    "same_layers_within_2mm": 104,
+    "largest_height_difference_same_layer_order_m": 0.0
+   },
+   "current-native": {
+    "total": 104,
+    "same_layer_order": 104,
+    "same_layers_within_2mm": 104,
+    "largest_height_difference_same_layer_order_m": 0.0
+   }
+  },
+  "capture_exit_reviews": {
+   "linux-parent": {
+    "strict_exit": 2,
+    "process_exit": null,
+    "pngs_decoded": 50,
+    "last_complete_frame": "25b",
+    "gles3_teardown_textures": [
+     {
+      "gl_id": 752,
+      "bytes": 349524
+     },
+     {
+      "gl_id": 753,
+      "bytes": 349524
+     }
+    ],
+    "teardown_leak_bytes": 699048
+   },
+   "current-native": {
+    "strict_exit": 2,
+    "process_exit": 0,
+    "pngs_decoded": 50,
+    "last_complete_frame": "25b",
+    "gles3_teardown_textures": [
+     {
+      "gl_id": 752,
+      "bytes": 349524
+     },
+     {
+      "gl_id": 753,
+      "bytes": 349524
+     }
+    ],
+    "teardown_leak_bytes": 699048
+   }
+  },
+  "parent_capture_pause": {
+   "paused_at": "2026-11-29T22:13:03.330594+08:00",
+   "resumed_at": "2026-11-30T00:30:10.089885+08:00",
+   "last_before_pause": "08a",
+   "next_after_resume": "08b",
+   "verified_parent_frames": {
+    "01a": "2cf82ddce7546431963523481657183b1b670518996cf6ccaad5b3d002a62d53",
+    "01b": "34db6e289bf33da607fe67df2bcef7d1e7690b941662a5cea6a1aa6846b0a765",
+    "02a": "c9c58eeb7b42e1745c28b7558426e4c3259aa4009ef0f8852e54c750c9bd6e82",
+    "02b": "eab3b3e597b1e3f906e68c15b12861122ccb6157eaa60b6b27cf6b5d8ba5aa6e",
+    "03a": "206c3b1f2ac3c5bff3a54d5c86dcba502a205a2cc09ac3d06d5347ae209c27d1",
+    "03b": "e2ee56e1f3eba52e6d9275bb8d2d368874e305981ec3acb3729165800a3205ec",
+    "04a": "2f62b7834b8a186ec97ef9bb3a112cf6aaeeead7550fc01ec63279eefbb069bc",
+    "04b": "0bbb5b33af25ac8f717e732fed82d43ba79f2989e679c74f198af94891f778c2",
+    "05a": "39d59548cb8776de5f8ca73f24325ff80d11b1fc9366dfb49869686757053b45",
+    "05b": "0076562075a444a7b3516bea1f58a707fd6a38f2a376be114e99b98d3edb2392",
+    "06a": "ff5af9f5f2796d22f865732a281776f0adc04e6f41f3d43a4e368515ec0a04bb",
+    "06b": "cb2cf0f8cbc7e0ee13361f1be9de941fb4020e64deb803d4ccd04eb5f36983e8",
+    "07a": "94b708ab59919d6433b3d4f058ca6693aabfdd29b9b251cb87bcfb86851c346f",
+    "07b": "6ed3d47f3798038132938ebb6cf5ebde0e1233adb8d03aab4e48c8ed7b96c72f",
+    "08a": "33cca17c7d4f3efcd2833834bf431ade8e3d837e38abff0745a0c6ba43f59336"
+   }
+  }
+ }
+}

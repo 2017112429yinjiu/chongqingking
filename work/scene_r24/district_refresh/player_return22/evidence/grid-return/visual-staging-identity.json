@@ -1,0 +1,75 @@
+{
+ "source": "07aaf97b804fc32e76026c3283db31e403ed059e",
+ "graphics_staging_changes": [
+  {
+   "path": "work/project/chongqing_godot_v05/assets/district_500/return-grid-public.glb",
+   "sha256_signed": "cabdabec0a669056cbbba1288456cf7b6a6004867b48411d8dfd449faefb66c2",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/assets/district_500/return-grid-public.glb.import",
+   "sha256_signed": "df90a5a943285bf136f9b5f20a5539676b79b83eea02e5cbd3005b96172a23d9",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/assets/district_500/return-grid-public.json",
+   "sha256_signed": "fce9e5dd71a35f29bc6984b1a786e6470785533a982679e762cee0ae87dc1bce",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/scripts/district_500.gd",
+   "sha256_signed": "da306a3ec0950f1474ca278ad72c87ecace87af928760f501eb70d57afd0efa2",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/scripts/grid07_pavement.gd",
+   "sha256_signed": "35d801d2998c150f0049c4da9a4927274da7875ee5f8cc4b3cfabed9826cf779",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/scripts/grid07_pavement.gd.uid",
+   "sha256_signed": "49a19da2505d760ce7780798ab8f0287c9abf5f239a391719cf7edd95425b8bc",
+   "identical_in_graphical_staging": false,
+   "editor_uid_file_only_in_signed_checkout": "uid://c521d0q7l8mol"
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/shaders/grid07_gravel.gdshaderinc",
+   "sha256_signed": "f063b4b81ceb5e5bf811162a68d5176d5662ca68c79524d0976509b670a15546",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/shaders/grid07_gravel.gdshaderinc.uid",
+   "sha256_signed": "1547ea9f5887e9d4ce6aaa54e0f8c0dcdd918cbf3b0a5f45574d1466b041a407",
+   "identical_in_graphical_staging": false,
+   "editor_uid_file_only_in_signed_checkout": "uid://bq5x7relebllw"
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/shaders/grid07_pavement.gdshader",
+   "sha256_signed": "7d9d6f1133d366edccf4e4a023a1a293dedd9135b9ee499f3689a03f5de809a6",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/shaders/grid07_pavement.gdshader.uid",
+   "sha256_signed": "1b3694728a2f2adbe41a548a2b6700c430d724dbcbb0ca251b23c3a7af055eaa",
+   "identical_in_graphical_staging": false,
+   "editor_uid_file_only_in_signed_checkout": "uid://bwd5c8fljjmg1"
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/shaders/street_surface_r19.gdshader",
+   "sha256_signed": "8fcfc188237e7596360e6c1978256852f0f15b852c26d768f412611351038290",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/shaders/street_surface_r19_shared.gdshaderinc",
+   "sha256_signed": "49ffca229178ff00f0c1f080cef796843a4dd4682cbb0b990f7c6d8b2cfed9dc",
+   "identical_in_graphical_staging": true
+  },
+  {
+   "path": "work/project/chongqing_godot_v05/shaders/street_surface_r19_shared.gdshaderinc.uid",
+   "sha256_signed": "3d685a9528f72a78c3f569efd0b3789e399cc408a79c7eea4829dad466b836ed",
+   "identical_in_graphical_staging": false,
+   "editor_uid_file_only_in_signed_checkout": "uid://cqvv31hpbx4vv"
+  }
+ ],
+ "difference": "Four generated editor-only .uid sidecars were absent from the earlier staging copy. Game scripts and shaders use explicit res:// paths. All 1,411 files, including those .uid files, were verified in the signed worktree before its editor import and runs. Native camera repetition from the exact Git worktree is queued in final/grid-native-signed."
+}

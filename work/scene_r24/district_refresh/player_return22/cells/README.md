@@ -1,5 +1,7 @@
 # 500 米城区的 25 个加载格
 
+当前制作提交 `07aaf97b804fc32e76026c3283db31e403ed059e` 的分块／全细节，用同版原生引擎和相同矩阵重新采集；硬件与 Mesa 软件实测各自保留。[三机位逐帧和绘制计数](../evidence/cells/render-cost/README.md) · [全区当前实测](../evidence/final/build-07aaf97b/README.md)
+
 正常 first_shift.tscn 进入 500 米探索时从 district-cells.zip 加载静态几何。西南角为 E −250、N −250；每格 100×100 米。打包时从装配后的正常场景读取静态实例和材质，并在验证记录中保存逐格清单。跨格的长路桥、动态人物、玩法节点和世界碰撞常驻。远景保留原材质的低细节网格。正常开局时，附近五格先沿用已装配的原近景网格。等共享近景读取完成后再切换，因此第一次看到工作台时已经能看见台钳和桌腿。
 
 正常摄像机跨格、移动超过 4 米、转动约 5 度或改变投影时，重新选择附近五格。每格以实际装配网格的世界包围盒测试相机六个视锥面。玩家所在格及接壤边首先保留，其他格子按离格沿的距离每 12 米分一档，同档先选全部可见、再选与画面相交的格子。俯仰、视野角、宽高比和远裁剪面都会改变选择。后台最多同时读取两格，最多缓存八格，近景几何估算上限为 240 MiB。每帧最多挂回八个实例，争取控制在 1.8 毫秒。启动时原场景仍须完成材质与碰撞装配；整进程的常驻内存、显存和初始峰值需分别量测。[运行端](../../../../project/chongqing_godot_v05/scripts/district_cells.gd) · [烘焙范围与近远网格](bake.gd)
@@ -23,9 +25,9 @@ survey_cache.gd 依次访问 25 个格心并做十次转向回访，逐站保存
 
 ## 实际占用
 
-25 格共引用 900 次近景网格。Godot 逐格重新打开，确认这些引用指向 797 份独立网格，包内共有 848 项。最初每格重复嵌入几何，归档 271,193,833 字节。首次共用近景的 a5423470 包为 117,129,753 字节。重建原车道与下层隧道之后，当前 cb8f8eaa 包为 117,130,186 字节，SHA-256 为 `b8bc162e749d43fe821c4518cb2d021000a73a336697480082b89ab46fb8f9f6`。[当前包逐格依赖](../evidence/cells/road-safe/mesh-dependencies.json) · [前版包与对照](../evidence/cells/comparison.json)
+实测游戏提交为 0e0855d7。25 格含 1,334 个静态实例，引用 799 份共享近景网格。归档共 850 项，117,206,309 字节，SHA-256 为 `798d76c9f8ce830a32fae5df51cefc6885ac0382d336e0c66c6c4c71309d6a58`。[当前逐格清单](../evidence/cells/storefront-final/mesh-dependencies.json) · [前版包及历史对照](../evidence/cells/road-safe/comparison.json)
 
-当前包的 35 站全部完成装入，35 站的实际碰撞支承与切换前相同。共 18 次命中、68 次未命中、59 次淘汰，最多 8 格驻留，每帧最多挂回 8 个实例。近景缓存的几何估算峰值为 247,277,016 字节。Linux 无头进程在同一组镜头的实测最高水位为 6,049,304 KiB，全细节对照为 5,898,340 KiB，分页运行高 147.4 MiB。游戏启动时仍须加载原场景的材质和碰撞。显存、Windows 帧时和硬件首帧时间待工作站量测。[当前两次运行对照](../evidence/cells/road-safe/comparison.json) · [逐站碰撞与内存](../evidence/cells/road-safe/shared/grid-cache.json) · [正常开局画面](../evidence/final/workshop/normal-window-preview.png)
+普通模式与全细节各到 35 站，实际承托相同 35/35 与 35/35。普通模式命中 18 次、未命中 65 次、淘汰 56 次，峰值驻留 8 格，每帧最多挂回 8 个实例。近景几何估算峰值 249,219,060 字节。Linux 无头进程最高水位分别为 6,043,316 / 5,899,040 KiB，普通模式高 140.9 MiB。显卡显存与 Windows Forward+ 帧时由工作站另测。[35 站原始数据](../evidence/cells/storefront-final/comparison.json) · [急转与跨格对照](../evidence/cells/storefront-final/README.md) · [正常开局](../evidence/final/normal-game-window.png)
 
 重新烘焙并检查后，用下列命令安装到正常工程。进入游戏后，原有地表和可交互人物随正常首班场景运行。
 

@@ -1,0 +1,143 @@
+{
+ "control": "6c81955e9eacc35396fcdef726abf36ec0757817",
+ "control_archive_sha256": "0e1d3105442920fe7bf160ffa097e3fc05c99ec162c73f4949196efd5d4107bc",
+ "tested": "0e0855d7de294ae7398bf2f75eb646839672596d",
+ "coordinate_convention": "Coordinates are Godot metres, x east, z south, y up. Grid sample keys retain the native x,z order. Road sections retain the first four fields of the original district_age/audit.gd record.",
+ "categories": {
+  "sections": {
+   "rays": 16004,
+   "distinct_samples": 15660,
+   "raw_control_short_misses": 48,
+   "raw_candidate_short_misses": 48,
+   "raw_missing_state_differences": 0,
+   "control_short_misses": 47,
+   "candidate_short_misses": 47,
+   "new_short_misses": [],
+   "new_short_hits": [],
+   "supported_height_differences_over_2mm": []
+  },
+  "grid": {
+   "rays": 10000,
+   "distinct_samples": 10000,
+   "raw_control_short_misses": 240,
+   "raw_candidate_short_misses": 240,
+   "raw_missing_state_differences": 0,
+   "control_short_misses": 240,
+   "candidate_short_misses": 240,
+   "new_short_misses": [],
+   "new_short_hits": [],
+   "supported_height_differences_over_2mm": [
+    {
+     "sample_key": [
+      -63.0,
+      -89.0
+     ],
+     "old_up_m": 31.808,
+     "up_m": 31.866,
+     "old_surface": "COL_Terrain_200m_yard_concrete",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -61.0,
+      -89.0
+     ],
+     "old_up_m": 31.842,
+     "up_m": 31.876,
+     "old_surface": "COL_Terrain_200m_yard_concrete",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -63.0,
+      -91.0
+     ],
+     "old_up_m": 32.119,
+     "up_m": 32.202,
+     "old_surface": "COL_Terrain_200m_yard_concrete",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -61.0,
+      -91.0
+     ],
+     "old_up_m": 32.17,
+     "up_m": 32.21,
+     "old_surface": "COL_Terrain_200m_yard_concrete",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -63.0,
+      -93.0
+     ],
+     "old_up_m": 32.452,
+     "up_m": 32.5,
+     "old_surface": "COL_Terrain_200m_yard_concrete",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -61.0,
+      -93.0
+     ],
+     "old_up_m": 32.484,
+     "up_m": 32.545,
+     "old_surface": "COL_Terrain_200m_yard_concrete",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -61.0,
+      -95.0
+     ],
+     "old_up_m": 32.801,
+     "up_m": 32.855,
+     "old_surface": "COL_Terrain_200m_yard_concrete",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -61.0,
+      -97.0
+     ],
+     "old_up_m": 33.128,
+     "up_m": 33.152,
+     "old_surface": "COL_Terrain_200m_gravel_ground",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -59.0,
+      -97.0
+     ],
+     "old_up_m": 33.169,
+     "up_m": 33.241,
+     "old_surface": "COL_Terrain_200m_gravel_ground",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -59.0,
+      -99.0
+     ],
+     "old_up_m": 33.485,
+     "up_m": 33.517,
+     "old_surface": "COL_Terrain_200m_gravel_ground",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    },
+    {
+     "sample_key": [
+      -57.0,
+      -99.0
+     ],
+     "old_up_m": 33.534,
+     "up_m": 33.572,
+     "old_surface": "COL_Terrain_200m_gravel_ground",
+     "surface": "COL_Player11_PublicCourtToMatiStreet"
+    }
+   ]
+  }
+ }
+}

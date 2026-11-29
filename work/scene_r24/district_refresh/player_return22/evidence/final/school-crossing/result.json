@@ -1,0 +1,177 @@
+{
+ "tested_game": "0e0855d7de294ae7398bf2f75eb646839672596d",
+ "parent_game": "6c57e704e6be2949c12abbbf4d467c76707218bc",
+ "out_m": 8.04315067082644,
+ "back_m": 8.01006995514035,
+ "goals_each_way": [
+  2,
+  2
+ ],
+ "teleports_between_legs": 0,
+ "house_stair": {
+  "back": {
+   "distance_m": 8.01006995514035,
+   "end": "(85.78325, 43.16597, -188.8989)",
+   "goals": 2,
+   "max_frame_displacement_m": 0.116295859217644,
+   "name": "42_back",
+   "pass": true,
+   "reached": 2,
+   "stall_contacts": []
+  },
+  "end_enu": [
+   79.7656936645508,
+   190.870849609375,
+   45.6201515197754
+  ],
+  "origin_enu": [
+   85.8310928344727,
+   188.978744506836,
+   43.2309150695801
+  ],
+  "out": {
+   "distance_m": 8.04315067082644,
+   "end": "(79.76569, 45.62015, -190.8708)",
+   "goals": 2,
+   "max_frame_displacement_m": 0.1684200912714,
+   "name": "42_out",
+   "pass": true,
+   "reached": 2,
+   "stall_contacts": []
+  },
+  "teleports_between_legs": 0
+ },
+ "separate_school_lane": {
+  "back": {
+   "distance_m": 3.57605899497867,
+   "end": "(85.81008, 43.27101, -189.039)",
+   "goals": 1,
+   "max_frame_displacement_m": 0.101606123149395,
+   "name": "42-school-lane_back",
+   "pass": true,
+   "reached": 1,
+   "stall_contacts": []
+  },
+  "end_enu": [
+   89.5515747070312,
+   189.988525390625,
+   43.4690284729004
+  ],
+  "origin_enu": [
+   85.8308334350586,
+   188.978149414062,
+   43.2305717468262
+  ],
+  "out": {
+   "distance_m": 3.57982788980007,
+   "end": "(89.55157, 43.46903, -189.9885)",
+   "goals": 1,
+   "max_frame_displacement_m": 0.195949643850327,
+   "name": "42-school-lane_out",
+   "pass": true,
+   "reached": 1,
+   "stall_contacts": []
+  },
+  "teleports_between_legs": 0
+ },
+ "fixed_route_report": {
+  "directions": 36,
+  "paths": 18,
+  "checks_passed": 95,
+  "checks_total": 95
+ },
+ "longitudinal_stations": 19,
+ "longitudinal_walk_m": [
+  30.0542065417394,
+  30.0458015576005
+ ],
+ "identical_coordinates_compared": 1216,
+ "old_trace_columns": 27,
+ "grid_columns": 1189,
+ "additional_ridge_contacts": 174,
+ "walk_top_changed_over_2mm": 300,
+ "profile_conditions": "same original foot coordinates and 0.23 by 0.20 m local grid, native full-detail collisions; six-metre window, upward faces only for the summary; all native hits in archive",
+ "support_files": {
+  "before_sha256": "6a3133c71c13e04716bb1618bce504dfdd2896ce07771f6a08f967d57c6347eb",
+  "current_sha256": "7feb497760c10227026b021555f75c926663ff5f2e2ef15c5112ad4787183f02"
+ },
+ "source": {
+  "Blender": "4.3.2",
+  "source": "/workspace/chongqing-refresh/work/scene_r24/district_refresh/player_return22/ridge-footway.blend",
+  "source_sha256": "00872e08021f9dc01b45c36f74c38fb6f05ea014c765bd01e3be46870f752f6c",
+  "meshes": [
+   {
+    "name": "COL_Player04_ContinuousPublicFootway",
+    "faces": 450,
+    "uv_layers": [
+     "UVMap"
+    ]
+   },
+   {
+    "name": "Player04_MasonryReturnsAndJoints",
+    "faces": 72,
+    "uv_layers": [
+     "UVMap"
+    ]
+   }
+  ],
+  "textures": [
+   {
+    "image": "chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "path": "//../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "resolved": true
+   },
+   {
+    "image": "chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "path": "//../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "resolved": true
+   },
+   {
+    "image": "chongqing_district_concrete_wall_006_rough_2k.png",
+    "path": "//../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_rough_2k.png",
+    "resolved": true
+   },
+   {
+    "image": "chongqing_district_stone_floor_diff_2k.jpg",
+    "path": "//../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_diff_2k.jpg",
+    "resolved": true
+   },
+   {
+    "image": "chongqing_district_stone_floor_nor_gl_2k.jpg",
+    "path": "//../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+    "resolved": true
+   },
+   {
+    "image": "chongqing_district_stone_floor_rough_2k.png",
+    "path": "//../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_rough_2k.png",
+    "resolved": true
+   },
+   {
+    "image": "terraces_mossy_stone_wall_diff_2k.jpg",
+    "path": "//../../../project/chongqing_godot_v05/assets/district_r21/terraces_mossy_stone_wall_diff_2k.jpg",
+    "resolved": true
+   },
+   {
+    "image": "terraces_mossy_stone_wall_nor_gl_2k.jpg",
+    "path": "//../../../project/chongqing_godot_v05/assets/district_r21/terraces_mossy_stone_wall_nor_gl_2k.jpg",
+    "resolved": true
+   },
+   {
+    "image": "terraces_mossy_stone_wall_rough_2k.png",
+    "path": "//../../../project/chongqing_godot_v05/assets/district_r21/terraces_mossy_stone_wall_rough_2k.png",
+    "resolved": true
+   }
+  ]
+ },
+ "footway_dimensions": {
+  "original_stair_base_en": [
+   85.299676,
+   191.68452
+  ],
+  "ridge_station_m": 16.085155582524656,
+  "street_apron_depth_m": 2.1,
+  "full_width_along_ridge_m": 2.5,
+  "taper_each_side_m": 1.95,
+  "type": "authored graded stone apron between the retained ridge and the original residential stair"
+ }
+}

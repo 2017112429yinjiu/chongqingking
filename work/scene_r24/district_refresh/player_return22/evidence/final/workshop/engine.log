@@ -15,17 +15,29 @@ WARNING: Subsurface scattering is only available when using the Forward+ rendere
          [1] setup (res://scripts/gameplay.gd:70)
          [2] _ready (res://scripts/main.gd:190)
 PENG_TEACH AT_BIKE
-CQ_READY {"collisions":{"bodies":661,"by_kind":{"refined_structure":661},"created":661,"failed":[],"props":{"method":"deduplicated root-aligned cylinders; foliage excluded","trunks_and_posts":57},"reused":0,"skipped_meshes":4578,"triangles":1358972},"engine":"4.6.3-stable (official)","renderer":"gl_compatibility","spawn":[20.0,9.4995,76.0]}
+CQ_READY {"collisions":{"bodies":662,"by_kind":{"refined_structure":662},"created":662,"failed":[],"props":{"method":"deduplicated root-aligned cylinders; foliage excluded","trunks_and_posts":57},"reused":0,"skipped_meshes":4579,"triangles":1358956},"engine":"4.6.3-stable (official)","renderer":"gl_compatibility","spawn":[20.0,9.4995,76.0]}
 DAY1 {"detail":{"high":[10,11,5,6,15],"wanted":[10,11,5,6,15]},"name":"resident_00-tools-service-close","pass":true}
 DAY1 {"detail":"","name":"00-tools-service-close","pass":true}
 DAY1 {"detail":{"high":[10,11,5,6,15],"wanted":[10,5,11,6,15]},"name":"resident_00-tools-reachable-diagonal","pass":true}
 DAY1 {"detail":"","name":"00-tools-reachable-diagonal","pass":true}
-DAY1 {"detail":{"high":[11,6,7,12,1],"wanted":[7,6,11,12,1]},"name":"resident_upper-49182408-original-riding-line","pass":true}
+DAY1 {"detail":{"high":[11,6,7,12,1],"wanted":[7,6,12,11,1]},"name":"resident_upper-49182408-original-riding-line","pass":true}
 DAY1 {"detail":"","name":"upper-49182408-original-riding-line","pass":true}
-DAY1 {"detail":{"high":[11,6,7,12,1],"wanted":[7,6,12,11,1]},"name":"resident_upper-1189963598-original-riding-line","pass":true}
+DAY1 {"detail":{"high":[11,6,7,12,2],"wanted":[7,6,12,11,2]},"name":"resident_upper-1189963598-original-riding-line","pass":true}
 DAY1 {"detail":"","name":"upper-1189963598-original-riding-line","pass":true}
-DAY1 {"detail":{"high":[6,7,12,1,2],"wanted":[7,6,2,12,1]},"name":"resident_lower-bore-under-original-streets","pass":true}
+DAY1 {"detail":{"high":[11,6,7,12,2],"wanted":[7,6,12,11,2]},"name":"resident_lower-bore-under-original-streets","pass":true}
 DAY1 {"detail":"","name":"lower-bore-under-original-streets","pass":true}
+DAY1 {"detail":{"high":[23,22,18,17,24],"wanted":[23,22,18,17,24]},"name":"resident_residential-42-roadside","pass":true}
+DAY1 {"detail":"","name":"residential-42-roadside","pass":true}
+DAY1 {"detail":{"high":[23,22,18,17,24],"wanted":[23,22,18,17,24]},"name":"resident_residential-42-return","pass":true}
+DAY1 {"detail":"","name":"residential-42-return","pass":true}
+DAY1 {"detail":{"high":[15,20,16,21,10],"wanted":[15,20,16,21,10]},"name":"resident_30-field-axis","pass":true}
+DAY1 {"detail":"","name":"30-field-axis","pass":true}
+DAY1 {"detail":{"high":[20,16,21,17,22],"wanted":[21,16,22,17,20]},"name":"resident_34-field-axis","pass":true}
+DAY1 {"detail":"","name":"34-field-axis","pass":true}
+DAY1 {"detail":{"high":[20,16,21,17,22],"wanted":[21,16,22,17,20]},"name":"resident_34-exact-261-source-eye","pass":true}
+DAY1 {"detail":"","name":"34-exact-261-source-eye","pass":true}
+DAY1 {"detail":{"high":[20,16,21,15,10],"wanted":[15,20,16,21,10]},"name":"resident_30-exact-182-source-eye","pass":true}
+DAY1 {"detail":"","name":"30-exact-182-source-eye","pass":true}
 ERROR: Texture with GL ID of 683: leaked 349524 bytes.
    at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
 ERROR: Texture with GL ID of 684: leaked 349524 bytes.

@@ -53,9 +53,29 @@ func capture() -> void:
 	var frames := []
 	var report := {"engine":Engine.get_version_info().string, "renderer":RenderingServer.get_current_rendering_method(),
 		"device":RenderingServer.get_video_adapter_name(), "scene":scene.scene_file_path,
+		"window_pixels":[DisplayServer.window_get_size().x, DisplayServer.window_get_size().y],
+		"root_3d_scale":root.scaling_3d_scale, "content_scale_mode":root.content_scale_mode,
 		"sun_shadows":sun.shadow_enabled, "sun_rotation_rad":[sun.rotation.x,sun.rotation.y,sun.rotation.z],
 		"sun_energy":sun.light_energy, "normal_paging":cells!=null, "frames":frames}
+	var register_body: bool = spec.get("actor_from_reported_eye", false)
 	for pose: Dictionary in spec.views:
+		var requested := world_point(pose.eye_enu) - Vector3.UP * 1.65
+		var settled_foot := Vector3.ZERO
+		var grounded := false
+		var foot_surface := {}
+		if register_body:
+			player_cam.make_current()
+			scene.explorer.set_walk_origin(requested, world_point(pose.target_enu))
+			for frame in 12:
+				await physics_frame
+			settled_foot = scene.explorer.body.global_position
+			grounded = scene.explorer.body.is_on_floor()
+			var contact := preload("res://scripts/build_collisions.gd").raycast_ground(scene, settled_foot+Vector3.UP*.15, .65)
+			if not contact.is_empty():
+				var location: Vector3 = contact.position
+				foot_surface = {"collider":str(scene.get_path_to(contact.collider)),
+					"owner":str(contact.collider.get_parent().name), "hit_enu":[location.x,-location.z,location.y]}
+			camera.make_current()
 		camera.fov = pose.fov_deg
 		camera.global_position = world_point(pose.eye_enu)
 		camera.look_at(world_point(pose.target_enu))
@@ -69,7 +89,7 @@ func capture() -> void:
 			for i in 2400:
 				await process_frame
 				state = cells.snapshot()
-				if state.high.size()==5 and state.pending.is_empty() and state.wanted.all(func(id):return id in state.high):
+				if state.wanted.size()==5 and state.high.size()==5 and state.pending.is_empty() and state.get("errors", []).is_empty() and state.wanted.all(func(id):return id in state.high):
 					ready = true
 					break
 			if not ready:
@@ -88,6 +108,15 @@ func capture() -> void:
 			"view_columns":columns(Projection(camera.get_camera_transform().affine_inverse())),
 			"projection_columns":columns(camera.get_camera_projection()),
 			"resident_high":state.get("high",[]), "pending":state.get("pending",[])}
+		row["write_code"] = error
+		row["camera_near_far"] = [camera.near, camera.far]
+		row["cull_mask"] = camera.cull_mask
+		row["wanted"] = state.get("wanted", [])
+		if register_body:
+			row["settled_player_foot_enu"] = [settled_foot.x, -settled_foot.z, settled_foot.y]
+			row["grounded_after_12_ticks"] = grounded
+			row["settled_foot_support"] = foot_surface
+			row["requested_foot_distance_m"] = settled_foot.distance_to(requested)
 		frames.append(row)
 		FileAccess.open(output.path_join("matrices.json"),FileAccess.WRITE).store_string(JSON.stringify(frames," "))
 		FileAccess.open(output.path_join("native-settings.json"),FileAccess.WRITE).store_string(JSON.stringify(report," "))

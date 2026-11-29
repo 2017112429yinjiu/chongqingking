@@ -36,8 +36,28 @@ blender -b --threads 1 --python-exit-code 2 --python "$src/build_public.py" -- "
 
 在精确还原的桌面父版 `e9738a78`，05 格从解放西路路肩步行 46.43 米后被星辰花园裙房外墙挡住，沿已经走过的六站回街 45.77 米。自东侧另走 21.41 米、返回 19.54 米，两处转身都在 OSM 704006725 外约 0.31 米。供玩家查看的街边点在 E201.479、N−146.146。旧共巷 78 的强制相机保留作失败对照。
 
-11 格从北侧进、返 22.88／22.80 米，从南侧进、返 12.07／11.67 米。正常角色站在植坡顶面，高 21.895 和 21.881 米；旧登记眼高 21.280 米，低于该处坡面。修车街面斜向进入的尝试在院界停下，仍可沿原路回街。两台历史相机保留桌面给定的平面坐标和南北向，俯仰暂按 −2° 复现。
+11 格从北侧进、返 22.88／22.80 米，从南侧进、返 12.07／11.67 米。正常角色站在植坡顶面，高 21.895 和 21.881 米；旧登记眼高 21.280 米，低于该处坡面。修车街面斜向进入的尝试在院界停下，仍可沿原路回街。先期两台历史相机按米制三位小数复现。收到的 Windows 原始眼点和目标确认俯角为 2.0045°。完整 50 眼沿用原包的数值精度。[桌面原帧、矩阵与云端对照](../evidence/grid-return/windows-e9738a78/README.md)
 
 07 格原眼的标记像素在 59.72 米处遇到旧 56 号屋顶装饰。拆除后，同一组 54 条可见网格射线覆盖旧屋面的数量从 40 变为 0。原地砖与散石之间的锯齿另有成因。在 38 米长的原始地表上，以 2.5 厘米间距抽样 310,080 点，旧材质沿一米网格交替分面。铺面上约 21.39 平方米改为连续散石边，断面最大影响 1.375 米。其余面沿用原着色器。局部过渡继承相邻散石的颜色、法线、粗糙度和原始 UV，对应的原地表和碰撞由同一份 GLB 提供。[断面复算](measure_edge.py)
 
 从普通游戏直接到达已实走的公开地面，使用 `play.sh --software -- --explore-500 --refresh-plot=grid05-frontage`。其余入口为 `grid07-paving`、`grid11-bank-north`、`grid11-bank-south`。按 `WASD` 行走、鼠标转身。机位标记的是巡视起点，真实住宅入口与植被坡下的旧沥青另见原记录。
+
+
+## 用 Windows 原始眼点在任一同版本引擎复拍
+
+在仓库根执行以下命令。原版工作树用 e9738a78，最终游戏用 07aaf97b；两者均可使用本次交付的相同 QA 脚本和相机清单。原图保留正常日照，云端使用 X11 与 Mesa llvmpipe，输出的是原生 PNG。
+
+```sh
+src="$PWD/work/scene_r24/district_refresh/player_return22/grid_review"
+guide="$src/../evidence/grid-return/windows-e9738a78"
+game="$PWD/work/project/chongqing_godot_v05"
+out="$(mktemp -d)"
+mkdir -p "$out/native" "$out/rays"
+CQ_QA_DIR="$out/native" godot --path "$game" --rendering-method gl_compatibility \
+    --resolution 1280x720 --disable-vsync --disable-render-loop --fixed-fps 60 \
+    --script "$src/capture.gd" -- --explore-500 "--grid-guide=$guide/all-50-poses.json"
+CQ_QA_DIR="$out/rays" godot --headless --fixed-fps 60 --path "$game" \
+    --script "$src/probe.gd" -- --explore-500 --qa-full-detail "--grid-guide=$guide/owner-rays.json"
+```
+
+发布的父版和最终版均使用全部 50 眼，保持相同顺序。只复查五个重点视角可选 `five-parents-poses.json`。Windows Forward+ 可用同一组精确 ENU 指向和分辨率在工作站重复采样。[Windows 原包及逐眼索引](../evidence/grid-return/windows-e9738a78/README.md)

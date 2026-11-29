@@ -1,0 +1,43 @@
+{
+  "control_commit": "6c81955e9eacc35396fcdef726abf36ec0757817",
+  "candidate": "0e0855d7de294ae7398bf2f75eb646839672596d",
+  "matching": "Same section/grid category, horizontal point and original elevation. The ordinal in north.gd changes when earlier short probes acquire support.",
+  "control_checks": 305,
+  "current_checks": 305,
+  "control_measurements": 288,
+  "current_measurements": 288,
+  "control_failed": 260,
+  "current_failed": 260,
+  "new_failed_stations": [],
+  "removed_failed_stations": [],
+  "failed_detail_differences": [],
+  "seam_differences_m": [
+    0.0417556762695312,
+    0.0306205749511719,
+    0.0345649719238281,
+    0.0360450744628906,
+    0.0267066955566406,
+    0.028045654296875,
+    0.029052734375,
+    0.0225830078125,
+    0.0240135192871094,
+    0.0261192321777344,
+    0.0286216735839844,
+    0.0299110412597656,
+    0.0417518615722656
+  ],
+  "walk_checks": [
+    {
+      "detail": "",
+      "name": "north_walk_ground",
+      "pass": true
+    },
+    {
+      "detail": {
+        "waypoints": 8
+      },
+      "name": "north_both_ways",
+      "pass": true
+    }
+  ]
+}

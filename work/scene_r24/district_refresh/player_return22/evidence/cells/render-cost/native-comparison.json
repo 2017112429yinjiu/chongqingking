@@ -1,0 +1,819 @@
+{
+ "case_data": {
+  "final-gl-full": {
+   "driver": "gl_compatibility",
+   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "sun_shadows": true,
+   "mode": "full",
+   "subviewports": [],
+   "completed": true,
+   "rows": [
+    {
+     "site": "18-green-span",
+     "variant": "full",
+     "visit": 0,
+     "wall_ms_p50": 8777.214,
+     "viewport_render_ms_p50": 0.0,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1212.0,
+      813918.0,
+      1212.0
+     ],
+     "shadow_median": [
+      0.0,
+      2690862.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961890902,
+      "video_memory_bytes": 5368463671
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "full",
+     "visit": 0,
+     "wall_ms_p50": 10651.758999999998,
+     "viewport_render_ms_p50": 8743.1982421875,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1791.0,
+      1131026.0,
+      1789.0
+     ],
+     "shadow_median": [
+      0.0,
+      3230702.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961890902,
+      "video_memory_bytes": 5368463671
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "21-arcade-doors",
+     "variant": "full",
+     "visit": 0,
+     "wall_ms_p50": 5216.749,
+     "viewport_render_ms_p50": 10605.4560546875,
+     "gpu_timer_available": true,
+     "visible_median": [
+      392.0,
+      244023.0,
+      392.0
+     ],
+     "shadow_median": [
+      0.0,
+      818049.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961890902,
+      "video_memory_bytes": 5368463671
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "full",
+     "visit": 1,
+     "wall_ms_p50": 12090.6385,
+     "viewport_render_ms_p50": 5226.337890625,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1791.0,
+      1131026.0,
+      1789.0
+     ],
+     "shadow_median": [
+      0.0,
+      3230702.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961890902,
+      "video_memory_bytes": 5368463671
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "18-green-span",
+     "variant": "full",
+     "visit": 1,
+     "wall_ms_p50": 8625.054,
+     "viewport_render_ms_p50": 11742.20703125,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1212.0,
+      813918.0,
+      1212.0
+     ],
+     "shadow_median": [
+      0.0,
+      2690862.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961890902,
+      "video_memory_bytes": 5368463671
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    }
+   ]
+  },
+  "final-gl-paged": {
+   "driver": "gl_compatibility",
+   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "sun_shadows": true,
+   "mode": "paged",
+   "subviewports": [],
+   "completed": true,
+   "rows": [
+    {
+     "site": "18-green-span",
+     "variant": "paged",
+     "visit": 0,
+     "wall_ms_p50": 9381.329,
+     "viewport_render_ms_p50": 0.0,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1502.0,
+      853024.0,
+      1500.0
+     ],
+     "shadow_median": [
+      0.0,
+      2856984.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 941049938,
+      "video_memory_bytes": 5347622707
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "paged",
+     "visit": 0,
+     "wall_ms_p50": 13059.0295,
+     "viewport_render_ms_p50": 9418.6123046875,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1900.0,
+      1164695.0,
+      1898.0
+     ],
+     "shadow_median": [
+      0.0,
+      3256425.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 890653834,
+      "video_memory_bytes": 5297226603
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "21-arcade-doors",
+     "variant": "paged",
+     "visit": 0,
+     "wall_ms_p50": 4421.353,
+     "viewport_render_ms_p50": 11892.8427734375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      392.0,
+      244023.0,
+      392.0
+     ],
+     "shadow_median": [
+      0.0,
+      818049.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 901589306,
+      "video_memory_bytes": 5308162075
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "paged",
+     "visit": 1,
+     "wall_ms_p50": 13246.0695,
+     "viewport_render_ms_p50": 4885.447021484375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1897.0,
+      1164543.0,
+      1895.0
+     ],
+     "shadow_median": [
+      0.0,
+      3256425.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 900489994,
+      "video_memory_bytes": 5307062763
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "18-green-span",
+     "variant": "paged",
+     "visit": 1,
+     "wall_ms_p50": 10321.403,
+     "viewport_render_ms_p50": 11783.369140625,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1502.0,
+      853024.0,
+      1500.0
+     ],
+     "shadow_median": [
+      0.0,
+      2856984.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 928829754,
+      "video_memory_bytes": 5335402523
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    }
+   ]
+  },
+  "original-gl-full": {
+   "driver": "gl_compatibility",
+   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "sun_shadows": true,
+   "mode": "full",
+   "subviewports": [],
+   "completed": true,
+   "rows": [
+    {
+     "site": "18-green-span",
+     "variant": "full",
+     "visit": 0,
+     "wall_ms_p50": 8798.8525,
+     "viewport_render_ms_p50": 0.0,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1212.0,
+      813990.0,
+      1212.0
+     ],
+     "shadow_median": [
+      0.0,
+      2691150.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961895830,
+      "video_memory_bytes": 5368468599
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "full",
+     "visit": 0,
+     "wall_ms_p50": 10681.191,
+     "viewport_render_ms_p50": 8819.78466796875,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1791.0,
+      1131098.0,
+      1789.0
+     ],
+     "shadow_median": [
+      0.0,
+      3230990.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961895830,
+      "video_memory_bytes": 5368468599
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "21-arcade-doors",
+     "variant": "full",
+     "visit": 0,
+     "wall_ms_p50": 4287.352,
+     "viewport_render_ms_p50": 10514.13916015625,
+     "gpu_timer_available": true,
+     "visible_median": [
+      392.0,
+      244023.0,
+      392.0
+     ],
+     "shadow_median": [
+      0.0,
+      818049.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961895830,
+      "video_memory_bytes": 5368468599
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "full",
+     "visit": 1,
+     "wall_ms_p50": 13326.427,
+     "viewport_render_ms_p50": 4479.236083984375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1791.0,
+      1131098.0,
+      1789.0
+     ],
+     "shadow_median": [
+      0.0,
+      3230990.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961895830,
+      "video_memory_bytes": 5368468599
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "18-green-span",
+     "variant": "full",
+     "visit": 1,
+     "wall_ms_p50": 8872.687,
+     "viewport_render_ms_p50": 12867.4228515625,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1212.0,
+      813990.0,
+      1212.0
+     ],
+     "shadow_median": [
+      0.0,
+      2691150.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 961895830,
+      "video_memory_bytes": 5368468599
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    }
+   ]
+  },
+  "original-gl-paged": {
+   "driver": "gl_compatibility",
+   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "sun_shadows": true,
+   "mode": "paged",
+   "subviewports": [],
+   "completed": true,
+   "rows": [
+    {
+     "site": "18-green-span",
+     "variant": "paged",
+     "visit": 0,
+     "wall_ms_p50": 8696.271499999999,
+     "viewport_render_ms_p50": 0.0,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1502.0,
+      853096.0,
+      1500.0
+     ],
+     "shadow_median": [
+      0.0,
+      2857272.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 875130352,
+      "video_memory_bytes": 5281703121
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "18-green-span",
+     "variant": "far-no-shadow",
+     "visit": 0,
+     "wall_ms_p50": 9025.9215,
+     "viewport_render_ms_p50": 8733.9677734375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1250.0,
+      853096.0,
+      1248.0
+     ],
+     "shadow_median": [
+      0.0,
+      2511834.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 875130352,
+      "video_memory_bytes": 5281703121
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "18-green-span",
+     "variant": "far-hidden",
+     "visit": 0,
+     "wall_ms_p50": 9585.618999999999,
+     "viewport_render_ms_p50": 8987.083984375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1140.0,
+      724332.0,
+      1140.0
+     ],
+     "shadow_median": [
+      0.0,
+      2511834.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 875130352,
+      "video_memory_bytes": 5281703121
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "18-green-span",
+     "variant": "paged-restored",
+     "visit": 0,
+     "wall_ms_p50": 8964.536,
+     "viewport_render_ms_p50": 10819.62255859375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1502.0,
+      853096.0,
+      1500.0
+     ],
+     "shadow_median": [
+      0.0,
+      2857272.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 875130352,
+      "video_memory_bytes": 5281703121
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "paged",
+     "visit": 0,
+     "wall_ms_p50": 10432.778,
+     "viewport_render_ms_p50": 9184.96484375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1900.0,
+      1164767.0,
+      1898.0
+     ],
+     "shadow_median": [
+      0.0,
+      3256713.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 857441328,
+      "video_memory_bytes": 5264014097
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "far-no-shadow",
+     "visit": 0,
+     "wall_ms_p50": 11989.2515,
+     "viewport_render_ms_p50": 10260.8701171875,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1671.0,
+      1164767.0,
+      1669.0
+     ],
+     "shadow_median": [
+      0.0,
+      3114204.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 857441328,
+      "video_memory_bytes": 5264014097
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "far-hidden",
+     "visit": 0,
+     "wall_ms_p50": 10033.877,
+     "viewport_render_ms_p50": 11819.41259765625,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1500.0,
+      1059520.0,
+      1498.0
+     ],
+     "shadow_median": [
+      0.0,
+      3114204.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 857441328,
+      "video_memory_bytes": 5264014097
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "paged-restored",
+     "visit": 0,
+     "wall_ms_p50": 10676.858,
+     "viewport_render_ms_p50": 10286.47265625,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1900.0,
+      1164767.0,
+      1898.0
+     ],
+     "shadow_median": [
+      0.0,
+      3256713.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 857441328,
+      "video_memory_bytes": 5264014097
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "21-arcade-doors",
+     "variant": "paged",
+     "visit": 0,
+     "wall_ms_p50": 3943.22,
+     "viewport_render_ms_p50": 10212.04736328125,
+     "gpu_timer_available": true,
+     "visible_median": [
+      392.0,
+      244023.0,
+      392.0
+     ],
+     "shadow_median": [
+      0.0,
+      818049.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 865414062,
+      "video_memory_bytes": 5271986831
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "21-arcade-doors",
+     "variant": "far-no-shadow",
+     "visit": 0,
+     "wall_ms_p50": 4181.2615,
+     "viewport_render_ms_p50": 3998.4010009765598,
+     "gpu_timer_available": true,
+     "visible_median": [
+      392.0,
+      244023.0,
+      392.0
+     ],
+     "shadow_median": [
+      0.0,
+      818049.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 865414062,
+      "video_memory_bytes": 5271986831
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "21-arcade-doors",
+     "variant": "far-hidden",
+     "visit": 0,
+     "wall_ms_p50": 4725.925499999999,
+     "viewport_render_ms_p50": 4162.533447265625,
+     "gpu_timer_available": true,
+     "visible_median": [
+      392.0,
+      244023.0,
+      392.0
+     ],
+     "shadow_median": [
+      0.0,
+      818049.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 865414062,
+      "video_memory_bytes": 5271986831
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "21-arcade-doors",
+     "variant": "paged-restored",
+     "visit": 0,
+     "wall_ms_p50": 4036.965,
+     "viewport_render_ms_p50": 4702.4560546875,
+     "gpu_timer_available": true,
+     "visible_median": [
+      392.0,
+      244023.0,
+      392.0
+     ],
+     "shadow_median": [
+      0.0,
+      818049.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 865414062,
+      "video_memory_bytes": 5271986831
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "20-guoco-passage",
+     "variant": "paged",
+     "visit": 1,
+     "wall_ms_p50": 10919.741,
+     "viewport_render_ms_p50": 4059.1348876953098,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1897.0,
+      1164615.0,
+      1895.0
+     ],
+     "shadow_median": [
+      0.0,
+      3256713.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 864845276,
+      "video_memory_bytes": 5271418045
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    },
+    {
+     "site": "18-green-span",
+     "variant": "paged",
+     "visit": 1,
+     "wall_ms_p50": 8839.447,
+     "viewport_render_ms_p50": 10889.662109375,
+     "gpu_timer_available": true,
+     "visible_median": [
+      1502.0,
+      853096.0,
+      1500.0
+     ],
+     "shadow_median": [
+      0.0,
+      2857272.0,
+      0.0
+     ],
+     "bytes": {
+      "texture_memory_bytes": 4406572769,
+      "buffer_memory_bytes": 885252622,
+      "video_memory_bytes": 5291825391
+     },
+     "warm_frames": 3,
+     "sample_frames": 4
+    }
+   ]
+  }
+ },
+ "colors": {
+  "gl-parent-final-full/20-guoco-passage.png": {
+   "pixels": 921600,
+   "changed": 0,
+   "greater_than_12": 0,
+   "base_sha256": "42f549e6d2faab0659e37537807350a6253642ce64ee56a1632be47a85b51d7a",
+   "candidate_sha256": "42f549e6d2faab0659e37537807350a6253642ce64ee56a1632be47a85b51d7a"
+  },
+  "gl-parent-final-full/21-arcade-doors.png": {
+   "pixels": 921600,
+   "changed": 0,
+   "greater_than_12": 0,
+   "base_sha256": "6a60e6b3e58bcb1a9ed1dcedfdec404872aabfc276eddcb0ccf843958a196b8d",
+   "candidate_sha256": "6a60e6b3e58bcb1a9ed1dcedfdec404872aabfc276eddcb0ccf843958a196b8d"
+  },
+  "gl-parent-final-full/18-green-span.png": {
+   "pixels": 921600,
+   "changed": 0,
+   "greater_than_12": 0,
+   "base_sha256": "d238440f246d53ac794eced291a7d757abdb675b40752e8ffae79760decdc3a0",
+   "candidate_sha256": "d238440f246d53ac794eced291a7d757abdb675b40752e8ffae79760decdc3a0"
+  },
+  "gl-final-paged-full/20-guoco-passage.png": {
+   "pixels": 921600,
+   "changed": 3074,
+   "greater_than_12": 2208,
+   "base_sha256": "f3e0655be8bd7be511c9273c6ba683e706b9c33aa3f9a8aef20063cedd495b0a",
+   "candidate_sha256": "42f549e6d2faab0659e37537807350a6253642ce64ee56a1632be47a85b51d7a"
+  },
+  "gl-final-paged-full/21-arcade-doors.png": {
+   "pixels": 921600,
+   "changed": 0,
+   "greater_than_12": 0,
+   "base_sha256": "6a60e6b3e58bcb1a9ed1dcedfdec404872aabfc276eddcb0ccf843958a196b8d",
+   "candidate_sha256": "6a60e6b3e58bcb1a9ed1dcedfdec404872aabfc276eddcb0ccf843958a196b8d"
+  },
+  "gl-final-paged-full/18-green-span.png": {
+   "pixels": 921600,
+   "changed": 6068,
+   "greater_than_12": 165,
+   "base_sha256": "0e714070fa5daa9f8659a635a6058efb603be2e55c2ddffad36286c8db9ff684",
+   "candidate_sha256": "d238440f246d53ac794eced291a7d757abdb675b40752e8ffae79760decdc3a0"
+  }
+ },
+ "columns": [
+  "objects",
+  "primitives",
+  "draw_calls"
+ ],
+ "comparison": "All rows at a given site have matching transforms and projection within 1e-6. All software samples use the real forward_plus or GL viewport on llvmpipe. Submitted-pass counters and GPU timer availability vary by backend."
+}

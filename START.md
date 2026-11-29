@@ -1,5 +1,9 @@
 # 重庆外卖王 · 本地开发
 
+500 米公开试作最近完成玩家修车、街巷和巡视机位复核。[试玩入口](work/scene_r24/district_refresh/player_return22/PLAY.md) · [本次实际结果](work/scene_r24/district_refresh/player_return22/evidence/final/build-07aaf97b/README.md)
+
+[500 米城区试玩与 22 张玩家返图（逐图跳转、工作台和市场入口）](work/scene_r24/district_refresh/player_return22/PLAY.md)
+
 ## 当前地图检查
 
 [500 米全图巡检 · 已定位的穿地、挡墙、陈设重复与证据范围](work/scene_r24/map_review/README.md) · [71 个试作地块逐项记录](work/scene_r24/map_review/PLOTS.md)
@@ -37,23 +41,23 @@
 
 ## 历史入口 · R24 构建 23
 
-双击 [午市拼送练习](work/午市拼送练习.cmd) 可以直接在梯坎小面试三单同送。G 看报价，E 接单或取当前餐，V 翻小票。正式游戏仍从第一天入职开始，结业后在同一柜台选择散单或拼送。完整场景源沿用 [city_and_unit.blend](work/scene_r24/indoor_delivery/city_and_unit.blend)。[玩法与实跑记录](work/project/chongqing_godot_v05/docs/LUNCH_RUN_R24.md)
+双击 [午市拼送练习](work/午市拼送练习.cmd) 可以直接在梯坎小面试三单同送。G 看报价，E 接单或取当前餐，V 翻小票。正式游戏仍从第一天入职开始，结业后在同一柜台选择散单或拼送。该版沿用的整城文件为 `city_and_unit.blend`。[单元场景制作脚本](work/scene_r24/indoor_delivery/author.py) · [玩法与实跑记录](work/project/chongqing_godot_v05/docs/LUNCH_RUN_R24.md)
 
 ## 历史入口 · R24 构建 22
 
-Godot 4.6.3 按 F5，从第一天报到开始。首单改在山城里小院一单元 201 户门交付。想直接试楼内这段，双击 [跟老彭进单元送餐](work/跟老彭进单元送餐.cmd)。练习从车已停靠、餐袋仍在车箱时开始，使用内存进度。住户通过二楼走廊连接下院和背巷，201、202 都参加教学后的散单轮换。[玩法和实机检查](work/project/chongqing_godot_v05/docs/UNIT_DELIVERY_R24.md) · [整城 Blender 源](work/scene_r24/indoor_delivery/city_and_unit.blend)
+Godot 4.6.3 按 F5，从第一天报到开始。首单改在山城里小院一单元 201 户门交付。想直接试楼内这段，双击 [跟老彭进单元送餐](work/跟老彭进单元送餐.cmd)。练习从车已停靠、餐袋仍在车箱时开始，使用内存进度。住户通过二楼走廊连接下院和背巷，201、202 都参加教学后的散单轮换。[玩法和实机检查](work/project/chongqing_godot_v05/docs/UNIT_DELIVERY_R24.md) · [整城文件 city_and_unit.blend 的制作脚本](work/scene_r24/indoor_delivery/author.py)
 
 ## 历史入口 · R24 构建 21
 
-用 Godot 4.6.3 打开 [当前工程](work/project/chongqing_godot_v05/project.godot)，按 F5 进入第一天。右上角「南区路 · 路肩收坡」回到罩车旁，「南区路 · 坡边树池」「老居民楼 · 院前绿化」看本轮种植。Blender 4.3.2 可打开 [完整整城源](work/scene_r24/terrace_gardens/city_and_gardens.blend)。[地面、树池与游戏运行记录](work/project/chongqing_godot_v05/docs/TERRACE_GARDENS_R24_REVIEW.md)
+用 Godot 4.6.3 打开 [当前工程](work/project/chongqing_godot_v05/project.godot)，按 F5 进入第一天。右上角「南区路 · 路肩收坡」回到罩车旁，「南区路 · 坡边树池」「老居民楼 · 院前绿化」看本轮种植。本版由 Blender 4.3.2 生成 `city_and_gardens.blend`。[绿化整城制作脚本](work/scene_r24/terrace_gardens/author.py) · [地面、树池与游戏运行记录](work/project/chongqing_godot_v05/docs/TERRACE_GARDENS_R24_REVIEW.md)
 
 ## 历史入口 · R24 构建 20
 
-用 Godot 4.6.3 打开 `work/project/chongqing_godot_v05/project.godot`，按 F5 从默认入口进入第一天。进游戏后可从右上角直达「老院 · 存车棚」「老楼 · 院坝电影海报」「修车铺 · 墙字」「南区路 · 路肩收坡」「六栋 · 楼前弯道」。整城可编辑源为 [city_and_yards.blend](work/scene_r24/district_age/city_and_yards.blend)。编辑器标题沿用旧工程名称 R20，运行窗口显示 R24 构建 20。本轮全区地面道路双向实骑、老居民楼旧化与实拍对照见 [街区复查](work/project/chongqing_godot_v05/docs/DISTRICT_AGE_R24_REVIEW.md)。
+用 Godot 4.6.3 打开 `work/project/chongqing_godot_v05/project.godot`，按 F5 从默认入口进入第一天。进游戏后可从右上角直达「老院 · 存车棚」「老楼 · 院坝电影海报」「修车铺 · 墙字」「南区路 · 路肩收坡」「六栋 · 楼前弯道」。本版整城源文件为 `city_and_yards.blend`。[院坝整城制作脚本](work/scene_r24/district_age/author.py)。编辑器标题沿用旧工程名称 R20，运行窗口显示 R24 构建 20。本轮全区地面道路双向实骑、老居民楼旧化与实拍对照见 [街区复查](work/project/chongqing_godot_v05/docs/DISTRICT_AGE_R24_REVIEW.md)。
 
 ## 历史入口 · R24 构建 19 的第一天
 
-从面馆到小院门口可以全程骑电动车。第一天依次学习敲门挂餐、辣子另装、呼叫并核对收餐位。三单结束后，老彭会自己继续取送餐。旧版首单完成档接第二单。当前可编辑整城源为 [city_and_grade.blend](work/scene_r24/road_and_shift/city_and_grade.blend)。
+从面馆到小院门口可以全程骑电动车。第一天依次学习敲门挂餐、辣子另装、呼叫并核对收餐位。三单结束后，老彭会自己继续取送餐。旧版首单完成档接第二单。本版整城源文件为 `city_and_grade.blend`。[道路整城制作脚本](work/scene_r24/road_and_shift/unify.py)
 
 双击 [打开重庆街区](work/打开重庆街区.cmd)，或在 Godot 4.6.3 打开 [当前工程](work/project/chongqing_godot_v05/project.godot) 按 F5。[独立重练](work/重练第一天.cmd) · [观看自动跟做](work/老彭跑教学自检.cmd) · [教学和测试记录](work/project/chongqing_godot_v05/docs/FIRST_SHIFT.md)
 

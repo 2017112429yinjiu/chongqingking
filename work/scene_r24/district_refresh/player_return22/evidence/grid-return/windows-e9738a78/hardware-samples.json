@@ -1,0 +1,1769 @@
+{
+ "commit": "e9738a78232d906a2290787561714b347c9d2267",
+ "source": "Windows GPU logs supplied inside the verified desktop ZIP. Scene eye and target matched across all five runs.",
+ "clock": "CSV local time parsed as Asia/Shanghai. Per-eye inclusion is bounded by the game stable-window Unix timestamps.",
+ "p95": "nearest rank ceil(0.95*N); p50 is the sample median",
+ "ordered_runs": [
+  "full-initial",
+  "paged-initial",
+  "full-A2",
+  "paged-B2",
+  "full-A3"
+ ],
+ "data": {
+  "full-A2": {
+   "source_folder": "全精度交错-e9738a78-A2",
+   "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+   "engine": "4.6.3-stable (official)",
+   "args": [
+    "--explore-500",
+    "--refresh-plot=43",
+    "--qa-full-detail"
+   ],
+   "runs": {
+    "18": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 71.5995,
+       "p95": 84.008
+      },
+      "gpu_ms": {
+       "p50": 71.54100036621095,
+       "p95": 83.9909973144531
+      },
+      "drawn_primitives": {
+       "p50": 3531814.0,
+       "p95": 3531814
+      },
+      "draw_calls": {
+       "p50": 1228.0,
+       "p95": 1228
+      },
+      "engine_static_bytes": {
+       "p50": 1067895112.0,
+       "p95": 1067904976
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      38.5816110524825,
+      -138.944698516972,
+      14.5714628460283
+     ],
+     "look": [
+      39.1377347505938,
+      -139.678059804493,
+      14.1804287626483
+     ],
+     "wanted": [],
+     "cache": false,
+     "stable_window_unix_s": [
+      1795931929.156,
+      1795931934.385
+     ],
+     "stable_logger": {
+      "samples": 10,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 55.0,
+        "p50": 55.0,
+        "max": 55.0
+       },
+       "utilization.gpu [%]": {
+        "min": 99.0,
+        "p50": 99.0,
+        "max": 100.0
+       },
+       "utilization.memory [%]": {
+        "min": 15.0,
+        "p50": 16.0,
+        "max": 17.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7776.0,
+        "p50": 7779.5,
+        "max": 7780.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 48.56,
+        "p50": 50.545,
+        "max": 52.74
+       }
+      }
+     }
+    },
+    "20": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 106.138,
+       "p95": 121.73
+      },
+      "gpu_ms": {
+       "p50": 105.8544998168945,
+       "p95": 121.61799621582
+      },
+      "drawn_primitives": {
+       "p50": 4356323.0,
+       "p95": 4356323
+      },
+      "draw_calls": {
+       "p50": 1610.0,
+       "p95": 1610
+      },
+      "engine_static_bytes": {
+       "p50": 1068183188.0,
+       "p95": 1068193016
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      192.387140788398,
+      -51.7784694914125,
+      18.4808492672569
+     ],
+     "look": [
+      192.369416246853,
+      -52.7426260622418,
+      18.7455905514454
+     ],
+     "wanted": [],
+     "cache": false,
+     "stable_window_unix_s": [
+      1795931939.356,
+      1795931946.921
+     ],
+     "stable_logger": {
+      "samples": 15,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 55.0,
+        "p50": 55.0,
+        "max": 56.0
+       },
+       "utilization.gpu [%]": {
+        "min": 97.0,
+        "p50": 99.0,
+        "max": 100.0
+       },
+       "utilization.memory [%]": {
+        "min": 13.0,
+        "p50": 15.0,
+        "max": 16.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7845.0,
+        "p50": 7860.0,
+        "max": 7862.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 45.55,
+        "p50": 50.76,
+        "max": 63.81
+       }
+      }
+     }
+    },
+    "21": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 76.099,
+       "p95": 78.922
+      },
+      "gpu_ms": {
+       "p50": 75.9819984436035,
+       "p95": 78.8099975585938
+      },
+      "drawn_primitives": {
+       "p50": 1079282.0,
+       "p95": 1079282
+      },
+      "draw_calls": {
+       "p50": 397.0,
+       "p95": 397
+      },
+      "engine_static_bytes": {
+       "p50": 1068417500.0,
+       "p95": 1068427328
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      235.257430736792,
+      161.401215095902,
+      49.6987142241961
+     ],
+     "look": [
+      236.249787320661,
+      161.513679561769,
+      49.7495094441362
+     ],
+     "wanted": [],
+     "cache": false,
+     "stable_window_unix_s": [
+      1795931950.734,
+      1795931956.103
+     ],
+     "stable_logger": {
+      "samples": 10,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 54.0,
+        "p50": 54.0,
+        "max": 55.0
+       },
+       "utilization.gpu [%]": {
+        "min": 94.0,
+        "p50": 99.0,
+        "max": 100.0
+       },
+       "utilization.memory [%]": {
+        "min": 9.0,
+        "p50": 12.0,
+        "max": 13.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7850.0,
+        "p50": 7853.0,
+        "max": 7859.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 43.08,
+        "p50": 44.724999999999994,
+        "max": 46.2
+       }
+      }
+     }
+    },
+    "walk_back": {
+     "samples": 25,
+     "frames": {
+      "frame_ms": {
+       "p50": 116.111,
+       "p95": 119.732
+      },
+      "gpu_ms": {
+       "p50": 116.044998168945,
+       "p95": 119.597999572754
+      },
+      "drawn_primitives": {
+       "p50": 24674404,
+       "p95": 24916434
+      },
+      "draw_calls": {
+       "p50": 11383,
+       "p95": 11434
+      },
+      "engine_static_bytes": {
+       "p50": 1073484924,
+       "p95": 1073552568
+      },
+      "renderer_video_bytes": {
+       "p50": 6598105552,
+       "p95": 6598105552
+      }
+     },
+     "start": [
+      154.044952392578,
+      -99.6729965209961,
+      14.2082681655884
+     ],
+     "end": [
+      143.205657958984,
+      -99.8165130615234,
+      12.1778106689453
+     ],
+     "crossed": true,
+     "reached": true
+    },
+    "walk_out": {
+     "samples": 39,
+     "frames": {
+      "frame_ms": {
+       "p50": 73.425,
+       "p95": 80.054
+      },
+      "gpu_ms": {
+       "p50": 73.4349975585938,
+       "p95": 79.3460006713867
+      },
+      "drawn_primitives": {
+       "p50": 4443383,
+       "p95": 4629001
+      },
+      "draw_calls": {
+       "p50": 1206,
+       "p95": 1240
+      },
+      "engine_static_bytes": {
+       "p50": 1068493128,
+       "p95": 1068497688
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896,
+       "p95": 6575250896
+      }
+     },
+     "start": [
+      143.0,
+      -99.8000030517578,
+      12.135591506958
+     ],
+     "end": [
+      154.044952392578,
+      -99.6729965209961,
+      14.2082681655884
+     ],
+     "crossed": true,
+     "reached": true
+    }
+   },
+   "boundary_both_ways": true,
+   "gpu_logger_whole_run": {
+    "samples": 214,
+    "pstates": [
+     "P0"
+    ],
+    "range_p50": {
+     "temperature.gpu": {
+      "min": 51.0,
+      "p50": 54.0,
+      "max": 58.0
+     },
+     "utilization.gpu [%]": {
+      "min": 1.0,
+      "p50": 41.0,
+      "max": 100.0
+     },
+     "utilization.memory [%]": {
+      "min": 0.0,
+      "p50": 13.0,
+      "max": 21.0
+     },
+     "clocks.current.graphics [MHz]": {
+      "min": 1755.0,
+      "p50": 2355.0,
+      "max": 2355.0
+     },
+     "clocks.current.memory [MHz]": {
+      "min": 8001.0,
+      "p50": 8001.0,
+      "max": 8001.0
+     },
+     "memory.used [MiB]": {
+      "min": 1639.0,
+      "p50": 7761.0,
+      "max": 7864.0
+     },
+     "memory.total [MiB]": {
+      "min": 8188.0,
+      "p50": 8188.0,
+      "max": 8188.0
+     },
+     "power.draw [W]": {
+      "min": 23.71,
+      "p50": 45.415,
+      "max": 65.32
+     }
+    }
+   }
+  },
+  "full-A3": {
+   "source_folder": "全精度交错-e9738a78-A3",
+   "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+   "engine": "4.6.3-stable (official)",
+   "args": [
+    "--explore-500",
+    "--refresh-plot=43",
+    "--qa-full-detail"
+   ],
+   "runs": {
+    "18": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 65.19200000000001,
+       "p95": 72.339
+      },
+      "gpu_ms": {
+       "p50": 65.0105018615723,
+       "p95": 72.2570037841797
+      },
+      "drawn_primitives": {
+       "p50": 3531814.0,
+       "p95": 3531814
+      },
+      "draw_calls": {
+       "p50": 1228.0,
+       "p95": 1228
+      },
+      "engine_static_bytes": {
+       "p50": 1067890576.0,
+       "p95": 1067900424
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      38.5816110524825,
+      -138.944698516972,
+      14.5714628460283
+     ],
+     "look": [
+      39.1377347505938,
+      -139.678059804493,
+      14.1804287626483
+     ],
+     "wanted": [],
+     "cache": false,
+     "stable_window_unix_s": [
+      1795932141.793,
+      1795932146.464
+     ],
+     "stable_logger": {
+      "samples": 10,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 54.0,
+        "p50": 55.0,
+        "max": 55.0
+       },
+       "utilization.gpu [%]": {
+        "min": 99.0,
+        "p50": 99.0,
+        "max": 100.0
+       },
+       "utilization.memory [%]": {
+        "min": 13.0,
+        "p50": 13.5,
+        "max": 15.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7862.0,
+        "p50": 7877.0,
+        "max": 7878.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 46.67,
+        "p50": 50.57,
+        "max": 58.22
+       }
+      }
+     }
+    },
+    "20": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 103.4795,
+       "p95": 120.156
+      },
+      "gpu_ms": {
+       "p50": 103.4494972229005,
+       "p95": 120.108001708984
+      },
+      "drawn_primitives": {
+       "p50": 4356323.0,
+       "p95": 4356475
+      },
+      "draw_calls": {
+       "p50": 1610.0,
+       "p95": 1613
+      },
+      "engine_static_bytes": {
+       "p50": 1068178736.0,
+       "p95": 1068188584
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      192.387140788398,
+      -51.7784694914125,
+      18.4808492672569
+     ],
+     "look": [
+      192.369416246853,
+      -52.7426260622418,
+      18.7455905514454
+     ],
+     "wanted": [],
+     "cache": false,
+     "stable_window_unix_s": [
+      1795932151.394,
+      1795932158.69
+     ],
+     "stable_logger": {
+      "samples": 15,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 54.0,
+        "p50": 55.0,
+        "max": 56.0
+       },
+       "utilization.gpu [%]": {
+        "min": 99.0,
+        "p50": 99.0,
+        "max": 99.0
+       },
+       "utilization.memory [%]": {
+        "min": 12.0,
+        "p50": 13.0,
+        "max": 14.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7863.0,
+        "p50": 7863.0,
+        "max": 7863.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 39.94,
+        "p50": 50.11,
+        "max": 56.32
+       }
+      }
+     }
+    },
+    "21": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 76.10300000000001,
+       "p95": 86.649
+      },
+      "gpu_ms": {
+       "p50": 75.78499984741211,
+       "p95": 86.6080017089844
+      },
+      "drawn_primitives": {
+       "p50": 1079282.0,
+       "p95": 1079282
+      },
+      "draw_calls": {
+       "p50": 397.0,
+       "p95": 397
+      },
+      "engine_static_bytes": {
+       "p50": 1068413068.0,
+       "p95": 1068422896
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      235.257430736792,
+      161.401215095902,
+      49.6987142241961
+     ],
+     "look": [
+      236.249787320661,
+      161.513679561769,
+      49.7495094441362
+     ],
+     "wanted": [],
+     "cache": false,
+     "stable_window_unix_s": [
+      1795932162.381,
+      1795932167.758
+     ],
+     "stable_logger": {
+      "samples": 11,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 53.0,
+        "p50": 54.0,
+        "max": 54.0
+       },
+       "utilization.gpu [%]": {
+        "min": 99.0,
+        "p50": 99.0,
+        "max": 100.0
+       },
+       "utilization.memory [%]": {
+        "min": 7.0,
+        "p50": 9.0,
+        "max": 11.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7864.0,
+        "p50": 7877.0,
+        "max": 7884.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 36.77,
+        "p50": 43.59,
+        "max": 46.72
+       }
+      }
+     }
+    },
+    "walk_back": {
+     "samples": 31,
+     "frames": {
+      "frame_ms": {
+       "p50": 92.289,
+       "p95": 97.71
+      },
+      "gpu_ms": {
+       "p50": 91.3330001831055,
+       "p95": 96.7379989624023
+      },
+      "drawn_primitives": {
+       "p50": 24687752,
+       "p95": 24923296
+      },
+      "draw_calls": {
+       "p50": 11393,
+       "p95": 11414
+      },
+      "engine_static_bytes": {
+       "p50": 1073517112,
+       "p95": 1073554204
+      },
+      "renderer_video_bytes": {
+       "p50": 6598105552,
+       "p95": 6598105552
+      }
+     },
+     "start": [
+      153.776107788086,
+      -99.6761016845703,
+      14.1521224975586
+     ],
+     "end": [
+      143.149749755859,
+      -99.8171920776367,
+      12.1666164398193
+     ],
+     "crossed": true,
+     "reached": true
+    },
+    "walk_out": {
+     "samples": 47,
+     "frames": {
+      "frame_ms": {
+       "p50": 58.364,
+       "p95": 60.44
+      },
+      "gpu_ms": {
+       "p50": 58.2509994506836,
+       "p95": 60.3559989929199
+      },
+      "drawn_primitives": {
+       "p50": 4443383,
+       "p95": 4629001
+      },
+      "draw_calls": {
+       "p50": 1206,
+       "p95": 1250
+      },
+      "engine_static_bytes": {
+       "p50": 1068490088,
+       "p95": 1068496328
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896,
+       "p95": 6575250896
+      }
+     },
+     "start": [
+      143.0,
+      -99.8000030517578,
+      12.135591506958
+     ],
+     "end": [
+      153.776107788086,
+      -99.6761016845703,
+      14.1521224975586
+     ],
+     "crossed": true,
+     "reached": true
+    }
+   },
+   "boundary_both_ways": true,
+   "gpu_logger_whole_run": {
+    "samples": 204,
+    "pstates": [
+     "P0"
+    ],
+    "range_p50": {
+     "temperature.gpu": {
+      "min": 50.0,
+      "p50": 53.0,
+      "max": 56.0
+     },
+     "utilization.gpu [%]": {
+      "min": 17.0,
+      "p50": 40.0,
+      "max": 100.0
+     },
+     "utilization.memory [%]": {
+      "min": 5.0,
+      "p50": 10.0,
+      "max": 17.0
+     },
+     "clocks.current.graphics [MHz]": {
+      "min": 1590.0,
+      "p50": 2340.0,
+      "max": 2355.0
+     },
+     "clocks.current.memory [MHz]": {
+      "min": 8001.0,
+      "p50": 8001.0,
+      "max": 8001.0
+     },
+     "memory.used [MiB]": {
+      "min": 1660.0,
+      "p50": 7828.0,
+      "max": 7884.0
+     },
+     "memory.total [MiB]": {
+      "min": 8188.0,
+      "p50": 8188.0,
+      "max": 8188.0
+     },
+     "power.draw [W]": {
+      "min": 28.2,
+      "p50": 41.63,
+      "max": 58.22
+     }
+    }
+   }
+  },
+  "full-initial": {
+   "source_folder": "全精度硬件采样-e9738a78",
+   "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+   "engine": "4.6.3-stable (official)",
+   "args": [
+    "--explore-500",
+    "--refresh-plot=43",
+    "--qa-full-detail"
+   ],
+   "runs": {
+    "18": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 6.5825,
+       "p95": 7.583
+      },
+      "gpu_ms": {
+       "p50": 6.53699994087219,
+       "p95": 7.55000019073486
+      },
+      "drawn_primitives": {
+       "p50": 3531814.0,
+       "p95": 3531814
+      },
+      "draw_calls": {
+       "p50": 1228.0,
+       "p95": 1228
+      },
+      "engine_static_bytes": {
+       "p50": 1067525156.0,
+       "p95": 1067534984
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      38.5816110524825,
+      -138.944698516972,
+      14.5714628460283
+     ],
+     "look": [
+      39.1377347505938,
+      -139.678059804493,
+      14.1804287626483
+     ],
+     "wanted": [],
+     "cache": false
+    },
+    "20": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 8.915500000000002,
+       "p95": 10.777
+      },
+      "gpu_ms": {
+       "p50": 8.851500034332275,
+       "p95": 10.7469997406006
+      },
+      "drawn_primitives": {
+       "p50": 4356323.0,
+       "p95": 4356323
+      },
+      "draw_calls": {
+       "p50": 1610.0,
+       "p95": 1610
+      },
+      "engine_static_bytes": {
+       "p50": 1067806400.0,
+       "p95": 1067816228
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      192.387140788398,
+      -51.7784694914125,
+      18.4808492672569
+     ],
+     "look": [
+      192.369416246853,
+      -52.7426260622418,
+      18.7455905514454
+     ],
+     "wanted": [],
+     "cache": false
+    },
+    "21": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 4.386,
+       "p95": 4.924
+      },
+      "gpu_ms": {
+       "p50": 4.29649996757507,
+       "p95": 4.86800003051758
+      },
+      "drawn_primitives": {
+       "p50": 1079282.0,
+       "p95": 1079282
+      },
+      "draw_calls": {
+       "p50": 397.0,
+       "p95": 397
+      },
+      "engine_static_bytes": {
+       "p50": 1068040480.0,
+       "p95": 1068050308
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "eye": [
+      235.257430736792,
+      161.401215095902,
+      49.6987142241961
+     ],
+     "look": [
+      236.249787320661,
+      161.513679561769,
+      49.7495094441362
+     ],
+     "wanted": [],
+     "cache": false
+    },
+    "walk_back": {
+     "samples": 168,
+     "frames": {
+      "frame_ms": {
+       "p50": 15.92,
+       "p95": 20.082
+      },
+      "gpu_ms": {
+       "p50": 15.15899991989135,
+       "p95": 18.1919994354248
+      },
+      "drawn_primitives": {
+       "p50": 24675090.0,
+       "p95": 24891063
+      },
+      "draw_calls": {
+       "p50": 11392.0,
+       "p95": 11467
+      },
+      "engine_static_bytes": {
+       "p50": 1073337920.0,
+       "p95": 1073459704
+      },
+      "renderer_video_bytes": {
+       "p50": 6598105552.0,
+       "p95": 6598105552
+      }
+     },
+     "start": [
+      153.776107788086,
+      -99.6761016845703,
+      14.1521224975586
+     ],
+     "end": [
+      143.149749755859,
+      -99.8171920776367,
+      12.1666164398193
+     ],
+     "crossed": true,
+     "reached": true
+    },
+    "walk_out": {
+     "samples": 390,
+     "frames": {
+      "frame_ms": {
+       "p50": 6.7385,
+       "p95": 8.34
+      },
+      "gpu_ms": {
+       "p50": 6.72100019454956,
+       "p95": 8.29800033569336
+      },
+      "drawn_primitives": {
+       "p50": 4443383.0,
+       "p95": 4629001
+      },
+      "draw_calls": {
+       "p50": 1205.5,
+       "p95": 1240
+      },
+      "engine_static_bytes": {
+       "p50": 1068167328.0,
+       "p95": 1068219828
+      },
+      "renderer_video_bytes": {
+       "p50": 6575250896.0,
+       "p95": 6575250896
+      }
+     },
+     "start": [
+      143.0,
+      -99.8000030517578,
+      12.135591506958
+     ],
+     "end": [
+      153.776107788086,
+      -99.6761016845703,
+      14.1521224975586
+     ],
+     "crossed": true,
+     "reached": true
+    }
+   },
+   "boundary_both_ways": true,
+   "gpu_logger_whole_run": {}
+  },
+  "paged-B2": {
+   "source_folder": "分块交错-e9738a78-B2",
+   "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+   "engine": "4.6.3-stable (official)",
+   "args": [
+    "--explore-500",
+    "--refresh-plot=43"
+   ],
+   "runs": {
+    "18": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 69.75,
+       "p95": 79.558
+      },
+      "gpu_ms": {
+       "p50": 69.73099899291995,
+       "p95": 79.515998840332
+      },
+      "drawn_primitives": {
+       "p50": 3727574.0,
+       "p95": 3727574
+      },
+      "draw_calls": {
+       "p50": 1500.0,
+       "p95": 1500
+      },
+      "engine_static_bytes": {
+       "p50": 924022549.0,
+       "p95": 924032489
+      },
+      "renderer_video_bytes": {
+       "p50": 6461150688.0,
+       "p95": 6461150688
+      }
+     },
+     "eye": [
+      38.5816110524825,
+      -138.944698516972,
+      14.5714628460283
+     ],
+     "look": [
+      39.1377347505938,
+      -139.678059804493,
+      14.1804287626483
+     ],
+     "wanted": [
+      7,
+      2,
+      8,
+      3,
+      6
+     ],
+     "cache": true,
+     "stable_window_unix_s": [
+      1795932036.677,
+      1795932041.726
+     ],
+     "stable_logger": {
+      "samples": 10,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 54.0,
+        "p50": 55.5,
+        "max": 57.0
+       },
+       "utilization.gpu [%]": {
+        "min": 99.0,
+        "p50": 99.5,
+        "max": 100.0
+       },
+       "utilization.memory [%]": {
+        "min": 16.0,
+        "p50": 16.5,
+        "max": 18.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7845.0,
+        "p50": 7848.0,
+        "max": 7850.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 33.38,
+        "p50": 57.465,
+        "max": 63.76
+       }
+      }
+     }
+    },
+    "20": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 105.918,
+       "p95": 116.13
+      },
+      "gpu_ms": {
+       "p50": 106.2265014648435,
+       "p95": 115.887001037598
+      },
+      "drawn_primitives": {
+       "p50": 4447090.0,
+       "p95": 4447090
+      },
+      "draw_calls": {
+       "p50": 1816.0,
+       "p95": 1816
+      },
+      "engine_static_bytes": {
+       "p50": 926080717.0,
+       "p95": 926090565
+      },
+      "renderer_video_bytes": {
+       "p50": 6478605472.0,
+       "p95": 6478605472
+      }
+     },
+     "eye": [
+      192.387140788398,
+      -51.7784694914125,
+      18.4808492672569
+     ],
+     "look": [
+      192.369416246853,
+      -52.7426260622418,
+      18.7455905514454
+     ],
+     "wanted": [
+      9,
+      14,
+      8,
+      13,
+      4
+     ],
+     "cache": true,
+     "stable_window_unix_s": [
+      1795932046.827,
+      1795932054.348
+     ],
+     "stable_logger": {
+      "samples": 15,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 54.0,
+        "p50": 55.0,
+        "max": 55.0
+       },
+       "utilization.gpu [%]": {
+        "min": 99.0,
+        "p50": 99.0,
+        "max": 100.0
+       },
+       "utilization.memory [%]": {
+        "min": 12.0,
+        "p50": 14.0,
+        "max": 16.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7854.0,
+        "p50": 7860.0,
+        "max": 7867.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 45.82,
+        "p50": 48.84,
+        "max": 52.66
+       }
+      }
+     }
+    },
+    "21": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 76.47550000000001,
+       "p95": 85.918
+      },
+      "gpu_ms": {
+       "p50": 76.15049743652341,
+       "p95": 85.8939971923828
+      },
+      "drawn_primitives": {
+       "p50": 1079282.0,
+       "p95": 1079282
+      },
+      "draw_calls": {
+       "p50": 397.0,
+       "p95": 397
+      },
+      "engine_static_bytes": {
+       "p50": 927984717.0,
+       "p95": 927994545
+      },
+      "renderer_video_bytes": {
+       "p50": 6479815232.0,
+       "p95": 6479815232
+      }
+     },
+     "eye": [
+      235.257430736792,
+      161.401215095902,
+      49.6987142241961
+     ],
+     "look": [
+      236.249787320661,
+      161.513679561769,
+      49.7495094441362
+     ],
+     "wanted": [
+      24,
+      19,
+      23,
+      18,
+      14
+     ],
+     "cache": true,
+     "stable_window_unix_s": [
+      1795932058.196,
+      1795932063.716
+     ],
+     "stable_logger": {
+      "samples": 11,
+      "pstates": [
+       "P0"
+      ],
+      "range_p50": {
+       "temperature.gpu": {
+        "min": 54.0,
+        "p50": 54.0,
+        "max": 55.0
+       },
+       "utilization.gpu [%]": {
+        "min": 86.0,
+        "p50": 99.0,
+        "max": 99.0
+       },
+       "utilization.memory [%]": {
+        "min": 10.0,
+        "p50": 11.0,
+        "max": 13.0
+       },
+       "clocks.current.graphics [MHz]": {
+        "min": 2355.0,
+        "p50": 2355.0,
+        "max": 2355.0
+       },
+       "clocks.current.memory [MHz]": {
+        "min": 8001.0,
+        "p50": 8001.0,
+        "max": 8001.0
+       },
+       "memory.used [MiB]": {
+        "min": 7865.0,
+        "p50": 7868.0,
+        "max": 7872.0
+       },
+       "memory.total [MiB]": {
+        "min": 8188.0,
+        "p50": 8188.0,
+        "max": 8188.0
+       },
+       "power.draw [W]": {
+        "min": 40.7,
+        "p50": 44.49,
+        "max": 49.54
+       }
+      }
+     }
+    },
+    "walk_back": {
+     "samples": 47,
+     "frames": {
+      "frame_ms": {
+       "p50": 58.677,
+       "p95": 69.175
+      },
+      "gpu_ms": {
+       "p50": 58.6230010986328,
+       "p95": 68.1230010986328
+      },
+      "drawn_primitives": {
+       "p50": 24441409,
+       "p95": 24645491
+      },
+      "draw_calls": {
+       "p50": 11092,
+       "p95": 11162
+      },
+      "engine_static_bytes": {
+       "p50": 934258569,
+       "p95": 934354509
+      },
+      "renderer_video_bytes": {
+       "p50": 6503276288,
+       "p95": 6503276288
+      }
+     },
+     "start": [
+      153.90966796875,
+      -99.6745834350586,
+      14.181004524231
+     ],
+     "end": [
+      143.210647583008,
+      -99.8164520263672,
+      12.1799411773682
+     ],
+     "crossed": true,
+     "reached": true
+    },
+    "walk_out": {
+     "samples": 63,
+     "frames": {
+      "frame_ms": {
+       "p50": 39.89,
+       "p95": 64.85
+      },
+      "gpu_ms": {
+       "p50": 40.2750015258789,
+       "p95": 64.8040008544922
+      },
+      "drawn_primitives": {
+       "p50": 4438122,
+       "p95": 4629001
+      },
+      "draw_calls": {
+       "p50": 1204,
+       "p95": 1537
+      },
+      "engine_static_bytes": {
+       "p50": 927486725,
+       "p95": 927494477
+      },
+      "renderer_video_bytes": {
+       "p50": 6479245472,
+       "p95": 6479245472
+      }
+     },
+     "start": [
+      143.0,
+      -99.8000030517578,
+      12.135591506958
+     ],
+     "end": [
+      153.90966796875,
+      -99.6745834350586,
+      14.181004524231
+     ],
+     "crossed": true,
+     "reached": true
+    }
+   },
+   "boundary_both_ways": true,
+   "gpu_logger_whole_run": {
+    "samples": 209,
+    "pstates": [
+     "P0",
+     "P3"
+    ],
+    "range_p50": {
+     "temperature.gpu": {
+      "min": 50.0,
+      "p50": 54.0,
+      "max": 57.0
+     },
+     "utilization.gpu [%]": {
+      "min": 17.0,
+      "p50": 41.0,
+      "max": 100.0
+     },
+     "utilization.memory [%]": {
+      "min": 3.0,
+      "p50": 13.0,
+      "max": 18.0
+     },
+     "clocks.current.graphics [MHz]": {
+      "min": 1725.0,
+      "p50": 2355.0,
+      "max": 2355.0
+     },
+     "clocks.current.memory [MHz]": {
+      "min": 7001.0,
+      "p50": 8001.0,
+      "max": 8001.0
+     },
+     "memory.used [MiB]": {
+      "min": 1655.0,
+      "p50": 7795.0,
+      "max": 7872.0
+     },
+     "memory.total [MiB]": {
+      "min": 8188.0,
+      "p50": 8188.0,
+      "max": 8188.0
+     },
+     "power.draw [W]": {
+      "min": 21.94,
+      "p50": 44.06,
+      "max": 63.76
+     }
+    }
+   }
+  },
+  "paged-initial": {
+   "source_folder": "分块硬件采样-e9738a78",
+   "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+   "engine": "4.6.3-stable (official)",
+   "args": [
+    "--explore-500",
+    "--refresh-plot=43"
+   ],
+   "runs": {
+    "18": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 25.6905,
+       "p95": 31.786
+      },
+      "gpu_ms": {
+       "p50": 25.66350078582765,
+       "p95": 31.7299995422363
+      },
+      "drawn_primitives": {
+       "p50": 3727574.0,
+       "p95": 3727574
+      },
+      "draw_calls": {
+       "p50": 1500.0,
+       "p95": 1500
+      },
+      "engine_static_bytes": {
+       "p50": 924016087.0,
+       "p95": 924025915
+      },
+      "renderer_video_bytes": {
+       "p50": 6460167648.0,
+       "p95": 6460167648
+      }
+     },
+     "eye": [
+      38.5816110524825,
+      -138.944698516972,
+      14.5714628460283
+     ],
+     "look": [
+      39.1377347505938,
+      -139.678059804493,
+      14.1804287626483
+     ],
+     "wanted": [
+      7,
+      2,
+      8,
+      3,
+      6
+     ],
+     "cache": true
+    },
+    "20": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 41.178,
+       "p95": 50.106
+      },
+      "gpu_ms": {
+       "p50": 41.1790008544922,
+       "p95": 50.1370010375977
+      },
+      "drawn_primitives": {
+       "p50": 4447090.0,
+       "p95": 4447090
+      },
+      "draw_calls": {
+       "p50": 1816.0,
+       "p95": 1816
+      },
+      "engine_static_bytes": {
+       "p50": 926067431.0,
+       "p95": 926077267
+      },
+      "renderer_video_bytes": {
+       "p50": 6477622432.0,
+       "p95": 6477622432
+      }
+     },
+     "eye": [
+      192.387140788398,
+      -51.7784694914125,
+      18.4808492672569
+     ],
+     "look": [
+      192.369416246853,
+      -52.7426260622418,
+      18.7455905514454
+     ],
+     "wanted": [
+      9,
+      14,
+      8,
+      13,
+      4
+     ],
+     "cache": true
+    },
+    "21": {
+     "samples": 72,
+     "warm_frames": 48,
+     "stable": {
+      "frame_ms": {
+       "p50": 34.1515,
+       "p95": 42.495
+      },
+      "gpu_ms": {
+       "p50": 34.2185001373291,
+       "p95": 42.4550018310547
+      },
+      "drawn_primitives": {
+       "p50": 1079282.0,
+       "p95": 1079282
+      },
+      "draw_calls": {
+       "p50": 397.0,
+       "p95": 397
+      },
+      "engine_static_bytes": {
+       "p50": 927971187.0,
+       "p95": 927981015
+      },
+      "renderer_video_bytes": {
+       "p50": 6478832192.0,
+       "p95": 6478832192
+      }
+     },
+     "eye": [
+      235.257430736792,
+      161.401215095902,
+      49.6987142241961
+     ],
+     "look": [
+      236.249787320661,
+      161.513679561769,
+      49.7495094441362
+     ],
+     "wanted": [
+      24,
+      19,
+      23,
+      18,
+      14
+     ],
+     "cache": true
+    },
+    "walk_back": {
+     "samples": 65,
+     "frames": {
+      "frame_ms": {
+       "p50": 42.156,
+       "p95": 49.266
+      },
+      "gpu_ms": {
+       "p50": 42.132999420166,
+       "p95": 50.6590003967285
+      },
+      "drawn_primitives": {
+       "p50": 24446114,
+       "p95": 24633306
+      },
+      "draw_calls": {
+       "p50": 11088,
+       "p95": 11155
+      },
+      "engine_static_bytes": {
+       "p50": 934160087,
+       "p95": 934257471
+      },
+      "renderer_video_bytes": {
+       "p50": 6503276288,
+       "p95": 6503276288
+      }
+     },
+     "start": [
+      153.843215942383,
+      -99.6753234863281,
+      14.1660289764404
+     ],
+     "end": [
+      143.074066162109,
+      -99.8180313110352,
+      12.1495199203491
+     ],
+     "crossed": true,
+     "reached": true
+    },
+    "walk_out": {
+     "samples": 98,
+     "frames": {
+      "frame_ms": {
+       "p50": 27.319499999999998,
+       "p95": 31.791
+      },
+      "gpu_ms": {
+       "p50": 27.27499961853025,
+       "p95": 31.7709999084473
+      },
+      "drawn_primitives": {
+       "p50": 4474389.0,
+       "p95": 4629001
+      },
+      "draw_calls": {
+       "p50": 1206.0,
+       "p95": 1540
+      },
+      "engine_static_bytes": {
+       "p50": 927577855.0,
+       "p95": 927591099
+      },
+      "renderer_video_bytes": {
+       "p50": 6477995296.0,
+       "p95": 6477995296
+      }
+     },
+     "start": [
+      143.0,
+      -99.8000030517578,
+      12.135591506958
+     ],
+     "end": [
+      153.843215942383,
+      -99.6753234863281,
+      14.1660289764404
+     ],
+     "crossed": true,
+     "reached": true
+    }
+   },
+   "boundary_both_ways": true,
+   "gpu_logger_whole_run": {}
+  }
+ }
+}

@@ -1,0 +1,9566 @@
+{
+ "full_detail": false,
+ "runtime_surfaces": {
+  "COL_NanquLandside_Bank": [
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/nanqu-landside_chongqing_district_stone_wall_05_diff_2k.jpg",
+    "material": "Nanqu planted bank wet grey stone",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 0,
+    "uv_bounds": [
+     -110.5,
+     2.0385217666626,
+     -70.0027236938477,
+     28.4789085388184
+    ],
+    "uv_vertices": 324,
+    "vertices": 324
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/nanqu-landside_chongqing_district_brown_mud_leaves_01_diff_2k.jpg",
+    "material": "Nanqu planted bank dark soil",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 1,
+    "uv_bounds": [
+     -121.599662780762,
+     -16.687349319458,
+     121.871170043945,
+     26.4789085388184
+    ],
+    "uv_vertices": 810,
+    "vertices": 810
+   }
+  ],
+  "COL_Terrain_200m_gravel_ground": [
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+    "material": "CQ03_PBR_gravel_ground",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+    "roughness_texture": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+    "surface": 0,
+    "uv_bounds": [
+     -55.5555572509766,
+     -54.5555572509766,
+     55.5555572509766,
+     56.5555572509766
+    ],
+    "uv_vertices": 35872,
+    "vertices": 35872
+   }
+  ],
+  "COL_Terrain_200m_pavement": [
+   {
+    "material": "Original paving with the southern gravel verge",
+    "material_class": "ShaderMaterial",
+    "runtime_shader_textures": {
+     "albedo_map": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "alley_sky": {
+      "path": "res://assets/lane_r20/alley_sky.png",
+      "size": [
+       35,
+       800
+      ]
+     },
+     "courtyard_wear": {
+      "path": "res://assets/courtyard_grade/footwear.png",
+      "size": [
+       1024,
+       512
+      ]
+     },
+     "district_footpaths": {
+      "path": "res://assets/district_age/footpaths.png",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "grid07_albedo": {
+      "path": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "grid07_normal": {
+      "path": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "grid07_rough": {
+      "path": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "normal_map": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "repair_aggregate": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "rough_map": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "shop_sky": {
+      "path": "res://assets/lane_r20/shop_sky.png",
+      "size": [
+       35,
+       630
+      ]
+     },
+     "shoulder_gradient": {
+      "path": "res://assets/district_age/shoulder_gradient.png",
+      "size": [
+       193,
+       129
+      ]
+     },
+     "street_history": {
+      "path": "res://assets/street_use_r24/street_use.png",
+      "size": [
+       1024,
+       1024
+      ]
+     },
+     "terrace_grit": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "terrace_normals": {
+      "path": "res://assets/terrace_gardens/normals.png",
+      "size": [
+       273,
+       209
+      ]
+     },
+     "upper_yard_normals": {
+      "path": "res://assets/terrace_gardens/upper_normals.png",
+      "size": [
+       217,
+       249
+      ]
+     }
+    },
+    "surface": 0,
+    "uv_bounds": [
+     -82.0,
+     -93.0,
+     57.0,
+     73.0
+    ],
+    "uv_vertices": 156285,
+    "vertices": 156285
+   },
+   {
+    "material": "",
+    "material_class": "ShaderMaterial",
+    "runtime_shader_textures": {
+     "stone": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "terrace_grit": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "terrace_normals": {
+      "path": "res://assets/terrace_gardens/normals.png",
+      "size": [
+       273,
+       209
+      ]
+     }
+    },
+    "surface": 1,
+    "uv_bounds": [
+     9.375,
+     13.8125,
+     25.625,
+     26.625
+    ],
+    "uv_vertices": 2147,
+    "vertices": 2147
+   }
+  ],
+  "Outer500_Facades_and_storefronts": [
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_o721w",
+    "material": "Aged stucco.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 0,
+    "uv_bounds": [
+     -1.7835910320282,
+     -4.73730611801147,
+     9.23647975921631,
+     0.999941349029541
+    ],
+    "uv_vertices": 732,
+    "vertices": 732
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_dx611",
+    "material": "Red infill brick.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 1,
+    "uv_bounds": [
+     -0.000139972864417359,
+     -5.41488313674927,
+     9.17326164245605,
+     0.999855279922485
+    ],
+    "uv_vertices": 396,
+    "vertices": 396
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_bwvpt",
+    "material": "Glazed blue tile.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 2,
+    "uv_bounds": [
+     -0.000148007093230262,
+     -4.11918544769287,
+     9.69979286193848,
+     0.999956011772156
+    ],
+    "uv_vertices": 288,
+    "vertices": 288
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_37jxo",
+    "material": "Concrete bands.003",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 3,
+    "uv_bounds": [
+     -0.000448280741693452,
+     -5.71999979019165,
+     29.3785266876221,
+     0.999985039234161
+    ],
+    "uv_vertices": 9054,
+    "vertices": 9054
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_q7l3e",
+    "material": "Grey overlapping roof tiles.001",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 4,
+    "uv_bounds": [
+     -0.204383581876755,
+     -2.55501413345337,
+     11.3800001144409,
+     0.999977946281433
+    ],
+    "uv_vertices": 104,
+    "vertices": 104
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Painted window and rail trim.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 5,
+    "uv_bounds": [
+     -0.0000135803220473463,
+     0.309041023254395,
+     0.889999985694885,
+     1.0
+    ],
+    "uv_vertices": 155328,
+    "vertices": 155328
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Door and shutter recess.004",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 6,
+    "uv_bounds": [
+     -0.0000434875473729335,
+     0.789974808692932,
+     2.84999990463257,
+     1.0
+    ],
+    "uv_vertices": 23424,
+    "vertices": 23424
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_2rgpm",
+    "material": "Worn timber joinery.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_x6r3j",
+    "roughness_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_i3f27",
+    "surface": 7,
+    "uv_bounds": [
+     -0.000141727316076867,
+     0.929991602897644,
+     9.28824138641357,
+     1.0
+    ],
+    "uv_vertices": 32,
+    "vertices": 32
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Faded covered market roofing.001",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 8,
+    "uv_bounds": [
+     -0.0000434875473729335,
+     0.789974808692932,
+     2.84999990463257,
+     1.0
+    ],
+    "uv_vertices": 24,
+    "vertices": 24
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Aged galvanized drain pipe.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 9,
+    "uv_bounds": [
+     -0.0000135803220473463,
+     0.965972423553467,
+     0.889999985694885,
+     1.0
+    ],
+    "uv_vertices": 15600,
+    "vertices": 15600
+   }
+  ]
+ },
+ "sections": {
+  "05-corner-along-frontage": [
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.152648925781,
+      -143.481491088867,
+      9.39493274688721
+     ],
+     "m": 3.03769207000732,
+     "normal_enu": [
+      -0.00625436054542661,
+      -0.245211318135262,
+      0.969449520111084
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.395,
+      0.969
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.152648925781,
+      -137.481491088867,
+      10.6356554031372
+     ],
+     "m": 1.79696941375732,
+     "normal_enu": [
+      -0.0482461526989937,
+      -0.169059187173843,
+      0.984424352645874
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.636,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.152648925781,
+      -133.481491088867,
+      11.3443279266357
+     ],
+     "m": 1.08829689025879,
+     "normal_enu": [
+      -0.0114821046590805,
+      -0.169716462492943,
+      0.985426068305969
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.344,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.152648925781,
+      -131.481491088867,
+      11.7176513671875
+     ],
+     "m": 0.714973449707031,
+     "normal_enu": [
+      0.0146535653620958,
+      -0.18149109184742,
+      0.983283400535583
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.718,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.152648925781,
+      -129.481491088867,
+      12.1279697418213
+     ],
+     "m": 0.304655075073242,
+     "normal_enu": [
+      0.0361084491014481,
+      -0.221959054470062,
+      0.974387228488922
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.128,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     167.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "OuterDistrict500",
+      14.449,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      13.033,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     167.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.166,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.152648925781,
+      -143.481491088867,
+      9.2779016494751
+     ],
+     "m": 3.15472316741943,
+     "normal_enu": [
+      0.0701001957058907,
+      -0.256150335073471,
+      0.964091777801514
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.278,
+      0.964
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.152648925781,
+      -137.481491088867,
+      10.6618041992188
+     ],
+     "m": 1.77082061767578,
+     "normal_enu": [
+      0.0310293529182673,
+      -0.179054111242294,
+      0.983349800109863
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.662,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.152648925781,
+      -133.481491088867,
+      11.3396644592285
+     ],
+     "m": 1.09296035766602,
+     "normal_enu": [
+      0.0124975526705384,
+      -0.155249044299126,
+      0.987796306610107
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.34,
+      0.988
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.152648925781,
+      -131.481491088867,
+      11.6751070022583
+     ],
+     "m": 0.75751781463623,
+     "normal_enu": [
+      0.00132573151495308,
+      -0.190996065735817,
+      0.98158997297287
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.675,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.152648925781,
+      -129.481491088867,
+      12.0916881561279
+     ],
+     "m": 0.340936660766602,
+     "normal_enu": [
+      -0.00723719596862793,
+      -0.237854391336441,
+      0.971273899078369
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.092,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     170.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.09,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     170.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.285,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.152648925781,
+      -143.481491088867,
+      9.02249526977539
+     ],
+     "m": 3.41012954711914,
+     "normal_enu": [
+      0.0927330702543259,
+      -0.266637414693832,
+      0.959325313568115
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.022,
+      0.959
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.152648925781,
+      -137.481491088867,
+      10.5162162780762
+     ],
+     "m": 1.91640853881836,
+     "normal_enu": [
+      0.0642862692475319,
+      -0.20756134390831,
+      0.97610741853714
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.516,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.152648925781,
+      -133.481491088867,
+      11.2722396850586
+     ],
+     "m": 1.16038513183594,
+     "normal_enu": [
+      0.0339262746274471,
+      -0.179259657859802,
+      0.98321670293808
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.272,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.152648925781,
+      -131.481491088867,
+      11.6419010162354
+     ],
+     "m": 0.79072380065918,
+     "normal_enu": [
+      0.0175834391266108,
+      -0.213879659771919,
+      0.97670179605484
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.642,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.152648925781,
+      -129.481491088867,
+      12.0893526077271
+     ],
+     "m": 0.34327220916748,
+     "normal_enu": [
+      0.00474449479952455,
+      -0.250439077615738,
+      0.968120753765106
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.089,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     173.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.097,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     173.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.334,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.152648925781,
+      -143.481491088867,
+      8.71273708343506
+     ],
+     "m": 3.71988773345947,
+     "normal_enu": [
+      0.107667870819569,
+      -0.265300035476685,
+      0.958135485649109
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      8.713,
+      0.958
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.152648925781,
+      -137.481491088867,
+      10.2893304824829
+     ],
+     "m": 2.14329433441162,
+     "normal_enu": [
+      0.078746385872364,
+      -0.224072352051735,
+      0.971385955810547
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.289,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.152648925781,
+      -133.481491088867,
+      11.1558218002319
+     ],
+     "m": 1.2768030166626,
+     "normal_enu": [
+      0.0321294963359833,
+      -0.199565559625626,
+      0.979357600212097
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.156,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.152648925781,
+      -131.481491088867,
+      11.5798797607422
+     ],
+     "m": 0.852745056152344,
+     "normal_enu": [
+      0.0208446197211742,
+      -0.226210460066795,
+      0.973855435848236
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.58,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.152648925781,
+      -129.481491088867,
+      12.0579252243042
+     ],
+     "m": 0.374699592590332,
+     "normal_enu": [
+      0.0240043066442013,
+      -0.250914096832275,
+      0.967711687088013
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.058,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     176.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.043,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     176.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.321,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.152648925781,
+      -143.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     179.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.395,
+      0.964
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.152648925781,
+      -137.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     179.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      9.999,
+      0.962
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.152648925781,
+      -133.481491088867,
+      10.9993867874146
+     ],
+     "m": 1.43323802947998,
+     "normal_enu": [
+      0.0607365258038044,
+      -0.242886886000633,
+      0.968151330947876
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     179.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.999,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.152648925781,
+      -131.481491088867,
+      11.4820261001587
+     ],
+     "m": 0.95059871673584,
+     "normal_enu": [
+      0.0383629649877548,
+      -0.244031682610512,
+      0.969008207321167
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     179.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.482,
+      0.969
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.152648925781,
+      -129.481491088867,
+      11.977370262146
+     ],
+     "m": 0.455254554748535,
+     "normal_enu": [
+      0.030495448037982,
+      -0.241590261459351,
+      0.969899117946625
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     179.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.977,
+      0.97
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     179.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      12.957,
+      0.975
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      12.935,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     179.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.24,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.152648925781,
+      -143.481491088867,
+      11.9322996139526
+     ],
+     "m": 0.500325202941895,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     182.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.932,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.125,
+      0.969
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.152648925781,
+      -137.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     182.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      9.687,
+      0.96
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.152648925781,
+      -133.481491088867,
+      10.8209800720215
+     ],
+     "m": 1.61164474487305,
+     "normal_enu": [
+      0.0460059158504009,
+      -0.260640352964401,
+      0.964339196681976
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     182.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.821,
+      0.964
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.152648925781,
+      -131.481491088867,
+      11.3536291122437
+     ],
+     "m": 1.07899570465088,
+     "normal_enu": [
+      0.0477183014154434,
+      -0.247253775596619,
+      0.967775106430054
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     182.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.354,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.152648925781,
+      -129.481491088867,
+      11.8554515838623
+     ],
+     "m": 0.577173233032227,
+     "normal_enu": [
+      0.0557819530367851,
+      -0.233230426907539,
+      0.970820248126984
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     182.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.855,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     182.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      12.808,
+      0.974
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      12.786,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     182.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.101,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.152648925781,
+      -143.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     185.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      7.95,
+      0.98
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.152648925781,
+      -137.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     185.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      9.421,
+      0.95
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.152648925781,
+      -133.481491088867,
+      10.657021522522
+     ],
+     "m": 1.77560329437256,
+     "normal_enu": [
+      0.048952903598547,
+      -0.275337994098663,
+      0.960100293159485
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     185.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.657,
+      0.96
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.152648925781,
+      -131.481491088867,
+      11.2061309814453
+     ],
+     "m": 1.22649383544922,
+     "normal_enu": [
+      0.0458749383687973,
+      -0.238293543457985,
+      0.970109105110168
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     185.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.206,
+      0.97
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.152648925781,
+      -129.481491088867,
+      11.6933040618896
+     ],
+     "m": 0.739320755004883,
+     "normal_enu": [
+      0.0540640503168106,
+      -0.218350186944008,
+      0.974371790885925
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     185.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.693,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     185.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_PublicFlags",
+      12.809,
+      0.992
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      12.595,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     185.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.902,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.152648925781,
+      -143.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     188.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      7.89,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.152648925781,
+      -137.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     188.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      9.248,
+      0.951
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.152648925781,
+      -133.481491088867,
+      10.5263614654541
+     ],
+     "m": 1.90626335144043,
+     "normal_enu": [
+      0.0404790639877319,
+      -0.270951211452484,
+      0.961741626262665
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     188.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.526,
+      0.962
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.152648925781,
+      -131.481491088867,
+      11.0620307922363
+     ],
+     "m": 1.3705940246582,
+     "normal_enu": [
+      0.0557097382843494,
+      -0.226185441017151,
+      0.972489893436432
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     188.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.062,
+      0.972
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.152648925781,
+      -129.481491088867,
+      11.5176334381104
+     ],
+     "m": 0.91499137878418,
+     "normal_enu": [
+      0.0631466582417488,
+      -0.210798427462578,
+      0.9754878282547
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     188.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.518,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.152648925781,
+      -125.481491088867,
+      12.3800115585327
+     ],
+     "m": 0.0526132583618164,
+     "normal_enu": [
+      0.0760600343346596,
+      -0.209957107901573,
+      0.974747598171234
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     188.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.38,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     188.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.656,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.152648925781,
+      -143.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     191.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      7.957,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.152648925781,
+      -137.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     191.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      9.213,
+      0.954
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.152648925781,
+      -133.481491088867,
+      10.5015993118286
+     ],
+     "m": 1.93102550506592,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     191.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Building_envelopes",
+      10.502,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      10.434,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.152648925781,
+      -131.481491088867,
+      10.9233236312866
+     ],
+     "m": 1.50930118560791,
+     "normal_enu": [
+      0.0407423302531242,
+      -0.198570817708969,
+      0.979239344596863
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     191.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.923,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.152648925781,
+      -129.481491088867,
+      11.3623790740967
+     ],
+     "m": 1.07024574279785,
+     "normal_enu": [
+      0.0549588799476624,
+      -0.19672766327858,
+      0.978916645050049
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_LowerRoadLayBy/CQ_StaticCollision"
+    },
+    "en": [
+     191.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      11.362,
+      0.979
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      11.34,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.152648925781,
+      -125.481491088867,
+      12.1596078872681
+     ],
+     "m": 0.273016929626465,
+     "normal_enu": [
+      0.069676861166954,
+      -0.197753876447678,
+      0.977772235870361
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     191.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.16,
+      0.978
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     191.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.386,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.152648925781,
+      -143.481491088867,
+      11.237699508667
+     ],
+     "m": 1.19492530822754,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     194.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.123,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.152648925781,
+      -137.481491088867,
+      9.27602672576904
+     ],
+     "m": 3.15659809112549,
+     "normal_enu": [
+      -0.014018096961081,
+      -0.278389453887939,
+      0.960366010665894
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.276,
+      0.96
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.152648925781,
+      -133.481491088867,
+      10.3614768981934
+     ],
+     "m": 2.07114791870117,
+     "normal_enu": [
+      0.0430017188191414,
+      -0.216452315449715,
+      0.975345730781555
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.361,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.152648925781,
+      -131.481491088867,
+      10.787989616394
+     ],
+     "m": 1.64463520050049,
+     "normal_enu": [
+      0.0518757849931717,
+      -0.187573105096817,
+      0.980879843235016
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.788,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.152648925781,
+      -129.481491088867,
+      11.1920671463013
+     ],
+     "m": 1.24055767059326,
+     "normal_enu": [
+      0.0600853525102139,
+      -0.189113795757294,
+      0.980115175247192
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_LowerRoadLayBy/CQ_StaticCollision"
+    },
+    "en": [
+     194.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      11.192,
+      0.98
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      11.17,
+      0.98
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.152648925781,
+      -125.481491088867,
+      11.9431676864624
+     ],
+     "m": 0.489457130432129,
+     "normal_enu": [
+      0.074856162071228,
+      -0.190859392285347,
+      0.978759050369263
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.943,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     194.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.12,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.152648925781,
+      -143.481491088867,
+      8.36178588867188
+     ],
+     "m": 4.07083892822266,
+     "normal_enu": [
+      -0.0840631425380707,
+      -0.123468473553658,
+      0.988781571388245
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      8.362,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.152648925781,
+      -137.481491088867,
+      9.38918876647949
+     ],
+     "m": 3.04343605041504,
+     "normal_enu": [
+      -0.0492752194404602,
+      -0.214202001690865,
+      0.975545763969421
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.389,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.152648925781,
+      -133.481491088867,
+      10.2823619842529
+     ],
+     "m": 2.1502628326416,
+     "normal_enu": [
+      0.0219119787216187,
+      -0.173415645956993,
+      0.984604954719543
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.282,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.152648925781,
+      -131.481491088867,
+      10.6502275466919
+     ],
+     "m": 1.78239727020264,
+     "normal_enu": [
+      0.0415004603564739,
+      -0.171015188097954,
+      0.984394013881683
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.65,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.152648925781,
+      -129.481491088867,
+      11.0063505172729
+     ],
+     "m": 1.42627429962158,
+     "normal_enu": [
+      0.0500752106308937,
+      -0.173266783356667,
+      0.983601093292236
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.006,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.152648925781,
+      -125.481491088867,
+      11.7309999465942
+     ],
+     "m": 0.701624870300293,
+     "normal_enu": [
+      0.0662037804722786,
+      -0.176579341292381,
+      0.982057452201843
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.731,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     197.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.869,
+      0.969
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.152648925781,
+      -143.481491088867,
+      8.62244892120361
+     ],
+     "m": 3.81017589569092,
+     "normal_enu": [
+      -0.0844369828701019,
+      -0.129348546266556,
+      0.987997651100159
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      8.622,
+      0.988
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.152648925781,
+      -137.481491088867,
+      9.49932479858398
+     ],
+     "m": 2.93330001831055,
+     "normal_enu": [
+      0.00506945326924324,
+      -0.177280530333519,
+      0.984147310256958
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.499,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.152648925781,
+      -133.481491088867,
+      10.197380065918
+     ],
+     "m": 2.23524475097656,
+     "normal_enu": [
+      0.0374372042715549,
+      -0.160435035824776,
+      0.986336231231689
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.197,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.152648925781,
+      -131.481491088867,
+      10.5227155685425
+     ],
+     "m": 1.90990924835205,
+     "normal_enu": [
+      0.0459854155778885,
+      -0.16269026696682,
+      0.985605001449585
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.523,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.152648925781,
+      -129.481491088867,
+      10.8528900146484
+     ],
+     "m": 1.57973480224609,
+     "normal_enu": [
+      0.054318480193615,
+      -0.165098145604134,
+      0.984780251979828
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.853,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.152648925781,
+      -125.481491088867,
+      11.5278072357178
+     ],
+     "m": 0.904817581176758,
+     "normal_enu": [
+      0.0703508406877518,
+      -0.169060379266739,
+      0.983091771602631
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.528,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     200.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      12.635,
+      0.967
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.152648925781,
+      -143.481491088867,
+      8.85427856445312
+     ],
+     "m": 3.57834625244141,
+     "normal_enu": [
+      -0.0698220804333687,
+      -0.131682902574539,
+      0.988829910755157
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      8.854,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.152648925781,
+      -137.481491088867,
+      9.54504776000977
+     ],
+     "m": 2.88757705688477,
+     "normal_enu": [
+      -0.0141569534316659,
+      -0.114699073135853,
+      0.993299424648285
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.545,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.152648925781,
+      -133.481491088867,
+      10.1046123504639
+     ],
+     "m": 2.32801246643066,
+     "normal_enu": [
+      0.0272587034851313,
+      -0.14354944229126,
+      0.989267706871033
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.105,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.152648925781,
+      -131.481491088867,
+      10.4034633636475
+     ],
+     "m": 2.02916145324707,
+     "normal_enu": [
+      0.0355949178338051,
+      -0.146278023719788,
+      0.988602995872498
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.403,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.152648925781,
+      -129.481491088867,
+      10.7079658508301
+     ],
+     "m": 1.72465896606445,
+     "normal_enu": [
+      0.0439182706177235,
+      -0.148873686790466,
+      0.98788046836853
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.708,
+      0.988
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.152648925781,
+      -125.481491088867,
+      11.3328619003296
+     ],
+     "m": 1.09976291656494,
+     "normal_enu": [
+      0.0603698529303074,
+      -0.153629615902901,
+      0.986282646656036
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.333,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.152648925781,
+      -119.481491088867,
+      12.4160242080688
+     ],
+     "m": 0.0166006088256836,
+     "normal_enu": [
+      0.0697431340813637,
+      -0.247022703289986,
+      0.966496646404266
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      12.416,
+      0.966
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.152648925781,
+      -143.481491088867,
+      9.01969814300537
+     ],
+     "m": 3.41292667388916,
+     "normal_enu": [
+      -0.0204400010406971,
+      -0.124222636222839,
+      0.992043852806091
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.02,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.152648925781,
+      -137.481491088867,
+      9.54131507873535
+     ],
+     "m": 2.89130973815918,
+     "normal_enu": [
+      0.0183128155767918,
+      -0.0976343378424644,
+      0.995053887367249
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.541,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.152648925781,
+      -133.481491088867,
+      10.0204105377197
+     ],
+     "m": 2.4122142791748,
+     "normal_enu": [
+      0.0320410542190075,
+      -0.135558098554611,
+      0.990251183509827
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.02,
+      0.99
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.152648925781,
+      -131.481491088867,
+      10.2944097518921
+     ],
+     "m": 2.13821506500244,
+     "normal_enu": [
+      0.0399381257593632,
+      -0.138210833072662,
+      0.989597201347351
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.294,
+      0.99
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.152648925781,
+      -129.481491088867,
+      10.5739507675171
+     ],
+     "m": 1.85867404937744,
+     "normal_enu": [
+      0.0478707700967789,
+      -0.14086452126503,
+      0.988870859146118
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.574,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.152648925781,
+      -125.481491088867,
+      11.1493692398071
+     ],
+     "m": 1.2832555770874,
+     "normal_enu": [
+      0.0636428520083427,
+      -0.145722165703773,
+      0.987276434898376
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.149,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.152648925781,
+      -119.481491088867,
+      12.1797456741333
+     ],
+     "m": 0.25287914276123,
+     "normal_enu": [
+      0.10455908626318,
+      -0.232130259275436,
+      0.967048525810242
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      12.18,
+      0.967
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.152648925781,
+      -143.481491088867,
+      9.0807933807373
+     ],
+     "m": 3.35183143615723,
+     "normal_enu": [
+      -0.0109412679448724,
+      -0.100300952792168,
+      0.9948970079422
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.081,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.152648925781,
+      -137.481491088867,
+      9.49162864685059
+     ],
+     "m": 2.94099617004395,
+     "normal_enu": [
+      0.0207386538386345,
+      -0.0984671860933304,
+      0.994924187660217
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.492,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.152648925781,
+      -133.481491088867,
+      9.94160938262939
+     ],
+     "m": 2.49101543426514,
+     "normal_enu": [
+      0.0231176149100065,
+      -0.120574437081814,
+      0.992435097694397
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.942,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.152648925781,
+      -131.481491088867,
+      10.1922550201416
+     ],
+     "m": 2.24036979675293,
+     "normal_enu": [
+      0.0305437762290239,
+      -0.123011745512486,
+      0.991935074329376
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.192,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.152648925781,
+      -129.481491088867,
+      10.4481019973755
+     ],
+     "m": 1.98452281951904,
+     "normal_enu": [
+      0.0381084606051445,
+      -0.125506520271301,
+      0.991360604763031
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.448,
+      0.991
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.152648925781,
+      -125.481491088867,
+      10.9757070541382
+     ],
+     "m": 1.45691776275635,
+     "normal_enu": [
+      0.0535450614988804,
+      -0.130579620599747,
+      0.989990830421448
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.976,
+      0.99
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.152648925781,
+      -119.481491088867,
+      11.8975124359131
+     ],
+     "m": 0.535112380981445,
+     "normal_enu": [
+      0.0880733653903008,
+      -0.175852254033089,
+      0.98046886920929
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.898,
+      0.98
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.152648925781,
+      -143.481491088867,
+      9.06571292877197
+     ],
+     "m": 3.36691188812256,
+     "normal_enu": [
+      0.029476560652256,
+      -0.0881305113434792,
+      0.995672762393951
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.066,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.152648925781,
+      -137.481491088867,
+      9.43247699737549
+     ],
+     "m": 3.00014781951904,
+     "normal_enu": [
+      0.0157154388725758,
+      -0.103582657873631,
+      0.994496703147888
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.432,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.152648925781,
+      -133.481491088867,
+      9.86880874633789
+     ],
+     "m": 2.56381607055664,
+     "normal_enu": [
+      0.0284569840878248,
+      -0.113606564700603,
+      0.993118226528168
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.869,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.152648925781,
+      -131.481491088867,
+      10.0977754592896
+     ],
+     "m": 2.33484935760498,
+     "normal_enu": [
+      0.0352435111999512,
+      -0.115901432931423,
+      0.992635250091553
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.098,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.152648925781,
+      -129.481491088867,
+      10.3314657211304
+     ],
+     "m": 2.10115909576416,
+     "normal_enu": [
+      0.0421704053878784,
+      -0.118208043277264,
+      0.992093026638031
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.331,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.152648925781,
+      -125.481491088867,
+      10.8143653869629
+     ],
+     "m": 1.61825942993164,
+     "normal_enu": [
+      0.0543523766100407,
+      -0.124143980443478,
+      0.990774512290955
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.814,
+      0.991
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.152648925781,
+      -119.481491088867,
+      11.5858745574951
+     ],
+     "m": 0.846750259399414,
+     "normal_enu": [
+      0.138028010725975,
+      -0.137334883213043,
+      0.980860590934753
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.586,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.152648925781,
+      -143.481491088867,
+      8.99185276031494
+     ],
+     "m": 3.44077205657959,
+     "normal_enu": [
+      0.0265665650367737,
+      -0.0710058137774467,
+      0.997122049331665
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      8.992,
+      0.997
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.152648925781,
+      -137.481491088867,
+      9.38732528686523
+     ],
+     "m": 3.0452995300293,
+     "normal_enu": [
+      0.0112412925809622,
+      -0.0987635776400566,
+      0.995047450065613
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.387,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.152648925781,
+      -133.481491088867,
+      9.79703235626221
+     ],
+     "m": 2.63559246063232,
+     "normal_enu": [
+      0.0219752918928862,
+      -0.101344838738441,
+      0.994608640670776
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.797,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.152648925781,
+      -131.481491088867,
+      10.006724357605
+     ],
+     "m": 2.42590045928955,
+     "normal_enu": [
+      0.0278833378106356,
+      -0.102969281375408,
+      0.994293689727783
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.007,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.152648925781,
+      -129.481491088867,
+      10.2202548980713
+     ],
+     "m": 2.21236991882324,
+     "normal_enu": [
+      0.0341818295419216,
+      -0.104905858635902,
+      0.993894577026367
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.22,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.152648925781,
+      -125.481491088867,
+      10.6635723114014
+     ],
+     "m": 1.76905250549316,
+     "normal_enu": [
+      0.0473647601902485,
+      -0.115461602807045,
+      0.992182075977325
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.664,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.152648925781,
+      -119.481491088867,
+      11.2513313293457
+     ],
+     "m": 1.18129348754883,
+     "normal_enu": [
+      0.0991842076182365,
+      -0.0628464296460152,
+      0.993082463741302
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.251,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.152648925781,
+      -143.481491088867,
+      8.90470695495605
+     ],
+     "m": 3.52791786193848,
+     "normal_enu": [
+      0.0290143266320229,
+      -0.0673287361860275,
+      0.997308850288391
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      8.905,
+      0.997
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.152648925781,
+      -137.481491088867,
+      9.34700202941895
+     ],
+     "m": 3.08562278747559,
+     "normal_enu": [
+      0.0188080314546824,
+      -0.0940592959523201,
+      0.995388925075531
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.347,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.152648925781,
+      -133.481491088867,
+      9.72624397277832
+     ],
+     "m": 2.70638084411621,
+     "normal_enu": [
+      0.0280519295483828,
+      -0.0959121361374855,
+      0.994994461536407
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.726,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.152648925781,
+      -131.481491088867,
+      9.91897106170654
+     ],
+     "m": 2.51365375518799,
+     "normal_enu": [
+      0.0332142561674118,
+      -0.0972912460565567,
+      0.994701623916626
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.919,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.152648925781,
+      -129.481491088867,
+      10.114598274231
+     ],
+     "m": 2.31802654266357,
+     "normal_enu": [
+      0.0386702604591846,
+      -0.0988879203796387,
+      0.994346976280212
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.115,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.152648925781,
+      -125.481491088867,
+      10.5245532989502
+     ],
+     "m": 1.90807151794434,
+     "normal_enu": [
+      0.0460483245551586,
+      -0.111746691167355,
+      0.992669224739075
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.525,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.152648925781,
+      -119.481491088867,
+      10.9466514587402
+     ],
+     "m": 1.4859733581543,
+     "normal_enu": [
+      0.103504747152328,
+      -0.0337395779788494,
+      0.994056582450867
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.947,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      221.152648925781,
+      -143.481491088867,
+      8.82087326049805
+     ],
+     "m": 3.61175155639648,
+     "normal_enu": [
+      0.0274275355041027,
+      -0.0694662630558014,
+      0.997207224369049
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     221.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      8.821,
+      0.997
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      221.152648925781,
+      -137.481491088867,
+      9.296142578125
+     ],
+     "m": 3.13648223876953,
+     "normal_enu": [
+      0.017384547740221,
+      -0.0867538005113602,
+      0.996078133583069
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     221.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.296,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      221.152648925781,
+      -133.481491088867,
+      9.65069675445557
+     ],
+     "m": 2.78192806243896,
+     "normal_enu": [
+      0.0246027819812298,
+      -0.0869880691170692,
+      0.995905518531799
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     221.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.651,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      221.152648925781,
+      -131.481491088867,
+      9.82931518554688
+     ],
+     "m": 2.60330963134766,
+     "normal_enu": [
+      0.028780734166503,
+      -0.087682843208313,
+      0.995732605457306
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     221.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.829,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      221.152648925781,
+      -129.481491088867,
+      10.0097675323486
+     ],
+     "m": 2.4228572845459,
+     "normal_enu": [
+      0.0333050303161144,
+      -0.0885998383164406,
+      0.995510339736938
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     221.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.01,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      221.152648925781,
+      -125.481491088867,
+      10.3996963500977
+     ],
+     "m": 2.03292846679688,
+     "normal_enu": [
+      0.03774693608284,
+      -0.0977347418665886,
+      0.994496464729309
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     221.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.4,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      221.152648925781,
+      -119.481491088867,
+      10.6940507888794
+     ],
+     "m": 1.73857402801514,
+     "normal_enu": [
+      0.0730636194348335,
+      -0.00653054611757398,
+      0.997305929660797
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     221.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.694,
+      0.997
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      224.152648925781,
+      -143.481491088867,
+      8.74280166625977
+     ],
+     "m": 3.68982315063477,
+     "normal_enu": [
+      0.0230759344995022,
+      -0.0734430029988289,
+      0.997032463550568
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     224.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      8.743,
+      0.997
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      224.152648925781,
+      -137.481491088867,
+      9.23452186584473
+     ],
+     "m": 3.1981029510498,
+     "normal_enu": [
+      0.0262410324066877,
+      -0.0840677544474602,
+      0.996114492416382
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     224.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.235,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      224.152648925781,
+      -133.481491088867,
+      9.569993019104
+     ],
+     "m": 2.86263179779053,
+     "normal_enu": [
+      0.0316149368882179,
+      -0.0835104957222939,
+      0.996005296707153
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     224.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.57,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      224.152648925781,
+      -131.481491088867,
+      9.7373218536377
+     ],
+     "m": 2.69530296325684,
+     "normal_enu": [
+      0.0348472185432911,
+      -0.0837617516517639,
+      0.995876371860504
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     224.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.737,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      224.152648925781,
+      -129.481491088867,
+      9.90569305419922
+     ],
+     "m": 2.52693176269531,
+     "normal_enu": [
+      0.0369810201227665,
+      -0.0848833844065666,
+      0.995704412460327
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     224.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.906,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      224.152648925781,
+      -125.481491088867,
+      10.2754688262939
+     ],
+     "m": 2.15715599060059,
+     "normal_enu": [
+      0.0548380017280579,
+      -0.0880994871258736,
+      0.99460107088089
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     224.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.275,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      224.152648925781,
+      -119.481491088867,
+      10.5008955001831
+     ],
+     "m": 1.93172931671143,
+     "normal_enu": [
+      0.0474340468645096,
+      -0.00534266885370016,
+      0.998860061168671
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     224.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.501,
+      0.999
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      227.152648925781,
+      -143.481491088867,
+      8.66009902954102
+     ],
+     "m": 3.77252578735352,
+     "normal_enu": [
+      0.0304399523884058,
+      -0.0816013589501381,
+      0.996200084686279
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     227.152648925781,
+     -143.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      8.66,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      227.152648925781,
+      -137.481491088867,
+      9.15547370910645
+     ],
+     "m": 3.27715110778809,
+     "normal_enu": [
+      0.0283018592745066,
+      -0.0805506184697151,
+      0.996348679065704
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     227.152648925781,
+     -137.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.155,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      227.152648925781,
+      -133.481491088867,
+      9.47804832458496
+     ],
+     "m": 2.95457649230957,
+     "normal_enu": [
+      0.0315428264439106,
+      -0.0785134211182594,
+      0.996413946151733
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     227.152648925781,
+     -133.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.478,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      227.152648925781,
+      -131.481491088867,
+      9.63712310791016
+     ],
+     "m": 2.79550170898438,
+     "normal_enu": [
+      0.0337345115840435,
+      -0.0779712051153183,
+      0.996384739875793
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     227.152648925781,
+     -131.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.637,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      227.152648925781,
+      -129.481491088867,
+      9.79564952850342
+     ],
+     "m": 2.63697528839111,
+     "normal_enu": [
+      0.0363230369985104,
+      -0.0776130929589272,
+      0.996321678161621
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     227.152648925781,
+     -129.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.796,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      227.152648925781,
+      -125.481491088867,
+      10.1201620101929
+     ],
+     "m": 2.31246280670166,
+     "normal_enu": [
+      0.0550457648932934,
+      -0.0689132660627365,
+      0.996102869510651
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     227.152648925781,
+     -125.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.12,
+      0.996
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      227.152648925781,
+      -119.481491088867,
+      10.35959815979
+     ],
+     "m": 2.07302665710449,
+     "normal_enu": [
+      0.0452046245336533,
+      -0.0188225023448467,
+      0.998800456523895
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     227.152648925781,
+     -119.481491088867
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.36,
+      0.999
+     ]
+    ]
+   }
+  ],
+  "05-roadside-to-podium": [
+   {
+    "at_eye_down": {
+     "at_enu": [
+      158.154190063477,
+      -140.388397216797,
+      9.58888053894043
+     ],
+     "m": 3.97200393676758,
+     "normal_enu": [
+      -0.00678166002035141,
+      -0.246758654713631,
+      0.969053268432617
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     158.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.589,
+      0.969
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      158.154190063477,
+      -134.388397216797,
+      10.9855089187622
+     ],
+     "m": 2.5753755569458,
+     "normal_enu": [
+      -0.0264194775372744,
+      -0.211892813444138,
+      0.976935803890228
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     158.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.986,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      158.154190063477,
+      -130.388397216797,
+      11.7869434356689
+     ],
+     "m": 1.77394104003906,
+     "normal_enu": [
+      -0.0444451607763767,
+      -0.186882689595222,
+      0.981376349925995
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     158.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.787,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      158.154190063477,
+      -128.388397216797,
+      12.1477451324463
+     ],
+     "m": 1.41313934326172,
+     "normal_enu": [
+      -0.0545553900301456,
+      -0.174036145210266,
+      0.983226954936981
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     158.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.148,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      158.154190063477,
+      -126.388397216797,
+      12.4826555252075
+     ],
+     "m": 1.07822895050049,
+     "normal_enu": [
+      -0.0650727450847626,
+      -0.161622300744057,
+      0.984704971313477
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     158.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.483,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      158.154190063477,
+      -122.388397216797,
+      13.0772705078125
+     ],
+     "m": 0.483613967895508,
+     "normal_enu": [
+      -0.0869051814079285,
+      -0.137465789914131,
+      0.986686706542969
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     158.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.077,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     158.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.797,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      161.154190063477,
+      -140.388397216797,
+      9.6445894241333
+     ],
+     "m": 3.91629505157471,
+     "normal_enu": [
+      -0.0357458032667637,
+      -0.246151566505432,
+      0.968572020530701
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     161.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.645,
+      0.969
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      161.154190063477,
+      -134.388397216797,
+      11.0557832717896
+     ],
+     "m": 2.50510120391846,
+     "normal_enu": [
+      -0.019902253523469,
+      -0.219323098659515,
+      0.975449323654175
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     161.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.056,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      161.154190063477,
+      -130.388397216797,
+      11.9086351394653
+     ],
+     "m": 1.65224933624268,
+     "normal_enu": [
+      -0.0354805998504162,
+      -0.195927321910858,
+      0.979976415634155
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     161.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.909,
+      0.98
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      161.154190063477,
+      -128.388397216797,
+      12.2988700866699
+     ],
+     "m": 1.26201438903809,
+     "normal_enu": [
+      -0.0448812618851662,
+      -0.18377360701561,
+      0.981943428516388
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     161.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.299,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      161.154190063477,
+      -126.388397216797,
+      12.6648511886597
+     ],
+     "m": 0.89603328704834,
+     "normal_enu": [
+      -0.0548430718481541,
+      -0.171915262937546,
+      0.983583986759186
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     161.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.665,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      161.154190063477,
+      -122.388397216797,
+      13.3243589401245
+     ],
+     "m": 0.236525535583496,
+     "normal_enu": [
+      -0.0758861675858498,
+      -0.14832016825676,
+      0.986023545265198
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     161.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.324,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     161.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.143,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      164.154190063477,
+      -140.388397216797,
+      9.86582946777344
+     ],
+     "m": 3.69505500793457,
+     "normal_enu": [
+      -0.0872701033949852,
+      -0.205369919538498,
+      0.97478574514389
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     164.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.866,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      164.154190063477,
+      -134.388397216797,
+      11.1228933334351
+     ],
+     "m": 2.43799114227295,
+     "normal_enu": [
+      -0.018616434186697,
+      -0.210203379392624,
+      0.977480411529541
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     164.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.123,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      164.154190063477,
+      -130.388397216797,
+      11.9808101654053
+     ],
+     "m": 1.58007431030273,
+     "normal_enu": [
+      0.00606089970096946,
+      -0.209288418292999,
+      0.977835237979889
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     164.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.981,
+      0.978
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      164.154190063477,
+      -128.388397216797,
+      12.3972663879395
+     ],
+     "m": 1.16361808776855,
+     "normal_enu": [
+      0.00205609924159944,
+      -0.202184706926346,
+      0.979345262050629
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     164.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.397,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      164.154190063477,
+      -126.388397216797,
+      12.7944459915161
+     ],
+     "m": 0.766438484191895,
+     "normal_enu": [
+      -0.0109394863247871,
+      -0.191780284047127,
+      0.981376886367798
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     164.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.794,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      164.154190063477,
+      -122.388397216797,
+      13.5192680358887
+     ],
+     "m": 0.0416164398193359,
+     "normal_enu": [
+      -0.0515159070491791,
+      -0.168736591935158,
+      0.984314024448395
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     164.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.519,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     164.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.433,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.154190063477,
+      -140.388397216797,
+      10.0904636383057
+     ],
+     "m": 3.47042083740234,
+     "normal_enu": [
+      -0.0475913435220718,
+      -0.197993516921997,
+      0.979047358036041
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.09,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.154190063477,
+      -134.388397216797,
+      11.1811599731445
+     ],
+     "m": 2.37972450256348,
+     "normal_enu": [
+      -0.0114459581673145,
+      -0.186840400099754,
+      0.98232364654541
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.181,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.154190063477,
+      -130.388397216797,
+      11.9295091629028
+     ],
+     "m": 1.63137531280518,
+     "normal_enu": [
+      0.0362663567066193,
+      -0.202316299080849,
+      0.978648543357849
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.93,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.154190063477,
+      -128.388397216797,
+      12.3690137863159
+     ],
+     "m": 1.19187068939209,
+     "normal_enu": [
+      0.0193268153816462,
+      -0.205945134162903,
+      0.978372693061829
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.369,
+      0.978
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      167.154190063477,
+      -126.388397216797,
+      12.8361911773682
+     ],
+     "m": 0.724693298339844,
+     "normal_enu": [
+      -0.0223180837929249,
+      -0.204219982028008,
+      0.978670597076416
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     167.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.836,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     167.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.657,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     167.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.66,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.154190063477,
+      -140.388397216797,
+      10.0553245544434
+     ],
+     "m": 3.50555992126465,
+     "normal_enu": [
+      0.0581475347280502,
+      -0.230208873748779,
+      0.97140246629715
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.055,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.154190063477,
+      -134.388397216797,
+      11.1940231323242
+     ],
+     "m": 2.36686134338379,
+     "normal_enu": [
+      0.0210739765316248,
+      -0.159792497754097,
+      0.986925661563873
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.194,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.154190063477,
+      -130.388397216797,
+      11.8877973556519
+     ],
+     "m": 1.67308712005615,
+     "normal_enu": [
+      0.00132573151495308,
+      -0.190996065735817,
+      0.98158997297287
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.888,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.154190063477,
+      -128.388397216797,
+      12.3593864440918
+     ],
+     "m": 1.20149803161621,
+     "normal_enu": [
+      -0.00723719596862793,
+      -0.237854391336441,
+      0.971273899078369
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.359,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      170.154190063477,
+      -126.388397216797,
+      12.8744945526123
+     ],
+     "m": 0.686389923095703,
+     "normal_enu": [
+      -0.00808114558458328,
+      -0.252102196216583,
+      0.967666923999786
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     170.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.874,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     170.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.738,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     170.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.82,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.154190063477,
+      -140.388397216797,
+      9.84593105316162
+     ],
+     "m": 3.71495342254639,
+     "normal_enu": [
+      0.078691229224205,
+      -0.24163593351841,
+      0.967171013355255
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.846,
+      0.967
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.154190063477,
+      -134.388397216797,
+      11.1108093261719
+     ],
+     "m": 2.45007514953613,
+     "normal_enu": [
+      0.0339857451617718,
+      -0.169522657990456,
+      0.98494017124176
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.111,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.154190063477,
+      -130.388397216797,
+      11.8752565383911
+     ],
+     "m": 1.68562793731689,
+     "normal_enu": [
+      0.00479999324306846,
+      -0.201647907495499,
+      0.979446291923523
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.875,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.154190063477,
+      -128.388397216797,
+      12.3698310852051
+     ],
+     "m": 1.19105339050293,
+     "normal_enu": [
+      -0.0000966186780715361,
+      -0.245898112654686,
+      0.969295680522919
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.37,
+      0.969
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      173.154190063477,
+      -126.388397216797,
+      12.8815898895264
+     ],
+     "m": 0.679294586181641,
+     "normal_enu": [
+      0.00667635956779122,
+      -0.252919971942902,
+      0.96746414899826
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     173.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.882,
+      0.967
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     173.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.757,
+      0.98
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     173.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.906,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.154190063477,
+      -140.388397216797,
+      9.55624198913574
+     ],
+     "m": 4.00464248657227,
+     "normal_enu": [
+      0.105183444917202,
+      -0.25804802775383,
+      0.960389316082001
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      9.556,
+      0.96
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.154190063477,
+      -134.388397216797,
+      10.9664611816406
+     ],
+     "m": 2.59442329406738,
+     "normal_enu": [
+      0.0555095821619034,
+      -0.201318949460983,
+      0.977951645851135
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.966,
+      0.978
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.154190063477,
+      -130.388397216797,
+      11.8337535858154
+     ],
+     "m": 1.72713088989258,
+     "normal_enu": [
+      0.0208446197211742,
+      -0.226210460066795,
+      0.973855435848236
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.834,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.154190063477,
+      -128.388397216797,
+      12.3413105010986
+     ],
+     "m": 1.21957397460938,
+     "normal_enu": [
+      0.0240043066442013,
+      -0.250914096832275,
+      0.967711687088013
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.341,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      176.154190063477,
+      -126.388397216797,
+      12.8331594467163
+     ],
+     "m": 0.727725028991699,
+     "normal_enu": [
+      0.0319560468196869,
+      -0.236442297697067,
+      0.971119940280914
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     176.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.833,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     176.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.719,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     176.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.923,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.154190063477,
+      -140.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     179.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      9.222,
+      0.959
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.154190063477,
+      -134.388397216797,
+      13.3319997787476
+     ],
+     "m": 0.228884696960449,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     179.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      14.022,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      10.78,
+      0.973
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.154190063477,
+      -130.388397216797,
+      11.7535209655762
+     ],
+     "m": 1.80736351013184,
+     "normal_enu": [
+      0.030533704906702,
+      -0.236646637320518,
+      0.97111588716507
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     179.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.754,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.154190063477,
+      -128.388397216797,
+      12.252703666687
+     ],
+     "m": 1.308180809021,
+     "normal_enu": [
+      0.0370213128626347,
+      -0.247729286551476,
+      0.968121767044067
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     179.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.253,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      179.154190063477,
+      -126.388397216797,
+      12.726469039917
+     ],
+     "m": 0.834415435791016,
+     "normal_enu": [
+      0.041420754045248,
+      -0.228937402367592,
+      0.97255951166153
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     179.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.726,
+      0.973
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     179.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.622,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     179.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.864,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.154190063477,
+      -140.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     182.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.898,
+      0.964
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.154190063477,
+      -134.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     182.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      10.568,
+      0.96
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.154190063477,
+      -130.388397216797,
+      11.6328239440918
+     ],
+     "m": 1.92806053161621,
+     "normal_enu": [
+      0.0477183014154434,
+      -0.247253775596619,
+      0.967775106430054
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     182.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.633,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.154190063477,
+      -128.388397216797,
+      12.1179695129395
+     ],
+     "m": 1.44291496276855,
+     "normal_enu": [
+      0.0557819530367851,
+      -0.233230426907539,
+      0.970820248126984
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     182.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.118,
+      0.971
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.154190063477,
+      -126.388397216797,
+      12.6024112701416
+     ],
+     "m": 0.958473205566406,
+     "normal_enu": [
+      0.0583518370985985,
+      -0.222975969314575,
+      0.973075985908508
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_LowerRoadLayBy/CQ_StaticCollision"
+    },
+    "en": [
+     182.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      12.602,
+      0.973
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      12.58,
+      0.973
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      182.154190063477,
+      -122.388397216797,
+      13.4754428863525
+     ],
+     "m": 0.0854415893554688,
+     "normal_enu": [
+      0.0606828592717648,
+      -0.215239971876144,
+      0.974673986434937
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     182.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.475,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     182.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.738,
+      0.978
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.154190063477,
+      -140.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     185.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.638,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.154190063477,
+      -134.388397216797,
+      10.3886890411377
+     ],
+     "m": 3.17219543457031,
+     "normal_enu": [
+      0.048673540353775,
+      -0.293819457292557,
+      0.954620897769928
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     185.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.389,
+      0.955
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.154190063477,
+      -130.388397216797,
+      11.4783306121826
+     ],
+     "m": 2.08255386352539,
+     "normal_enu": [
+      0.0537505336105824,
+      -0.245723932981491,
+      0.967848479747772
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     185.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.478,
+      0.968
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.154190063477,
+      -128.388397216797,
+      11.9418497085571
+     ],
+     "m": 1.61903476715088,
+     "normal_enu": [
+      0.0617701187729836,
+      -0.225696370005608,
+      0.972237467765808
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     185.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.942,
+      0.972
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.154190063477,
+      -126.388397216797,
+      12.4147396087646
+     ],
+     "m": 1.14614486694336,
+     "normal_enu": [
+      0.0660977363586426,
+      -0.219922617077827,
+      0.973275482654572
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_LowerRoadLayBy/CQ_StaticCollision"
+    },
+    "en": [
+     185.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      12.415,
+      0.973
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      12.393,
+      0.973
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      185.154190063477,
+      -122.388397216797,
+      13.2771701812744
+     ],
+     "m": 0.283714294433594,
+     "normal_enu": [
+      0.0705612152814865,
+      -0.214496046304703,
+      0.974172830581665
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     185.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.277,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     185.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.539,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.154190063477,
+      -140.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     188.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.482,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.154190063477,
+      -134.388397216797,
+      10.2555465698242
+     ],
+     "m": 3.30533790588379,
+     "normal_enu": [
+      0.0270771589130163,
+      -0.310118317604065,
+      0.950312256813049
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     188.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.256,
+      0.95
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.154190063477,
+      -130.388397216797,
+      11.3161773681641
+     ],
+     "m": 2.24470710754395,
+     "normal_enu": [
+      0.0557097382843494,
+      -0.226185441017151,
+      0.972489893436432
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     188.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.316,
+      0.972
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.154190063477,
+      -128.388397216797,
+      11.7759895324707
+     ],
+     "m": 1.7848949432373,
+     "normal_enu": [
+      0.0632564648985863,
+      -0.210989505052567,
+      0.975439429283142
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_LowerRoadLayBy/CQ_StaticCollision"
+    },
+    "en": [
+     188.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      11.776,
+      0.975
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      11.754,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.154190063477,
+      -126.388397216797,
+      12.3969135284424
+     ],
+     "m": 1.16397094726562,
+     "normal_enu": [
+      0.124436900019646,
+      -0.036591149866581,
+      0.991552650928497
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_PublicFlags/CQ_StaticCollision"
+    },
+    "en": [
+     188.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_PublicFlags",
+      12.397,
+      0.992
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      12.185,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      188.154190063477,
+      -122.388397216797,
+      13.0428915023804
+     ],
+     "m": 0.517992973327637,
+     "normal_enu": [
+      0.081603430211544,
+      -0.208500578999519,
+      0.974611937999725
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     188.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.043,
+      0.975
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     188.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.289,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.154190063477,
+      -140.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     191.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.46,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.154190063477,
+      -134.388397216797,
+      10.9372997283936
+     ],
+     "m": 2.62358474731445,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     191.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Building_envelopes",
+      10.937,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      10.182,
+      0.952
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.154190063477,
+      -130.388397216797,
+      11.1515703201294
+     ],
+     "m": 2.40931415557861,
+     "normal_enu": [
+      0.0547950081527233,
+      -0.212056294083595,
+      0.975720107555389
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     191.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.152,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.154190063477,
+      -128.388397216797,
+      11.5855159759521
+     ],
+     "m": 1.97536849975586,
+     "normal_enu": [
+      0.0624395608901978,
+      -0.20401319861412,
+      0.976974904537201
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_LowerRoadLayBy/CQ_StaticCollision"
+    },
+    "en": [
+     191.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_LowerRoadLayBy",
+      11.586,
+      0.977
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      11.563,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.154190063477,
+      -126.388397216797,
+      11.9733209609985
+     ],
+     "m": 1.58756351470947,
+     "normal_enu": [
+      0.0695798471570015,
+      -0.204403355717659,
+      0.976410746574402
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     191.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.973,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      191.154190063477,
+      -122.388397216797,
+      12.7933044433594
+     ],
+     "m": 0.767580032348633,
+     "normal_enu": [
+      0.0822140797972679,
+      -0.203168079257011,
+      0.975686192512512
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     191.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.793,
+      0.976
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     191.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      14.038,
+      0.977
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.154190063477,
+      -140.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     194.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.577,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.154190063477,
+      -134.388397216797,
+      10.1435203552246
+     ],
+     "m": 3.4173641204834,
+     "normal_enu": [
+      0.0175898391753435,
+      -0.265064805746078,
+      0.964070200920105
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.144,
+      0.964
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.154190063477,
+      -130.388397216797,
+      10.9969396591187
+     ],
+     "m": 2.56394481658936,
+     "normal_enu": [
+      0.0518757849931717,
+      -0.187573105096817,
+      0.980879843235016
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.997,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.154190063477,
+      -128.388397216797,
+      11.6274814605713
+     ],
+     "m": 1.93340301513672,
+     "normal_enu": [
+      0.107505023479462,
+      -0.0302902329713106,
+      0.993743002414703
+     ],
+     "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_PublicFlags/CQ_StaticCollision"
+    },
+    "en": [
+     194.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Jiefang26_PublicFlags",
+      11.627,
+      0.994
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      11.381,
+      0.98
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.154190063477,
+      -126.388397216797,
+      11.7675771713257
+     ],
+     "m": 1.79330730438232,
+     "normal_enu": [
+      0.0677065849304199,
+      -0.190379172563553,
+      0.979373097419739
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.768,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      194.154190063477,
+      -122.388397216797,
+      12.5458059310913
+     ],
+     "m": 1.0150785446167,
+     "normal_enu": [
+      0.0817040503025055,
+      -0.191159680485725,
+      0.978152573108673
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     194.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.546,
+      0.978
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     194.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.822,
+      0.97
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.154190063477,
+      -140.388397216797,
+      11.237699508667
+     ],
+     "m": 2.32318496704102,
+     "normal_enu": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+    },
+    "en": [
+     197.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Frame_26",
+      25.953,
+      1.0
+     ],
+     [
+      "COL_Outer500_Building_envelopes",
+      11.238,
+      1.0
+     ],
+     [
+      "COL_Outer500_Surface_08_02",
+      8.796,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.154190063477,
+      -134.388397216797,
+      10.0969324111938
+     ],
+     "m": 3.46395206451416,
+     "normal_enu": [
+      0.0216246638447046,
+      -0.235247299075127,
+      0.971694946289062
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.097,
+      0.972
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.154190063477,
+      -130.388397216797,
+      10.8440370559692
+     ],
+     "m": 2.71684741973877,
+     "normal_enu": [
+      0.0499717369675636,
+      -0.179241508245468,
+      0.982535183429718
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      10.844,
+      0.983
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.154190063477,
+      -128.388397216797,
+      11.2026634216309
+     ],
+     "m": 2.35822105407715,
+     "normal_enu": [
+      0.0582277663052082,
+      -0.181180626153946,
+      0.981724619865417
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.203,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.154190063477,
+      -126.388397216797,
+      11.5652923583984
+     ],
+     "m": 1.99559211730957,
+     "normal_enu": [
+      0.0661275684833527,
+      -0.182783186435699,
+      0.980926871299744
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      11.565,
+      0.981
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      197.154190063477,
+      -122.388397216797,
+      12.2990703582764
+     ],
+     "m": 1.26181411743164,
+     "normal_enu": [
+      0.080873541533947,
+      -0.184515833854675,
+      0.979496538639069
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+    },
+    "en": [
+     197.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      12.299,
+      0.979
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+
+    },
+    "en": [
+     197.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_08_02",
+      13.657,
+      0.965
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.154190063477,
+      -140.388397216797,
+      9.03834533691406
+     ],
+     "m": 4.52253913879395,
+     "normal_enu": [
+      -0.0654839128255844,
+      -0.137837842106819,
+      0.988287746906281
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.038,
+      0.988
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.154190063477,
+      -134.388397216797,
+      10.0460147857666
+     ],
+     "m": 3.51486968994141,
+     "normal_enu": [
+      0.0284554809331894,
+      -0.17317521572113,
+      0.984479904174805
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.046,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.154190063477,
+      -130.388397216797,
+      10.7030763626099
+     ],
+     "m": 2.85780811309814,
+     "normal_enu": [
+      0.0459854155778885,
+      -0.16269026696682,
+      0.985605001449585
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.703,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.154190063477,
+      -128.388397216797,
+      11.0360622406006
+     ],
+     "m": 2.52482223510742,
+     "normal_enu": [
+      0.054318480193615,
+      -0.165098145604134,
+      0.984780251979828
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.036,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.154190063477,
+      -126.388397216797,
+      11.3737745285034
+     ],
+     "m": 2.18710994720459,
+     "normal_enu": [
+      0.0624404922127724,
+      -0.167212605476379,
+      0.983941674232483
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.374,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.154190063477,
+      -122.388397216797,
+      12.0608072280884
+     ],
+     "m": 1.50007724761963,
+     "normal_enu": [
+      0.0778591856360435,
+      -0.170388385653496,
+      0.982296228408813
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      12.061,
+      0.982
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      200.154190063477,
+      -116.388397216797,
+      13.4852533340454
+     ],
+     "m": 0.0756311416625977,
+     "normal_enu": [
+      0.0642367079854012,
+      -0.282272666692734,
+      0.957181215286255
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     200.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      13.485,
+      0.957
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.154190063477,
+      -140.388397216797,
+      9.22206878662109
+     ],
+     "m": 4.33881568908691,
+     "normal_enu": [
+      -0.0463727340102196,
+      -0.119279630482197,
+      0.991777181625366
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.222,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.154190063477,
+      -134.388397216797,
+      9.97015476226807
+     ],
+     "m": 3.59072971343994,
+     "normal_enu": [
+      0.0271813273429871,
+      -0.150374829769135,
+      0.988255381584167
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.97,
+      0.988
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.154190063477,
+      -130.388397216797,
+      10.5690059661865
+     ],
+     "m": 2.99187850952148,
+     "normal_enu": [
+      0.0438806973397732,
+      -0.154387846589088,
+      0.987035393714905
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.569,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.154190063477,
+      -128.388397216797,
+      10.8764877319336
+     ],
+     "m": 2.68439674377441,
+     "normal_enu": [
+      0.0521796159446239,
+      -0.156957969069481,
+      0.986225843429565
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.876,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.154190063477,
+      -126.388397216797,
+      11.1892185211182
+     ],
+     "m": 2.37166595458984,
+     "normal_enu": [
+      0.060315165668726,
+      -0.159279987215996,
+      0.985389292240143
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.189,
+      0.985
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.154190063477,
+      -122.388397216797,
+      11.8292064666748
+     ],
+     "m": 1.7316780090332,
+     "normal_enu": [
+      0.0752681642770767,
+      -0.163015753030777,
+      0.983748257160187
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.829,
+      0.984
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      203.154190063477,
+      -116.388397216797,
+      13.2597942352295
+     ],
+     "m": 0.301090240478516,
+     "normal_enu": [
+      0.08407361805439,
+      -0.28181979060173,
+      0.955776751041412
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     203.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      13.26,
+      0.956
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.154190063477,
+      -140.388397216797,
+      9.32681655883789
+     ],
+     "m": 4.23406791687012,
+     "normal_enu": [
+      -0.00249313609674573,
+      -0.0769327133893967,
+      0.997033178806305
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.327,
+      0.997
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.154190063477,
+      -134.388397216797,
+      9.89916896820068
+     ],
+     "m": 3.66171550750732,
+     "normal_enu": [
+      0.0241869557648897,
+      -0.131190627813339,
+      0.991062104701996
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.899,
+      0.991
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.154190063477,
+      -130.388397216797,
+      10.4470129013062
+     ],
+     "m": 3.11387157440186,
+     "normal_enu": [
+      0.0399381257593632,
+      -0.138210833072662,
+      0.989597201347351
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.447,
+      0.99
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.154190063477,
+      -128.388397216797,
+      10.7295875549316
+     ],
+     "m": 2.83129692077637,
+     "normal_enu": [
+      0.0478707700967789,
+      -0.14086452126503,
+      0.988870859146118
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.73,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.154190063477,
+      -126.388397216797,
+      11.0175037384033
+     ],
+     "m": 2.54338073730469,
+     "normal_enu": [
+      0.0557889863848686,
+      -0.143365740776062,
+      0.988096117973328
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.017,
+      0.988
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.154190063477,
+      -122.388397216797,
+      11.6153697967529
+     ],
+     "m": 1.94551467895508,
+     "normal_enu": [
+      0.0679538398981094,
+      -0.15181340277195,
+      0.986070513725281
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.615,
+      0.986
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      206.154190063477,
+      -116.388397216797,
+      12.9503593444824
+     ],
+     "m": 0.610525131225586,
+     "normal_enu": [
+      0.133615985512733,
+      -0.249918878078461,
+      0.959003329277039
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     206.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      12.95,
+      0.959
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.154190063477,
+      -140.388397216797,
+      9.32160758972168
+     ],
+     "m": 4.23927688598633,
+     "normal_enu": [
+      0.0145691903308034,
+      -0.0589501112699509,
+      0.998154640197754
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.322,
+      0.998
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.154190063477,
+      -134.388397216797,
+      9.82950973510742
+     ],
+     "m": 3.73137474060059,
+     "normal_enu": [
+      0.0231534764170647,
+      -0.125344127416611,
+      0.991843163967133
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.83,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.154190063477,
+      -130.388397216797,
+      10.3312606811523
+     ],
+     "m": 3.22962379455566,
+     "normal_enu": [
+      0.0380840040743351,
+      -0.130441755056381,
+      0.990724265575409
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.331,
+      0.991
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.154190063477,
+      -128.388397216797,
+      10.5899934768677
+     ],
+     "m": 2.97089099884033,
+     "normal_enu": [
+      0.0457781478762627,
+      -0.133062601089478,
+      0.990049839019775
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.59,
+      0.99
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.154190063477,
+      -126.388397216797,
+      10.8539915084839
+     ],
+     "m": 2.70689296722412,
+     "normal_enu": [
+      0.0535087995231152,
+      -0.135579794645309,
+      0.989320456981659
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.854,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.154190063477,
+      -122.388397216797,
+      11.4106073379517
+     ],
+     "m": 2.15027713775635,
+     "normal_enu": [
+      0.0676734149456024,
+      -0.147490888834,
+      0.986745595932007
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.411,
+      0.987
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      209.154190063477,
+      -116.388397216797,
+      12.5198097229004
+     ],
+     "m": 1.04107475280762,
+     "normal_enu": [
+      0.154753804206848,
+      -0.220895394682884,
+      0.962941586971283
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     209.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      12.52,
+      0.963
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.154190063477,
+      -140.388397216797,
+      9.26196670532227
+     ],
+     "m": 4.29891777038574,
+     "normal_enu": [
+      0.0288190394639969,
+      -0.0403065495193005,
+      0.998771727085114
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.262,
+      0.999
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.154190063477,
+      -134.388397216797,
+      9.7668285369873
+     ],
+     "m": 3.7940559387207,
+     "normal_enu": [
+      0.0219598691910505,
+      -0.111615590751171,
+      0.993508815765381
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.767,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.154190063477,
+      -130.388397216797,
+      10.2253522872925
+     ],
+     "m": 3.33553218841553,
+     "normal_enu": [
+      0.0352435111999512,
+      -0.115901432931423,
+      0.992635250091553
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.225,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.154190063477,
+      -128.388397216797,
+      10.4616422653198
+     ],
+     "m": 3.09924221038818,
+     "normal_enu": [
+      0.0421704053878784,
+      -0.118208043277264,
+      0.992093026638031
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.462,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.154190063477,
+      -126.388397216797,
+      10.7028484344482
+     ],
+     "m": 2.85803604125977,
+     "normal_enu": [
+      0.0492841377854347,
+      -0.120607301592827,
+      0.991476118564606
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.703,
+      0.991
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.154190063477,
+      -122.388397216797,
+      11.2101068496704
+     ],
+     "m": 2.3507776260376,
+     "normal_enu": [
+      0.0688499435782433,
+      -0.130378633737564,
+      0.98907083272934
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.21,
+      0.989
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      212.154190063477,
+      -116.388397216797,
+      12.0390586853027
+     ],
+     "m": 1.52182579040527,
+     "normal_enu": [
+      0.169559210538864,
+      -0.151744022965431,
+      0.973767697811127
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     212.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      12.039,
+      0.974
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.154190063477,
+      -140.388397216797,
+      9.17726135253906
+     ],
+     "m": 4.38362312316895,
+     "normal_enu": [
+      0.026960575953126,
+      -0.0410566814243793,
+      0.998793005943298
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.177,
+      0.999
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.154190063477,
+      -134.388397216797,
+      9.70297718048096
+     ],
+     "m": 3.85790729522705,
+     "normal_enu": [
+      0.0219659171998501,
+      -0.105428442358971,
+      0.99418431520462
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.703,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.154190063477,
+      -130.388397216797,
+      10.1227836608887
+     ],
+     "m": 3.43810081481934,
+     "normal_enu": [
+      0.0341659747064114,
+      -0.109189182519913,
+      0.993433654308319
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.123,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.154190063477,
+      -128.388397216797,
+      10.3385944366455
+     ],
+     "m": 3.2222900390625,
+     "normal_enu": [
+      0.0407004468142986,
+      -0.111358657479286,
+      0.992946445941925
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.339,
+      0.993
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.154190063477,
+      -126.388397216797,
+      10.5587272644043
+     ],
+     "m": 3.00215721130371,
+     "normal_enu": [
+      0.0474243760108948,
+      -0.113634347915649,
+      0.992390155792236
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.559,
+      0.992
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.154190063477,
+      -122.388397216797,
+      11.0081768035889
+     ],
+     "m": 2.55270767211914,
+     "normal_enu": [
+      0.0679593831300735,
+      -0.116053216159344,
+      0.990915358066559
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.008,
+      0.991
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      215.154190063477,
+      -116.388397216797,
+      11.542610168457
+     ],
+     "m": 2.01827430725098,
+     "normal_enu": [
+      0.159628286957741,
+      -0.119959108531475,
+      0.979861557483673
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     215.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.543,
+      0.98
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.154190063477,
+      -140.388397216797,
+      9.10057258605957
+     ],
+     "m": 4.46031188964844,
+     "normal_enu": [
+      0.0171639248728752,
+      -0.0582508072257042,
+      0.998154401779175
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.154190063477,
+     -140.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.101,
+      0.998
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.154190063477,
+      -134.388397216797,
+      9.63993835449219
+     ],
+     "m": 3.92094612121582,
+     "normal_enu": [
+      0.0232327021658421,
+      -0.0948898270726204,
+      0.99521666765213
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.154190063477,
+     -134.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      9.64,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.154190063477,
+      -130.388397216797,
+      10.0258350372314
+     ],
+     "m": 3.53504943847656,
+     "normal_enu": [
+      0.0332142561674118,
+      -0.0972912460565567,
+      0.994701623916626
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.154190063477,
+     -130.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.026,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.154190063477,
+      -128.388397216797,
+      10.2232465744019
+     ],
+     "m": 3.33763790130615,
+     "normal_enu": [
+      0.0386702604591846,
+      -0.0988879203796387,
+      0.994346976280212
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.154190063477,
+     -128.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.223,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.154190063477,
+      -126.388397216797,
+      10.4271583557129
+     ],
+     "m": 3.13372611999512,
+     "normal_enu": [
+      0.0400964394211769,
+      -0.102085724473,
+      0.993967235088348
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.154190063477,
+     -126.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.427,
+      0.994
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.154190063477,
+      -122.388397216797,
+      10.8213043212891
+     ],
+     "m": 2.73958015441895,
+     "normal_enu": [
+      0.0625002309679985,
+      -0.0818251371383667,
+      0.994685113430023
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.154190063477,
+     -122.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      10.821,
+      0.995
+     ]
+    ]
+   },
+   {
+    "at_eye_down": {
+     "at_enu": [
+      218.154190063477,
+      -116.388397216797,
+      11.1132097244263
+     ],
+     "m": 2.44767475128174,
+     "normal_enu": [
+      0.122695229947567,
+      -0.0734031200408936,
+      0.989726185798645
+     ],
+     "owner": "City/OuterDistrict500/COL_Outer500_Surface_09_02/CQ_StaticCollision"
+    },
+    "en": [
+     218.154190063477,
+     -116.388397216797
+    ],
+    "layers": [
+     [
+      "COL_Outer500_Surface_09_02",
+      11.113,
+      0.99
+     ]
+    ]
+   }
+  ]
+ },
+ "views": {
+  "05-corner-along-frontage": {
+   "down": {
+    "at_enu": [
+     197.152648925781,
+     -131.481491088867,
+     10.6502275466919
+    ],
+    "m": 1.68239688873291,
+    "normal_enu": [
+     0.0415004603564739,
+     -0.171015188097954,
+     0.984394013881683
+    ],
+    "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02/CQ_StaticCollision"
+   },
+   "eye_enu": [
+    197.152648925781,
+    -131.481491088867,
+    12.3326244354248
+   ],
+   "rays": [
+    {
+     "direction_enu": [
+      -0.491203248500824,
+      -0.869766056537628,
+      0.0471846684813499
+     ],
+     "physical": {
+      "at_enu": [
+       187.773330688477,
+       -148.089309692383,
+       13.2335958480835
+      ],
+      "m": 19.0945796966553,
+      "normal_enu": [
+       0.0798850208520889,
+       0.996804118156433,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Podium/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.5,
+      0.5
+     ],
+     "screen_px": [
+      640.0,
+      360.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        187.828582763672,
+        -147.991485595703,
+        13.2282886505127
+       ],
+       "bounds_world": [
+        [
+         175.163925170898,
+         -146.967041015625,
+         6.80167675018311
+        ],
+        [
+         213.656585693359,
+         -150.144226074219,
+         16.6716766357422
+        ]
+       ],
+       "m": 18.982105255127,
+       "mesh_face": 2036,
+       "normal_enu": [
+        0.0799067616462708,
+        0.99680233001709,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/Xingchen_Square_Panels_and_Shaded_Shops"
+      },
+      {
+       "at_enu": [
+        187.773330688477,
+        -148.089309692383,
+        13.2335958480835
+       ],
+       "bounds_world": [
+        [
+         172.741394042969,
+         -145.93994140625,
+         1.02782106399536
+        ],
+        [
+         213.785995483398,
+         -178.77229309082,
+         16.7516765594482
+        ]
+       ],
+       "m": 19.0945796966553,
+       "mesh_face": 11,
+       "normal_enu": [
+        0.0798850208520889,
+        0.996804118156433,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Podium"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      0.183581203222275,
+      -0.982339918613434,
+      0.0361404158174992
+     ],
+     "physical": {
+      "at_enu": [
+       200.446151733398,
+       -149.104919433594,
+       12.980993270874
+      ],
+      "m": 17.9402561187744,
+      "normal_enu": [
+       0.0798850208520889,
+       0.996804118156433,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Podium/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.15,
+      0.5
+     ],
+     "screen_px": [
+      192.0,
+      360.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        200.429992675781,
+        -149.018463134766,
+        12.9778118133545
+       ],
+       "bounds_world": [
+        [
+         175.163925170898,
+         -146.967041015625,
+         6.80167675018311
+        ],
+        [
+         213.656585693359,
+         -150.144226074219,
+         16.6716766357422
+        ]
+       ],
+       "m": 17.8522453308105,
+       "mesh_face": 167,
+       "normal_enu": [
+        -0.997024118900299,
+        0.0770904421806335,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/Xingchen_Square_Panels_and_Shaded_Shops"
+      },
+      {
+       "at_enu": [
+        200.446151733398,
+        -149.104919433594,
+        12.980993270874
+       ],
+       "bounds_world": [
+        [
+         172.741394042969,
+         -145.93994140625,
+         1.02782106399536
+        ],
+        [
+         213.785995483398,
+         -178.77229309082,
+         16.7516765594482
+        ]
+       ],
+       "m": 17.9402561187744,
+       "mesh_face": 11,
+       "normal_enu": [
+        0.0798850208520889,
+        0.996804118156433,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Podium"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.936041235923767,
+      -0.350029498338699,
+      0.0361404158174992
+     ],
+     "physical": {
+      "at_enu": [
+       186.587631225586,
+       -135.432250976562,
+       12.7405385971069
+      ],
+      "m": 11.2869176864624,
+      "normal_enu": [
+       0.28910356760025,
+       0.95729786157608,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.85,
+      0.5
+     ],
+     "screen_px": [
+      1088.0,
+      360.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        186.587631225586,
+        -135.432250976562,
+        12.7405385971069
+       ],
+       "bounds_world": [
+        [
+         -244.894088745117,
+         223.54150390625,
+         2.74150085449219
+        ],
+        [
+         213.843734741211,
+         -148.67138671875,
+         104.240196228027
+        ]
+       ],
+       "m": 11.2869176864624,
+       "mesh_face": 16626,
+       "normal_enu": [
+        0.28910356760025,
+        0.95729786157608,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes"
+      },
+      {
+       "at_enu": [
+        186.567504882812,
+        -135.43977355957,
+        12.7413158416748
+       ],
+       "bounds_world": [
+        [
+         176.475921630859,
+         -133.281982421875,
+         11.0227603912354
+        ],
+        [
+         198.001586914062,
+         -148.671371459961,
+         25.9527606964111
+        ]
+       ],
+       "m": 11.3084173202515,
+       "mesh_face": 2404,
+       "normal_enu": [
+        0.287845104932785,
+        0.957677006721497,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Frame_26"
+      },
+      {
+       "at_enu": [
+        186.220794677734,
+        -135.569427490234,
+        12.7547016143799
+       ],
+       "bounds_world": [
+        [
+         176.630584716797,
+         -132.96257019043,
+         11.2377605438232
+        ],
+        [
+         197.934234619141,
+         -148.682113647461,
+         27.5027599334717
+        ]
+       ],
+       "m": 11.6788187026978,
+       "mesh_face": 13003,
+       "normal_enu": [
+        0.287843942642212,
+        0.957677364349365,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Joinery_26"
+      },
+      {
+       "at_enu": [
+        164.924896240234,
+        -143.532958984375,
+        13.5769338607788
+       ],
+       "bounds_world": [
+        [
+         121.579498291016,
+         -136.886566162109,
+         -0.649999976158142
+        ],
+        [
+         165.066452026367,
+         -171.356506347656,
+         20.5400009155273
+        ]
+       ],
+       "m": 34.4298477172852,
+       "mesh_face": 230,
+       "normal_enu": [
+        0.990163266658783,
+        -0.139917120337486,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/BinjiangFrontages/COL_Binjiang_704006726_Curved_Podium"
+      },
+      {
+       "at_enu": [
+        125.145637512207,
+        -158.408279418945,
+        15.1128053665161
+       ],
+       "bounds_world": [
+        [
+         121.550117492676,
+         -158.058731079102,
+         0.629999995231628
+        ],
+        [
+         162.04931640625,
+         -171.564437866211,
+         20.8299999237061
+        ]
+       ],
+       "m": 76.9271774291992,
+       "mesh_face": 332,
+       "normal_enu": [
+        0.139924108982086,
+        0.990162253379822,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/BinjiangFrontages/COL_Binjiang_73_South_Garage_Reveals"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.468201190233231,
+      -0.82903665304184,
+      0.305754482746124
+     ],
+     "physical": {
+      "at_enu": [
+       193.710479736328,
+       -137.576477050781,
+       14.5804996490479
+      ],
+      "m": 7.35189247131348,
+      "normal_enu": [
+       0.287911772727966,
+       0.957656979560852,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Frame_26/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.5,
+      0.3
+     ],
+     "screen_px": [
+      640.0,
+      216.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        193.710479736328,
+        -137.576477050781,
+        14.5804996490479
+       ],
+       "bounds_world": [
+        [
+         176.475921630859,
+         -133.281982421875,
+         11.0227603912354
+        ],
+        [
+         198.001586914062,
+         -148.671371459961,
+         25.9527606964111
+        ]
+       ],
+       "m": 7.35189247131348,
+       "mesh_face": 52,
+       "normal_enu": [
+        0.287911772727966,
+        0.957656979560852,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Frame_26"
+      },
+      {
+       "at_enu": [
+        188.630859375,
+        -146.570892333984,
+        17.8976993560791
+       ],
+       "bounds_world": [
+        [
+         176.630584716797,
+         -132.96257019043,
+         11.2377605438232
+        ],
+        [
+         197.934234619141,
+         -148.682113647461,
+         27.5027599334717
+        ]
+       ],
+       "m": 18.2011260986328,
+       "mesh_face": 701,
+       "normal_enu": [
+        0.0,
+        0.0,
+        -1.0
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Joinery_26"
+      },
+      {
+       "at_enu": [
+        185.469741821289,
+        -152.168228149414,
+        19.9620342254639
+       ],
+       "bounds_world": [
+        [
+         176.335983276367,
+         -151.570358276367,
+         16.7516765594482
+        ],
+        [
+         210.312438964844,
+         -175.02783203125,
+         83.9116744995117
+        ]
+       ],
+       "m": 24.9527416229248,
+       "mesh_face": 24,
+       "normal_enu": [
+        0.0798640474677086,
+        0.996805787086487,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Tower"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.472860962152481,
+      -0.837287664413452,
+      -0.274503201246262
+     ],
+     "physical": {
+      "at_enu": [
+       193.711791992188,
+       -137.574172973633,
+       10.3351488113403
+      ],
+      "m": 7.27668762207031,
+      "normal_enu": [
+       0.287800908088684,
+       0.957690298557281,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.5,
+      0.75
+     ],
+     "screen_px": [
+      640.0,
+      540.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        193.711791992188,
+        -137.574172973633,
+        10.3351488113403
+       ],
+       "bounds_world": [
+        [
+         -244.894088745117,
+         223.54150390625,
+         2.74150085449219
+        ],
+        [
+         213.843734741211,
+         -148.67138671875,
+         104.240196228027
+        ]
+       ],
+       "m": 7.27668762207031,
+       "mesh_face": 1941,
+       "normal_enu": [
+        0.287800908088684,
+        0.957690298557281,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes"
+      },
+      {
+       "at_enu": [
+        188.841049194336,
+        -146.198699951172,
+        7.50761461257935
+       ],
+       "bounds_world": [
+        [
+         150.0,
+         -100.0,
+         6.88800621032715
+        ],
+        [
+         200.0,
+         -150.0,
+         17.9931621551514
+        ]
+       ],
+       "m": 17.5772476196289,
+       "mesh_face": 797,
+       "normal_enu": [
+        -0.033366497606039,
+        -0.123208314180374,
+        0.991819739341736
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Surface_08_02"
+      },
+      {
+       "at_enu": [
+        188.549194335938,
+        -146.715484619141,
+        7.33818864822388
+       ],
+       "bounds_world": [
+        [
+         -250.0,
+         250.0,
+         -15.9423942565918
+        ],
+        [
+         250.0,
+         -250.0,
+         63.2269325256348
+        ]
+       ],
+       "m": 18.1944599151611,
+       "mesh_face": 1022,
+       "normal_enu": [
+        0.287207305431366,
+        0.957868456840515,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Retaining_and_boundaries"
+      },
+      {
+       "at_enu": [
+        187.828582763672,
+        -147.991485595703,
+        6.91985607147217
+       ],
+       "bounds_world": [
+        [
+         175.163925170898,
+         -146.967041015625,
+         6.80167675018311
+        ],
+        [
+         213.656585693359,
+         -150.144226074219,
+         16.6716766357422
+        ]
+       ],
+       "m": 19.7184219360352,
+       "mesh_face": 1436,
+       "normal_enu": [
+        0.0799067616462708,
+        0.99680233001709,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/Xingchen_Square_Panels_and_Shaded_Shops"
+      },
+      {
+       "at_enu": [
+        187.773330688477,
+        -148.089309692383,
+        6.88778114318848
+       ],
+       "bounds_world": [
+        [
+         172.741394042969,
+         -145.93994140625,
+         1.02782106399536
+        ],
+        [
+         213.785995483398,
+         -178.77229309082,
+         16.7516765594482
+        ]
+       ],
+       "m": 19.8352603912354,
+       "mesh_face": 10,
+       "normal_enu": [
+        0.0798850208520889,
+        0.996804118156433,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Podium"
+      }
+     ]
+    }
+   ],
+   "target_enu": [
+    185.0,
+    -153.0,
+    13.5
+   ],
+   "up": {
+
+   }
+  },
+  "05-roadside-to-podium": {
+   "down": {
+    "at_enu": [
+     188.154190063477,
+     -128.388397216797,
+     11.7759895324707
+    ],
+    "m": 1.68489456176758,
+    "normal_enu": [
+     0.0632564648985863,
+     -0.210989505052567,
+     0.975439429283142
+    ],
+    "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang26_LowerRoadLayBy/CQ_StaticCollision"
+   },
+   "eye_enu": [
+    188.154190063477,
+    -128.388397216797,
+    13.4608840942383
+   ],
+   "rays": [
+    {
+     "direction_enu": [
+      -0.0130483042448759,
+      -0.980378031730652,
+      0.196694329380989
+     ],
+     "physical": {
+      "at_enu": [
+       187.962066650391,
+       -142.822906494141,
+       16.3568954467773
+      ],
+      "m": 14.7234115600586,
+      "normal_enu": [
+       0.287808239459991,
+       0.957688093185425,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Frame_26/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.5,
+      0.5
+     ],
+     "screen_px": [
+      640.0,
+      360.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        188.069198608398,
+        -134.773986816406,
+        14.7420330047607
+       ],
+       "bounds_world": [
+        [
+         176.630584716797,
+         -132.96257019043,
+         11.2377605438232
+        ],
+        [
+         197.934234619141,
+         -148.682113647461,
+         27.5027599334717
+        ]
+       ],
+       "m": 6.51339530944824,
+       "mesh_face": 9447,
+       "normal_enu": [
+        0.287861764431,
+        0.957671999931335,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Joinery_26"
+      },
+      {
+       "at_enu": [
+        187.962066650391,
+        -142.822906494141,
+        16.3568954467773
+       ],
+       "bounds_world": [
+        [
+         176.475921630859,
+         -133.281982421875,
+         11.0227603912354
+        ],
+        [
+         198.001586914062,
+         -148.671371459961,
+         25.9527606964111
+        ]
+       ],
+       "m": 14.7234115600586,
+       "mesh_face": 2380,
+       "normal_enu": [
+        0.287808239459991,
+        0.957688093185425,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Frame_26"
+      },
+      {
+       "at_enu": [
+        187.831451416016,
+        -152.636657714844,
+        18.3258399963379
+       ],
+       "bounds_world": [
+        [
+         176.335983276367,
+         -151.570358276367,
+         16.7516765594482
+        ],
+        [
+         210.312438964844,
+         -175.02783203125,
+         83.9116744995117
+        ]
+       ],
+       "m": 24.7335834503174,
+       "mesh_face": 22,
+       "normal_enu": [
+        0.762787997722626,
+        0.646648645401001,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Tower"
+      },
+      {
+       "at_enu": [
+        187.548492431641,
+        -173.896881103516,
+        22.5913009643555
+       ],
+       "bounds_world": [
+        [
+         175.942779541016,
+         -151.200469970703,
+         16.7516765594482
+        ],
+        [
+         210.693832397461,
+         -175.880279541016,
+         83.5516662597656
+        ]
+       ],
+       "m": 46.4193229675293,
+       "mesh_face": 21696,
+       "normal_enu": [
+        0.0,
+        0.0,
+        -1.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/Xingchen_Continuous_Balconies_and_Caged_Rails"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      0.632866322994232,
+      -0.759462475776672,
+      0.150655180215836
+     ],
+     "physical": {
+      "at_enu": [
+       197.559661865234,
+       -139.675308227539,
+       15.699878692627
+      ],
+      "m": 14.8617076873779,
+      "normal_enu": [
+       -0.957610011100769,
+       0.288067787885666,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Frame_26/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.15,
+      0.5
+     ],
+     "screen_px": [
+      192.0,
+      360.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        196.683197021484,
+        -138.623519897461,
+        15.491231918335
+       ],
+       "bounds_world": [
+        [
+         176.630584716797,
+         -132.96257019043,
+         11.2377605438232
+        ],
+        [
+         197.934234619141,
+         -148.682113647461,
+         27.5027599334717
+        ]
+       ],
+       "m": 13.4767951965332,
+       "mesh_face": 3080,
+       "normal_enu": [
+        0.287720203399658,
+        0.95771449804306,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Joinery_26"
+      },
+      {
+       "at_enu": [
+        197.559661865234,
+        -139.675308227539,
+        15.699878692627
+       ],
+       "bounds_world": [
+        [
+         176.475921630859,
+         -133.281982421875,
+         11.0227603912354
+        ],
+        [
+         198.001586914062,
+         -148.671371459961,
+         25.9527606964111
+        ]
+       ],
+       "m": 14.8617076873779,
+       "mesh_face": 510,
+       "normal_enu": [
+        -0.957610011100769,
+        0.288067787885666,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Frame_26"
+      },
+      {
+       "at_enu": [
+        207.10710144043,
+        -151.132568359375,
+        17.9726638793945
+       ],
+       "bounds_world": [
+        [
+         205.135345458984,
+         -148.846496582031,
+         17.306547164917
+        ],
+        [
+         209.750671386719,
+         -153.427062988281,
+         20.6638984680176
+        ]
+       ],
+       "m": 29.9477272033691,
+       "mesh_face": 1727,
+       "normal_enu": [
+        -0.962863028049469,
+        0.24853952229023,
+        0.10546563565731
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/Xingchen_Podium_Planter_Tree_2"
+      },
+      {
+       "at_enu": [
+        210.072952270508,
+        -154.691696166992,
+        18.6786918640137
+       ],
+       "bounds_world": [
+        [
+         176.335983276367,
+         -151.570358276367,
+         16.7516765594482
+        ],
+        [
+         210.312438964844,
+         -175.02783203125,
+         83.9116744995117
+        ]
+       ],
+       "m": 34.634105682373,
+       "mesh_face": 17,
+       "normal_enu": [
+        0.0798904001712799,
+        0.99680370092392,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Tower"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.652854681015015,
+      -0.742350280284882,
+      0.150655180215836
+     ],
+     "physical": {
+      "at_enu": [
+       182.924957275391,
+       -134.33447265625,
+       14.6676015853882
+      ],
+      "m": 8.00979709625244,
+      "normal_enu": [
+       0.287965655326843,
+       0.957640767097473,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Frame_26/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.85,
+      0.5
+     ],
+     "screen_px": [
+      1088.0,
+      360.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        182.924957275391,
+        -134.33447265625,
+        14.6676015853882
+       ],
+       "bounds_world": [
+        [
+         176.475921630859,
+         -133.281982421875,
+         11.0227603912354
+        ],
+        [
+         198.001586914062,
+         -148.671371459961,
+         25.9527606964111
+        ]
+       ],
+       "m": 8.00979709625244,
+       "mesh_face": 184,
+       "normal_enu": [
+        0.287965655326843,
+        0.957640767097473,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Frame_26"
+      },
+      {
+       "at_enu": [
+        163.005462646484,
+        -156.984603881836,
+        19.2642993927002
+       ],
+       "bounds_world": [
+        [
+         121.579498291016,
+         -136.886566162109,
+         -0.649999976158142
+        ],
+        [
+         165.066452026367,
+         -171.356506347656,
+         20.5400009155273
+        ]
+       ],
+       "m": 38.5211791992188,
+       "mesh_face": 357,
+       "normal_enu": [
+        0.989987730979919,
+        -0.141153514385223,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/BinjiangFrontages/COL_Binjiang_704006726_Curved_Podium"
+      },
+      {
+       "at_enu": [
+        157.706787109375,
+        -163.009643554688,
+        20.48703956604
+       ],
+       "bounds_world": [
+        [
+         121.550117492676,
+         -158.058731079102,
+         0.629999995231628
+        ],
+        [
+         162.04931640625,
+         -171.564437866211,
+         20.8299999237061
+        ]
+       ],
+       "m": 46.6373443603516,
+       "mesh_face": 345,
+       "normal_enu": [
+        0.139924079179764,
+        0.990162253379822,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/BinjiangFrontages/COL_Binjiang_73_South_Garage_Reveals"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.0119159631431103,
+      -0.895300090312958,
+      0.445304095745087
+     ],
+     "physical": {
+      "at_enu": [
+       188.054534912109,
+       -135.87629699707,
+       17.1852149963379
+      ],
+      "m": 8.36356449127197,
+      "normal_enu": [
+       0.287857830524445,
+       0.957673192024231,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Frame_26/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.5,
+      0.3
+     ],
+     "screen_px": [
+      640.0,
+      216.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        188.054534912109,
+        -135.87629699707,
+        17.1852149963379
+       ],
+       "bounds_world": [
+        [
+         176.475921630859,
+         -133.281982421875,
+         11.0227603912354
+        ],
+        [
+         198.001586914062,
+         -148.671371459961,
+         25.9527606964111
+        ]
+       ],
+       "m": 8.36356449127197,
+       "mesh_face": 676,
+       "normal_enu": [
+        0.287857830524445,
+        0.957673192024231,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Frame_26"
+      },
+      {
+       "at_enu": [
+        188.05339050293,
+        -135.961715698242,
+        17.2276992797852
+       ],
+       "bounds_world": [
+        [
+         176.630584716797,
+         -132.96257019043,
+         11.2377605438232
+        ],
+        [
+         197.934234619141,
+         -148.682113647461,
+         27.5027599334717
+        ]
+       ],
+       "m": 8.45897197723389,
+       "mesh_face": 524,
+       "normal_enu": [
+        0.0,
+        0.0,
+        -1.0
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Joinery_26"
+      },
+      {
+       "at_enu": [
+        187.831741333008,
+        -152.615783691406,
+        25.5110988616943
+       ],
+       "bounds_world": [
+        [
+         175.942779541016,
+         -151.200469970703,
+         16.7516765594482
+        ],
+        [
+         210.693832397461,
+         -175.880279541016,
+         83.5516662597656
+        ]
+       ],
+       "m": 27.0606327056885,
+       "mesh_face": 21841,
+       "normal_enu": [
+        0.0,
+        0.0,
+        -1.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/Xingchen_Continuous_Balconies_and_Caged_Rails"
+      },
+      {
+       "at_enu": [
+        187.831451416016,
+        -152.636657714844,
+        25.5214805603027
+       ],
+       "bounds_world": [
+        [
+         176.335983276367,
+         -151.570358276367,
+         16.7516765594482
+        ],
+        [
+         210.312438964844,
+         -175.02783203125,
+         83.9116744995117
+        ]
+       ],
+       "m": 27.083948135376,
+       "mesh_face": 22,
+       "normal_enu": [
+        0.762787997722626,
+        0.646648645401001,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Xingchen/COL_Xingchen_704006725_Tower"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.0132006136700511,
+      -0.991821706295013,
+      -0.126946523785591
+     ],
+     "physical": {
+      "at_enu": [
+       187.962783813477,
+       -142.769805908203,
+       11.6201601028442
+      ],
+      "m": 14.4999933242798,
+      "normal_enu": [
+       -0.957602262496948,
+       0.288093537092209,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.5,
+      0.75
+     ],
+     "screen_px": [
+      640.0,
+      540.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        187.980209350586,
+        -141.459854125977,
+        11.7878246307373
+       ],
+       "bounds_world": [
+        [
+         -244.625122070312,
+         203.131317138672,
+         -9.94230651855469
+        ],
+        [
+         229.050476074219,
+         -214.532867431641,
+         52.2746047973633
+        ]
+       ],
+       "m": 13.1792402267456,
+       "mesh_face": 14800,
+       "normal_enu": [
+        0.28518083691597,
+        0.958473742008209,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Street_furniture"
+      },
+      {
+       "at_enu": [
+        187.962783813477,
+        -142.769805908203,
+        11.6201601028442
+       ],
+       "bounds_world": [
+        [
+         -244.894088745117,
+         223.54150390625,
+         2.74150085449219
+        ],
+        [
+         213.843734741211,
+         -148.67138671875,
+         104.240196228027
+        ]
+       ],
+       "m": 14.4999933242798,
+       "mesh_face": 9137,
+       "normal_enu": [
+        -0.957602262496948,
+        0.288093537092209,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Building_envelopes"
+      },
+      {
+       "at_enu": [
+        187.962066650391,
+        -142.822906494141,
+        11.6133642196655
+       ],
+       "bounds_world": [
+        [
+         176.475921630859,
+         -133.281982421875,
+         11.0227603912354
+        ],
+        [
+         198.001586914062,
+         -148.671371459961,
+         25.9527606964111
+        ]
+       ],
+       "m": 14.5535326004028,
+       "mesh_face": 2380,
+       "normal_enu": [
+        0.287808239459991,
+        0.957688093185425,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Frame_26"
+      },
+      {
+       "at_enu": [
+        187.923431396484,
+        -145.72590637207,
+        11.2417993545532
+       ],
+       "bounds_world": [
+        [
+         176.775314331055,
+         -133.576690673828,
+         11.2417602539062
+        ],
+        [
+         197.702194213867,
+         -148.376663208008,
+         11.2417697906494
+        ]
+       ],
+       "m": 17.4804706573486,
+       "mesh_face": 1331,
+       "normal_enu": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "owner": "City/OuterDistrict500/Outer500_InteriorFloor_26"
+      },
+      {
+       "at_enu": [
+        187.912811279297,
+        -146.524673461914,
+        11.1395626068115
+       ],
+       "bounds_world": [
+        [
+         -250.0,
+         250.0,
+         -15.9423942565918
+        ],
+        [
+         250.0,
+         -250.0,
+         63.2269325256348
+        ]
+       ],
+       "m": 18.2858238220215,
+       "mesh_face": 1023,
+       "normal_enu": [
+        0.287207305431366,
+        0.957868456840515,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/COL_Outer500_Retaining_and_boundaries"
+      }
+     ]
+    }
+   ],
+   "target_enu": [
+    187.8,
+    -155.0,
+    18.8
+   ],
+   "up": {
+
+   }
+  }
+ }
+}

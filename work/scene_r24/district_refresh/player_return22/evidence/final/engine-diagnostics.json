@@ -1,0 +1,505 @@
+{
+ "tested": "0e0855d7de294ae7398bf2f75eb646839672596d",
+ "by_native_run": [
+  {
+   "file": "07-door-views/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 23
+    }
+   ]
+  },
+  {
+   "file": "candidate-fixed/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 29
+    }
+   ]
+  },
+  {
+   "file": "entries/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+     "occurrences": 1,
+     "first_line": 10
+    }
+   ]
+  },
+  {
+   "file": "final-live/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "final-registered-22/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 63
+    }
+   ]
+  },
+  {
+   "file": "final-return-eyes/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 41
+    }
+   ]
+  },
+  {
+   "file": "paged-footprint/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "parent-fixed/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 27
+    }
+   ]
+  },
+  {
+   "file": "play-preview/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 18
+    },
+    {
+     "message": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+     "occurrences": 1,
+     "first_line": 22
+    }
+   ]
+  },
+  {
+   "file": "plot-entries/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+     "occurrences": 1,
+     "first_line": 32
+    }
+   ]
+  },
+  {
+   "file": "r24/bridge/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/counter/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: glTF: Error parsing .gltf JSON data: Expected 'true', 'false', or 'null', got 'version' at line: 0",
+     "occurrences": 1,
+     "first_line": 6
+    },
+    {
+     "message": "ERROR: Condition \"err != OK\" is true. Returning: err",
+     "occurrences": 1,
+     "first_line": 12
+    }
+   ]
+  },
+  {
+   "file": "r24/home/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/junction_profiles/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/north/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/older_crossings/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/pavement/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: unimplemented base type encountered in renderer scene cull",
+     "occurrences": 1,
+     "first_line": 12
+    }
+   ]
+  },
+  {
+   "file": "r24/player_out_0/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: unimplemented base type encountered in renderer scene cull",
+     "occurrences": 1,
+     "first_line": 10
+    },
+    {
+     "message": "ERROR: Condition \"!F\" is true. Continuing.",
+     "occurrences": 42,
+     "first_line": 24
+    }
+   ]
+  },
+  {
+   "file": "r24/player_out_2/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: unimplemented base type encountered in renderer scene cull",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/ride/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/save_resume/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: glTF: Error parsing .gltf JSON data: Expected 'true', 'false', or 'null', got 'version' at line: 0",
+     "occurrences": 4,
+     "first_line": 6
+    },
+    {
+     "message": "ERROR: Condition \"err != OK\" is true. Returning: err",
+     "occurrences": 4,
+     "first_line": 12
+    }
+   ]
+  },
+  {
+   "file": "r24/sections/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: glTF: Error parsing .gltf JSON data: Expected 'true', 'false', or 'null', got 'version' at line: 0",
+     "occurrences": 1,
+     "first_line": 6
+    },
+    {
+     "message": "ERROR: Condition \"err != OK\" is true. Returning: err",
+     "occurrences": 1,
+     "first_line": 12
+    }
+   ]
+  },
+  {
+   "file": "r24/single/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: glTF: Error parsing .gltf JSON data: Expected 'true', 'false', or 'null', got 'version' at line: 0",
+     "occurrences": 1,
+     "first_line": 6
+    },
+    {
+     "message": "ERROR: Condition \"err != OK\" is true. Returning: err",
+     "occurrences": 1,
+     "first_line": 12
+    }
+   ]
+  },
+  {
+   "file": "r24/sites/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "r24/turns/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    }
+   ]
+  },
+  {
+   "file": "rejected-center-pier/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 29
+    }
+   ]
+  },
+  {
+   "file": "seams/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+     "occurrences": 1,
+     "first_line": 10
+    },
+    {
+     "message": "ERROR: 1 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.",
+     "occurrences": 1,
+     "first_line": 12
+    }
+   ]
+  },
+  {
+   "file": "short-ground/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+     "occurrences": 1,
+     "first_line": 10
+    },
+    {
+     "message": "ERROR: 1 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.",
+     "occurrences": 1,
+     "first_line": 12
+    }
+   ]
+  },
+  {
+   "file": "sightline/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+     "occurrences": 1,
+     "first_line": 10
+    }
+   ]
+  },
+  {
+   "file": "south-joins/engine.log",
+   "messages": [
+    {
+     "message": "ERROR: unimplemented base type encountered in renderer scene cull",
+     "occurrences": 1,
+     "first_line": 10
+    },
+    {
+     "message": "ERROR: 1 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.",
+     "occurrences": 1,
+     "first_line": 23
+    }
+   ]
+  },
+  {
+   "file": "turns-full-pictures/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 22
+    }
+   ]
+  },
+  {
+   "file": "turns-paged-pictures/engine.log",
+   "messages": [
+    {
+     "message": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+     "occurrences": 1,
+     "first_line": 2
+    },
+    {
+     "message": "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+     "occurrences": 1,
+     "first_line": 11
+    },
+    {
+     "message": "ERROR: Texture with GL ID: leaked 349524 bytes.",
+     "occurrences": 2,
+     "first_line": 25
+    }
+   ]
+  }
+ ]
+}
