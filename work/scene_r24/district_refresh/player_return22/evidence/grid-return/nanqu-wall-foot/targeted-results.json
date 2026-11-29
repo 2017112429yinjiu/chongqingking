@@ -1,0 +1,553 @@
+{
+ "baseline": "e19b0c345888857339586f45f94608280a6dc319",
+ "windows_parent_observations": {
+  "project": "e19b0c34",
+  "reported_by": "Windows participant",
+  "resolution": [
+   1280,
+   720
+  ],
+  "camera": {
+   "id": "windows-nanqu-wall",
+   "eye_enu": [
+    95.896706,
+    -90.406746,
+    10.788132
+   ],
+   "target_enu": [
+    103.896706,
+    -92.006746,
+    9.038132
+   ],
+   "fov_deg": 68,
+   "resolution": [
+    1280,
+    720
+   ],
+   "pixels": [
+    [
+     0.214453125,
+     0.6020833333333333
+    ],
+    [
+     0.197265625,
+     0.5923611111111111
+    ],
+    [
+     0.223828125,
+     0.6215277777777778
+    ],
+    [
+     0.233984375,
+     0.6298611111111111
+    ],
+    [
+     0.207421875,
+     0.63125
+    ],
+    [
+     0.287109375,
+     0.6381944444444444
+    ],
+    [
+     0.175390625,
+     0.5701388888888889
+    ],
+    [
+     0.340234375,
+     0.5854166666666667
+    ]
+   ]
+  },
+  "source_pixels": [
+   [
+    274.5,
+    433.5
+   ],
+   [
+    252.5,
+    426.5
+   ],
+   [
+    286.5,
+    447.5
+   ],
+   [
+    299.5,
+    453.5
+   ],
+   [
+    265.5,
+    454.5
+   ]
+  ],
+  "surface_at_first_four": "COL_Outer500_Surface_07_03",
+  "noncolliding_visible_at_fifth": "R22_Bank_Outer",
+  "carriageway_m": [
+   9.18,
+   9.19
+  ],
+  "vehicle_native": {
+   "east_eight": 8,
+   "core_both_directions": 52,
+   "body_airborne": 0,
+   "both_wheels_lost": 0
+  }
+ },
+ "runs": {
+  "first-shift": [
+   {
+    "road": "nanqu-across-100",
+    "way": "out",
+    "m": 56.396532478102,
+    "pass": true,
+    "reached": 23,
+    "targets": 23,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "nanqu-across-100",
+    "way": "back",
+    "m": 56.4316748764832,
+    "pass": true,
+    "reached": 23,
+    "targets": 23,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-south-across-100",
+    "way": "out",
+    "m": 53.9892400525277,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-south-across-100",
+    "way": "back",
+    "m": 54.0090554550989,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-north-across-100",
+    "way": "out",
+    "m": 67.9454410454782,
+    "pass": true,
+    "reached": 29,
+    "targets": 29,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-north-across-100",
+    "way": "back",
+    "m": 68.1645289605949,
+    "pass": true,
+    "reached": 29,
+    "targets": 29,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "734116595",
+    "way": "out",
+    "m": 44.0656781038269,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0,
+    "old_wall_contacts": 0,
+    "tyre_clearance": {
+     "front": {
+      "max": -0.00189012145996093,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": -0.00194543457031249,
+      "samples": 139
+     },
+     "rear": {
+      "max": -0.00188821411132811,
+      "max_tick_change_m": 1.71661376953125e-05,
+      "min": -0.00196641540527343,
+      "samples": 139
+     }
+    }
+   },
+   {
+    "road": "734116595",
+    "way": "back",
+    "m": 44.0074402808968,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0,
+    "old_wall_contacts": 0,
+    "tyre_clearance": {
+     "front": {
+      "max": 0.00680166625976564,
+      "max_tick_change_m": 2.86102294921875e-05,
+      "min": 0.00662046813964845,
+      "samples": 139
+     },
+     "rear": {
+      "max": 0.00681692504882814,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": 0.00662428283691407,
+      "samples": 139
+     }
+    }
+   }
+  ],
+  "explore": [
+   {
+    "road": "nanqu-across-100",
+    "way": "out",
+    "m": 56.396532478102,
+    "pass": true,
+    "reached": 23,
+    "targets": 23,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "nanqu-across-100",
+    "way": "back",
+    "m": 56.4316748764832,
+    "pass": true,
+    "reached": 23,
+    "targets": 23,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-south-across-100",
+    "way": "out",
+    "m": 53.9901256620651,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-south-across-100",
+    "way": "back",
+    "m": 54.0058957122965,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-north-across-100",
+    "way": "out",
+    "m": 67.9459432332369,
+    "pass": true,
+    "reached": 29,
+    "targets": 29,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "zhongxing-north-across-100",
+    "way": "back",
+    "m": 68.1588967435528,
+    "pass": true,
+    "reached": 29,
+    "targets": 29,
+    "air_frames": 0,
+    "wheel_off_named_road": 0
+   },
+   {
+    "road": "734116595",
+    "way": "out",
+    "m": 44.0656781038269,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0,
+    "old_wall_contacts": 0,
+    "tyre_clearance": {
+     "front": {
+      "max": -0.00189012145996093,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": -0.00194543457031249,
+      "samples": 139
+     },
+     "rear": {
+      "max": -0.00188821411132811,
+      "max_tick_change_m": 1.71661376953125e-05,
+      "min": -0.00196641540527343,
+      "samples": 139
+     }
+    }
+   },
+   {
+    "road": "734116595",
+    "way": "back",
+    "m": 44.0074402808968,
+    "pass": true,
+    "reached": 24,
+    "targets": 24,
+    "air_frames": 0,
+    "wheel_off_named_road": 0,
+    "old_wall_contacts": 0,
+    "tyre_clearance": {
+     "front": {
+      "max": 0.00680166625976564,
+      "max_tick_change_m": 2.86102294921875e-05,
+      "min": 0.00662046813964845,
+      "samples": 139
+     },
+     "rear": {
+      "max": 0.00681692504882814,
+      "max_tick_change_m": 2.288818359375e-05,
+      "min": 0.00662428283691407,
+      "samples": 139
+     }
+    }
+   }
+  ]
+ },
+ "centres_per_entry": {
+  "first-shift": 10,
+  "explore": 10
+ },
+ "unchanged_control_rides": {
+  "first-shift": {
+   "existing-upper-bridge": {
+    "back": {
+     "m": 68.7838015204179,
+     "reached": 28,
+     "targets": 28,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    },
+    "out": {
+     "m": 68.7889286952559,
+     "reached": 28,
+     "targets": 28,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    }
+   },
+   "jiefang-to-east-edge": {
+    "back": {
+     "m": 144.225682624616,
+     "reached": 57,
+     "targets": 57,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    },
+    "out": {
+     "m": 144.188845223049,
+     "reached": 57,
+     "targets": 57,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    }
+   }
+  },
+  "explore": {
+   "existing-upper-bridge": {
+    "back": {
+     "m": 68.783561843622,
+     "reached": 28,
+     "targets": 28,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    },
+    "out": {
+     "m": 68.787214320153,
+     "reached": 28,
+     "targets": 28,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    }
+   },
+   "jiefang-to-east-edge": {
+    "back": {
+     "m": 144.237476856972,
+     "reached": 57,
+     "targets": 57,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    },
+    "out": {
+     "m": 144.193714518333,
+     "reached": 57,
+     "targets": 57,
+     "body_air_ticks": 0,
+     "wheel_off_named_road_ticks": 0
+    }
+   }
+  }
+ },
+ "wheel_margin_directions": 10,
+ "signed_joint_contacts": 476,
+ "ramp1256840008": [
+  {
+   "name": "mapped_downhill",
+   "m": 70.7625329759903,
+   "longest_air": 0
+  },
+  {
+   "name": "closed_uphill",
+   "m": 71.7219450813136,
+   "longest_air": 0
+  }
+ ],
+ "existing_footway_m": [
+  37.8836004985496,
+  37.9096426237375
+ ],
+ "cell_visits": 35,
+ "peak_cells": 8,
+ "cell_renderer_repeats": {
+  "cells-v1": {
+   "engine": 0,
+   "strict": 2,
+   "output_errors": [
+    "ERROR: unimplemented base type encountered in renderer scene cull",
+    "ERROR: Condition \"!F\" is true. Continuing.",
+    "ERROR: Condition \"!F\" is true. Continuing.",
+    "ERROR: Condition \"!F\" is true. Continuing.",
+    "ERROR: 1 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit."
+   ],
+   "visits": 35,
+   "failed_supports": 0,
+   "peak_resident": 8,
+   "engine_version": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+   "device": "Godot --headless"
+  },
+  "cells-headless-recheck-v1": {
+   "engine": 0,
+   "strict": 0,
+   "output_errors": [],
+   "visits": 35,
+   "failed_supports": 0,
+   "peak_resident": 8,
+   "engine_version": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+   "device": "Godot --headless"
+  },
+  "cells-native-recheck-v1": {
+   "engine": 0,
+   "strict": 0,
+   "output_errors": [],
+   "visits": 35,
+   "failed_supports": 0,
+   "peak_resident": 8,
+   "engine_version": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+   "device": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)"
+  },
+  "older_examples": [
+   "/workspace/work/runtime/district-refresh/player-return-6c81955e/gate-final-grid-transitions/engine.log",
+   "/workspace/work/runtime/district-refresh/player-return-6c81955e/cells-first-pass/engine.log"
+  ]
+ },
+ "original_south": [
+  {
+   "ride": false,
+   "reverse": false,
+   "completed": false,
+   "reached": 5,
+   "targets": 6,
+   "previous": [
+    false,
+    5
+   ],
+   "stop_delta_m": 0.0
+  },
+  {
+   "ride": true,
+   "reverse": false,
+   "completed": false,
+   "reached": 5,
+   "targets": 6,
+   "previous": [
+    false,
+    5
+   ],
+   "stop_delta_m": 0.0
+  },
+  {
+   "ride": false,
+   "reverse": true,
+   "completed": false,
+   "reached": 0,
+   "targets": 6,
+   "previous": [
+    false,
+    0
+   ],
+   "stop_delta_m": 0.0
+  },
+  {
+   "ride": true,
+   "reverse": true,
+   "completed": false,
+   "reached": 0,
+   "targets": 6,
+   "previous": [
+    false,
+    0
+   ],
+   "stop_delta_m": 0.0
+  }
+ ],
+ "nine_surface_checks": {
+  "four_correct_submitted_earth_hits_and_one_visual_bank_reproduced": true,
+  "five_first_visible_and_solid_hits_on_road_or_wall": true,
+  "low_first_hits_clear_of_both_earth_layers": true,
+  "fifth_physical_hit_unchanged": true,
+  "all_previously_exposed_soil_resolved_to_road": true,
+  "no_new_void_or_soil": true,
+  "all_offsite_guards_identical": true,
+  "upper_layer_and_all_named_road_wall_meshes_identical": true,
+  "original_material_and_collision_role_retained": true
+ },
+ "inspect_native": {
+  "review": "逐张查看三组正常分格原生对照，并按原分辨率检查报告处矩形图。",
+  "windows": "沿墙白线在修后可见，原黄绿色斜片已经消失。墙后岸坡、树、分隔墙顶缘与车道标线可辨。",
+  "along": "贴近沥青朝石墙，父版竖起的绿片挡住白线。修后白线与路面裂纹露出，墙脚石材连续。",
+  "back": "反向低处观察，原先从墙脚横到沥青的绿片已消失，能读出石墙下缘和前景裂纹。",
+  "crop": "逐像素裁切里原先露绿的位置已露出沥青、白线及墙脚。近处已有深色沥青纹仍可见。",
+  "images": [
+   "windows-nanqu-wall",
+   "low-along-the-wall",
+   "low-back-to-the-core"
+  ],
+  "renderer": "Godot 4.6.3 gl_compatibility / Mesa llvmpipe",
+  "matrix": "三对相机和投影各自一致，同一日照。",
+  "native_capture_exit": {
+   "before-eyes": {
+    "process": 0,
+    "log_check": 2,
+    "messages": [
+     "ERROR: Texture with GL ID of 756: leaked 349524 bytes.",
+     "ERROR: Texture with GL ID of 757: leaked 349524 bytes."
+    ]
+   },
+   "eyes-v1": {
+    "process": 0,
+    "log_check": 2,
+    "messages": [
+     "ERROR: Texture with GL ID of 756: leaked 349524 bytes.",
+     "ERROR: Texture with GL ID of 757: leaked 349524 bytes."
+    ]
+   }
+  }
+ },
+ "tested_game": "b2f9e25430899c5d02275af8e755719586c15808"
+}

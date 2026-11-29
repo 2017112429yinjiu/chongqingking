@@ -1,0 +1,417 @@
+{
+ "core_boundary_sections": {
+  "Zhongxing north": {
+   "north": -51.786,
+   "e_range": [
+    92.0,
+    116.0
+   ],
+   "points": 193,
+   "centre_enu_height_and_owner": {
+    "99.875": [
+     14.99953,
+     "COL_Road_1189963552_0_asphalt"
+    ],
+    "100.0": [
+     15.01099,
+     "COL_EastSeam_ZhongxingNorth"
+    ],
+    "100.125": [
+     15.02211,
+     "COL_EastSeam_ZhongxingNorth"
+    ]
+   },
+   "all_17_near_points_asphalt": true,
+   "cross_step_025m_abs_m": 0.02258,
+   "max_0125m_step_e99_to_101_m": 0.01146
+  },
+  "Zhongxing south": {
+   "north": -85.349,
+   "e_range": [
+    92.0,
+    116.0
+   ],
+   "points": 193,
+   "centre_enu_height_and_owner": {
+    "99.875": [
+     10.04497,
+     "COL_Road_1189963552_0_asphalt"
+    ],
+    "100.0": [
+     10.03888,
+     "COL_EastSeam_ZhongxingSouth"
+    ],
+    "100.125": [
+     10.03241,
+     "COL_EastSeam_ZhongxingSouth"
+    ]
+   },
+   "all_17_near_points_asphalt": true,
+   "cross_step_025m_abs_m": 0.01256,
+   "max_0125m_step_e99_to_101_m": 0.00735
+  },
+  "Nanqu": {
+   "north": -91.127,
+   "e_range": [
+    92.0,
+    116.0
+   ],
+   "points": 193,
+   "centre_enu_height_and_owner": {
+    "99.875": [
+     9.18165,
+     "COL_Road_1189963547_0_asphalt"
+    ],
+    "100.0": [
+     9.1834,
+     "COL_EastSeam_Nanqu"
+    ],
+    "100.125": [
+     9.18494,
+     "COL_EastSeam_Nanqu"
+    ]
+   },
+   "all_17_near_points_asphalt": true,
+   "cross_step_025m_abs_m": 0.00329,
+   "max_0125m_step_e99_to_101_m": 0.00176
+  }
+ },
+ "skewed_road_joints": {
+  "accepted_branch": {
+   "tested": 119,
+   "expected_first_hits": 119,
+   "largest_step_each_0125m_m": 0.01198,
+   "unexpected": [],
+   "higher_local_surface": []
+  },
+  "nanqu": {
+   "tested": 119,
+   "expected_first_hits": 119,
+   "largest_step_each_0125m_m": 0.0018,
+   "unexpected": [],
+   "higher_local_surface": []
+  },
+  "zhongxing_north": {
+   "tested": 119,
+   "expected_first_hits": 119,
+   "largest_step_each_0125m_m": 0.01462,
+   "unexpected": [],
+   "higher_local_surface": [
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -1.0,
+     "en": [
+      97.5022125244141,
+      -50.2432174682617
+     ],
+     "road_or_earth": [
+      14.89447,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.5866851806641,
+      "COL_Road_176034707_0_pavement",
+      0.99299281835556
+     ],
+     "clearance_m": 0.69222
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.875,
+     "en": [
+      97.6001892089844,
+      -50.1655921936035
+     ],
+     "road_or_earth": [
+      14.90905,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6015586853027,
+      "COL_Road_176034707_0_pavement",
+      0.99299281835556
+     ],
+     "clearance_m": 0.69251
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.75,
+     "en": [
+      97.6981658935547,
+      -50.0879669189453
+     ],
+     "road_or_earth": [
+      14.92363,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6163940429688,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69276
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.625,
+     "en": [
+      97.796142578125,
+      -50.0103416442871
+     ],
+     "road_or_earth": [
+      14.93819,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6312255859375,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69304
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.5,
+     "en": [
+      97.8941192626953,
+      -49.9327163696289
+     ],
+     "road_or_earth": [
+      14.95276,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6460456848145,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69329
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.375,
+     "en": [
+      97.9920883178711,
+      -49.8550910949707
+     ],
+     "road_or_earth": [
+      14.96732,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6608848571777,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69356
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.25,
+     "en": [
+      98.0900650024414,
+      -49.7774620056152
+     ],
+     "road_or_earth": [
+      14.98189,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6757278442383,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69384
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.125,
+     "en": [
+      98.1880416870117,
+      -49.699836730957
+     ],
+     "road_or_earth": [
+      14.99645,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6905479431152,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.6941
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.0,
+     "en": [
+      98.286018371582,
+      -49.6222114562988
+     ],
+     "road_or_earth": [
+      15.01101,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.7053871154785,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69438
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.125,
+     "en": [
+      98.3839950561523,
+      -49.5445861816406
+     ],
+     "road_or_earth": [
+      15.02524,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.7202186584473,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69498
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.25,
+     "en": [
+      98.4819717407227,
+      -49.4669609069824
+     ],
+     "road_or_earth": [
+      15.03946,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.7350006103516,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.69554
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.375,
+     "en": [
+      98.579948425293,
+      -49.389331817627
+     ],
+     "road_or_earth": [
+      15.05369,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.7497787475586,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.69609
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.5,
+     "en": [
+      98.6779174804688,
+      -49.3117065429688
+     ],
+     "road_or_earth": [
+      15.06791,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.7645606994629,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.69665
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.625,
+     "en": [
+      98.7758941650391,
+      -49.2340812683105
+     ],
+     "road_or_earth": [
+      15.08214,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.7793464660645,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.69721
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.75,
+     "en": [
+      98.8738708496094,
+      -49.1564559936523
+     ],
+     "road_or_earth": [
+      15.09637,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.7941207885742,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.69775
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.875,
+     "en": [
+      98.9718475341797,
+      -49.0788307189941
+     ],
+     "road_or_earth": [
+      15.11059,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.808910369873,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.69832
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 1.0,
+     "en": [
+      99.06982421875,
+      -49.0012054443359
+     ],
+     "road_or_earth": [
+      15.12482,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "higher_face": [
+      15.8236808776855,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.69886
+    }
+   ]
+  },
+  "zhongxing_south": {
+   "tested": 119,
+   "expected_first_hits": 119,
+   "largest_step_each_0125m_m": 0.01103,
+   "unexpected": [],
+   "higher_local_surface": []
+  }
+ },
+ "passed": true
+}

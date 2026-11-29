@@ -1,0 +1,32 @@
+{
+ "review": "逐张查看三组正常分格原生对照，并按原分辨率检查报告处矩形图。",
+ "windows": "沿墙白线在修后可见，原黄绿色斜片已经消失。墙后岸坡、树、分隔墙顶缘与车道标线可辨。",
+ "along": "贴近沥青朝石墙，父版竖起的绿片挡住白线。修后白线与路面裂纹露出，墙脚石材连续。",
+ "back": "反向低处观察，原先从墙脚横到沥青的绿片已消失，能读出石墙下缘和前景裂纹。",
+ "crop": "逐像素裁切里原先露绿的位置已露出沥青、白线及墙脚。近处已有深色沥青纹仍可见。",
+ "images": [
+  "windows-nanqu-wall",
+  "low-along-the-wall",
+  "low-back-to-the-core"
+ ],
+ "renderer": "Godot 4.6.3 gl_compatibility / Mesa llvmpipe",
+ "matrix": "三对相机和投影各自一致，同一日照。",
+ "native_capture_exit": {
+  "before-eyes": {
+   "process": 0,
+   "log_check": 2,
+   "messages": [
+    "ERROR: Texture with GL ID of 756: leaked 349524 bytes.",
+    "ERROR: Texture with GL ID of 757: leaked 349524 bytes."
+   ]
+  },
+  "eyes-v1": {
+   "process": 0,
+   "log_check": 2,
+   "messages": [
+    "ERROR: Texture with GL ID of 756: leaked 349524 bytes.",
+    "ERROR: Texture with GL ID of 757: leaked 349524 bytes."
+   ]
+  }
+ }
+}
