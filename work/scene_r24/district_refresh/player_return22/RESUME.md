@@ -59,3 +59,7 @@
 给 41 号原展墙接了石铺平台、背坡和端部压顶。墙后 23 个断面均有实物承托。末端一条射线恰在裁边上，精确边线结果和向内 3 厘米复测一并保留。两楼间石铺巷接回凉亭子低位路线；46 号后门继续使用原先的 33 级踏步，双手栏净距 2.198 米。三个去回依次是 13.753/13.722、13.188/13.235、13.642/13.746 米。
 
 [红展栏原眼](evidence/north_yards/03-retaining-display-after.png) · [蓝篷巷原眼](evidence/north_yards/06-blue-awning-lane-after.png) · [后梯原眼](evidence/north_yards/07-rear-stair-after.png) · [实走及逐点截面](evidence/north_yards/north-yard-walks.json)
+
+## 09 住宅悬空与 15 窗外草坡
+
+09 的 262 个边界点量得楼板最高离地 5.593 米。沿旧楼南立面的 11 条眼高射线全部命中新石基。15 的三排重复住宅窗分别做了原生配准，草线和外机共同确定玩家所见的那一层。按可见窗台高程 31.347 米疏开窗前，最大地形调整 1.252 米。窗边覆盖 137 个断面。原相机前后各拍一帧，物理输入实走四段，七项通过。[09 对照](evidence/terrain/09-undercroft-after.png) · [15 对照](evidence/terrain/15-elevation-2-after.png) · [去回和截线](evidence/terrain/house-footings.json) · [误配留档](evidence/terrain/first-floor-registration)
