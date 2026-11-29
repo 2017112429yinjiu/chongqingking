@@ -1,0 +1,120 @@
+{
+ "COL_EastSeam_BatteredShoulder": {
+  "material_class": "StandardMaterial3D",
+  "name": "East seam Shoulder",
+  "shader": "",
+  "textures": {
+   "albedo_texture": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+   "normal_texture": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "roughness_texture": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png"
+  },
+  "uv_vertices": 5012
+ },
+ "COL_EastSeam_Jiefang": {
+  "material_class": "ShaderMaterial",
+  "name": "",
+  "shader": "res://shaders/asphalt_use_r24.gdshader",
+  "textures": {
+   "street_history": "res://assets/street_use_r24/street_use.png",
+   "tar_normal": "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "tar_rough": "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+   "tar_scan": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg"
+  },
+  "uv_vertices": 750
+ },
+ "COL_EastSeam_Kerb": {
+  "material_class": "StandardMaterial3D",
+  "name": "CQ03_PBR_concrete",
+  "shader": "",
+  "textures": {
+   "albedo_texture": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+   "normal_texture": "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "roughness_texture": "res://assets/chongqing_district_concrete_wall_006_rough_2k.png"
+  },
+  "uv_vertices": 1203
+ },
+ "COL_EastSeam_Nanqu": {
+  "material_class": "ShaderMaterial",
+  "name": "",
+  "shader": "res://shaders/asphalt_use_r24.gdshader",
+  "textures": {
+   "street_history": "res://assets/street_use_r24/street_use.png",
+   "tar_normal": "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "tar_rough": "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+   "tar_scan": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg"
+  },
+  "uv_vertices": 366
+ },
+ "COL_EastSeam_Splitter": {
+  "material_class": "ShaderMaterial",
+  "name": "R19_CQ03_PBR_pavement",
+  "shader": "res://shaders/street_surface_r19.gdshader",
+  "textures": {
+   "albedo_map": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+   "alley_sky": "res://assets/lane_r20/alley_sky.png",
+   "normal_map": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+   "repair_aggregate": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+   "rough_map": "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+   "shop_sky": "res://assets/lane_r20/shop_sky.png",
+   "street_history": "res://assets/street_use_r24/street_use.png"
+  },
+  "uv_vertices": 195
+ },
+ "COL_EastSeam_SplitterWall": {
+  "material_class": "ShaderMaterial",
+  "name": "",
+  "shader": "res://shaders/foundation_r23.gdshader",
+  "textures": {
+   "aggregate": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg"
+  },
+  "uv_vertices": 171
+ },
+ "COL_EastSeam_Walkway": {
+  "material_class": "ShaderMaterial",
+  "name": "R19_CQ03_PBR_pavement",
+  "shader": "res://shaders/street_surface_r19.gdshader",
+  "textures": {
+   "albedo_map": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+   "alley_sky": "res://assets/lane_r20/alley_sky.png",
+   "normal_map": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+   "repair_aggregate": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+   "rough_map": "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+   "shop_sky": "res://assets/lane_r20/shop_sky.png",
+   "street_history": "res://assets/street_use_r24/street_use.png"
+  },
+  "uv_vertices": 2544
+ },
+ "COL_EastSeam_ZhongxingNorth": {
+  "material_class": "ShaderMaterial",
+  "name": "",
+  "shader": "res://shaders/asphalt_use_r24.gdshader",
+  "textures": {
+   "street_history": "res://assets/street_use_r24/street_use.png",
+   "tar_normal": "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "tar_rough": "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+   "tar_scan": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg"
+  },
+  "uv_vertices": 272
+ },
+ "COL_EastSeam_ZhongxingSouth": {
+  "material_class": "ShaderMaterial",
+  "name": "",
+  "shader": "res://shaders/asphalt_use_r24.gdshader",
+  "textures": {
+   "street_history": "res://assets/street_use_r24/street_use.png",
+   "tar_normal": "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "tar_rough": "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+   "tar_scan": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg"
+  },
+  "uv_vertices": 230
+ },
+ "EastSeam_LanePaint": {
+  "material_class": "StandardMaterial3D",
+  "name": "CQ03_line_white",
+  "shader": "",
+  "textures": {
+
+  },
+  "uv_vertices": 3078
+ }
+}

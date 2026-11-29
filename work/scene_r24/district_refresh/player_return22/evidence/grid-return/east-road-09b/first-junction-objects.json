@@ -1,0 +1,1803 @@
+{
+ "full_detail": true,
+ "geometry_root": "City",
+ "ray_distance_m": 80.0,
+ "runtime_surfaces": {
+  "COL_NanquLandside_Bank": [
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/nanqu-landside_chongqing_district_stone_wall_05_diff_2k.jpg",
+    "material": "Nanqu planted bank wet grey stone",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 0,
+    "uv_bounds": [
+     -110.5,
+     2.0385217666626,
+     -70.0027236938477,
+     28.4789085388184
+    ],
+    "uv_vertices": 324,
+    "vertices": 324
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/nanqu-landside_chongqing_district_brown_mud_leaves_01_diff_2k.jpg",
+    "material": "Nanqu planted bank dark soil",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 1,
+    "uv_bounds": [
+     -121.599662780762,
+     -16.687349319458,
+     121.871170043945,
+     26.4789085388184
+    ],
+    "uv_vertices": 810,
+    "vertices": 810
+   }
+  ],
+  "COL_Terrain_200m_gravel_ground": [
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+    "material": "CQ03_PBR_gravel_ground",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+    "roughness_texture": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+    "surface": 0,
+    "uv_bounds": [
+     -55.5555572509766,
+     -54.5555572509766,
+     55.5555572509766,
+     56.5555572509766
+    ],
+    "uv_vertices": 35872,
+    "vertices": 35872
+   }
+  ],
+  "COL_Terrain_200m_pavement": [
+   {
+    "material": "Original paving with the southern gravel verge",
+    "material_class": "ShaderMaterial",
+    "runtime_shader_textures": {
+     "albedo_map": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "alley_sky": {
+      "path": "res://assets/lane_r20/alley_sky.png",
+      "size": [
+       35,
+       800
+      ]
+     },
+     "courtyard_wear": {
+      "path": "res://assets/courtyard_grade/footwear.png",
+      "size": [
+       1024,
+       512
+      ]
+     },
+     "district_footpaths": {
+      "path": "res://assets/district_age/footpaths.png",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "grid07_albedo": {
+      "path": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "grid07_normal": {
+      "path": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "grid07_rough": {
+      "path": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "normal_map": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "repair_aggregate": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "rough_map": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "shop_sky": {
+      "path": "res://assets/lane_r20/shop_sky.png",
+      "size": [
+       35,
+       630
+      ]
+     },
+     "shoulder_gradient": {
+      "path": "res://assets/district_age/shoulder_gradient.png",
+      "size": [
+       193,
+       129
+      ]
+     },
+     "street_history": {
+      "path": "res://assets/street_use_r24/street_use.png",
+      "size": [
+       1024,
+       1024
+      ]
+     },
+     "terrace_grit": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "terrace_normals": {
+      "path": "res://assets/terrace_gardens/normals.png",
+      "size": [
+       273,
+       209
+      ]
+     },
+     "upper_yard_normals": {
+      "path": "res://assets/terrace_gardens/upper_normals.png",
+      "size": [
+       217,
+       249
+      ]
+     }
+    },
+    "surface": 0,
+    "uv_bounds": [
+     -82.0,
+     -93.0,
+     57.0,
+     73.0
+    ],
+    "uv_vertices": 156285,
+    "vertices": 156285
+   },
+   {
+    "material": "",
+    "material_class": "ShaderMaterial",
+    "runtime_shader_textures": {
+     "stone": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "terrace_grit": {
+      "path": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "terrace_normals": {
+      "path": "res://assets/terrace_gardens/normals.png",
+      "size": [
+       273,
+       209
+      ]
+     }
+    },
+    "surface": 1,
+    "uv_bounds": [
+     9.375,
+     13.8125,
+     25.625,
+     26.625
+    ],
+    "uv_vertices": 2147,
+    "vertices": 2147
+   }
+  ],
+  "COL_Xingchen_704006725_Podium": [
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/xingchen_chongqing_district_stone_wall_05_diff_2k.jpg",
+    "material": "Xingchen grit and sandy plinth",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 0,
+    "uv_bounds": [
+     -156.319564819336,
+     -10.6350431442261,
+     156.300476074219,
+     90.3861465454102
+    ],
+    "uv_vertices": 24,
+    "vertices": 24
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/xingchen_chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "material": "Xingchen weathered balcony and eave",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 1,
+    "uv_bounds": [
+     -156.180709838867,
+     -10.6263217926025,
+     156.17594909668,
+     76.1837768554688
+    ],
+    "uv_vertices": 72,
+    "vertices": 72
+   }
+  ],
+  "Outer500_Facades_and_storefronts": [
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_o721w",
+    "material": "Aged stucco.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 0,
+    "uv_bounds": [
+     -1.7835910320282,
+     -4.73730611801147,
+     9.23647975921631,
+     0.999941349029541
+    ],
+    "uv_vertices": 732,
+    "vertices": 732
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_dx611",
+    "material": "Red infill brick.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 1,
+    "uv_bounds": [
+     -0.000139972864417359,
+     -5.41488313674927,
+     9.17326164245605,
+     0.999855279922485
+    ],
+    "uv_vertices": 396,
+    "vertices": 396
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_bwvpt",
+    "material": "Glazed blue tile.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 2,
+    "uv_bounds": [
+     -0.000148007093230262,
+     -4.11918544769287,
+     9.69979286193848,
+     0.999956011772156
+    ],
+    "uv_vertices": 288,
+    "vertices": 288
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_37jxo",
+    "material": "Concrete bands.003",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 3,
+    "uv_bounds": [
+     -0.000448280741693452,
+     -5.71999979019165,
+     29.3785266876221,
+     0.999985039234161
+    ],
+    "uv_vertices": 9054,
+    "vertices": 9054
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_q7l3e",
+    "material": "Grey overlapping roof tiles.001",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 4,
+    "uv_bounds": [
+     -0.204383581876755,
+     -2.55501413345337,
+     11.3800001144409,
+     0.999977946281433
+    ],
+    "uv_vertices": 104,
+    "vertices": 104
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Painted window and rail trim.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 5,
+    "uv_bounds": [
+     -0.0000135803220473463,
+     0.309041023254395,
+     0.889999985694885,
+     1.0
+    ],
+    "uv_vertices": 155328,
+    "vertices": 155328
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Door and shutter recess.004",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 6,
+    "uv_bounds": [
+     -0.0000434875473729335,
+     0.789974808692932,
+     2.84999990463257,
+     1.0
+    ],
+    "uv_vertices": 23424,
+    "vertices": 23424
+   },
+   {
+    "base_bound": true,
+    "base_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_2rgpm",
+    "material": "Worn timber joinery.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_x6r3j",
+    "roughness_texture": "res://assets/district_500/changbin-bend-and-edge.glb::PortableCompressedTexture2D_i3f27",
+    "surface": 7,
+    "uv_bounds": [
+     -0.000141727316076867,
+     0.929991602897644,
+     9.28824138641357,
+     1.0
+    ],
+    "uv_vertices": 32,
+    "vertices": 32
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Faded covered market roofing.001",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 8,
+    "uv_bounds": [
+     -0.0000434875473729335,
+     0.789974808692932,
+     2.84999990463257,
+     1.0
+    ],
+    "uv_vertices": 24,
+    "vertices": 24
+   },
+   {
+    "base_bound": false,
+    "base_texture": "",
+    "material": "Aged galvanized drain pipe.002",
+    "material_class": "StandardMaterial3D",
+    "normal_texture": "",
+    "roughness_texture": "",
+    "surface": 9,
+    "uv_bounds": [
+     -0.0000135803220473463,
+     0.965972423553467,
+     0.889999985694885,
+     1.0
+    ],
+    "uv_vertices": 15600,
+    "vertices": 15600
+   }
+  ]
+ },
+ "sections": {
+  "junction-facing-west": [
+   {
+    "en": [
+     145.831787109375,
+     -105.058959960938
+    ],
+    "layers": [
+     [
+      12.508,
+      "COL_EastSeam_Jiefang",
+      0.98
+     ]
+    ]
+   },
+   {
+    "en": [
+     143.026489257812,
+     -103.995796203613
+    ],
+    "layers": [
+     [
+      11.981,
+      "COL_EastSeam_Jiefang",
+      0.98
+     ]
+    ]
+   },
+   {
+    "en": [
+     140.22119140625,
+     -102.932640075684
+    ],
+    "layers": [
+     [
+      11.467,
+      "COL_EastSeam_Jiefang",
+      0.98
+     ]
+    ]
+   },
+   {
+    "en": [
+     137.415893554688,
+     -101.869476318359
+    ],
+    "layers": [
+     [
+      10.974,
+      "COL_EastSeam_Jiefang",
+      0.99
+     ]
+    ]
+   },
+   {
+    "en": [
+     134.610595703125,
+     -100.80632019043
+    ],
+    "layers": [
+     [
+      10.503,
+      "COL_EastSeam_Jiefang",
+      0.99
+     ]
+    ]
+   },
+   {
+    "en": [
+     131.805297851562,
+     -99.7431564331055
+    ],
+    "layers": [
+     [
+      10.039,
+      "COL_EastSeam_Jiefang",
+      0.99
+     ]
+    ]
+   },
+   {
+    "en": [
+     129.0,
+     -98.6800003051758
+    ],
+    "layers": [
+     [
+      9.684,
+      "COL_EastSeam_Jiefang",
+      0.99
+     ]
+    ]
+   },
+   {
+    "en": [
+     126.194702148438,
+     -97.6168441772461
+    ],
+    "layers": [
+     [
+      9.401,
+      "COL_EastSeam_Jiefang",
+      1.0
+     ]
+    ]
+   },
+   {
+    "en": [
+     123.389404296875,
+     -96.5536804199219
+    ],
+    "layers": [
+     [
+      9.215,
+      "COL_EastSeam_Jiefang",
+      1.0
+     ]
+    ]
+   },
+   {
+    "en": [
+     120.584106445312,
+     -95.4905242919922
+    ],
+    "layers": [
+     [
+      9.132,
+      "COL_EastSeam_Jiefang",
+      1.0
+     ]
+    ]
+   },
+   {
+    "en": [
+     117.778816223145,
+     -94.427360534668
+    ],
+    "layers": [
+     [
+      9.097,
+      "COL_EastSeam_ZhongxingSouth",
+      1.0
+     ]
+    ]
+   },
+   {
+    "en": [
+     114.973518371582,
+     -93.3642044067383
+    ],
+    "layers": [
+     [
+      9.063,
+      "COL_EastSeam_ZhongxingSouth",
+      1.0
+     ]
+    ]
+   },
+   {
+    "en": [
+     112.16822052002,
+     -92.3010406494141
+    ],
+    "layers": [
+     [
+      9.03,
+      "COL_EastSeam_ZhongxingSouth",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "views": {
+  "junction-facing-west": {
+   "down": {
+    "at_enu": [
+     129.0,
+     -98.6800003051758,
+     9.6838436126709
+    ],
+    "m": 1.48152351379395,
+    "normal_enu": [
+     -0.108812496066093,
+     0.0,
+     0.994062304496765
+    ],
+    "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang/CQ_StaticCollision"
+   },
+   "eye_enu": [
+    129.0,
+    -98.68,
+    11.1653671264648
+   ],
+   "rays": [
+    {
+     "direction_enu": [
+      -0.911193907260895,
+      -0.185503259301186,
+      0.367850601673126
+     ],
+     "physical": {
+
+     },
+     "pixel01": [
+      0.23671875,
+      0.152777777777778
+     ],
+     "screen_px": [
+      303.0,
+      110.0
+     ],
+     "visible": []
+    },
+    {
+     "direction_enu": [
+      -0.95013302564621,
+      -0.129439622163773,
+      0.283712297677994
+     ],
+     "physical": {
+
+     },
+     "pixel01": [
+      0.2734375,
+      0.25
+     ],
+     "screen_px": [
+      350.0,
+      180.0
+     ],
+     "visible": []
+    },
+    {
+     "direction_enu": [
+      -0.745134472846985,
+      0.417859613895416,
+      -0.51977676153183
+     ],
+     "physical": {
+      "at_enu": [
+       126.510055541992,
+       -97.2836761474609,
+       9.4284782409668
+      ],
+      "m": 3.34160542488098,
+      "normal_enu": [
+       -0.0944802984595299,
+       0.0,
+       0.995526731014252
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.5625,
+      0.955555555555556
+     ],
+     "screen_px": [
+      720.0,
+      688.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        126.750297546387,
+        -97.4184036254883,
+        9.59606266021729
+       ],
+       "bounds_world": [
+        [
+         125.726821899414,
+         -96.7626037597656,
+         9.18445491790771
+        ],
+        [
+         142.743469238281,
+         -101.615631103516,
+         12.3460245132446
+        ]
+       ],
+       "m": 3.01918911933899,
+       "mesh_face": 387,
+       "normal_enu": [
+        -0.129943206906319,
+        -0.0238203406333923,
+        0.991235256195068
+       ],
+       "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/Jiefang24_RoadEdgeFinish"
+      },
+      {
+       "at_enu": [
+        126.510055541992,
+        -97.2836761474609,
+        9.4284782409668
+       ],
+       "bounds_world": [
+        [
+         118.043403625488,
+         -92.2934036254883,
+         8.25241374969482
+        ],
+        [
+         250.0,
+         -137.151458740234,
+         15.7953958511353
+        ]
+       ],
+       "m": 3.34160542488098,
+       "mesh_face": 25,
+       "normal_enu": [
+        -0.0944802984595299,
+        0.0,
+        0.995526731014252
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang"
+      },
+      {
+       "at_enu": [
+        125.825439453125,
+        -96.8997573852539,
+        8.95091724395752
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 4.26038551330566,
+       "mesh_face": 28538,
+       "normal_enu": [
+        -0.0371645018458366,
+        -0.144582957029343,
+        0.988794505596161
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.844390392303467,
+      0.423584282398224,
+      -0.327995628118515
+     ],
+     "physical": {
+      "at_enu": [
+       124.060874938965,
+       -96.2023086547852,
+       9.2468090057373
+      ],
+      "m": 5.84933948516846,
+      "normal_enu": [
+       -0.0525955334305763,
+       0.0,
+       0.998615920543671
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.54296875,
+      0.758333333333333
+     ],
+     "screen_px": [
+      695.0,
+      546.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        126.431922912598,
+        -97.3917388916016,
+        10.1678218841553
+       ],
+       "bounds_world": [
+        [
+         125.726821899414,
+         -96.7626037597656,
+         9.18445491790771
+        ],
+        [
+         142.743469238281,
+         -101.615631103516,
+         12.3460245132446
+        ]
+       ],
+       "m": 3.04133749008179,
+       "mesh_face": 350,
+       "normal_enu": [
+        -0.129041284322739,
+        -0.0245483703911304,
+        0.991335391998291
+       ],
+       "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/Jiefang24_RoadEdgeFinish"
+      },
+      {
+       "at_enu": [
+        124.060874938965,
+        -96.2023086547852,
+        9.2468090057373
+       ],
+       "bounds_world": [
+        [
+         118.043403625488,
+         -92.2934036254883,
+         8.25241374969482
+        ],
+        [
+         250.0,
+         -137.151458740234,
+         15.7953958511353
+        ]
+       ],
+       "m": 5.84933948516846,
+       "mesh_face": 17,
+       "normal_enu": [
+        -0.0525955334305763,
+        0.0,
+        0.998615920543671
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang"
+      },
+      {
+       "at_enu": [
+        123.447418212891,
+        -95.8945770263672,
+        9.00851726531982
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 6.57584571838379,
+       "mesh_face": 28538,
+       "normal_enu": [
+        -0.0371645018458366,
+        -0.144582957029343,
+        0.988794505596161
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.812062501907349,
+      0.416831165552139,
+      -0.4084193110466
+     ],
+     "physical": {
+      "at_enu": [
+       125.353584289551,
+       -96.8082962036133,
+       9.3314380645752
+      ],
+      "m": 4.49031400680542,
+      "normal_enu": [
+       -0.0766962915658951,
+       0.0,
+       0.997054517269135
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.546875,
+      0.833333333333333
+     ],
+     "screen_px": [
+      700.0,
+      600.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        126.417442321777,
+        -97.354377746582,
+        9.86649417877197
+       ],
+       "bounds_world": [
+        [
+         125.726821899414,
+         -96.7626037597656,
+         9.18445491790771
+        ],
+        [
+         142.743469238281,
+         -101.615631103516,
+         12.3460245132446
+        ]
+       ],
+       "m": 3.18024373054504,
+       "mesh_face": 343,
+       "normal_enu": [
+        0.968790829181671,
+        -0.247879818081856,
+        0.0
+       ],
+       "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/Jiefang24_RoadEdgeFinish"
+      },
+      {
+       "at_enu": [
+        125.353584289551,
+        -96.8082962036133,
+        9.3314380645752
+       ],
+       "bounds_world": [
+        [
+         118.043403625488,
+         -92.2934036254883,
+         8.25241374969482
+        ],
+        [
+         250.0,
+         -137.151458740234,
+         15.7953958511353
+        ]
+       ],
+       "m": 4.49031400680542,
+       "mesh_face": 21,
+       "normal_enu": [
+        -0.0766962915658951,
+        0.0,
+        0.997054517269135
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang"
+      },
+      {
+       "at_enu": [
+        124.641387939453,
+        -96.4427261352539,
+        8.97324180603027
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 5.36733722686768,
+       "mesh_face": 28538,
+       "normal_enu": [
+        -0.0371645018458366,
+        -0.144582957029343,
+        0.988794505596161
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.678610324859619,
+      0.614143192768097,
+      -0.402884781360626
+     ],
+     "physical": {
+      "at_enu": [
+       126.047149658203,
+       -96.0076675415039,
+       9.41228771209717
+      ],
+      "m": 4.35131883621216,
+      "normal_enu": [
+       -0.0884105861186981,
+       0.0221372824162245,
+       0.995838105678558
+      ],
+      "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang24_PublicFlags/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.66328125,
+      0.85
+     ],
+     "screen_px": [
+      849.0,
+      612.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        126.047149658203,
+        -96.0076675415039,
+        9.41228771209717
+       ],
+       "bounds_world": [
+        [
+         125.439582824707,
+         -95.3997955322266,
+         9.07070159912109
+        ],
+        [
+         143.457153320312,
+         -101.552909851074,
+         12.2864723205566
+        ]
+       ],
+       "m": 4.35131883621216,
+       "mesh_face": 1,
+       "normal_enu": [
+        -0.0884105861186981,
+        0.0221372824162245,
+        0.995838105678558
+       ],
+       "owner": "City/OuterDistrict500/JiefangAndChangbinPublicEdges/COL_Jiefang24_PublicFlags"
+      },
+      {
+       "at_enu": [
+        125.998794555664,
+        -95.9639053344727,
+        9.38357639312744
+       ],
+       "bounds_world": [
+        [
+         118.043403625488,
+         -92.2934036254883,
+         8.25241374969482
+        ],
+        [
+         250.0,
+         -137.151458740234,
+         15.7953958511353
+        ]
+       ],
+       "m": 4.42257690429688,
+       "mesh_face": 23,
+       "normal_enu": [
+        -0.0864085182547569,
+        0.0,
+        0.996259808540344
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Jiefang"
+      },
+      {
+       "at_enu": [
+        125.578559875488,
+        -95.5835952758789,
+        9.13408946990967
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 5.04183149337769,
+       "mesh_face": 28538,
+       "normal_enu": [
+        -0.0371645018458366,
+        -0.144582957029343,
+        0.988794505596161
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.843062698841095,
+      0.530818939208984,
+      -0.0864674523472786
+     ],
+     "physical": {
+      "at_enu": [
+       117.229835510254,
+       -91.2691345214844,
+       9.95817756652832
+      ],
+      "m": 13.9611968994141,
+      "normal_enu": [
+       -0.335777282714844,
+       -0.941941440105438,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/OuterDistrictTreeTrunks"
+     },
+     "pixel01": [
+      0.584375,
+      0.565277777777778
+     ],
+     "screen_px": [
+      748.0,
+      407.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        117.199569702148,
+        -91.2500762939453,
+        9.95507431030273
+       ],
+       "bounds_world": [
+        [
+         112.633575439453,
+         -86.3791046142578,
+         9.58199119567871
+        ],
+        [
+         121.6923828125,
+         -95.4656219482422,
+         15.3434839248657
+        ]
+       ],
+       "m": 13.9970970153809,
+       "mesh_face": 1767,
+       "normal_enu": [
+        0.528340578079224,
+        -0.782083034515381,
+        0.330457746982574
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Plant_236"
+      },
+      {
+       "at_enu": [
+        114.0400390625,
+        -89.2607345581055,
+        9.63102149963379
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 17.744779586792,
+       "mesh_face": 28539,
+       "normal_enu": [
+        -0.03626399487257,
+        -0.145465806126595,
+        0.988698482513428
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      },
+      {
+       "at_enu": [
+        110.512733459473,
+        -87.0398330688477,
+        9.26924800872803
+       ],
+       "bounds_world": [
+        [
+         97.4228134155273,
+         -23.5968971252441,
+         7.70975112915039
+        ],
+        [
+         250.0,
+         -138.151458740234,
+         19.7254390716553
+        ]
+       ],
+       "m": 21.9286975860596,
+       "mesh_face": 301,
+       "normal_enu": [
+        -0.36133074760437,
+        -0.618259489536285,
+        0.697993814945221
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_BatteredShoulder"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.832132577896118,
+      0.542896449565887,
+      -0.113220162689686
+     ],
+     "physical": {
+      "at_enu": [
+       117.461975097656,
+       -91.1524124145508,
+       9.59549999237061
+      ],
+      "m": 13.865608215332,
+      "normal_enu": [
+       0.956345021724701,
+       -0.292239993810654,
+       0.0
+      ],
+      "owner": "City/OuterDistrict500/OuterDistrictTreeTrunks"
+     },
+     "pixel01": [
+      0.59140625,
+      0.586111111111111
+     ],
+     "screen_px": [
+      757.0,
+      422.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        117.679458618164,
+        -91.294303894043,
+        9.62509155273438
+       ],
+       "bounds_world": [
+        [
+         112.633575439453,
+         -86.3791046142578,
+         9.58199119567871
+        ],
+        [
+         121.6923828125,
+         -95.4656219482422,
+         15.3434839248657
+        ]
+       ],
+       "m": 13.6042499542236,
+       "mesh_face": 2070,
+       "normal_enu": [
+        0.222190544009209,
+        -0.0431279502809048,
+        0.974048912525177
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Plant_236"
+      },
+      {
+       "at_enu": [
+        116.861640930176,
+        -90.7607421875,
+        9.51381874084473
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 14.5870504379272,
+       "mesh_face": 28539,
+       "normal_enu": [
+        -0.03626399487257,
+        -0.145465806126595,
+        0.988698482513428
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      },
+      {
+       "at_enu": [
+        114.563179016113,
+        -89.2611923217773,
+        9.20108985900879
+       ],
+       "bounds_world": [
+        [
+         97.4228134155273,
+         -23.5968971252441,
+         7.70975112915039
+        ],
+        [
+         250.0,
+         -138.151458740234,
+         19.7254390716553
+        ]
+       ],
+       "m": 17.3491821289062,
+       "mesh_face": 368,
+       "normal_enu": [
+        -0.300350308418274,
+        -0.556246221065521,
+        0.774841845035553
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_BatteredShoulder"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.855277240276337,
+      0.506632328033447,
+      -0.108740486204624
+     ],
+     "physical": {
+      "at_enu": [
+       113.071975708008,
+       -89.244873046875,
+       9.14026832580566
+      ],
+      "m": 18.6232280731201,
+      "normal_enu": [
+       -0.0117859188467264,
+       0.0,
+       0.999930560588837
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Walkway/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.57265625,
+      0.581944444444444
+     ],
+     "screen_px": [
+      733.0,
+      419.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        115.648223876953,
+        -90.7709350585938,
+        9.46781349182129
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 15.6110515594482,
+       "mesh_face": 28539,
+       "normal_enu": [
+        -0.03626399487257,
+        -0.145465806126595,
+        0.988698482513428
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      },
+      {
+       "at_enu": [
+        113.071975708008,
+        -89.244873046875,
+        9.14026832580566
+       ],
+       "bounds_world": [
+        [
+         97.4228134155273,
+         -23.5968971252441,
+         8.35241413116455
+        ],
+        [
+         250.0,
+         -130.551467895508,
+         19.5106334686279
+        ]
+       ],
+       "m": 18.6232280731201,
+       "mesh_face": 104,
+       "normal_enu": [
+        -0.0117859188467264,
+        0.0,
+        0.999930560588837
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Walkway"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.859660446643829,
+      0.496616095304489,
+      -0.11981812864542
+     ],
+     "physical": {
+      "at_enu": [
+       114.602424621582,
+       -90.3626861572266,
+       9.15865516662598
+      ],
+      "m": 16.7479782104492,
+      "normal_enu": [
+       -0.0119861979037523,
+       0.0,
+       0.999928176403046
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Walkway/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.56796875,
+      0.590277777777778
+     ],
+     "screen_px": [
+      727.0,
+      425.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        116.365211486816,
+        -91.3810272216797,
+        9.4043493270874
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 14.6974172592163,
+       "mesh_face": 28539,
+       "normal_enu": [
+        -0.03626399487257,
+        -0.145465806126595,
+        0.988698482513428
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      },
+      {
+       "at_enu": [
+        114.602424621582,
+        -90.3626861572266,
+        9.15865516662598
+       ],
+       "bounds_world": [
+        [
+         97.4228134155273,
+         -23.5968971252441,
+         8.35241413116455
+        ],
+        [
+         250.0,
+         -130.551467895508,
+         19.5106334686279
+        ]
+       ],
+       "m": 16.7479782104492,
+       "mesh_face": 111,
+       "normal_enu": [
+        -0.0119861979037523,
+        0.0,
+        0.999928176403046
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Walkway"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.828123152256012,
+      0.557264506816864,
+      -0.0605655573308468
+     ],
+     "physical": {
+      "at_enu": [
+       111.63126373291,
+       -86.9921493530273,
+       9.8950891494751
+      ],
+      "m": 20.9736137390137,
+      "normal_enu": [
+       -0.381334960460663,
+       -0.641505300998688,
+       0.665623545646667
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_BatteredShoulder/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.59765625,
+      0.545833333333333
+     ],
+     "screen_px": [
+      765.0,
+      393.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        117.180328369141,
+        -90.7262573242188,
+        10.3009243011475
+       ],
+       "bounds_world": [
+        [
+         112.633575439453,
+         -86.3791046142578,
+         9.58199119567871
+        ],
+        [
+         121.6923828125,
+         -95.4656219482422,
+         15.3434839248657
+        ]
+       ],
+       "m": 14.2728385925293,
+       "mesh_face": 1682,
+       "normal_enu": [
+        0.809567272663116,
+        0.559678852558136,
+        0.177089154720306
+       ],
+       "owner": "City/OuterDistrict500/Outer500_Plant_236"
+      },
+      {
+       "at_enu": [
+        111.63126373291,
+        -86.9921493530273,
+        9.8950891494751
+       ],
+       "bounds_world": [
+        [
+         97.4228134155273,
+         -23.5968971252441,
+         7.70975112915039
+        ],
+        [
+         250.0,
+         -138.151458740234,
+         19.7254390716553
+        ]
+       ],
+       "m": 20.9736137390137,
+       "mesh_face": 319,
+       "normal_enu": [
+        -0.381334960460663,
+        -0.641505300998688,
+        0.665623545646667
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_BatteredShoulder"
+      },
+      {
+       "at_enu": [
+        111.479263305664,
+        -86.8898620605469,
+        9.88397216796875
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 21.1571636199951,
+       "mesh_face": 28507,
+       "normal_enu": [
+        -0.0399542823433876,
+        -0.145445317029953,
+        0.988559246063232
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.891432166099548,
+      0.440976858139038,
+      -0.104346476495266
+     ],
+     "physical": {
+      "at_enu": [
+       110.70637512207,
+       -89.6304473876953,
+       9.02400970458984
+      ],
+      "m": 20.5216121673584,
+      "normal_enu": [
+       0.0140013433992863,
+       0.0,
+       0.999902009963989
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_ZhongxingSouth/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.540625,
+      0.577777777777778
+     ],
+     "screen_px": [
+      692.0,
+      416.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        113.516166687012,
+        -91.0204010009766,
+        9.35290908813477
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 17.3696155548096,
+       "mesh_face": 28539,
+       "normal_enu": [
+        -0.03626399487257,
+        -0.145465806126595,
+        0.988698482513428
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      },
+      {
+       "at_enu": [
+        110.70637512207,
+        -89.6304473876953,
+        9.02400970458984
+       ],
+       "bounds_world": [
+        [
+         98.0660934448242,
+         -83.0148391723633,
+         9.01992797851562
+        ],
+        [
+         118.043403625488,
+         -95.5933990478516,
+         10.0388374328613
+        ]
+       ],
+       "m": 20.5216121673584,
+       "mesh_face": 97,
+       "normal_enu": [
+        0.0140013433992863,
+        0.0,
+        0.999902009963989
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_ZhongxingSouth"
+      }
+     ]
+    },
+    {
+     "direction_enu": [
+      -0.939299941062927,
+      0.326105147600174,
+      -0.106636039912701
+     ],
+     "physical": {
+      "at_enu": [
+       110.232955932617,
+       -92.1644821166992,
+       9.03479862213135
+      ],
+      "m": 19.9798202514648,
+      "normal_enu": [
+       0.0295691564679146,
+       0.0,
+       0.999562740325928
+      ],
+      "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_ZhongxingSouth/CQ_StaticCollision"
+     },
+     "pixel01": [
+      0.48828125,
+      0.579166666666667
+     ],
+     "screen_px": [
+      625.0,
+      417.0
+     ],
+     "visible": [
+      {
+       "at_enu": [
+        110.41618347168,
+        -92.2280960083008,
+        9.0556001663208
+       ],
+       "bounds_world": [
+        [
+         -700.0,
+         700.0,
+         -21.8045196533203
+        ],
+        [
+         700.0,
+         -700.0,
+         71.0098266601562
+        ]
+       ],
+       "m": 19.7847518920898,
+       "mesh_face": 28507,
+       "normal_enu": [
+        -0.0399542823433876,
+        -0.145445317029953,
+        0.988559246063232
+       ],
+       "owner": "City/RiverContextR22/river_context/R22_Bank_Outer"
+      },
+      {
+       "at_enu": [
+        110.232955932617,
+        -92.1644821166992,
+        9.03479862213135
+       ],
+       "bounds_world": [
+        [
+         98.0660934448242,
+         -83.0148391723633,
+         9.01992797851562
+        ],
+        [
+         118.043403625488,
+         -95.5933990478516,
+         10.0388374328613
+        ]
+       ],
+       "m": 19.9798202514648,
+       "mesh_face": 94,
+       "normal_enu": [
+        0.0295691564679146,
+        0.0,
+        0.999562740325928
+       ],
+       "owner": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_ZhongxingSouth"
+      }
+     ]
+    }
+   ],
+   "target_enu": [
+    99.5,
+    -87.5,
+    11.15
+   ],
+   "up": {
+
+   }
+  }
+ }
+}

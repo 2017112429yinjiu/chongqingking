@@ -1,0 +1,392 @@
+{
+ "file": "east-road-seam-09b.blend",
+ "version": "4.3.2",
+ "checks": {
+  "version": true,
+  "six_trimmed_tiles": true,
+  "four_existing_tree_bases": true,
+  "four_carriageways": true,
+  "original_upper_deck_separate": true,
+  "all_named_meshes_have_uv": true,
+  "all_texture_files_open": true,
+  "east_edge_250": true
+ },
+ "mesh": {
+  "COL_EastSeam_Nanqu": {
+   "extent_enu_m": [
+    [
+     97.3589096069336,
+     118.04340362548828
+    ],
+    [
+     -98.89340209960938,
+     -87.97008514404297
+    ],
+    [
+     9.005292892456055,
+     9.189427375793457
+    ]
+   ],
+   "vertices": 166,
+   "polygons": 99,
+   "uv_loops": 396
+  },
+  "COL_EastSeam_ZhongxingSouth": {
+   "extent_enu_m": [
+    [
+     98.06609344482422,
+     118.04340362548828
+    ],
+    [
+     -95.59339904785156,
+     -83.01483917236328
+    ],
+    [
+     9.019927978515625,
+     10.038837432861328
+    ]
+   ],
+   "vertices": 130,
+   "polygons": 64,
+   "uv_loops": 256
+  },
+  "COL_EastSeam_BatteredShoulder": {
+   "extent_enu_m": [
+    [
+     97.42281341552734,
+     250.0
+    ],
+    [
+     -138.15145874023438,
+     -23.59689712524414
+    ],
+    [
+     7.709751129150391,
+     19.725439071655273
+    ]
+   ],
+   "vertices": 2482,
+   "polygons": 1271,
+   "uv_loops": 5014
+  },
+  "COL_EastSeam_Kerb": {
+   "extent_enu_m": [
+    [
+     98.09077453613281,
+     250.0
+    ],
+    [
+     -130.5514678955078,
+     -23.59689712524414
+    ],
+    [
+     8.252413749694824,
+     19.51063346862793
+    ]
+   ],
+   "vertices": 871,
+   "polygons": 433,
+   "uv_loops": 1729
+  },
+  "COL_EastSeam_Walkway": {
+   "extent_enu_m": [
+    [
+     97.42281341552734,
+     250.0
+    ],
+    [
+     -130.5514678955078,
+     -23.59689712524414
+    ],
+    [
+     8.35241413116455,
+     19.51063346862793
+    ]
+   ],
+   "vertices": 1114,
+   "polygons": 796,
+   "uv_loops": 2704
+  },
+  "COL_EastSeam_Splitter": {
+   "extent_enu_m": [
+    [
+     97.3589096069336,
+     111.5
+    ],
+    [
+     -93.01484680175781,
+     -87.66331481933594
+    ],
+    [
+     9.020479202270508,
+     10.138836860656738
+    ]
+   ],
+   "vertices": 99,
+   "polygons": 49,
+   "uv_loops": 195
+  },
+  "COL_EastSeam_SplitterWall": {
+   "extent_enu_m": [
+    [
+     97.3589096069336,
+     111.5
+    ],
+    [
+     -93.01484680175781,
+     -87.97650146484375
+    ],
+    [
+     9.005292892456055,
+     10.138836860656738
+    ]
+   ],
+   "vertices": 99,
+   "polygons": 49,
+   "uv_loops": 195
+  },
+  "EastSeam_LanePaint": {
+   "extent_enu_m": [
+    [
+     98.28291320800781,
+     250.0
+    ],
+    [
+     -136.86146545410156,
+     -23.749711990356445
+    ],
+    [
+     8.264413833618164,
+     19.52163314819336
+    ]
+   ],
+   "vertices": 1938,
+   "polygons": 787,
+   "uv_loops": 3148
+  },
+  "COL_EastSeam_Jiefang": {
+   "extent_enu_m": [
+    [
+     118.04340362548828,
+     250.0
+    ],
+    [
+     -137.15145874023438,
+     -92.29340362548828
+    ],
+    [
+     8.252413749694824,
+     15.795395851135254
+    ]
+   ],
+   "vertices": 380,
+   "polygons": 189,
+   "uv_loops": 756
+  },
+  "COL_EastSeam_ZhongxingNorth": {
+   "extent_enu_m": [
+    [
+     98.11189270019531,
+     134.71075439453125
+    ],
+    [
+     -54.15679168701172,
+     -23.577098846435547
+    ],
+    [
+     15.007015228271484,
+     19.51063346862793
+    ]
+   ],
+   "vertices": 138,
+   "polygons": 68,
+   "uv_loops": 272
+  },
+  "COL_Outer500_Surface_07_02": {
+   "extent_enu_m": [
+    [
+     100.0,
+     150.0
+    ],
+    [
+     -150.0,
+     -100.0
+    ],
+    [
+     5.170375823974609,
+     13.00904655456543
+    ]
+   ],
+   "vertices": 1035,
+   "polygons": 1873,
+   "uv_loops": 5619
+  },
+  "COL_Outer500_Surface_07_03": {
+   "extent_enu_m": [
+    [
+     100.0,
+     150.0
+    ],
+    [
+     -100.0,
+     -50.0
+    ],
+    [
+     7.862192153930664,
+     16.46205711364746
+    ]
+   ],
+   "vertices": 1806,
+   "polygons": 3087,
+   "uv_loops": 9261
+  },
+  "COL_Outer500_Surface_07_04": {
+   "extent_enu_m": [
+    [
+     100.0,
+     150.0
+    ],
+    [
+     -50.0,
+     0.0
+    ],
+    [
+     14.947120666503906,
+     22.94686508178711
+    ]
+   ],
+   "vertices": 1965,
+   "polygons": 3439,
+   "uv_loops": 10317
+  },
+  "COL_Outer500_Surface_08_02": {
+   "extent_enu_m": [
+    [
+     150.0,
+     200.0
+    ],
+    [
+     -150.0,
+     -100.0
+    ],
+    [
+     6.888006210327148,
+     17.993162155151367
+    ]
+   ],
+   "vertices": 911,
+   "polygons": 1440,
+   "uv_loops": 4320
+  },
+  "COL_Outer500_Surface_08_03": {
+   "extent_enu_m": [
+    [
+     150.0,
+     200.0
+    ],
+    [
+     -100.0,
+     -50.0
+    ],
+    [
+     13.3482084274292,
+     19.056291580200195
+    ]
+   ],
+   "vertices": 1412,
+   "polygons": 2658,
+   "uv_loops": 7974
+  },
+  "COL_Outer500_Surface_09_02": {
+   "extent_enu_m": [
+    [
+     200.0,
+     250.0
+    ],
+    [
+     -150.0,
+     -100.0
+    ],
+    [
+     6.394781112670898,
+     15.82196044921875
+    ]
+   ],
+   "vertices": 981,
+   "polygons": 1581,
+   "uv_loops": 4743
+  }
+ },
+ "images": {
+  "chongqing_district_asphalt_02_diff_1k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_diff_1k.jpg",
+   "readable": true
+  },
+  "chongqing_district_asphalt_02_nor_gl_1k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "readable": true
+  },
+  "chongqing_district_asphalt_02_rough_1k.png": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_rough_1k.png",
+   "readable": true
+  },
+  "chongqing_district_concrete_wall_006_diff_2k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+   "readable": true
+  },
+  "chongqing_district_concrete_wall_006_nor_gl_2k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "readable": true
+  },
+  "chongqing_district_concrete_wall_006_rough_2k.png": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   "readable": true
+  },
+  "chongqing_district_leaf_scattered_gravel_diff_2k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+   "readable": true
+  },
+  "chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "readable": true
+  },
+  "chongqing_district_leaf_scattered_gravel_rough_2k.png": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   "readable": true
+  },
+  "chongqing_district_stone_floor_diff_2k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_diff_2k.jpg",
+   "readable": true
+  },
+  "chongqing_district_stone_floor_nor_gl_2k.jpg": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "readable": true
+  },
+  "chongqing_district_stone_floor_rough_2k.png": {
+   "relative": "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_rough_2k.png",
+   "readable": true
+  }
+ },
+ "tree_bases_enu": {
+  "Outer500_Plant_016": [
+   136.0,
+   -30.0,
+   18.74807357788086
+  ],
+  "Outer500_Plant_065": [
+   170.0,
+   -103.0,
+   16.357093811035156
+  ],
+  "Outer500_Plant_236": [
+   118.0,
+   -86.0,
+   10.573546409606934
+  ],
+  "Outer500_Plant_260": [
+   113.0,
+   -85.4000015258789,
+   10.044305801391602
+  ]
+ }
+}

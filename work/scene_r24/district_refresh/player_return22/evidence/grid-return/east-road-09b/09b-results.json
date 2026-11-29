@@ -1,0 +1,817 @@
+{
+ "engine": "4.6.3-stable (official)",
+ "scene": "res://first_shift.tscn",
+ "sections_m": {
+  "old": {
+   "Zhongxing north": {
+    "north": -51.786,
+    "e_range": [
+     92.0,
+     116.0
+    ],
+    "points": 193,
+    "centre_enu_height_and_owner": {
+     "99.875": [
+      14.99953,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "100.0": [
+      15.01096,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "100.125": [
+      14.76826,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    "all_17_near_points_asphalt": false,
+    "cross_step_025m_abs_m": 0.23127,
+    "max_0125m_step_e99_to_101_m": 0.2427
+   },
+   "Zhongxing south": {
+    "north": -85.349,
+    "e_range": [
+     92.0,
+     116.0
+    ],
+    "points": 193,
+    "centre_enu_height_and_owner": {
+     "99.875": [
+      10.04497,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "100.0": [
+      10.03883,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "100.125": [
+      9.82471,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    "all_17_near_points_asphalt": false,
+    "cross_step_025m_abs_m": 0.22026,
+    "max_0125m_step_e99_to_101_m": 0.21412
+   },
+   "Nanqu": {
+    "north": -91.127,
+    "e_range": [
+     92.0,
+     116.0
+    ],
+    "points": 193,
+    "centre_enu_height_and_owner": {
+     "99.875": [
+      9.18165,
+      "COL_Road_1189963547_0_asphalt"
+     ],
+     "100.0": [
+      8.95566,
+      "COL_Terrain_200m_pavement"
+     ],
+     "100.125": [
+      8.95556,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    "all_17_near_points_asphalt": false,
+    "cross_step_025m_abs_m": 0.22609,
+    "max_0125m_step_e99_to_101_m": 0.22599
+   }
+  },
+  "new": {
+   "Zhongxing north": {
+    "north": -51.786,
+    "e_range": [
+     92.0,
+     116.0
+    ],
+    "points": 193,
+    "centre_enu_height_and_owner": {
+     "99.875": [
+      14.99953,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "100.0": [
+      15.01099,
+      "COL_EastSeam_ZhongxingNorth"
+     ],
+     "100.125": [
+      15.02211,
+      "COL_EastSeam_ZhongxingNorth"
+     ]
+    },
+    "all_17_near_points_asphalt": true,
+    "cross_step_025m_abs_m": 0.02258,
+    "max_0125m_step_e99_to_101_m": 0.01146
+   },
+   "Zhongxing south": {
+    "north": -85.349,
+    "e_range": [
+     92.0,
+     116.0
+    ],
+    "points": 193,
+    "centre_enu_height_and_owner": {
+     "99.875": [
+      10.04497,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "100.0": [
+      10.03888,
+      "COL_EastSeam_ZhongxingSouth"
+     ],
+     "100.125": [
+      10.03241,
+      "COL_EastSeam_ZhongxingSouth"
+     ]
+    },
+    "all_17_near_points_asphalt": true,
+    "cross_step_025m_abs_m": 0.01256,
+    "max_0125m_step_e99_to_101_m": 0.00735
+   },
+   "Nanqu": {
+    "north": -91.127,
+    "e_range": [
+     92.0,
+     116.0
+    ],
+    "points": 193,
+    "centre_enu_height_and_owner": {
+     "99.875": [
+      9.18165,
+      "COL_Road_1189963547_0_asphalt"
+     ],
+     "100.0": [
+      9.1834,
+      "COL_EastSeam_Nanqu"
+     ],
+     "100.125": [
+      9.18494,
+      "COL_EastSeam_Nanqu"
+     ]
+    },
+    "all_17_near_points_asphalt": true,
+    "cross_step_025m_abs_m": 0.00329,
+    "max_0125m_step_e99_to_101_m": 0.00176
+   }
+  }
+ },
+ "profile_spacing_m": 0.125,
+ "transverse_cuts": {
+  "100.125": 455,
+  "99.875": 455
+ },
+ "map_centre_road_ownership": {
+  "1189963547": {
+   "count": 14,
+   "before": 0,
+   "after": 14,
+   "unmet": []
+  },
+  "1189963552": {
+   "count": 56,
+   "before": 12,
+   "after": 56,
+   "unmet": []
+  },
+  "49182416": {
+   "count": 93,
+   "before": 0,
+   "after": 93,
+   "unmet": []
+  }
+ },
+ "original_upper_carriageway": {
+  "all_lateral_columns": 480,
+  "columns_hitting_deck_or_soffit": 95,
+  "exact_hits_including_normals": 480,
+  "stations_with_deck": 95,
+  "surveyed": 96,
+  "identical_up_and_owner": 95,
+  "all_layer_controls_identical": true
+ },
+ "wheels": {
+  "parent": {
+   "existing-upper-bridge": {
+    "back": {
+     "pass": true,
+     "reached": 28,
+     "targets": 28,
+     "distance_m": 68.7819809406647,
+     "airborne_frames": 0,
+     "ticks": 1337,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_R24_LinkDeck_R24_link_asphalt": 1839,
+      "COL_Road_59146775_1_asphalt": 835
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    },
+    "out": {
+     "pass": true,
+     "reached": 28,
+     "targets": 28,
+     "distance_m": 68.7902422931511,
+     "airborne_frames": 0,
+     "ticks": 1336,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_R24_LinkDeck_R24_link_asphalt": 1756,
+      "COL_Road_59146775_1_asphalt": 916
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   },
+   "jiefang-to-east-edge": {
+    "back": {
+     "pass": false,
+     "reached": 54,
+     "targets": 57,
+     "distance_m": 139.983503354248,
+     "airborne_frames": 33,
+     "ticks": 2850,
+     "either_wheel_off_named_road_ticks": 2850,
+     "wheel_owners": {
+      "COL_Outer500_Surface_07_02": 659,
+      "COL_Outer500_Surface_07_03": 1136,
+      "COL_Outer500_Surface_08_02": 1971,
+      "COL_Outer500_Surface_09_02": 1934
+     },
+     "front_back_e100_crossings": [
+      0,
+      0
+     ]
+    },
+    "out": {
+     "pass": false,
+     "reached": 57,
+     "targets": 57,
+     "distance_m": 144.671104017994,
+     "airborne_frames": 21,
+     "ticks": 2755,
+     "either_wheel_off_named_road_ticks": 2755,
+     "wheel_owners": {
+      "COL_Outer500_Surface_07_02": 663,
+      "COL_Outer500_Surface_07_03": 1034,
+      "COL_Outer500_Surface_08_02": 1974,
+      "COL_Outer500_Surface_09_02": 1839
+     },
+     "front_back_e100_crossings": [
+      0,
+      0
+     ]
+    }
+   },
+   "nanqu-across-100": {
+    "back": {
+     "pass": false,
+     "reached": 10,
+     "targets": 23,
+     "distance_m": 28.4519860435976,
+     "airborne_frames": 28,
+     "ticks": 762,
+     "either_wheel_off_named_road_ticks": 762,
+     "wheel_owners": {
+      "COL_Outer500_Surface_07_02": 329,
+      "COL_Outer500_Surface_07_03": 1195
+     },
+     "front_back_e100_crossings": [
+      0,
+      0
+     ]
+    },
+    "out": {
+     "pass": false,
+     "reached": 23,
+     "targets": 23,
+     "distance_m": 56.9857525586267,
+     "airborne_frames": 41,
+     "ticks": 1119,
+     "either_wheel_off_named_road_ticks": 809,
+     "wheel_owners": {
+      "COL_Outer500_Surface_07_02": 249,
+      "COL_Outer500_Surface_07_03": 1347,
+      "COL_Road_1189963547_0_asphalt": 642
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   },
+   "zhongxing-north-across-100": {
+    "back": {
+     "pass": false,
+     "reached": 24,
+     "targets": 29,
+     "distance_m": 58.5019104554085,
+     "airborne_frames": 21,
+     "ticks": 1321,
+     "either_wheel_off_named_road_ticks": 997,
+     "wheel_owners": {
+      "COL_NanquGrade_EastApproachingBranch": 671,
+      "COL_Outer500_Surface_07_03": 486,
+      "COL_Outer500_Surface_07_04": 1485
+     },
+     "front_back_e100_crossings": [
+      0,
+      0
+     ]
+    },
+    "out": {
+     "pass": false,
+     "reached": 6,
+     "targets": 29,
+     "distance_m": 15.5526576930715,
+     "airborne_frames": 35,
+     "ticks": 511,
+     "either_wheel_off_named_road_ticks": 300,
+     "wheel_owners": {
+      "COL_Outer500_Surface_07_03": 296,
+      "COL_Outer500_Surface_07_04": 280,
+      "COL_Road_1189963552_0_asphalt": 444,
+      "COL_Terrain_200m_pavement": 2
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   },
+   "zhongxing-south-across-100": {
+    "back": {
+     "pass": false,
+     "reached": 10,
+     "targets": 24,
+     "distance_m": 25.538258469518,
+     "airborne_frames": 28,
+     "ticks": 703,
+     "either_wheel_off_named_road_ticks": 703,
+     "wheel_owners": {
+      "COL_Outer500_Surface_07_02": 293,
+      "COL_Outer500_Surface_07_03": 1113
+     },
+     "front_back_e100_crossings": [
+      0,
+      0
+     ]
+    },
+    "out": {
+     "pass": false,
+     "reached": 24,
+     "targets": 24,
+     "distance_m": 54.7460004411405,
+     "airborne_frames": 47,
+     "ticks": 1067,
+     "either_wheel_off_named_road_ticks": 822,
+     "wheel_owners": {
+      "COL_Outer500_Surface_07_02": 212,
+      "COL_Outer500_Surface_07_03": 1409,
+      "COL_Road_1189963552_0_asphalt": 513
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "candidate": {
+   "existing-upper-bridge": {
+    "back": {
+     "pass": true,
+     "reached": 28,
+     "targets": 28,
+     "distance_m": 68.783561843622,
+     "airborne_frames": 0,
+     "ticks": 1337,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_R24_LinkDeck_R24_link_asphalt": 1839,
+      "COL_Road_59146775_1_asphalt": 835
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    },
+    "out": {
+     "pass": true,
+     "reached": 28,
+     "targets": 28,
+     "distance_m": 68.787214320153,
+     "airborne_frames": 0,
+     "ticks": 1336,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_R24_LinkDeck_R24_link_asphalt": 1756,
+      "COL_Road_59146775_1_asphalt": 916
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   },
+   "jiefang-to-east-edge": {
+    "back": {
+     "pass": true,
+     "reached": 57,
+     "targets": 57,
+     "distance_m": 144.237476856972,
+     "airborne_frames": 0,
+     "ticks": 2754,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_Jiefang": 5170,
+      "COL_EastSeam_Nanqu": 338
+     },
+     "front_back_e100_crossings": [
+      0,
+      0
+     ]
+    },
+    "out": {
+     "pass": true,
+     "reached": 57,
+     "targets": 57,
+     "distance_m": 144.193714518333,
+     "airborne_frames": 0,
+     "ticks": 2747,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_Jiefang": 5072,
+      "COL_EastSeam_Nanqu": 422
+     },
+     "front_back_e100_crossings": [
+      0,
+      0
+     ]
+    }
+   },
+   "nanqu-across-100": {
+    "back": {
+     "pass": true,
+     "reached": 23,
+     "targets": 23,
+     "distance_m": 56.4316748764832,
+     "airborne_frames": 0,
+     "ticks": 1097,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_Jiefang": 929,
+      "COL_EastSeam_Nanqu": 707,
+      "COL_Road_1189963547_0_asphalt": 558
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    },
+    "out": {
+     "pass": true,
+     "reached": 23,
+     "targets": 23,
+     "distance_m": 56.396532478102,
+     "airborne_frames": 0,
+     "ticks": 1099,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_Jiefang": 850,
+      "COL_EastSeam_Nanqu": 705,
+      "COL_Road_1189963547_0_asphalt": 643
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   },
+   "zhongxing-north-across-100": {
+    "back": {
+     "pass": true,
+     "reached": 29,
+     "targets": 29,
+     "distance_m": 68.1588967435528,
+     "airborne_frames": 0,
+     "ticks": 1316,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_ZhongxingNorth": 1597,
+      "COL_NanquGrade_EastApproachingBranch": 672,
+      "COL_Road_1189963552_0_asphalt": 363
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    },
+    "out": {
+     "pass": true,
+     "reached": 29,
+     "targets": 29,
+     "distance_m": 67.9459432332369,
+     "airborne_frames": 0,
+     "ticks": 1316,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_ZhongxingNorth": 1601,
+      "COL_NanquGrade_EastApproachingBranch": 592,
+      "COL_Road_1189963552_0_asphalt": 439
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   },
+   "zhongxing-south-across-100": {
+    "back": {
+     "pass": true,
+     "reached": 24,
+     "targets": 24,
+     "distance_m": 54.0058957122965,
+     "airborne_frames": 0,
+     "ticks": 1061,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_Jiefang": 893,
+      "COL_EastSeam_Nanqu": 18,
+      "COL_EastSeam_ZhongxingSouth": 775,
+      "COL_Road_1189963552_0_asphalt": 436
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    },
+    "out": {
+     "pass": true,
+     "reached": 24,
+     "targets": 24,
+     "distance_m": 53.9901256620651,
+     "airborne_frames": 0,
+     "ticks": 1059,
+     "either_wheel_off_named_road_ticks": 0,
+     "wheel_owners": {
+      "COL_EastSeam_Jiefang": 814,
+      "COL_EastSeam_Nanqu": 4,
+      "COL_EastSeam_ZhongxingSouth": 787,
+      "COL_Road_1189963552_0_asphalt": 513
+     },
+     "front_back_e100_crossings": [
+      1,
+      1
+     ]
+    }
+   }
+  }
+ },
+ "09b_eye_pixels": {
+  "parent-measured": [
+   {
+    "uv": [
+     0.62,
+     0.72
+    ],
+    "first_visible": "City/COL_Terrain_200m_pavement",
+    "first_visible_m": 5.90686225891113,
+    "physical": "City/COL_Terrain_200m_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.65,
+     0.72
+    ],
+    "first_visible": "City/StreetBlockR23/block/COL_R23_PathFoundations",
+    "first_visible_m": 3.10111951828003,
+    "physical": "City/StreetBlockR23/block/COL_R23_PathFoundations/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.7,
+     0.8
+    ],
+    "first_visible": "City/StreetBlockR23/block/COL_R23_PathFoundations",
+    "first_visible_m": 3.22509574890137,
+    "physical": "City/StreetBlockR23/block/COL_R23_PathFoundations/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.78,
+     0.85
+    ],
+    "first_visible": "City/StreetBlockR23/block/COL_R23_PathFoundations",
+    "first_visible_m": 3.37194180488586,
+    "physical": "City/StreetBlockR23/block/COL_R23_PathFoundations/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.85,
+     0.72
+    ],
+    "first_visible": "City/StreetBlockR23/block/COL_R23_PathFoundations",
+    "first_visible_m": 3.33239698410034,
+    "physical": "City/StreetBlockR23/block/COL_R23_PathFoundations/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.94,
+     0.76
+    ],
+    "first_visible": "City/StreetBlockR23/block/COL_R23_PathFoundations",
+    "first_visible_m": 3.54462289810181,
+    "physical": "City/StreetBlockR23/block/COL_R23_PathFoundations/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.76,
+     0.61
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_pavement",
+    "first_visible_m": 4.06737184524536,
+    "physical": "City/COL_Road_1189963552_0_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.9,
+     0.6
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_asphalt",
+    "first_visible_m": 5.47153425216675,
+    "physical": "City/COL_Road_1189963552_0_asphalt/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.52,
+     0.72
+    ],
+    "first_visible": "City/COL_Road_1189963547_0_asphalt",
+    "first_visible_m": 5.41406917572021,
+    "physical": "City/COL_Road_1189963547_0_asphalt/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.65,
+     0.58
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_pavement",
+    "first_visible_m": 4.44323015213013,
+    "physical": "City/COL_Road_1189963552_0_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.76,
+     0.57
+    ],
+    "first_visible": "City/Road_paint_1189963552_line_white",
+    "first_visible_m": 5.65175151824951,
+    "physical": "City/COL_Road_1189963552_0_asphalt/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.67,
+     0.63
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_pavement",
+    "first_visible_m": 3.43636035919189,
+    "physical": "City/COL_Road_1189963552_0_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.8,
+     0.92
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_curb_concrete",
+    "first_visible_m": 3.48280215263367,
+    "physical": "City/COL_Road_1189963552_0_curb_concrete/CQ_StaticCollision"
+   }
+  ],
+  "candidate-survey-v8": [
+   {
+    "uv": [
+     0.62,
+     0.72
+    ],
+    "first_visible": "City/COL_Terrain_200m_pavement",
+    "first_visible_m": 5.90686225891113,
+    "physical": "City/COL_Terrain_200m_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.65,
+     0.72
+    ],
+    "first_visible": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall",
+    "first_visible_m": 2.91373491287231,
+    "physical": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.7,
+     0.8
+    ],
+    "first_visible": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall",
+    "first_visible_m": 2.7078492641449,
+    "physical": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.78,
+     0.85
+    ],
+    "first_visible": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall",
+    "first_visible_m": 2.48521375656128,
+    "physical": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.85,
+     0.72
+    ],
+    "first_visible": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Splitter",
+    "first_visible_m": 2.88435912132263,
+    "physical": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_Splitter/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.94,
+     0.76
+    ],
+    "first_visible": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_ZhongxingSouth",
+    "first_visible_m": 3.14240097999573,
+    "physical": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_ZhongxingSouth/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.76,
+     0.61
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_pavement",
+    "first_visible_m": 4.06737184524536,
+    "physical": "City/COL_Road_1189963552_0_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.9,
+     0.6
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_asphalt",
+    "first_visible_m": 5.47153425216675,
+    "physical": "City/COL_Road_1189963552_0_asphalt/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.52,
+     0.72
+    ],
+    "first_visible": "City/COL_Road_1189963547_0_asphalt",
+    "first_visible_m": 5.41406917572021,
+    "physical": "City/COL_Road_1189963547_0_asphalt/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.65,
+     0.58
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_pavement",
+    "first_visible_m": 4.44323015213013,
+    "physical": "City/COL_Road_1189963552_0_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.76,
+     0.57
+    ],
+    "first_visible": "City/Road_paint_1189963552_line_white",
+    "first_visible_m": 5.65175151824951,
+    "physical": "City/COL_Road_1189963552_0_asphalt/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.67,
+     0.63
+    ],
+    "first_visible": "City/COL_Road_1189963552_0_pavement",
+    "first_visible_m": 3.43636035919189,
+    "physical": "City/COL_Road_1189963552_0_pavement/CQ_StaticCollision"
+   },
+   {
+    "uv": [
+     0.8,
+     0.92
+    ],
+    "first_visible": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall",
+    "first_visible_m": 2.52361369132996,
+    "physical": "City/OuterDistrict500/EastRoadSeam/COL_EastSeam_SplitterWall/CQ_StaticCollision"
+   }
+  ]
+ }
+}

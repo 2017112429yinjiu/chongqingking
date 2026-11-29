@@ -1,0 +1,3769 @@
+{
+ "core_boundary_sections": {
+  "Zhongxing north": {
+   "north": -51.786,
+   "e_range": [
+    92.0,
+    116.0
+   ],
+   "points": 193,
+   "centre_enu_height_and_owner": {
+    "99.875": [
+     14.99953,
+     "COL_Road_1189963552_0_asphalt"
+    ],
+    "100.0": [
+     15.01096,
+     "COL_Road_1189963552_0_asphalt"
+    ],
+    "100.125": [
+     14.76826,
+     "COL_Outer500_Surface_07_03"
+    ]
+   },
+   "all_17_near_points_asphalt": false,
+   "cross_step_025m_abs_m": 0.23127,
+   "max_0125m_step_e99_to_101_m": 0.2427
+  },
+  "Zhongxing south": {
+   "north": -85.349,
+   "e_range": [
+    92.0,
+    116.0
+   ],
+   "points": 193,
+   "centre_enu_height_and_owner": {
+    "99.875": [
+     10.04497,
+     "COL_Road_1189963552_0_asphalt"
+    ],
+    "100.0": [
+     10.03883,
+     "COL_Road_1189963552_0_asphalt"
+    ],
+    "100.125": [
+     9.82471,
+     "COL_Outer500_Surface_07_03"
+    ]
+   },
+   "all_17_near_points_asphalt": false,
+   "cross_step_025m_abs_m": 0.22026,
+   "max_0125m_step_e99_to_101_m": 0.21412
+  },
+  "Nanqu": {
+   "north": -91.127,
+   "e_range": [
+    92.0,
+    116.0
+   ],
+   "points": 193,
+   "centre_enu_height_and_owner": {
+    "99.875": [
+     9.18165,
+     "COL_Road_1189963547_0_asphalt"
+    ],
+    "100.0": [
+     8.95566,
+     "COL_Terrain_200m_pavement"
+    ],
+    "100.125": [
+     8.95556,
+     "COL_Outer500_Surface_07_03"
+    ]
+   },
+   "all_17_near_points_asphalt": false,
+   "cross_step_025m_abs_m": 0.22609,
+   "max_0125m_step_e99_to_101_m": 0.22599
+  }
+ },
+ "skewed_road_joints": {
+  "accepted_branch": {
+   "tested": 119,
+   "expected_first_hits": 33,
+   "largest_step_each_0125m_m": 0.2968,
+   "unexpected": [
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -1.0,
+     "en": [
+      133.773742675781,
+      -28.0622406005859
+     ],
+     "top": [
+      19.10332,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -0.875,
+     "en": [
+      133.871948242188,
+      -27.9849052429199
+     ],
+     "top": [
+      19.12452,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -0.75,
+     "en": [
+      133.970153808594,
+      -27.9075698852539
+     ],
+     "top": [
+      19.13868,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -0.625,
+     "en": [
+      134.068359375,
+      -27.8302345275879
+     ],
+     "top": [
+      19.15307,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -0.5,
+     "en": [
+      134.166564941406,
+      -27.7528991699219
+     ],
+     "top": [
+      19.16759,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -0.375,
+     "en": [
+      134.264770507812,
+      -27.6755638122559
+     ],
+     "top": [
+      19.18211,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -0.25,
+     "en": [
+      134.362976074219,
+      -27.5982284545898
+     ],
+     "top": [
+      19.19663,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": -0.125,
+     "en": [
+      134.461181640625,
+      -27.5208930969238
+     ],
+     "top": [
+      19.21115,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.0,
+     "en": [
+      134.559387207031,
+      -27.4435577392578
+     ],
+     "top": [
+      19.22567,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -1.0,
+     "en": [
+      133.331985473633,
+      -27.5012702941895
+     ],
+     "top": [
+      19.20077,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -0.875,
+     "en": [
+      133.430191040039,
+      -27.4239349365234
+     ],
+     "top": [
+      19.21492,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -0.75,
+     "en": [
+      133.528396606445,
+      -27.3465995788574
+     ],
+     "top": [
+      19.22908,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -0.625,
+     "en": [
+      133.626602172852,
+      -27.2692642211914
+     ],
+     "top": [
+      19.24324,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -0.5,
+     "en": [
+      133.724807739258,
+      -27.1919288635254
+     ],
+     "top": [
+      19.2574,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -0.375,
+     "en": [
+      133.823013305664,
+      -27.1145935058594
+     ],
+     "top": [
+      19.27156,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -0.25,
+     "en": [
+      133.92121887207,
+      -27.0372581481934
+     ],
+     "top": [
+      19.28571,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": -0.125,
+     "en": [
+      134.019424438477,
+      -26.9599227905273
+     ],
+     "top": [
+      19.29926,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.0,
+     "en": [
+      134.117630004883,
+      -26.8825874328613
+     ],
+     "top": [
+      19.31255,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -1.0,
+     "en": [
+      132.858673095703,
+      -26.9002285003662
+     ],
+     "top": [
+      19.29272,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -0.875,
+     "en": [
+      132.956878662109,
+      -26.8228931427002
+     ],
+     "top": [
+      19.30598,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -0.75,
+     "en": [
+      133.055084228516,
+      -26.7455577850342
+     ],
+     "top": [
+      19.31923,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -0.625,
+     "en": [
+      133.153289794922,
+      -26.6682224273682
+     ],
+     "top": [
+      19.33249,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -0.5,
+     "en": [
+      133.251495361328,
+      -26.5908870697021
+     ],
+     "top": [
+      19.34575,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -0.375,
+     "en": [
+      133.349700927734,
+      -26.5135517120361
+     ],
+     "top": [
+      19.359,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -0.25,
+     "en": [
+      133.447906494141,
+      -26.4362163543701
+     ],
+     "top": [
+      19.37225,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": -0.125,
+     "en": [
+      133.546112060547,
+      -26.3588809967041
+     ],
+     "top": [
+      19.38551,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.0,
+     "en": [
+      133.644317626953,
+      -26.2815456390381
+     ],
+     "top": [
+      19.39877,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -1.0,
+     "en": [
+      132.322265625,
+      -26.2190494537354
+     ],
+     "top": [
+      19.38651,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -0.875,
+     "en": [
+      132.420471191406,
+      -26.1417140960693
+     ],
+     "top": [
+      19.39959,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -0.75,
+     "en": [
+      132.518676757812,
+      -26.0643787384033
+     ],
+     "top": [
+      19.41267,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -0.625,
+     "en": [
+      132.616882324219,
+      -25.9870433807373
+     ],
+     "top": [
+      19.42564,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -0.5,
+     "en": [
+      132.715087890625,
+      -25.9097080230713
+     ],
+     "top": [
+      19.43802,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -0.375,
+     "en": [
+      132.813293457031,
+      -25.8323726654053
+     ],
+     "top": [
+      19.45041,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -0.25,
+     "en": [
+      132.911499023438,
+      -25.7550373077393
+     ],
+     "top": [
+      19.4628,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": -0.125,
+     "en": [
+      133.009704589844,
+      -25.6777019500732
+     ],
+     "top": [
+      19.4752,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -1.0,
+     "en": [
+      131.785842895508,
+      -25.5378704071045
+     ],
+     "top": [
+      19.47223,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -0.875,
+     "en": [
+      131.884048461914,
+      -25.4605350494385
+     ],
+     "top": [
+      19.48508,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -0.75,
+     "en": [
+      131.98225402832,
+      -25.3831996917725
+     ],
+     "top": [
+      19.49794,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -0.625,
+     "en": [
+      132.080459594727,
+      -25.3058643341064
+     ],
+     "top": [
+      19.51044,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -0.5,
+     "en": [
+      132.178665161133,
+      -25.2285289764404
+     ],
+     "top": [
+      19.5228,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -0.375,
+     "en": [
+      132.276870727539,
+      -25.1511936187744
+     ],
+     "top": [
+      19.53515,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -0.25,
+     "en": [
+      132.375076293945,
+      -25.0738582611084
+     ],
+     "top": [
+      19.54751,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": -0.125,
+     "en": [
+      132.473281860352,
+      -24.9965229034424
+     ],
+     "top": [
+      19.55975,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.0,
+     "en": [
+      132.571487426758,
+      -24.9191875457764
+     ],
+     "top": [
+      19.57128,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.125,
+     "en": [
+      132.669692993164,
+      -24.8418521881104
+     ],
+     "top": [
+      19.58279,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.25,
+     "en": [
+      132.76789855957,
+      -24.7645168304443
+     ],
+     "top": [
+      19.59431,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.375,
+     "en": [
+      132.866104125977,
+      -24.6871814727783
+     ],
+     "top": [
+      19.60582,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.5,
+     "en": [
+      132.964309692383,
+      -24.6098461151123
+     ],
+     "top": [
+      19.61735,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.625,
+     "en": [
+      133.062515258789,
+      -24.5325107574463
+     ],
+     "top": [
+      19.62886,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.75,
+     "en": [
+      133.160720825195,
+      -24.4551753997803
+     ],
+     "top": [
+      19.64038,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.875,
+     "en": [
+      133.258926391602,
+      -24.3778400421143
+     ],
+     "top": [
+      19.6519,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 1.0,
+     "en": [
+      133.357131958008,
+      -24.3005046844482
+     ],
+     "top": [
+      19.66347,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -1.0,
+     "en": [
+      131.312530517578,
+      -24.9368286132812
+     ],
+     "top": [
+      19.54402,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -0.875,
+     "en": [
+      131.410736083984,
+      -24.8594932556152
+     ],
+     "top": [
+      19.55618,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -0.75,
+     "en": [
+      131.508941650391,
+      -24.7821578979492
+     ],
+     "top": [
+      19.56834,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -0.625,
+     "en": [
+      131.607147216797,
+      -24.7048225402832
+     ],
+     "top": [
+      19.5805,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -0.5,
+     "en": [
+      131.705352783203,
+      -24.6274871826172
+     ],
+     "top": [
+      19.59266,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -0.375,
+     "en": [
+      131.803558349609,
+      -24.5501518249512
+     ],
+     "top": [
+      19.60482,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -0.25,
+     "en": [
+      131.901763916016,
+      -24.4728164672852
+     ],
+     "top": [
+      19.61698,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": -0.125,
+     "en": [
+      131.999969482422,
+      -24.3954811096191
+     ],
+     "top": [
+      19.62914,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.0,
+     "en": [
+      132.098175048828,
+      -24.3181457519531
+     ],
+     "top": [
+      19.64073,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.125,
+     "en": [
+      132.196380615234,
+      -24.2408103942871
+     ],
+     "top": [
+      19.65231,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.25,
+     "en": [
+      132.294586181641,
+      -24.1634750366211
+     ],
+     "top": [
+      19.6639,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.375,
+     "en": [
+      132.392791748047,
+      -24.0861396789551
+     ],
+     "top": [
+      19.67549,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.5,
+     "en": [
+      132.490997314453,
+      -24.0088043212891
+     ],
+     "top": [
+      19.68707,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.625,
+     "en": [
+      132.589202880859,
+      -23.931468963623
+     ],
+     "top": [
+      19.69917,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.75,
+     "en": [
+      132.687408447266,
+      -23.854133605957
+     ],
+     "top": [
+      19.71135,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.875,
+     "en": [
+      132.785614013672,
+      -23.776798248291
+     ],
+     "top": [
+      19.72351,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 1.0,
+     "en": [
+      132.883819580078,
+      -23.699462890625
+     ],
+     "top": [
+      19.73569,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -1.0,
+     "en": [
+      130.87077331543,
+      -24.3758583068848
+     ],
+     "top": [
+      19.60679,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.875,
+     "en": [
+      130.968978881836,
+      -24.2985229492188
+     ],
+     "top": [
+      19.61897,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.75,
+     "en": [
+      131.067184448242,
+      -24.2211875915527
+     ],
+     "top": [
+      19.63113,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.625,
+     "en": [
+      131.165390014648,
+      -24.1438522338867
+     ],
+     "top": [
+      19.64331,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.5,
+     "en": [
+      131.263595581055,
+      -24.0665168762207
+     ],
+     "top": [
+      19.65548,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.375,
+     "en": [
+      131.361801147461,
+      -23.9891815185547
+     ],
+     "top": [
+      19.66774,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.25,
+     "en": [
+      131.460006713867,
+      -23.9118461608887
+     ],
+     "top": [
+      19.68053,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.125,
+     "en": [
+      131.558212280273,
+      -23.8345108032227
+     ],
+     "top": [
+      19.69334,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.0,
+     "en": [
+      131.65641784668,
+      -23.7571754455566
+     ],
+     "top": [
+      19.70615,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.125,
+     "en": [
+      131.754623413086,
+      -23.6798400878906
+     ],
+     "top": [
+      19.71895,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.25,
+     "en": [
+      131.852828979492,
+      -23.6025047302246
+     ],
+     "top": [
+      19.73175,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.375,
+     "en": [
+      131.951034545898,
+      -23.5251693725586
+     ],
+     "top": [
+      19.74456,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.5,
+     "en": [
+      132.049240112305,
+      -23.4478340148926
+     ],
+     "top": [
+      19.75702,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.625,
+     "en": [
+      132.147445678711,
+      -23.3704986572266
+     ],
+     "top": [
+      19.76921,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.75,
+     "en": [
+      132.245651245117,
+      -23.2931632995605
+     ],
+     "top": [
+      19.78141,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.875,
+     "en": [
+      132.343856811523,
+      -23.2158279418945
+     ],
+     "top": [
+      19.79361,
+      "COL_Outer500_Surface_07_04"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 1.0,
+     "en": [
+      132.44206237793,
+      -23.1384925842285
+     ],
+     "top": [
+      19.80581,
+      "COL_Outer500_Surface_07_04"
+     ]
+    }
+   ],
+   "higher_local_surface": []
+  },
+  "nanqu": {
+   "tested": 119,
+   "expected_first_hits": 48,
+   "largest_step_each_0125m_m": 0.25341,
+   "unexpected": [
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.0,
+     "en": [
+      99.4906921386719,
+      -94.026985168457
+     ],
+     "top": [
+      8.92822,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.125,
+     "en": [
+      99.6138076782227,
+      -94.0486068725586
+     ],
+     "top": [
+      8.90629,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.25,
+     "en": [
+      99.7369232177734,
+      -94.0702362060547
+     ],
+     "top": [
+      8.88435,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.375,
+     "en": [
+      99.8600387573242,
+      -94.0918579101562
+     ],
+     "top": [
+      8.86242,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.5,
+     "en": [
+      99.983154296875,
+      -94.1134872436523
+     ],
+     "top": [
+      8.8493,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.106269836426,
+      -94.1351089477539
+     ],
+     "top": [
+      8.81441,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.75,
+     "en": [
+      100.229385375977,
+      -94.1567306518555
+     ],
+     "top": [
+      8.79591,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.352500915527,
+      -94.1783599853516
+     ],
+     "top": [
+      8.77739,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.475616455078,
+      -94.1999816894531
+     ],
+     "top": [
+      8.75888,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.0,
+     "en": [
+      99.6456985473633,
+      -93.1444931030273
+     ],
+     "top": [
+      8.95613,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.125,
+     "en": [
+      99.7688140869141,
+      -93.1661148071289
+     ],
+     "top": [
+      8.95884,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.25,
+     "en": [
+      99.8919296264648,
+      -93.187744140625
+     ],
+     "top": [
+      8.96081,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.015045166016,
+      -93.2093658447266
+     ],
+     "top": [
+      8.95676,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.5,
+     "en": [
+      100.138160705566,
+      -93.2309951782227
+     ],
+     "top": [
+      8.95699,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.261276245117,
+      -93.2526168823242
+     ],
+     "top": [
+      8.95722,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.75,
+     "en": [
+      100.384391784668,
+      -93.2742385864258
+     ],
+     "top": [
+      8.95746,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.507507324219,
+      -93.2958679199219
+     ],
+     "top": [
+      8.9577,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.63062286377,
+      -93.3174896240234
+     ],
+     "top": [
+      8.95793,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.0,
+     "en": [
+      99.8117752075195,
+      -92.1989669799805
+     ],
+     "top": [
+      8.95335,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.125,
+     "en": [
+      99.9348907470703,
+      -92.220588684082
+     ],
+     "top": [
+      8.95596,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.058006286621,
+      -92.2422180175781
+     ],
+     "top": [
+      8.95711,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.181121826172,
+      -92.2638397216797
+     ],
+     "top": [
+      8.95736,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.5,
+     "en": [
+      100.304237365723,
+      -92.2854690551758
+     ],
+     "top": [
+      8.9576,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.427352905273,
+      -92.3070907592773
+     ],
+     "top": [
+      8.95786,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.75,
+     "en": [
+      100.550468444824,
+      -92.3287124633789
+     ],
+     "top": [
+      8.95811,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.673583984375,
+      -92.350341796875
+     ],
+     "top": [
+      8.95847,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.796699523926,
+      -92.3719635009766
+     ],
+     "top": [
+      8.9594,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.0,
+     "en": [
+      100.0,
+      -91.1273727416992
+     ],
+     "top": [
+      8.95565,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.123115539551,
+      -91.1489944458008
+     ],
+     "top": [
+      8.95556,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.246231079102,
+      -91.1706237792969
+     ],
+     "top": [
+      8.95567,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.369346618652,
+      -91.1922454833984
+     ],
+     "top": [
+      8.9558,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.5,
+     "en": [
+      100.492462158203,
+      -91.2138748168945
+     ],
+     "top": [
+      8.95591,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.615577697754,
+      -91.2354965209961
+     ],
+     "top": [
+      8.95603,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.75,
+     "en": [
+      100.738693237305,
+      -91.2571182250977
+     ],
+     "top": [
+      8.95615,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.861808776855,
+      -91.2787475585938
+     ],
+     "top": [
+      8.95629,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.984924316406,
+      -91.3003692626953
+     ],
+     "top": [
+      8.95644,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.0,
+     "en": [
+      100.18822479248,
+      -90.055778503418
+     ],
+     "top": [
+      8.95333,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.311340332031,
+      -90.0774002075195
+     ],
+     "top": [
+      8.95344,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.434455871582,
+      -90.0990295410156
+     ],
+     "top": [
+      8.95355,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.557571411133,
+      -90.1206512451172
+     ],
+     "top": [
+      8.95366,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.5,
+     "en": [
+      100.680686950684,
+      -90.1422805786133
+     ],
+     "top": [
+      8.95377,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.803802490234,
+      -90.1639022827148
+     ],
+     "top": [
+      8.95387,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.75,
+     "en": [
+      100.926918029785,
+      -90.1855239868164
+     ],
+     "top": [
+      8.95403,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.875,
+     "en": [
+      101.050033569336,
+      -90.2071533203125
+     ],
+     "top": [
+      8.95425,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 1.0,
+     "en": [
+      101.173149108887,
+      -90.2287750244141
+     ],
+     "top": [
+      8.9545,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.0,
+     "en": [
+      100.354301452637,
+      -89.1102523803711
+     ],
+     "top": [
+      8.94963,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.477416992188,
+      -89.1318740844727
+     ],
+     "top": [
+      8.94971,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.600532531738,
+      -89.1535034179688
+     ],
+     "top": [
+      8.9498,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.723648071289,
+      -89.1751251220703
+     ],
+     "top": [
+      8.94988,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.5,
+     "en": [
+      100.84676361084,
+      -89.1967544555664
+     ],
+     "top": [
+      8.94999,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.969879150391,
+      -89.218376159668
+     ],
+     "top": [
+      8.95014,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.75,
+     "en": [
+      101.092994689941,
+      -89.2399978637695
+     ],
+     "top": [
+      8.95026,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.875,
+     "en": [
+      101.216110229492,
+      -89.2616271972656
+     ],
+     "top": [
+      8.95037,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 1.0,
+     "en": [
+      101.339225769043,
+      -89.2832489013672
+     ],
+     "top": [
+      8.95048,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -1.0,
+     "en": [
+      99.5243835449219,
+      -88.0547714233398
+     ],
+     "top": [
+      9.44482,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.875,
+     "en": [
+      99.6474990844727,
+      -88.0763931274414
+     ],
+     "top": [
+      9.53612,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.75,
+     "en": [
+      99.7706146240234,
+      -88.0980224609375
+     ],
+     "top": [
+      9.6274,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.625,
+     "en": [
+      99.8937301635742,
+      -88.1196441650391
+     ],
+     "top": [
+      9.70867,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.5,
+     "en": [
+      100.016845703125,
+      -88.1412658691406
+     ],
+     "top": [
+      9.67796,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.375,
+     "en": [
+      100.139961242676,
+      -88.1628952026367
+     ],
+     "top": [
+      9.6595,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.25,
+     "en": [
+      100.263076782227,
+      -88.1845169067383
+     ],
+     "top": [
+      9.64104,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.125,
+     "en": [
+      100.386192321777,
+      -88.2061462402344
+     ],
+     "top": [
+      9.62259,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.0,
+     "en": [
+      100.509307861328,
+      -88.2277679443359
+     ],
+     "top": [
+      9.60413,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.632423400879,
+      -88.2493896484375
+     ],
+     "top": [
+      9.58569,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.75553894043,
+      -88.2710189819336
+     ],
+     "top": [
+      9.56724,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.87865447998,
+      -88.2926406860352
+     ],
+     "top": [
+      9.5489,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.5,
+     "en": [
+      101.001770019531,
+      -88.3142700195312
+     ],
+     "top": [
+      9.53056,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.625,
+     "en": [
+      101.124885559082,
+      -88.3358917236328
+     ],
+     "top": [
+      9.51192,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.75,
+     "en": [
+      101.248001098633,
+      -88.3575134277344
+     ],
+     "top": [
+      9.49329,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.875,
+     "en": [
+      101.371116638184,
+      -88.3791427612305
+     ],
+     "top": [
+      9.47466,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 1.0,
+     "en": [
+      101.494232177734,
+      -88.400764465332
+     ],
+     "top": [
+      9.45603,
+      "COL_Outer500_Surface_07_03"
+     ]
+    }
+   ],
+   "higher_local_surface": []
+  },
+  "zhongxing_north": {
+   "tested": 119,
+   "expected_first_hits": 60,
+   "largest_step_each_0125m_m": 0.37456,
+   "unexpected": [
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.125,
+     "en": [
+      101.811958312988,
+      -53.8711814880371
+     ],
+     "top": [
+      14.63645,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.25,
+     "en": [
+      101.909934997559,
+      -53.7935562133789
+     ],
+     "top": [
+      14.64308,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.375,
+     "en": [
+      102.007911682129,
+      -53.7159271240234
+     ],
+     "top": [
+      14.64976,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.5,
+     "en": [
+      102.105880737305,
+      -53.6383018493652
+     ],
+     "top": [
+      14.65675,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.625,
+     "en": [
+      102.203857421875,
+      -53.560676574707
+     ],
+     "top": [
+      14.66374,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.75,
+     "en": [
+      102.301834106445,
+      -53.4830513000488
+     ],
+     "top": [
+      14.67073,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.875,
+     "en": [
+      102.399810791016,
+      -53.4054260253906
+     ],
+     "top": [
+      14.67773,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 1.0,
+     "en": [
+      102.497787475586,
+      -53.3278007507324
+     ],
+     "top": [
+      14.68471,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.125,
+     "en": [
+      101.290313720703,
+      -53.2127876281738
+     ],
+     "top": [
+      14.68623,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.25,
+     "en": [
+      101.388290405273,
+      -53.1351623535156
+     ],
+     "top": [
+      14.69286,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.375,
+     "en": [
+      101.486267089844,
+      -53.0575332641602
+     ],
+     "top": [
+      14.6995,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.5,
+     "en": [
+      101.58423614502,
+      -52.979907989502
+     ],
+     "top": [
+      14.70586,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.625,
+     "en": [
+      101.68221282959,
+      -52.9022827148438
+     ],
+     "top": [
+      14.7114,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.75,
+     "en": [
+      101.78018951416,
+      -52.8246574401855
+     ],
+     "top": [
+      14.71695,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.875,
+     "en": [
+      101.87816619873,
+      -52.7470321655273
+     ],
+     "top": [
+      14.72248,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 1.0,
+     "en": [
+      101.976142883301,
+      -52.6694068908691
+     ],
+     "top": [
+      14.72803,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.731407165527,
+      -52.5073623657227
+     ],
+     "top": [
+      14.73372,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.829383850098,
+      -52.4297370910645
+     ],
+     "top": [
+      14.73898,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.927360534668,
+      -52.352108001709
+     ],
+     "top": [
+      14.74423,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.5,
+     "en": [
+      101.025329589844,
+      -52.2744827270508
+     ],
+     "top": [
+      14.74956,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.625,
+     "en": [
+      101.123306274414,
+      -52.1968574523926
+     ],
+     "top": [
+      14.75511,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.75,
+     "en": [
+      101.221282958984,
+      -52.1192321777344
+     ],
+     "top": [
+      14.76064,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.875,
+     "en": [
+      101.319259643555,
+      -52.0416069030762
+     ],
+     "top": [
+      14.76619,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 1.0,
+     "en": [
+      101.417236328125,
+      -51.963981628418
+     ],
+     "top": [
+      14.76974,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.09797668457,
+      -51.7078819274902
+     ],
+     "top": [
+      14.76903,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.195953369141,
+      -51.630256652832
+     ],
+     "top": [
+      14.76997,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.293930053711,
+      -51.5526275634766
+     ],
+     "top": [
+      14.7709,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.5,
+     "en": [
+      100.391899108887,
+      -51.4750022888184
+     ],
+     "top": [
+      14.77185,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.489875793457,
+      -51.3973770141602
+     ],
+     "top": [
+      14.77279,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.75,
+     "en": [
+      100.587852478027,
+      -51.319751739502
+     ],
+     "top": [
+      14.77372,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.685829162598,
+      -51.2421264648438
+     ],
+     "top": [
+      14.77466,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.783805847168,
+      -51.1645011901855
+     ],
+     "top": [
+      14.7756,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.0,
+     "en": [
+      99.366569519043,
+      -50.9860305786133
+     ],
+     "top": [
+      14.7593,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.125,
+     "en": [
+      99.4645462036133,
+      -50.9084053039551
+     ],
+     "top": [
+      14.7628,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.25,
+     "en": [
+      99.5625228881836,
+      -50.8307800292969
+     ],
+     "top": [
+      14.76631,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.375,
+     "en": [
+      99.6604995727539,
+      -50.7531509399414
+     ],
+     "top": [
+      14.76981,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.5,
+     "en": [
+      99.7584686279297,
+      -50.6755256652832
+     ],
+     "top": [
+      14.77332,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.625,
+     "en": [
+      99.8564453125,
+      -50.597900390625
+     ],
+     "top": [
+      14.77682,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.75,
+     "en": [
+      99.9544219970703,
+      -50.5202751159668
+     ],
+     "top": [
+      14.78033,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.052398681641,
+      -50.4426498413086
+     ],
+     "top": [
+      14.78224,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.150375366211,
+      -50.3650245666504
+     ],
+     "top": [
+      14.78322,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.0,
+     "en": [
+      98.8076629638672,
+      -50.2806053161621
+     ],
+     "top": [
+      14.76105,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.125,
+     "en": [
+      98.9056396484375,
+      -50.2029800415039
+     ],
+     "top": [
+      14.77254,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.25,
+     "en": [
+      99.0036163330078,
+      -50.1253547668457
+     ],
+     "top": [
+      14.78371,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.375,
+     "en": [
+      99.1015930175781,
+      -50.0477256774902
+     ],
+     "top": [
+      14.78662,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.5,
+     "en": [
+      99.1995620727539,
+      -49.970100402832
+     ],
+     "top": [
+      14.78852,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.625,
+     "en": [
+      99.2975387573242,
+      -49.8924751281738
+     ],
+     "top": [
+      14.78884,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.75,
+     "en": [
+      99.3955154418945,
+      -49.8148498535156
+     ],
+     "top": [
+      14.78915,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.875,
+     "en": [
+      99.4934921264648,
+      -49.7372245788574
+     ],
+     "top": [
+      14.78946,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 1.0,
+     "en": [
+      99.5914688110352,
+      -49.6595993041992
+     ],
+     "top": [
+      14.78978,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.0,
+     "en": [
+      98.286018371582,
+      -49.6222114562988
+     ],
+     "top": [
+      14.81288,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.125,
+     "en": [
+      98.3839950561523,
+      -49.5445861816406
+     ],
+     "top": [
+      14.8049,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.25,
+     "en": [
+      98.4819717407227,
+      -49.4669609069824
+     ],
+     "top": [
+      14.79692,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.375,
+     "en": [
+      98.579948425293,
+      -49.389331817627
+     ],
+     "top": [
+      14.78894,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.5,
+     "en": [
+      98.6779174804688,
+      -49.3117065429688
+     ],
+     "top": [
+      14.78096,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.625,
+     "en": [
+      98.7758941650391,
+      -49.2340812683105
+     ],
+     "top": [
+      14.77954,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.75,
+     "en": [
+      98.8738708496094,
+      -49.1564559936523
+     ],
+     "top": [
+      14.78495,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.875,
+     "en": [
+      98.9718475341797,
+      -49.0788307189941
+     ],
+     "top": [
+      14.79035,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 1.0,
+     "en": [
+      99.06982421875,
+      -49.0012054443359
+     ],
+     "top": [
+      14.79217,
+      "COL_Terrain_200m_pavement"
+     ]
+    }
+   ],
+   "higher_local_surface": [
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -1.0,
+     "en": [
+      97.5022125244141,
+      -50.2432174682617
+     ],
+     "road_or_earth": [
+      14.89447,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.5866851806641,
+      "COL_Road_176034707_0_pavement",
+      0.99299281835556
+     ],
+     "clearance_m": 0.69222
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.875,
+     "en": [
+      97.6001892089844,
+      -50.1655921936035
+     ],
+     "road_or_earth": [
+      14.90905,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6015586853027,
+      "COL_Road_176034707_0_pavement",
+      0.99299281835556
+     ],
+     "clearance_m": 0.69251
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.75,
+     "en": [
+      97.6981658935547,
+      -50.0879669189453
+     ],
+     "road_or_earth": [
+      14.92363,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6163940429688,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69276
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.625,
+     "en": [
+      97.796142578125,
+      -50.0103416442871
+     ],
+     "road_or_earth": [
+      14.93819,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6312255859375,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69304
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.5,
+     "en": [
+      97.8941192626953,
+      -49.9327163696289
+     ],
+     "road_or_earth": [
+      14.95276,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6460456848145,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69329
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.375,
+     "en": [
+      97.9920883178711,
+      -49.8550910949707
+     ],
+     "road_or_earth": [
+      14.96732,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6608848571777,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69356
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.25,
+     "en": [
+      98.0900650024414,
+      -49.7774620056152
+     ],
+     "road_or_earth": [
+      14.98189,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6757278442383,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.69384
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": -0.125,
+     "en": [
+      98.1880416870117,
+      -49.699836730957
+     ],
+     "road_or_earth": [
+      14.99645,
+      "COL_Road_1189963552_0_asphalt"
+     ],
+     "higher_face": [
+      15.6905479431152,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.6941
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.0,
+     "en": [
+      98.286018371582,
+      -49.6222114562988
+     ],
+     "road_or_earth": [
+      14.81288,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.7053871154785,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.89251
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.125,
+     "en": [
+      98.3839950561523,
+      -49.5445861816406
+     ],
+     "road_or_earth": [
+      14.8049,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.7202186584473,
+      "COL_Road_176034707_0_pavement",
+      0.993027865886688
+     ],
+     "clearance_m": 0.91532
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.25,
+     "en": [
+      98.4819717407227,
+      -49.4669609069824
+     ],
+     "road_or_earth": [
+      14.79692,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.7350006103516,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.93808
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.375,
+     "en": [
+      98.579948425293,
+      -49.389331817627
+     ],
+     "road_or_earth": [
+      14.78894,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.7497787475586,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.96084
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.5,
+     "en": [
+      98.6779174804688,
+      -49.3117065429688
+     ],
+     "road_or_earth": [
+      14.78096,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.7645606994629,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.9836
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.625,
+     "en": [
+      98.7758941650391,
+      -49.2340812683105
+     ],
+     "road_or_earth": [
+      14.77954,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.7793464660645,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 0.99981
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.75,
+     "en": [
+      98.8738708496094,
+      -49.1564559936523
+     ],
+     "road_or_earth": [
+      14.78495,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.7941207885742,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 1.00917
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.875,
+     "en": [
+      98.9718475341797,
+      -49.0788307189941
+     ],
+     "road_or_earth": [
+      14.79035,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.808910369873,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 1.01856
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 1.0,
+     "en": [
+      99.06982421875,
+      -49.0012054443359
+     ],
+     "road_or_earth": [
+      14.79217,
+      "COL_Terrain_200m_pavement"
+     ],
+     "higher_face": [
+      15.8236808776855,
+      "COL_Road_176034707_0_pavement",
+      0.993074595928192
+     ],
+     "clearance_m": 1.03151
+    }
+   ]
+  },
+  "zhongxing_south": {
+   "tested": 119,
+   "expected_first_hits": 56,
+   "largest_step_each_0125m_m": 0.9822,
+   "unexpected": [
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.0,
+     "en": [
+      98.2435150146484,
+      -87.4781875610352
+     ],
+     "top": [
+      9.06458,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.125,
+     "en": [
+      98.3399353027344,
+      -87.5577392578125
+     ],
+     "top": [
+      9.04495,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.25,
+     "en": [
+      98.4363555908203,
+      -87.6372909545898
+     ],
+     "top": [
+      9.15295,
+      "COL_Road_1189963547_0_asphalt"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.375,
+     "en": [
+      98.5327758789062,
+      -87.7168426513672
+     ],
+     "top": [
+      9.15449,
+      "COL_Road_1189963547_0_asphalt"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.5,
+     "en": [
+      98.6291885375977,
+      -87.7963943481445
+     ],
+     "top": [
+      9.15601,
+      "COL_Road_1189963547_0_asphalt"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.625,
+     "en": [
+      98.7256088256836,
+      -87.8759460449219
+     ],
+     "top": [
+      9.15755,
+      "COL_Road_1189963547_0_asphalt"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.75,
+     "en": [
+      98.8220291137695,
+      -87.9554977416992
+     ],
+     "top": [
+      9.15909,
+      "COL_Road_1189963547_0_asphalt"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 0.875,
+     "en": [
+      98.9184494018555,
+      -88.035041809082
+     ],
+     "top": [
+      9.16063,
+      "COL_Road_1189963547_0_asphalt"
+     ]
+    },
+    {
+     "fraction": 0.04,
+     "perpendicular_m": 1.0,
+     "en": [
+      99.0148696899414,
+      -88.1145935058594
+     ],
+     "top": [
+      9.16217,
+      "COL_Road_1189963547_0_asphalt"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.0,
+     "en": [
+      98.7780990600586,
+      -86.8302536010742
+     ],
+     "top": [
+      9.30529,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.125,
+     "en": [
+      98.8745193481445,
+      -86.9098052978516
+     ],
+     "top": [
+      9.25641,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.25,
+     "en": [
+      98.9709396362305,
+      -86.9893569946289
+     ],
+     "top": [
+      9.20752,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.375,
+     "en": [
+      99.0673522949219,
+      -87.0689086914062
+     ],
+     "top": [
+      9.23233,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.5,
+     "en": [
+      99.1637725830078,
+      -87.1484603881836
+     ],
+     "top": [
+      9.27975,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.625,
+     "en": [
+      99.2601928710938,
+      -87.2280120849609
+     ],
+     "top": [
+      9.32716,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.75,
+     "en": [
+      99.3566131591797,
+      -87.3075637817383
+     ],
+     "top": [
+      9.3746,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 0.875,
+     "en": [
+      99.4530334472656,
+      -87.3871078491211
+     ],
+     "top": [
+      9.42204,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.18,
+     "perpendicular_m": 1.0,
+     "en": [
+      99.5494537353516,
+      -87.4666595458984
+     ],
+     "top": [
+      9.47182,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.0,
+     "en": [
+      99.3508605957031,
+      -86.1360397338867
+     ],
+     "top": [
+      9.74007,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.125,
+     "en": [
+      99.4472808837891,
+      -86.2155914306641
+     ],
+     "top": [
+      9.68803,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.25,
+     "en": [
+      99.543701171875,
+      -86.2951431274414
+     ],
+     "top": [
+      9.63596,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.375,
+     "en": [
+      99.6401214599609,
+      -86.3746948242188
+     ],
+     "top": [
+      9.59332,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.5,
+     "en": [
+      99.7365341186523,
+      -86.4542465209961
+     ],
+     "top": [
+      9.65285,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.625,
+     "en": [
+      99.8329544067383,
+      -86.5337982177734
+     ],
+     "top": [
+      9.71237,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.75,
+     "en": [
+      99.9293746948242,
+      -86.6133499145508
+     ],
+     "top": [
+      9.77191,
+      "COL_Terrain_200m_pavement"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.02579498291,
+      -86.6928939819336
+     ],
+     "top": [
+      9.80703,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.33,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.122215270996,
+      -86.7724456787109
+     ],
+     "top": [
+      9.80608,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.0,
+     "en": [
+      100.0,
+      -85.3492584228516
+     ],
+     "top": [
+      9.82492,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.096420288086,
+      -85.4288101196289
+     ],
+     "top": [
+      9.82343,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.192840576172,
+      -85.5083618164062
+     ],
+     "top": [
+      9.82191,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.289260864258,
+      -85.5879135131836
+     ],
+     "top": [
+      9.8204,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.5,
+     "en": [
+      100.385673522949,
+      -85.6674652099609
+     ],
+     "top": [
+      9.8189,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.625,
+     "en": [
+      100.482093811035,
+      -85.7470169067383
+     ],
+     "top": [
+      9.81743,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.75,
+     "en": [
+      100.578514099121,
+      -85.8265686035156
+     ],
+     "top": [
+      9.81595,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 0.875,
+     "en": [
+      100.674934387207,
+      -85.9061126708984
+     ],
+     "top": [
+      9.81448,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.5,
+     "perpendicular_m": 1.0,
+     "en": [
+      100.771354675293,
+      -85.9856643676758
+     ],
+     "top": [
+      9.813,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.0,
+     "en": [
+      100.649139404297,
+      -84.5624771118164
+     ],
+     "top": [
+      9.84936,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.125,
+     "en": [
+      100.745559692383,
+      -84.6420288085938
+     ],
+     "top": [
+      9.84559,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.25,
+     "en": [
+      100.841979980469,
+      -84.7215805053711
+     ],
+     "top": [
+      9.84183,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.375,
+     "en": [
+      100.938400268555,
+      -84.8011322021484
+     ],
+     "top": [
+      9.83807,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.5,
+     "en": [
+      101.034812927246,
+      -84.8806838989258
+     ],
+     "top": [
+      9.8342,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.625,
+     "en": [
+      101.131233215332,
+      -84.9602355957031
+     ],
+     "top": [
+      9.83012,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.75,
+     "en": [
+      101.227653503418,
+      -85.0397872924805
+     ],
+     "top": [
+      9.82717,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 0.875,
+     "en": [
+      101.324073791504,
+      -85.1193313598633
+     ],
+     "top": [
+      9.82536,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.67,
+     "perpendicular_m": 1.0,
+     "en": [
+      101.42049407959,
+      -85.1988830566406
+     ],
+     "top": [
+      9.82355,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.0,
+     "en": [
+      101.221900939941,
+      -83.8682632446289
+     ],
+     "top": [
+      9.87772,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.125,
+     "en": [
+      101.318321228027,
+      -83.9478149414062
+     ],
+     "top": [
+      9.87444,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.25,
+     "en": [
+      101.414741516113,
+      -84.0273666381836
+     ],
+     "top": [
+      9.8709,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.375,
+     "en": [
+      101.511154174805,
+      -84.1069183349609
+     ],
+     "top": [
+      9.86686,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.5,
+     "en": [
+      101.607574462891,
+      -84.1864700317383
+     ],
+     "top": [
+      9.86282,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.625,
+     "en": [
+      101.703994750977,
+      -84.2660217285156
+     ],
+     "top": [
+      9.85877,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.75,
+     "en": [
+      101.800415039062,
+      -84.345573425293
+     ],
+     "top": [
+      9.85468,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 0.875,
+     "en": [
+      101.896835327148,
+      -84.4251174926758
+     ],
+     "top": [
+      9.85057,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.82,
+     "perpendicular_m": 1.0,
+     "en": [
+      101.993255615234,
+      -84.5046691894531
+     ],
+     "top": [
+      9.84647,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.0,
+     "en": [
+      101.756484985352,
+      -83.220329284668
+     ],
+     "top": [
+      9.89818,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.125,
+     "en": [
+      101.852905273438,
+      -83.2998809814453
+     ],
+     "top": [
+      9.89494,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.25,
+     "en": [
+      101.949325561523,
+      -83.3794326782227
+     ],
+     "top": [
+      9.89166,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.375,
+     "en": [
+      102.045745849609,
+      -83.458984375
+     ],
+     "top": [
+      9.88835,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.5,
+     "en": [
+      102.142158508301,
+      -83.5385360717773
+     ],
+     "top": [
+      9.88499,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.625,
+     "en": [
+      102.238578796387,
+      -83.6180877685547
+     ],
+     "top": [
+      9.88163,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.75,
+     "en": [
+      102.334999084473,
+      -83.697639465332
+     ],
+     "top": [
+      9.87823,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 0.875,
+     "en": [
+      102.431419372559,
+      -83.7771835327148
+     ],
+     "top": [
+      9.87465,
+      "COL_Outer500_Surface_07_03"
+     ]
+    },
+    {
+     "fraction": 0.96,
+     "perpendicular_m": 1.0,
+     "en": [
+      102.527839660645,
+      -83.8567352294922
+     ],
+     "top": [
+      9.87106,
+      "COL_Outer500_Surface_07_03"
+     ]
+    }
+   ],
+   "higher_local_surface": []
+  }
+ },
+ "passed": false
+}

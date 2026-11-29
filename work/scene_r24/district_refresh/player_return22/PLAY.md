@@ -2,7 +2,7 @@
 
 ## 09b 东界道路
 
-正常首班中用 `--explore-500 --refresh-plot=grid09-east-road` 从南区路看向共路口，用 `--refresh-plot=grid09-walkway` 从中兴路石铺徒步。原报告的回望入口是 `--refresh-plot=grid09-original-eye`。[地图、增量源和运行方式](east_road_seam/README.md)
+正常首班中用 `--explore-500 --refresh-plot=grid09-east-road` 从南区路看向共路口，用 `--refresh-plot=grid09-walkway` 从中兴路石铺徒步。原报告的回望入口是 `--refresh-plot=grid09-original-eye`。[地图、增量源和运行方式](east_road_seam/README.md) · [09b 五组原生前后图、实车往返和高差断面](evidence/grid-return/east-road-09b/README.md)
 
 此前 05／07／11 联合实测制作提交 `07aaf97b804fc32e76026c3283db31e403ed059e`。下方云端命令指定实际安装的 Godot 4.6.3 与 X11 显示。使用 `--explore-500 --refresh-plot=00-tool-eye` 可从工作台斜近脚点开始；`--repair-court` 从街肩进场打气。从解放西路街肩走向 05 星辰花园可用已有的 `--refresh-plot=26`。07 原核铺面、11 坡面观察及地图人行路有各自的复核脚点。[最终实测与原生玩家窗口](evidence/final/build-07aaf97b/README.md) · [05／07／11 原机位对照](evidence/grid-return/README.md) · [渲染成本与硬件复核范围](evidence/cells/render-cost/README.md)
 
