@@ -775,6 +775,24 @@ static func zhongxing_public_view() -> String:
 			return id
 	return ""
 
+static func start_player_return(scene: Node3D, id: String) -> bool:
+	var views: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/district_500/return22-views.json"))
+	var view: Dictionary = views.get(id, {})
+	if view.is_empty():
+		return false
+	var eye := enu(view.eye_enu)
+	var target := enu(view.target_enu)
+	var forward := Vector3(target.x-eye.x, 0, target.z-eye.z).normalized()
+	var support := preload("res://scripts/build_collisions.gd").raycast_ground(scene, eye - Vector3.UP * .95 - forward * .14, 3.15)
+	if support.is_empty() or support.normal.y < .45:
+		return false
+	var foot: Vector3 = support.position + Vector3.UP * .035
+	var standing_eye: Vector3 = foot + Vector3.UP * scene.explorer.EYE_HEIGHT
+	scene.explorer.set_walk_origin(foot, standing_eye + (target-eye).normalized() * 8.)
+	scene.explorer.camera.fov = float(view.fov_deg)
+	return true
+
+
 static func start_exploration(scene: Node3D) -> void:
 	var collision := preload("res://scripts/build_collisions.gd")
 	var bike := scene.gameplay.scooter as CharacterBody3D
@@ -788,18 +806,8 @@ static func start_exploration(scene: Node3D) -> void:
 	bike.rotation.y = -0.87
 	scene.explorer.set_walk_origin(shoulder.position + Vector3.UP * 0.035, bike.global_position + Vector3.UP)
 	for option: String in OS.get_cmdline_user_args():
-		if option.begins_with("--player-return="):
-			var views: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/district_500/return22-views.json"))
-			var view: Dictionary = views.get(option.trim_prefix("--player-return="), {})
-			if not view.is_empty():
-				var eye := enu(view.eye_enu)
-				var target := enu(view.target_enu)
-				var forward := Vector3(target.x-eye.x, 0, target.z-eye.z).normalized()
-				var support := collision.raycast_ground(scene, eye - Vector3.UP * .95 - forward * .14, 1.65)
-				if not support.is_empty():
-					scene.explorer.set_walk_origin(support.position + Vector3.UP * .035, target)
-					scene.explorer.camera.fov = float(view.fov_deg)
-					return
+		if option.begins_with("--player-return=") and start_player_return(scene, option.trim_prefix("--player-return=")):
+			return
 	var acceptance_points: Dictionary = scene.get_node("City/OuterDistrict500").get_meta("acceptance_player_points", {})
 	for option: String in OS.get_cmdline_user_args():
 		if option.begins_with("--refresh-plot="):
