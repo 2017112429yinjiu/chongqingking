@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "spawn_at_pickup",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "pickup_with_E",
+      "pass": true
+    },
+    {
+      "detail": {
+        "distance_m": 83.5252485116944,
+        "end": "(-162.0332, 20.06816, -37.87944)",
+        "goals": 8,
+        "max_frame_displacement_m": 0.162892237305641,
+        "name": "pickup_to_signed_receipt",
+        "pass": true,
+        "reached": 8,
+        "stall_contacts": []
+      },
+      "name": "walk_to_receiver",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "receipt_with_E",
+      "pass": true
+    },
+    {
+      "detail": {
+        "distance_m": 53.8409966584295,
+        "end": "(-119.9475, 26.46329, -52.51712)",
+        "goals": 14,
+        "max_frame_displacement_m": 0.161846071481705,
+        "name": "receipt_to_upstairs_reading_room",
+        "pass": true,
+        "reached": 14,
+        "stall_contacts": []
+      },
+      "name": "walk_to_upstairs_library",
+      "pass": true
+    },
+    {
+      "detail": "(-119.9475, 26.46329, -52.51712)",
+      "name": "on_reading_floor",
+      "pass": true
+    }
+  ],
+  "images": 0,
+  "physics_hz": 60,
+  "ticks_per_image": 9
+}

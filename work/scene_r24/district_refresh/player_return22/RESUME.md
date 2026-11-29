@@ -29,3 +29,9 @@
 沿开放道线 1256859184 把绿色墩上的原有单段接成约 212 米连续上层车面。旧背景城有两处合成楼壳压住车道，第一版清壳后还露出独立的屋顶梯间；按所属楼栋裁除后重回原眼。两向骑行各过 27 个路点，实长 213.245 和 213.256 米。下层另跑桥下骑行和茶摊交付。原始失败画面、实体归属、去回状态和同眼返图均随本批保留。
 
 [上层骑行](evidence/underpass/upper-rides.json) · [桥下骑行](evidence/underpass/underpass-ride.json) · [茶摊交付](evidence/underpass/tea-handoff.json) · [18 原眼](evidence/underpass/18-green-span-after.png) · [19 原眼](evidence/underpass/19-under-span-after.png) · [改图前后统计](evidence/underpass/native-comparison.json)
+
+## 13 金马校舍二层窗
+
+二层外廊的玩家原眼复原后，沿屋架还查出四组穿窗树冠。保留两株实装树根，按校舍外包体留出 0.22 米；十个树网格最终余交为零。三组固定机位保留同投影和同视图。原取件交接按 E 完成，走到收件点 83.525 米，再沿楼内路线走到上层教室 53.841 米。
+
+[玩家原眼改前](evidence/library/13-player-gallery-before.png) · [改后](evidence/library/13-player-gallery-after.png) · [修枝测量](evidence/library/canopy-clearance.json) · [取件和交付](evidence/library/delivery_take.json)
