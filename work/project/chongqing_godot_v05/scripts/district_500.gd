@@ -308,6 +308,19 @@ static func install(city: Node3D) -> Dictionary:
 	if acceptance.has("north") and not "--qa-parent-player-public" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var fronts := "res://assets/district_500/return22-fronts"
 		install_street_group(district, fronts + ".glb", fronts + ".json", "PlayerReturnPublicFronts")
+	if jiefang_public_active and not "--qa-parent-player-span" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
+		var span := "res://assets/district_500/return22-span"
+		install_street_group(district, span + ".glb", span + ".json", "PlayerReturnSpan")
+		for prefix: String in ["Context_authored_0_6_", "Context_v04_detail_49006_", "Context_authored_0_7_", "Context_v04_detail_49007_"]:
+			for superseded: MeshInstance3D in city.find_children(prefix+"*", "MeshInstance3D", true, false):
+				superseded.hide()
+		var span_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/district_500/return22-through-road.json"))
+		var rooftop_mesh := city.find_child("R21_Rooftop_stairheads", true, false) as MeshInstance3D
+		if rooftop_mesh:
+			var positions: Array = []
+			for record: Dictionary in span_plan.retired_rooftops:
+				positions.append(record.position)
+			trim_roofs(rooftop_mesh, positions)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))

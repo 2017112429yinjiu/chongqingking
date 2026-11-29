@@ -23,3 +23,9 @@
 在实装的两块地形上分别修整 2,776 及 1,569 个顶点，把街侧铺面接到两处各三级的门前踏步。43 号首测被上方旧侧挡卡住；逐面检查后局部开至 2.445 米，22 个后梯踏面及原楼体 4,077 个水平顶面保留。实走从门前上阶，再从同一点下阶，另走后梯两跑往返，共 9/9 项。三个往返的去回路程依次为 2.862/2.843 米、1.542/1.523 米、17.704/17.579 米。照片在 960×540 同矩阵同日照下重拍，首轮取像时另一个树层导入的报错留在原日志；分层发布设置的物理复测正常退出。
 
 [校门改前](evidence/public/02-school-approach-before.png) · [校门改后](evidence/public/02-school-approach-after.png) · [南廊店改前](evidence/public/22-south-shop-before.png) · [南廊店改后](evidence/public/22-south-shop-after.png) · [路线和断面](evidence/public/walk-and-sections.json) · [首次卡点](evidence/public/first-clearance-failure.json)
+
+## 18 和 19 的跨路桥面
+
+沿开放道线 1256859184 把绿色墩上的原有单段接成约 212 米连续上层车面。旧背景城有两处合成楼壳压住车道，第一版清壳后还露出独立的屋顶梯间；按所属楼栋裁除后重回原眼。两向骑行各过 27 个路点，实长 213.245 和 213.256 米。下层另跑桥下骑行和茶摊交付。原始失败画面、实体归属、去回状态和同眼返图均随本批保留。
+
+[上层骑行](evidence/underpass/upper-rides.json) · [桥下骑行](evidence/underpass/underpass-ride.json) · [茶摊交付](evidence/underpass/tea-handoff.json) · [18 原眼](evidence/underpass/18-green-span-after.png) · [19 原眼](evidence/underpass/19-under-span-after.png) · [改图前后统计](evidence/underpass/native-comparison.json)

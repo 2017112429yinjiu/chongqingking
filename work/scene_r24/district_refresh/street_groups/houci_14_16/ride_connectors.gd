@@ -12,7 +12,7 @@ func support(p: Vector3, above:=.52, below:=1.7) -> Dictionary:
 	var hit := scene.get_world_3d().direct_space_state.intersect_ray(ray)
 	return {} if hit.is_empty() else {"body":String(hit.collider.get_parent().name),"y":hit.position.y,"normal_y":hit.normal.y}
 
-func drive(points: Array, allowed: Array, trace_merge := false) -> Dictionary:
+func drive(points: Array, allowed: Array, trace_merge := false, max_ticks := 1800) -> Dictionary:
 	var start:=world(points[0])
 	var face:=world(points[1])-start
 	bike.global_position=start+Vector3.UP*.21
@@ -33,7 +33,7 @@ func drive(points: Array, allowed: Array, trace_merge := false) -> Dictionary:
 	var intended:=0
 	var trail:=[]
 	var merge_frames: Array = []
-	for tick in 1800:
+	for tick in max_ticks:
 		var old: Vector3=bike.global_position
 		var goal:=world(points[destination])-old
 		goal.y=0.
