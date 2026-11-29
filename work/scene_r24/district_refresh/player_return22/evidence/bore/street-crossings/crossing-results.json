@@ -1,0 +1,134 @@
+{
+  "upper": {
+    "out": [
+      {
+        "id": 0,
+        "route": "49182408",
+        "targets": 75,
+        "reached": 75,
+        "state": "passed"
+      },
+      {
+        "id": 9,
+        "route": "1189963598",
+        "targets": 106,
+        "reached": 106,
+        "state": "passed"
+      },
+      {
+        "id": 13,
+        "route": "1324001442",
+        "targets": 7,
+        "reached": 7,
+        "state": "passed"
+      },
+      {
+        "id": 18,
+        "route": "734116598",
+        "targets": 119,
+        "reached": 119,
+        "state": "passed"
+      },
+      {
+        "id": 19,
+        "route": "734116601",
+        "targets": 70,
+        "reached": 70,
+        "state": "passed"
+      }
+    ],
+    "back": [
+      {
+        "id": 0,
+        "route": "49182408",
+        "targets": 75,
+        "reached": 75,
+        "state": "passed"
+      },
+      {
+        "id": 9,
+        "route": "1189963598",
+        "targets": 106,
+        "reached": 106,
+        "state": "passed"
+      },
+      {
+        "id": 13,
+        "route": "1324001442",
+        "targets": 7,
+        "reached": 7,
+        "state": "passed"
+      },
+      {
+        "id": 18,
+        "route": "734116598",
+        "targets": 119,
+        "reached": 119,
+        "state": "passed"
+      },
+      {
+        "id": 19,
+        "route": "734116601",
+        "targets": 70,
+        "reached": 70,
+        "state": "passed"
+      }
+    ]
+  },
+  "lower": {
+    "back": {
+      "pass": true,
+      "targets": 52,
+      "reached": 52,
+      "airborne_frames": 0,
+      "distance_m": 305.236440502456
+    },
+    "out": {
+      "pass": true,
+      "targets": 52,
+      "reached": 52,
+      "airborne_frames": 0,
+      "distance_m": 305.181393791339
+    }
+  },
+  "old_short_rays": [
+    {
+      "east_north": [
+        -42.033,
+        -99.266
+      ],
+      "legacy_target_m": 5.3468,
+      "failed_candidate_terrain_m": 10.5934448242188,
+      "restored_height_m": 5.10817956924438,
+      "body": "City/COL_Terrain_200m_pavement/CQ_StaticCollision"
+    },
+    {
+      "east_north": [
+        -43.0,
+        -95.0
+      ],
+      "legacy_target_m": 5.694,
+      "failed_candidate_terrain_m": 9.86959075927734,
+      "restored_height_m": 5.69420003890991,
+      "body": "City/COL_Terrain_200m_pavement/CQ_StaticCollision"
+    },
+    {
+      "east_north": [
+        -41.0,
+        -95.0
+      ],
+      "legacy_target_m": 6.326,
+      "failed_candidate_terrain_m": 9.87289428710938,
+      "restored_height_m": 6.32609987258911,
+      "body": "City/COL_Terrain_200m_pavement/CQ_StaticCollision"
+    }
+  ],
+  "five_offset_rays_per_old_station": 15,
+  "centre_lining_clearance_range_m": [
+    3.5700000000000003,
+    5.04
+  ],
+  "fitted_max_ascending_grade_percent": 35.12453783896311,
+  "fitted_max_descending_grade_percent": 9.035714285714283,
+  "fitted_grade_from_utility": "Existing game deck elevations and old core-road surfaces; not a highway survey."
+}

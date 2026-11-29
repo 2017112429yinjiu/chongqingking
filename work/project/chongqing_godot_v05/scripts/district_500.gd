@@ -354,7 +354,6 @@ static func install(city: Node3D) -> Dictionary:
 	if not "--qa-parent-player-ramp" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var bore := "res://assets/district_500/return22-bore"
 		install_street_group(district, bore + ".glb", bore + ".json", "PlayerReturnRoadTunnel")
-		preload("res://scripts/return22_bore_ground.gd").install(city,bore + "-route.json")
 	if not "--qa-parent-player-garden" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var garden := "res://assets/district_500/return22-garden"
 		install_street_group(district, garden + ".glb", garden + ".json", "Player14WestGardenPaving")

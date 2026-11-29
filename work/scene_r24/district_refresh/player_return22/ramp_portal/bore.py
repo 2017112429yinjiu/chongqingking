@@ -1,6 +1,6 @@
 """Tie both measured ramp decks through the bore along the continuous 1256840006 centreline."""
 from pathlib import Path
-import json,sys,math
+import json,sys,math,os
 import numpy as np
 import bpy
 from mathutils import Vector
@@ -10,6 +10,17 @@ sys.path.insert(0,str(here.parent/'rooms'))
 from build_rooms import Region,SCENE,G,UVSurface,coordinates
 sys.path.insert(0,str(here.parent/'north_lane'))
 from connect_yards import orient
+
+def save_linked_source(path):
+    # The authored file is installed beside the other player-return Blender sources.
+    # Linked donor images remain relative to their own library when the checkout moves.
+    for library in bpy.data.libraries:
+        if library.parent is None:
+            resolved = bpy.path.abspath(library.filepath)
+            library.filepath = '//' + Path(os.path.relpath(resolved, here.parent)).as_posix()
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True, relative_remap=False)
+
 
 def build(out):
     w=json.loads((here/'connected-ways.json').read_text())['ways']
@@ -25,12 +36,20 @@ def build(out):
     zw=west['road_game_m'];ze=live_east[0][2]
     seam=at[-1]-12.70
     # Fitted relative grades between the two retained game routes. OSM supplies plan and connectivity.
-    grade_s=[0.,8.,36.,92.,123.,160.,195.,219.,231.,237.,247.,seam-8.,seam,at[-1]]
-    grade_h=[zw,zw-.17,zw-2.70,6.22,4.35,3.53,3.12,2.42,2.74,3.48,5.17,ze-1.28,ze,ze]
+    # These streets cross the eastern bore on their original drivable levels. The samples
+    # at s=228..247 are from the assembled core, including the low southern road shoulder.
+    grade_s=[0.,8.,36.,92.,123.,160.,195.,219.,225.,231.,237.,242.,246.,249.,seam-4.,seam,at[-1]]
+    grade_h=[zw,zw-.17,zw-2.70,6.22,4.35,3.53,3.12,2.42,2.10,1.80,1.55,1.35,1.26,1.93,ze-.92,ze,ze]
+    # The local passenger-vehicle section fits below the retained pavement. Keep the
+    # clearance of the original portals; the two lower shoulders use the same lining.
+    clearance_s=[0.,213.,226.,237.,247.,260.,seam,at[-1]]
+    crown_scale=[1.,1.,.81,.72,.70,.84,1.,1.]
     def at3(s,v,dz):
         i=np.clip(np.searchsorted(at,s,side='right')-1,0,len(length)-1);f=(s-at[i])/length[i]
         width=float(np.interp(s,[seam-15.,seam],[1.,.617]))
         en=line[i]+f*(line[i+1]-line[i])+v*width*((1-f)*miter[i]+f*miter[i+1])
+        if dz>.14:
+            dz=.14+(dz-.14)*float(np.interp(s,clearance_s,crown_scale))
         return (*en,float(np.interp(s,grade_s,grade_h))+dz)
     profile=json.loads((here/'parent-grade.json').read_text());valid=[q for q in profile if q['surface_z'] is not None]
     def parent(s):return float(np.interp(s,[q['s'] for q in valid],[q['surface_z'] for q in valid]))
@@ -149,14 +168,16 @@ def build(out):
                 if not candidates:break
                 i=candidates[-1];t=(north-line[i,1])/(line[i+1,1]-line[i,1])
                 ss=at[i]+t*length[i];e=float(line[i,0]*(1-t)+line[i+1,0]*t)+v
-                land=bank((e,north),parent(ss));top=at3(ss,0,0)[2]+5.56
+                land=bank((e,north),parent(ss));top=at3(ss,0,5.56)[2]
                 lateral=np.clip((abs(v)-3.88)/(10.8-3.88),0,1)
-                blend=1.-lateral*lateral*(3.-2.*lateral)
+                beyond_core=float(np.clip((-north-100.)/8.,0.,1.))
+                blend=(1.-lateral*lateral*(3.-2.*lateral))*beyond_core*beyond_core*(3.-2.*beyond_core)
                 xyz.append((e,north,land+blend*(max(land,top)-land)+.001))
             if len(xyz)==4:orient(deposited,xyz,turf,[(q[0]/2.1,q[1]/2.1) for q in xyz],(0,0,1))
     east_cuts=subtract_faces(soil,EasternMouth(),np.array([99.97,-3.56,2.4]),np.array([118.,3.56,11.0]),vertical_only=False)
     assert east_cuts
     reg.save(out)
+    save_linked_source(out/"acceptance-rayjiapo-tunnel.blend")
     (out/'original-cut.json').write_text(json.dumps({tile:cuts,retained:masonry,tile_east:east_cuts},indent=1)+'\n')
     test=[[*west['east_north'],zw]]
     for s in np.arange(1.,seam,3.):test.append(at3(s,0,0))
@@ -164,5 +185,5 @@ def build(out):
 
     approach=[[*q['east_north'],q['road_game_m']] for q in ramps['1256839997'][:4]][::-1]
     departure=[[*q['east_north'],q['road_game_m']-8.65] for q in ramps['1324001438'][-4:]][::-1]
-    (out/'bore-route.json').write_text(json.dumps({'ways':['1256839997','1256840006','1324001438'],'centreline_enu':approach[:-1]+test+departure[1:],'bore_m':at[-1],'portal_clearance_m':5.04,'inner_width_m':6.78,'grade_controls_m':list(zip(grade_s,grade_h))},indent=1)+'\n')
+    (out/'bore-route.json').write_text(json.dumps({'ways':['1256839997','1256840006','1324001438'],'centreline_enu':approach[:-1]+test+departure[1:],'bore_m':at[-1],'portal_clearance_m':5.04,'crossing_clearance_profile_m':[[float(ss),.14+(5.04-.14)*factor] for ss,factor in zip(clearance_s,crown_scale)],'inner_width_m':6.78,'grade_controls_m':list(zip(grade_s,grade_h))},indent=1)+'\n')
 if __name__=='__main__':build(Path(sys.argv[sys.argv.index('--')+1]).resolve())

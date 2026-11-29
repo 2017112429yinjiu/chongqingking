@@ -1,0 +1,305 @@
+{
+  "control_commit": "6c81955e9eacc35396fcdef726abf36ec0757817",
+  "candidate": "a5423470a5e67624476c14dbb706015fe21c4822",
+  "matching": "Same section/grid category, horizontal point and original elevation. The ordinal in north.gd changes when earlier short probes acquire support.",
+  "control_checks": 305,
+  "current_checks": 294,
+  "control_measurements": 288,
+  "current_measurements": 277,
+  "control_failed": 260,
+  "current_failed": 249,
+  "new_failed_stations": [
+    {
+      "detail": {
+        "old_height": 6.326,
+        "point": [
+          -41.0,
+          95.0
+        ],
+        "support": [
+          [
+            6.56774759292603,
+            "COL_Road_1189963598_0_asphalt"
+          ]
+        ]
+      },
+      "name": "recheck_grid_148",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 5.694,
+        "point": [
+          -43.0,
+          95.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_147",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 5.3468,
+        "point": [
+          -42.033,
+          99.266
+        ],
+        "support": [
+          [
+            5.35303068161011,
+            "COL_Road_1324001442_0_asphalt"
+          ],
+          [
+            5.03008460998535,
+            "COL_Player16_TunnelCarriageway"
+          ],
+          [
+            5.38019371032715,
+            "COL_Road_1324001442_0_asphalt"
+          ]
+        ]
+      },
+      "name": "recheck_sections_0",
+      "pass": false
+    }
+  ],
+  "removed_failed_stations": [
+    {
+      "detail": {
+        "old_height": 10.827,
+        "point": [
+          -33.0,
+          97.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_124",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.828,
+        "point": [
+          -33.0,
+          99.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_63",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.824,
+        "point": [
+          -35.0,
+          97.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_123",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.824,
+        "point": [
+          -35.0,
+          99.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_62",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.818,
+        "point": [
+          -37.0,
+          97.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_122",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.818,
+        "point": [
+          -37.0,
+          99.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_61",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.81,
+        "point": [
+          -39.0,
+          97.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_121",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.811,
+        "point": [
+          -39.0,
+          99.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_60",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.744,
+        "point": [
+          -41.0,
+          97.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_120",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.756,
+        "point": [
+          -41.0,
+          99.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_59",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.693,
+        "point": [
+          -43.0,
+          97.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_119",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.684,
+        "point": [
+          -43.0,
+          99.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_58",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.801,
+        "point": [
+          -45.0,
+          99.0
+        ],
+        "support": []
+      },
+      "name": "recheck_grid_57",
+      "pass": false
+    },
+    {
+      "detail": {
+        "old_height": 10.725,
+        "point": [
+          -43.777,
+          100.0
+        ],
+        "support": []
+      },
+      "name": "recheck_sections_0",
+      "pass": false
+    }
+  ],
+  "failed_detail_differences": [
+    {
+      "key": [
+        "grid",
+        -45.0,
+        97.0,
+        10.81
+      ],
+      "old": {
+        "detail": {
+          "old_height": 10.81,
+          "point": [
+            -45.0,
+            97.0
+          ],
+          "support": []
+        },
+        "name": "recheck_grid_118",
+        "pass": false
+      },
+      "current": {
+        "detail": {
+          "old_height": 10.81,
+          "point": [
+            -45.0,
+            97.0
+          ],
+          "support": [
+            [
+              9.20933055877686,
+              "COL_Terrain_200m_pavement"
+            ]
+          ]
+        },
+        "name": "recheck_grid_111",
+        "pass": false
+      }
+    }
+  ],
+  "seam_differences_m": [
+    0.0417556762695312,
+    0.0306205749511719,
+    0.0345649719238281,
+    0.0360450744628906,
+    0.0267066955566406,
+    0.028045654296875,
+    0.029052734375,
+    0.0225830078125,
+    0.0240135192871094,
+    0.0261192321777344,
+    0.0286216735839844,
+    0.0299110412597656,
+    0.0417518615722656
+  ],
+  "walk_checks": [
+    {
+      "detail": "",
+      "name": "north_walk_ground",
+      "pass": true
+    },
+    {
+      "detail": {
+        "waypoints": 8
+      },
+      "name": "north_both_ways",
+      "pass": true
+    }
+  ]
+}

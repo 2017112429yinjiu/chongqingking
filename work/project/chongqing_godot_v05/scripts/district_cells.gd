@@ -15,6 +15,8 @@ var pending := {}
 var resident := {}
 var high := {}
 var preparing := {}
+var initial_authored := {}
+var streaming_started := false
 var last_used := {}
 var epoch := 0
 var game: Node3D
@@ -70,13 +72,22 @@ func install(scene: Node3D) -> bool:
 		proxy.hide()
 		cells.append({"id":int(spec.id),"nodes":instances,"proxy":proxy,"bytes":int(spec.geometry_bytes),
 			"center":Vector2(-200+(int(spec.id)%5)*100,-200+floori(float(spec.id)/5)*100)})
-	for c: Dictionary in cells:
-		for item: Array in c.nodes:
-			var part: MeshInstance3D=item[0]
-			part.mesh=null
-		c.proxy.show()
 	set_process(true)
 	return true
+
+func begin_streaming(point: Vector3, direction: Vector3) -> void:
+	# Keep the first five cells visible at authored detail until their external meshes arrive.
+	# This also covers the first game frame after launching straight at a service counter.
+	request_focus(point, direction)
+	for c: Dictionary in cells:
+		if c.id in active:
+			initial_authored[c.id] = true
+			continue
+		for item: Array in c.nodes:
+			var part: MeshInstance3D = item[0]
+			part.mesh = null
+		c.proxy.show()
+	streaming_started = true
 
 func request_focus(point: Vector3, forward: Vector3) -> void:
 	var position_en:=Vector2(point.x,-point.z)
@@ -93,6 +104,8 @@ func request_focus(point: Vector3, forward: Vector3) -> void:
 	var next: Array=[]
 	for i in HIGH_LIMIT:next.append(int(candidates[i][1]))
 	epoch+=1
+	for id: int in initial_authored.keys():
+		if id not in next:release_high(id)
 	for id: int in high.keys():
 		if id not in next:release_high(id)
 	for id: int in preparing.keys():
@@ -115,6 +128,7 @@ func release_high(id:int) -> void:
 		part.show()
 	high.erase(id)
 	preparing.erase(id)
+	initial_authored.erase(id)
 
 func resident_bytes() -> int:
 	var n:=0
@@ -160,7 +174,7 @@ func tick_cache() -> void:
 			var item: Array=c.nodes[index]
 			var part: MeshInstance3D=item[0]
 			var mesh: ArrayMesh=source.meshes[item[1]]
-			part.hide()
+			if not initial_authored.has(id):part.hide()
 			part.mesh=mesh
 			for s in mesh.get_surface_count():
 				if mesh.surface_get_material(s)!=item[2][s]:mesh.surface_set_material(s,item[2][s])
@@ -171,6 +185,7 @@ func tick_cache() -> void:
 			for item: Array in c.nodes:item[0].show()
 			c.proxy.hide()
 			high[id]=true
+			initial_authored.erase(id)
 			preparing.erase(id)
 		else:preparing[id]=index
 		if attached>=ATTACH_PER_FRAME or Time.get_ticks_usec()-start>=ATTACH_BUDGET_US:break
@@ -185,7 +200,9 @@ func _process(_delta:float)->void:
 	var point:=camera.global_position
 	var direction:Vector3=-camera.global_basis.z
 	var f:=Vector2(direction.x,-direction.z).normalized()
-	if not last_focus.is_finite() or point.distance_squared_to(last_focus)>16. or last_direction.dot(f)<.979:
+	if not streaming_started:
+		begin_streaming(point, direction)
+	elif point.distance_squared_to(last_focus)>16. or last_direction.dot(f)<.979:
 		request_focus(point,direction)
 	tick_cache()
 
