@@ -71,3 +71,5 @@
 ## 04 校门方向的公共步道
 
 旧石墙侧面和原地形经 Windows 图与父版的 56 个对应点锁住。补成石铺步道和回接坡端后，首次走到 42 号仍撞窗台。按四个身体高度读取实际突出尺寸，局部向既有路肩渐宽 1.335 米。最窄 1.55 米，19 处承托逐点命中，实走去程 30.247 米、返程 29.992 米并回到原脚点。[原机位前后](evidence/footway/native-comparison.json) · [改后画面](evidence/footway/04-registered-footway-after.png) · [两次旧障碍](evidence/footway/first-attempt) · [实际轨迹](evidence/footway/footway-trip.json)
+
+11 号落水管旁的公共通道、三处树池及开放轮廓长屋已从原眼回拍。22 个承托断面有效，玩家从瓦顶住宅步行到马蹄街 28.902 米，原路返回 28.862 米。保存首次端线未命中与补测。[两次去回及同眼](evidence/mati_slope) · [长屋轮廓与证据边界](school_slope/README.md)

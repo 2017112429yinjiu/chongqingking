@@ -345,6 +345,12 @@ static func install(city: Node3D) -> Dictionary:
 	if not "--qa-parent-player-footway" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var footway := "res://assets/district_500/return22-footway"
 		install_street_group(district, footway + ".glb", footway + ".json", "PlayerReturnRidgeFootway")
+	if not "--qa-parent-player-court" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
+		var court := "res://assets/district_500/return22-slope"
+		install_street_group(district, court + ".glb", court + ".json", "PlayerReturnMatiCourtyard")
+		var court_plan: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(court + "-route.json"))
+		for plant: Dictionary in court_plan.trees:
+			place_east_tree(district,plant)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))
