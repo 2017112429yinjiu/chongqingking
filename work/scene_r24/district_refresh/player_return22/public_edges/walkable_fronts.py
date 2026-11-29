@@ -116,30 +116,23 @@ def make(scope):
     box(ends,school.world,-2.41,-2.22,.46,1.72,-.27,.43,footing)
     box(ends,school.world,-2.36,-.13,1.49,1.70,-.28,.39,masonry)
     box(ends,school.world,3.16,3.49,.46,2.77,-.14,.39,footing)
-    # Join the observed shop bays to the residential plinth. Each return reaches the old
-    # wall plane; the public passage stops at the recessed gate. The two stair runs are separate.
-    body=scope.mesh('COL_Player43_ArcadeLoadBearingReturns')
-    for x0,x1 in [(-2.19,-1.92),(-.18,.015),(3.63,3.83),(5.91,6.16)]:
-        box(body,store.world,x0,x1,.28,1.52,-.25,2.58,masonry)
-    for u0,u1,front in [(-2.19,.43,-.56),(.43,3.20,-.81),(3.20,6.10,-.44)]:
-        for z in (2.58,5.04):
-            box(body,store.world,u0,u1,front+.15,1.39,z-.116,z+.004,footing)
-            box(body,store.world,u0,u0+.17,.91,1.40,z+.16,z+2.0,masonry)
-            box(body,store.world,u1-.17,u1,.91,1.40,z+.16,z+2.0,masonry)
-            box(body,store.world,u0,u1,1.24,1.39,z+.16,z+2.0,panel)
+    from store_structure import gallery
+    shop=next(p for p in read(G/'layout.json')['plots'] if p['plot_id']==43)
+    shape=gallery(scope,store,shop)
     step=scope.mesh('COL_Player43_ArcadePublicSteps')
     for i in range(3):
         box(step,store.world,.12,3.40,.11+i*.255,1.12,-.13,.13*(i+1)-.003,footing)
     box(step, store.world,.10,3.42,1.12,1.32,-.14,.387,footing)
-    return {'42':am,'43':bm,'datum_42':school.height,'datum_43':store.height}
+    return b,{'42':am,'43':bm,'datum_42':school.height,'datum_43':store.height,'43_structure':shape}
 
 
 if __name__=='__main__':
     out=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+    sys.path.insert(0,str(here))
     scope=Region('public-fronts')
-    result=make(scope)
+    original_ground,result=make(scope)
     sys.path.insert(0,str(here))
     from recess import carve
-    result["recess"]=carve(scope,store,here.parent/"house-rooms.blend",ACCEPT/"acceptance-north.blend",read(G/"return22-rooms.json"))
+    result["recess"]=carve(scope,store,here.parent/"house-rooms.blend",ACCEPT/"acceptance-north.blend",read(G/"return22-rooms.json"),original_ground)
     scope.save(out)
     (out/'terrain-grade.json').write_text(json.dumps(result,indent=2)+'\n')

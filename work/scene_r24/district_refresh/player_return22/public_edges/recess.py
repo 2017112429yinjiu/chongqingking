@@ -60,7 +60,7 @@ def subtract_faces(part, edge, low, high, vertical_only=True):
     mesh.to_mesh(part.data);mesh.free();part.data.update()
     return changed
 
-def carve(scope, store, room_source, north_source, room_plan):
+def carve(scope, store, room_source, north_source, room_plan, ground):
     import bpy,re
     records={}
     for name, donor,low,high in [
@@ -70,6 +70,12 @@ def carve(scope, store, room_source, north_source, room_plan):
         bpy.context.view_layer.update()
         tops=[tuple(tuple(round(float(v),5) for v in part.data.vertices[i].co) for i in p.vertices)
               for p in part.data.polygons if p.normal.z>.70]
+        if name=='COL_Liangtingzi_RearStair_43':
+            from store_structure import waist
+            from build_rooms import G,read
+            records[name]=waist(scope,part,store,read(G/'matix_streets.json')['rear_stair'],ground)
+            scope.borrowed[name]={m.name:re.sub(r'\.\d{3}$','',m.name) for m in part.data.materials}
+            continue
         changed=subtract_faces(part,store,np.array(low),np.array(high))
         later=[tuple(tuple(round(float(v),5) for v in part.data.vertices[i].co) for i in p.vertices)
                for p in part.data.polygons if p.normal.z>.70]

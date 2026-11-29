@@ -21,7 +21,12 @@ var last_used := {}
 var epoch := 0
 var game: Node3D
 var last_focus := Vector3.INF
-var last_direction := Vector2.ZERO
+var last_view := Basis.IDENTITY
+var last_projection := Projection.IDENTITY
+var last_camera: Camera3D
+var last_cell := -1
+var ranking: Array = []
+const DISTANCE_BAND_M := 12.0
 var hits := 0
 var misses := 0
 var evictions := 0
@@ -47,11 +52,14 @@ func install(scene: Node3D) -> bool:
 	# Resolve all paths before changing a single mesh. An incompatible pack leaves authored art available.
 	for spec: Dictionary in guide.cells:
 		var instances: Array=[]
+		var render_bounds := AABB()
 		for row: Array in spec.instances:
 			var part:=scene.get_node_or_null(NodePath(row[0])) as MeshInstance3D
 			if not part or not part.mesh:
 				push_warning("District cell source path has changed: "+str(row[0]))
 				return false
+			var world_bounds := part.global_transform * part.get_aabb()
+			render_bounds = world_bounds if instances.is_empty() else render_bounds.merge(world_bounds)
 			var base: Array=[]
 			var overrides: Array=[]
 			for s in part.mesh.get_surface_count():
@@ -71,14 +79,14 @@ func install(scene: Node3D) -> bool:
 				proxy.set_surface_override_material(s,owner_part.get_active_material(int(ref[1])))
 		proxy.hide()
 		cells.append({"id":int(spec.id),"nodes":instances,"proxy":proxy,"bytes":int(spec.geometry_bytes),
-			"center":Vector2(-200+(int(spec.id)%5)*100,-200+floori(float(spec.id)/5)*100)})
+			"bounds":render_bounds,"center":Vector2(-200+(int(spec.id)%5)*100,-200+floori(float(spec.id)/5)*100)})
 	set_process(true)
 	return true
 
-func begin_streaming(point: Vector3, direction: Vector3) -> void:
+func begin_streaming(camera: Camera3D) -> void:
 	# Keep the first five cells visible at authored detail until their external meshes arrive.
 	# This also covers the first game frame after launching straight at a service counter.
-	request_focus(point, direction)
+	request_focus(camera)
 	for c: Dictionary in cells:
 		if c.id in active:
 			initial_authored[c.id] = true
@@ -89,20 +97,46 @@ func begin_streaming(point: Vector3, direction: Vector3) -> void:
 		c.proxy.show()
 	streaming_started = true
 
-func request_focus(point: Vector3, forward: Vector3) -> void:
-	var position_en:=Vector2(point.x,-point.z)
-	var f:=Vector2(forward.x,-forward.z).normalized()
-	var candidates: Array=[]
-	for c: Dictionary in cells:
-		var d: Vector2=c.center-position_en
-		# Keep the touching cells on both sides of a boundary sharp. Prefer the gaze direction at longer ranges.
-		var excess:=(d.abs()-Vector2(50,50)).max(Vector2.ZERO)
-		var distance:=excess.length()
-		var score:=distance - maxf(0.,d.normalized().dot(f))*minf(distance*.26,23.)
-		candidates.append([score,int(c.id)])
-	candidates.sort_custom(func(a:Array,b:Array)->bool: return int(a[1])<int(b[1]) if is_equal_approx(a[0],b[0]) else a[0]<b[0])
+static func frustum_class(bounds: AABB, planes: Array[Plane]) -> int:
+	# Godot frustum normals point outward. Project a box onto each normal to
+	# test its nearest and furthest corners without discarding edge crossings.
+	var middle := bounds.get_center()
+	var half_size := bounds.size * 0.5
+	var state := 0  # enclosed, intersecting, outside
+	for plane: Plane in planes:
+		var radius := plane.normal.abs().dot(half_size)
+		var center_distance := plane.distance_to(middle)
+		if center_distance > radius + 0.0001:
+			return 2
+		if center_distance + radius > 0.0001:
+			state = 1
+	return state
+
+static func occupied_cell(point: Vector3) -> int:
+	return clampi(floori((point.x+250.0)/100.0),0,4)+5*clampi(floori((-point.z+250.0)/100.0),0,4)
+
+static func ranks_before(a: Dictionary, b: Dictionary) -> bool:
+	if a.band != b.band:return a.band < b.band
+	if a.visibility != b.visibility:return a.visibility < b.visibility
+	if absf(a.m-b.m) > 0.00001:return a.m < b.m
+	return a.id < b.id
+
+func request_focus(camera: Camera3D) -> void:
+	var transform := camera.get_camera_transform()
+	var point := transform.origin
+	var position_en := Vector2(point.x,-point.z)
+	var planes := camera.get_frustum()
+	ranking = []
+	for cell: Dictionary in cells:
+		var difference: Vector2 = cell.center-position_en
+		var metres := (difference.abs()-Vector2(50,50)).max(Vector2.ZERO).length()
+		# Touching cells stay sharp on either side of an edge. Within a ring of
+		# comparable physical distances, favour visible authored geometry.
+		var band := -1 if metres < 0.001 else floori(metres/DISTANCE_BAND_M)
+		ranking.append({"id":cell.id,"m":metres,"band":band,"visibility":frustum_class(cell.bounds,planes)})
+	ranking.sort_custom(ranks_before)
 	var next: Array=[]
-	for i in HIGH_LIMIT:next.append(int(candidates[i][1]))
+	for i in HIGH_LIMIT:next.append(int(ranking[i].id))
 	epoch+=1
 	for id: int in initial_authored.keys():
 		if id not in next:release_high(id)
@@ -117,7 +151,10 @@ func request_focus(point: Vector3, forward: Vector3) -> void:
 		last_used[id]=epoch
 	active=next
 	last_focus=point
-	last_direction=f
+	last_view=transform.basis
+	last_projection=camera.get_camera_projection()
+	last_camera=camera
+	last_cell=occupied_cell(point)
 
 func release_high(id:int) -> void:
 	var c: Dictionary=cells[id]
@@ -197,17 +234,15 @@ func _process(_delta:float)->void:
 	if cells.size()!=25 or not is_instance_valid(game):return
 	var camera:=game.get_viewport().get_camera_3d()
 	if not camera:return
-	var point:=camera.global_position
-	var direction:Vector3=-camera.global_basis.z
-	var f:=Vector2(direction.x,-direction.z).normalized()
+	var view := camera.get_camera_transform()
 	if not streaming_started:
-		begin_streaming(point, direction)
-	elif point.distance_squared_to(last_focus)>16. or last_direction.dot(f)<.979:
-		request_focus(point,direction)
+		begin_streaming(camera)
+	elif camera!=last_camera or occupied_cell(view.origin)!=last_cell or view.origin.distance_squared_to(last_focus)>16.0 or view.basis.z.dot(last_view.z)<0.996 or view.basis.y.dot(last_view.y)<0.996 or camera.get_camera_projection()!=last_projection:
+		request_focus(camera)
 	tick_cache()
 
 func snapshot() -> Dictionary:
 	return {"high":high.keys(),"wanted":active.duplicate(),"resident":resident.keys(),"pending":pending.keys(),
-		"cache_hits":hits,"cache_misses":misses,"evictions":evictions,"resident_geometry_estimate_bytes":resident_bytes(),
+		"ranking":ranking.duplicate(true),"cache_hits":hits,"cache_misses":misses,"evictions":evictions,"resident_geometry_estimate_bytes":resident_bytes(),
 		"peak_bytes":peak_bytes,"peak_resident":peak_resident,"peak_high_limit":HIGH_LIMIT,
 		"peak_attached_in_frame":peak_attached,"loads_ms":async_ms.duplicate(),"errors":errors.duplicate()}
