@@ -1,0 +1,48 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+CQ_INTERIOR_LIGHTS {"interior_candidate_count":9,"interior_lights":[{"energy":0.239999994635582,"name":"B_809889627_blue_apartments_room_lamp","position":[82.391,28.184,-13.942],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_809889628_clinic_room_lamp","position":[15.883,31.615,-53.5],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_809889629_artisan_room_lamp","position":[47.205,34.774,-72.476],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1335306665_civic_room_lamp","position":[-24.373,26.707,-30.861],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1335306666_heritage_room_lamp","position":[-50.162,26.057,-36.511],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1335306667_brick_home_room_lamp","position":[-62.888,23.169,-17.653],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1413081560_old_tile_room_lamp","position":[-33.476,29.533,-53.924],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_A03_blue_apartments_room_lamp","position":[-91.543,16.767,15.033],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_A04_courtyard_home_room_lamp","position":[-55.09,17.775,14.621],"range":2.70000004768372,"shadows":false}],"street_lights":22}
+CQ_BRANCH_OVERRIDE {"baked_primary":true,"imported_uv1_offset":[0.0,0.0,0.0],"imported_uv1_scale":[1.0,1.0,1.0],"imported_uv2_offset":[0.0,0.0,0.0],"imported_uv2_scale":[1.0,1.0,1.0],"normal_and_pbr_textures":false,"offset":[0.0,0.0],"scale":[1.0,1.0],"texcoord":0,"texture":"res://assets/chongqing_district_island_tree_01_branches_diff_2k.jpg"}
+CQ_BRANCH_OVERRIDE {"baked_primary":true,"imported_uv1_offset":[0.0,0.0,0.0],"imported_uv1_scale":[1.0,1.0,1.0],"imported_uv2_offset":[0.0,0.0,0.0],"imported_uv2_scale":[1.0,1.0,1.0],"normal_and_pbr_textures":false,"offset":[0.0,0.0],"scale":[1.0,1.0],"texcoord":0,"texture":"res://assets/chongqing_district_tree_small_02_branch_diff_2k.jpg"}
+CQ_STREET_USE { "dressed": 2, "paving": 56, "facades": 83, "asphalt": 15, "workday": true, "resident_pots": 2, "furniture_volumes": 2 }
+CQ_NEIGHBORHOOD {"missing":[],"plants":35,"removed":["COL_Handrails_Central_stair_lane_painted_metal","COL_Handrails_West_residential_link_painted_metal","Court_entry_rails_frame","Utility_cables_dark","COL_R20_Returned_handrail_steel","COL_R20_Returned_handrail_rail_enamel","COL_R20_Returned_handrail_pin","COL_R20_Returned_handrail_iron","Resident_waste_13_bin_00","Resident_waste_13_bin_01","Resident_waste_13_bin_02","Resident_waste_13_bin_03","Resident_waste_13_bagA_00","Resident_waste_13_bagB_00","Resident_waste_13_crate_00"],"shifted":87,"spans":4,"tree_distance_meshes":288,"trunks":5}
+SCRIPT ERROR: Assertion failed: Court_Jinma_Crown_1_1
+          at: install_street_group (res://scripts/district_500.gd:590)
+          GDScript backtrace (most recent call first):
+              [0] install_street_group (res://scripts/district_500.gd:590)
+              [1] install (res://scripts/district_500.gd:307)
+              [2] _ready (res://scripts/main.gd:163)
+              [3] verify (/workspace/chongqing-refresh/work/scene_r24/district_refresh/player_return22/mail/verify.gd:6)
+PENG_TEACH AT_BIKE
+CQ_READY {"collisions":{"bodies":645,"by_kind":{"refined_structure":645},"created":645,"failed":[],"props":{"method":"deduplicated root-aligned cylinders; foliage excluded","trunks_and_posts":57},"reused":0,"skipped_meshes":4559,"triangles":1328098},"engine":"4.6.3-stable (official)","renderer":"gl_compatibility","spawn":[20.0,9.4995,76.0]}
+DAY1 {"detail":"","name":"closed_seam_-55.4_16.52","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.4_17.18","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.4_18.02","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.4_19.1","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.25_16.52","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.25_17.18","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.25_18.02","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.25_19.1","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.085_16.52","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.085_17.18","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.085_18.02","pass":true}
+DAY1 {"detail":"","name":"closed_seam_-55.085_19.1","pass":true}
+CQ_DELIVERY_STAGE {"distance_m":6.90816116333008,"end":"(-62.20622, 19.90414, 19.49)","goals":4,"max_frame_displacement_m":0.183397904038429,"name":"actual_two_flights_up","pass":true,"reached":4,"stall_contacts":[]}
+DAY1 {"detail":{"distance_m":6.90816116333008,"end":"(-62.20622, 19.90414, 19.49)","goals":4,"max_frame_displacement_m":0.183397904038429,"name":"actual_two_flights_up","pass":true,"reached":4,"stall_contacts":[]},"name":"actual_two_flights_up","pass":true}
+CQ_DELIVERY_STAGE {"distance_m":6.96584323048592,"end":"(-54.90382, 16.46215, 19.49)","goals":4,"max_frame_displacement_m":0.127948686480522,"name":"same_two_flights_down","pass":true,"reached":4,"stall_contacts":[]}
+DAY1 {"detail":{"distance_m":6.96584323048592,"end":"(-54.90382, 16.46215, 19.49)","goals":4,"max_frame_displacement_m":0.127948686480522,"name":"same_two_flights_down","pass":true,"reached":4,"stall_contacts":[]},"name":"same_two_flights_down","pass":true}
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:169)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)
+ERROR: 6 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 3 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 2 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 3 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.

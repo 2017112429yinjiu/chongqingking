@@ -302,6 +302,9 @@ static func install(city: Node3D) -> Dictionary:
 	if acceptance.has("north") and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var room_layer := "res://assets/district_500/return22-rooms"
 		install_street_group(district, room_layer + ".glb", room_layer + ".json", "PlayerReturnRooms")
+	if not "--qa-parent-player-mail" in OS.get_cmdline_user_args() and not "--qa-parent-player-library" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
+		var mail_layer := "res://assets/district_500/return22-mail"
+		install_street_group(district, mail_layer + ".glb", mail_layer + ".json", "PlayerReturnMailWall")
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))

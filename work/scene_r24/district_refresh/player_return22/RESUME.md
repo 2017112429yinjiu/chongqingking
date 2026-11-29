@@ -11,3 +11,9 @@
 在 Godot 4.6.3、Xvfb、Mesa llvmpipe 的正常首班场景重拍了 42 号卧室和 45 号洗漱间。每组前后图均为 960×540，视图矩阵与投影矩阵逐项相同。01 与 08 分别有 35,214 与 42,899 个像素的最大通道差超过 12。重开 Blender 4.3.2 确认五床、45 本书及贴图引用。沿实际门洞走到两处窗前并原路返回，运行记录保留每段输入、脚点和材质绑定。第一轮过道中线正撞两根原承重柱，原输出随复测入库。
 
 [卧室改前](evidence/rooms/01-bedroom-before.png) · [卧室改后](evidence/rooms/01-bedroom-after.png) · [洗漱间改前](evidence/rooms/08-washroom-before.png) · [洗漱间改后](evidence/rooms/08-washroom-after.png) · [步行和材质](evidence/rooms/walk-and-materials.json) · [重建与试玩入口](rooms/README.md)
+
+## 12 信报箱隔墙
+
+以八个信箱框角恢复原图的 68° 镜头。在原墙厚内补了 0.401 米宽的石灰抹面墙垛和下部墙裙。首班场景分三个横向位置、四个标高量得 12/12 条射线先撞新墙。角色走完两跑上梯 6.917 米，再走回 6.975 米，去回各过四个点。固定图有 46,452 个像素的最大通道差超过 12。首测的其他树层加载报错及独立复测均保留。
+
+[原机位改前](evidence/mail/12-mailboxes-before.png) · [原机位改后](evidence/mail/12-mailboxes-after.png) · [截线与实走](evidence/mail/walk-and-sections.json) · [相机控制点](registration/mail-12.json)
