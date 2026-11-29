@@ -24,12 +24,14 @@ GAME=HERE.parents[3]/'project/chongqing_godot_v05/assets'
 DONOR=GAME/'district_500/outer_district.glb'
 CORE=GAME/'chongqing_district.glb'
 
-def clipped_tiles(area, mesh, donor):
-    planes=clearance_planes(GAME/'district_500/nanqu-rail-grade.glb')
+def clipped_tiles(area, mesh, donor, *, planes=None, only_tiles=None):
+    if planes is None:
+        planes=clearance_planes(GAME/'district_500/nanqu-rail-grade.glb')
     plane_index=STRtree([polygon for polygon,_ in planes])
     report={}
     for name,node in donor.nodes.items():
         if not name.startswith('COL_Outer500_Surface_'): continue
+        if only_tiles is not None and name not in only_tiles: continue
         grid_x,grid_y=map(int,name.rsplit('_',2)[1:])
         x,y=grid_x*50-250,grid_y*50-250
         tile_box=box(x,y,x+50,y+50)

@@ -1,0 +1,115 @@
+{
+ "new_meshes": [
+  "COL_Residential734_Kerb",
+  "COL_Residential734_Road",
+  "COL_Residential734_Flags",
+  "COL_Residential734_Bank",
+  "COL_Residential734_Mouth"
+ ],
+ "replacement_meshes": [
+  "COL_Outer500_Surface_07_04"
+ ],
+ "retired_objects": [],
+ "material_donors": {
+  "COL_Residential734_Road": "COL_Road_734116595_0_asphalt",
+  "COL_Residential734_Flags": "COL_Road_734116595_0_pavement",
+  "COL_Residential734_Kerb": "COL_Road_734116595_0_curb_concrete"
+ },
+ "receiving_ground_material": "COL_Residential734_Mouth",
+ "surface_textures": {
+  "East seam Shoulder": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg"
+ },
+ "pbr_maps": {
+  "East seam Shoulder": [
+   "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   false,
+   0.78
+  ]
+ },
+ "footpath_crossing": [
+  [
+   107.76015085439609,
+   -23.490460671964392,
+   18.967242397318113
+  ],
+  [
+   108.97234494481985,
+   -22.44614966122967,
+   19.11868265729402
+  ],
+  [
+   110.48758755784954,
+   -21.140760897811276,
+   19.302842166133626
+  ],
+  [
+   111.77554377892471,
+   -20.031180448905694,
+   19.452980513037247
+  ],
+  [
+   113.0635,
+   -18.9216,
+   19.629523282384724
+  ],
+  [
+   114.38374344919896,
+   -17.850639106760948,
+   19.800158193451555
+  ],
+  [
+   115.70398689839783,
+   -16.779678213521965,
+   19.976037497836383
+  ],
+  [
+   117.25721448569068,
+   -15.519724221476052,
+   20.211664672893466
+  ],
+  [
+   118.49979655552498,
+   -14.511761027839306,
+   20.414869419208507
+  ]
+ ],
+ "player_points": {
+  "residential734": [
+   [
+    100.641183,
+    -4.054179,
+    22.092133
+   ],
+   [
+    108.976562,
+    -14.030223,
+    22.080949
+   ]
+  ],
+  "residential734-return": [
+   [
+    117.820211,
+    -24.882193,
+    19.12856
+   ],
+   [
+    109.617745,
+    -14.797611,
+    21.969227
+   ]
+  ],
+  "residential734-footpath": [
+   [
+    107.76015085439609,
+    -23.490460671964392,
+    18.967242397318113
+   ],
+   [
+    113.0635,
+    -18.9216,
+    21.059523282384724
+   ]
+  ]
+ }
+}

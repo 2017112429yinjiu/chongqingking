@@ -368,14 +368,19 @@ static func install(city: Node3D) -> Dictionary:
 	install_street_group(district, seam + ".glb", seam + ".json", "EastRoadSeam")
 	var seam_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(seam + ".json"))
 	preload("res://scripts/east_road_core_tip.gd").install(city,seam_plan.core_ground_tip)
-	var seam_layer := district.get_node("EastRoadSeam")
-	for mesh_name: String in seam_plan.material_donors:
-		var part := seam_layer.find_child(mesh_name, true, false) as MeshInstance3D
-		var donor := city.find_child(seam_plan.material_donors[mesh_name], true, false) as MeshInstance3D
-		assert(part and donor, mesh_name)
-		part.material_override = donor.get_active_material(0)
+	var residential_base := "res://assets/district_500/residential-734116595"
+	install_street_group(district, residential_base + ".glb", residential_base + ".json", "ResidentialRoad734")
+	var residential_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(residential_base + ".json"))
 	var player_points: Dictionary = district.get_meta("acceptance_player_points", {})
-	player_points.merge(seam_plan.player_points)
+	for pair: Array in [[district.get_node("EastRoadSeam"),seam_plan],[district.get_node("ResidentialRoad734"),residential_plan]]:
+		var layer: Node3D = pair[0]
+		var road_plan: Dictionary = pair[1]
+		for mesh_name: String in road_plan.material_donors:
+			var part := layer.find_child(mesh_name, true, false) as MeshInstance3D
+			var donor := city.find_child(road_plan.material_donors[mesh_name], true, false) as MeshInstance3D
+			assert(part and donor, mesh_name)
+			part.material_override = donor.get_active_material(0)
+		player_points.merge(road_plan.player_points)
 	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
@@ -393,6 +398,9 @@ static func install(city: Node3D) -> Dictionary:
 		ground.set_shader_parameter(key, load("res://assets/chongqing_district_" + textures[key]))
 	for tile: MeshInstance3D in district.find_children("COL_Outer500_Surface_*", "MeshInstance3D", true, false):
 		tile.material_override = ground
+	var mouth_name: String = residential_plan.receiving_ground_material
+	var receiving_mouth := district.get_node("ResidentialRoad734").find_child(mouth_name, true, false) as MeshInstance3D
+	receiving_mouth.material_override = ground
 	var local_frame := city.find_child("LocalCityFrame", true, false) as Node3D
 	if local_frame:
 		local_frame.hide()

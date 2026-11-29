@@ -63,9 +63,11 @@ func ring_tracks() -> Dictionary:
 		out[name]=tracks
 	return out
 
-func active_materials() -> Dictionary:
+func active_materials(layer: String = "City/OuterDistrict500/EastRoadSeam") -> Dictionary:
 	var result := {}
-	for inst: MeshInstance3D in scene.get_node("City/OuterDistrict500/EastRoadSeam").find_children("*","MeshInstance3D",true,false):
+	var scope := scene.get_node_or_null(NodePath(layer))
+	if not scope:return result
+	for inst: MeshInstance3D in scope.find_children("*","MeshInstance3D",true,false):
 		var mat := inst.get_active_material(0)
 		var names := {}
 		if mat is ShaderMaterial:
@@ -78,8 +80,11 @@ func active_materials() -> Dictionary:
 				if value is Texture2D: names[slot]=value.resource_path
 		var arrays:=inst.mesh.surface_get_arrays(0)
 		var uv: PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV] if arrays[Mesh.ARRAY_TEX_UV]!=null else PackedVector2Array()
+		var uv_box := Rect2(uv[0],Vector2.ZERO) if not uv.is_empty() else Rect2()
+		for coord: Vector2 in uv:uv_box=uv_box.expand(coord)
 		result[str(inst.name)]={"material_class":mat.get_class() if mat else "","name":mat.resource_name if mat else "",
-			"shader":mat.shader.resource_path if mat is ShaderMaterial else "","textures":names,"uv_vertices":uv.size()}
+			"shader":mat.shader.resource_path if mat is ShaderMaterial else "","textures":names,"uv_vertices":uv.size(),
+			"uv_bounds":[uv_box.position.x,uv_box.position.y,uv_box.end.x,uv_box.end.y]}
 	return result
 
 func verify() -> void:

@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 东界住宅路
+
+住宅路 734116595 可从原城接头骑至中兴路；游戏定位点为 `residential734`、`residential734-return` 和 `residential734-footpath`。[沿线地图、可编辑源与实测入口](east_residential_seam/README.md)
+
 ## 09b 东界道路
 
 正常首班中用 `--explore-500 --refresh-plot=grid09-east-road` 从南区路看向共路口，用 `--refresh-plot=grid09-walkway` 从中兴路石铺徒步。原报告的回望入口是 `--refresh-plot=grid09-original-eye`。[地图、增量源和运行方式](east_road_seam/README.md) · [09b 五组原生前后图、实车往返和高差断面](evidence/grid-return/east-road-09b/README.md)
