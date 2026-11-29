@@ -41,3 +41,9 @@
 国浩两侧裙房加入 0.26 米窗洞进深和连廊底部节点。中兴四铺逐个落槛，局部开掉原先遮住中间两铺的旧竖面。四铺的 12 条取景射线现在首撞玻璃或把手。实装材质逐面核到颜色、法线、粗糙度和 UV。街到廊店去回 25.867/25.907 米；国浩两塔间 47.787/47.827 米，上街 43.512/43.496 米。下街旧线两向仍撞 25 号石门翼，与禁用本次图层的同输入停点相距不足 1 毫米。
 
 [20 原眼](evidence/arcades/20-guoco-passage-after.png) · [21 原眼](evidence/arcades/21-arcade-doors-after.png) · [门口首撞](evidence/arcades/first-visible-doors.json) · [运行材质](evidence/arcades/live-glass-materials.json) · [国浩原线](evidence/arcades/guoco-original.json) · [国浩复测](evidence/arcades/guoco-candidate.json)
+
+## 10 原城北界的住宅端墙
+
+原 200 米城的北边界在 N=100 处把住栋 809889604 拦腰截断，留下实装的两块平三角。用同一项目控制点投影开放房屋轮廓，补回缺失的 447.629 平方米，与邻屋 809889603 的实际平面交叠为零。六层窗洞、窗台与框采用试作排布，未证实的私宅内部沿用原作。五处屋顶实撞检查通过；角色沿建筑外脚去回走了 28.753/28.822 米。
+
+[原眼改前](evidence/core_wing/10-core-end-wall-before.png) · [改后](evidence/core_wing/10-core-end-wall-after.png) · [地图来源和面积](core_crossing/footprint.json) · [屋面与步行](evidence/core_wing/mapped-604-walk.json)
