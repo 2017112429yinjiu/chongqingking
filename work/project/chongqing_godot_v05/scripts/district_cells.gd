@@ -1,0 +1,196 @@
+extends Node3D
+## Threaded geometry cache for the 500 m district. Authored static bodies stay in the physics world.
+const Asset := preload("res://scripts/district_cell_asset.gd")
+const ARCHIVE := "res://assets/district_500/district-cells.zip"
+const ROOT := "res://.cq_district_cells/"
+const HIGH_LIMIT := 5
+const RESIDENT_LIMIT := 8
+const LOAD_LIMIT := 2
+const BYTE_LIMIT := 240 * 1024 * 1024
+const ATTACH_PER_FRAME := 8
+const ATTACH_BUDGET_US := 1800
+var cells: Array = []
+var active: Array = []
+var pending := {}
+var resident := {}
+var high := {}
+var preparing := {}
+var last_used := {}
+var epoch := 0
+var game: Node3D
+var last_focus := Vector3.INF
+var last_direction := Vector2.ZERO
+var hits := 0
+var misses := 0
+var evictions := 0
+var errors: Array = []
+var async_ms: Array = []
+var peak_resident := 0
+var peak_bytes := 0
+var peak_attached := 0
+
+static func archive_path() -> String:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--qa-cell-archive="):
+			return arg.trim_prefix("--qa-cell-archive=")
+	return ARCHIVE
+
+func install(scene: Node3D) -> bool:
+	game=scene
+	var archive := archive_path()
+	if not FileAccess.file_exists(archive) or not ProjectSettings.load_resource_pack(archive,false):
+		return false
+	var guide: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
+	if guide.get("version",0)!=1 or guide.get("cells",[]).size()!=25:return false
+	# Resolve all paths before changing a single mesh. An incompatible pack leaves authored art available.
+	for spec: Dictionary in guide.cells:
+		var instances: Array=[]
+		for row: Array in spec.instances:
+			var part:=scene.get_node_or_null(NodePath(row[0])) as MeshInstance3D
+			if not part or not part.mesh:
+				push_warning("District cell source path has changed: "+str(row[0]))
+				return false
+			var base: Array=[]
+			var overrides: Array=[]
+			for s in part.mesh.get_surface_count():
+				base.append(part.mesh.surface_get_material(s))
+				overrides.append(part.get_surface_override_material(s))
+			instances.append([part,int(row[1]),base,overrides])
+		var proxy:=MeshInstance3D.new()
+		proxy.name="FarCell%02d"%int(spec.id)
+		add_child(proxy)
+		if not spec.far_slots.is_empty():
+			proxy.mesh=load(ROOT+"far%d.res"%int(spec.id)) as ArrayMesh
+			if not proxy.mesh:return false
+			for s in spec.far_slots.size():
+				var ref: Array=spec.far_slots[s]
+				var owner_part:=scene.get_node_or_null(NodePath(ref[0])) as MeshInstance3D
+				if not owner_part:return false
+				proxy.set_surface_override_material(s,owner_part.get_active_material(int(ref[1])))
+		proxy.hide()
+		cells.append({"id":int(spec.id),"nodes":instances,"proxy":proxy,"bytes":int(spec.geometry_bytes),
+			"center":Vector2(-200+(int(spec.id)%5)*100,-200+floori(float(spec.id)/5)*100)})
+	for c: Dictionary in cells:
+		for item: Array in c.nodes:
+			var part: MeshInstance3D=item[0]
+			part.mesh=null
+		c.proxy.show()
+	set_process(true)
+	return true
+
+func request_focus(point: Vector3, forward: Vector3) -> void:
+	var position_en:=Vector2(point.x,-point.z)
+	var f:=Vector2(forward.x,-forward.z).normalized()
+	var candidates: Array=[]
+	for c: Dictionary in cells:
+		var d: Vector2=c.center-position_en
+		# Keep the touching cells on both sides of a boundary sharp. Prefer the gaze direction at longer ranges.
+		var excess:=(d.abs()-Vector2(50,50)).max(Vector2.ZERO)
+		var distance:=excess.length()
+		var score:=distance - maxf(0.,d.normalized().dot(f))*minf(distance*.26,23.)
+		candidates.append([score,int(c.id)])
+	candidates.sort_custom(func(a:Array,b:Array)->bool: return int(a[1])<int(b[1]) if is_equal_approx(a[0],b[0]) else a[0]<b[0])
+	var next: Array=[]
+	for i in HIGH_LIMIT:next.append(int(candidates[i][1]))
+	epoch+=1
+	for id: int in high.keys():
+		if id not in next:release_high(id)
+	for id: int in preparing.keys():
+		if id not in next:release_high(id)
+	for id: int in next:
+		if id not in active:
+			if resident.has(id):hits+=1
+			else:misses+=1
+		last_used[id]=epoch
+	active=next
+	last_focus=point
+	last_direction=f
+
+func release_high(id:int) -> void:
+	var c: Dictionary=cells[id]
+	c.proxy.show()
+	for item: Array in c.nodes:
+		var part: MeshInstance3D=item[0]
+		part.mesh=null
+		part.show()
+	high.erase(id)
+	preparing.erase(id)
+
+func resident_bytes() -> int:
+	var n:=0
+	for id: int in resident:n+=int(cells[id].bytes)
+	return n
+
+func trim_cache(incoming:int=0, extra:int=0) -> bool:
+	while resident.size()+extra>RESIDENT_LIMIT or resident_bytes()+incoming>BYTE_LIMIT:
+		var candidate:=-1
+		for id: int in resident:
+			if id in active or preparing.has(id):continue
+			if candidate<0 or int(last_used.get(id,0))<int(last_used.get(candidate,0)):candidate=id
+		if candidate<0:return false
+		resident.erase(candidate)
+		evictions+=1
+	return true
+
+func tick_cache() -> void:
+	for id: int in pending.keys():
+		var path:=ROOT+"near%d.res"%id
+		var status:=ResourceLoader.load_threaded_get_status(path)
+		if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
+		if status==ResourceLoader.THREAD_LOAD_LOADED:
+			var loaded:=ResourceLoader.load_threaded_get(path) as Asset
+			if loaded and trim_cache(cells[id].bytes,1):
+				resident[id]=loaded
+				async_ms.append([id,(Time.get_ticks_usec()-int(pending[id]))*.001])
+		else:errors.append([id,int(status)])
+		pending.erase(id)
+	for id: int in active:
+		if resident.has(id) or pending.has(id) or pending.size()>=LOAD_LIMIT:continue
+		var result:=ResourceLoader.load_threaded_request(ROOT+"near%d.res"%id,"Resource",false)
+		if result==OK:pending[id]=Time.get_ticks_usec()
+		else:errors.append([id,int(result)])
+	var attached:=0
+	var start:=Time.get_ticks_usec()
+	for id: int in active:
+		if high.has(id) or not resident.has(id):continue
+		var c: Dictionary=cells[id]
+		var index:=int(preparing.get(id,0))
+		var source: Asset=resident[id]
+		while index<c.nodes.size() and attached<ATTACH_PER_FRAME and (attached==0 or Time.get_ticks_usec()-start<ATTACH_BUDGET_US):
+			var item: Array=c.nodes[index]
+			var part: MeshInstance3D=item[0]
+			var mesh: ArrayMesh=source.meshes[item[1]]
+			part.hide()
+			part.mesh=mesh
+			for s in mesh.get_surface_count():
+				if mesh.surface_get_material(s)!=item[2][s]:mesh.surface_set_material(s,item[2][s])
+				if item[3][s]:part.set_surface_override_material(s,item[3][s])
+			index+=1
+			attached+=1
+		if index==c.nodes.size():
+			for item: Array in c.nodes:item[0].show()
+			c.proxy.hide()
+			high[id]=true
+			preparing.erase(id)
+		else:preparing[id]=index
+		if attached>=ATTACH_PER_FRAME or Time.get_ticks_usec()-start>=ATTACH_BUDGET_US:break
+	peak_resident=maxi(peak_resident,resident.size())
+	peak_bytes=maxi(peak_bytes,resident_bytes())
+	peak_attached=maxi(peak_attached,attached)
+
+func _process(_delta:float)->void:
+	if cells.size()!=25 or not is_instance_valid(game):return
+	var camera:=game.get_viewport().get_camera_3d()
+	if not camera:return
+	var point:=camera.global_position
+	var direction:Vector3=-camera.global_basis.z
+	var f:=Vector2(direction.x,-direction.z).normalized()
+	if not last_focus.is_finite() or point.distance_squared_to(last_focus)>16. or last_direction.dot(f)<.979:
+		request_focus(point,direction)
+	tick_cache()
+
+func snapshot() -> Dictionary:
+	return {"high":high.keys(),"wanted":active.duplicate(),"resident":resident.keys(),"pending":pending.keys(),
+		"cache_hits":hits,"cache_misses":misses,"evictions":evictions,"resident_geometry_estimate_bytes":resident_bytes(),
+		"peak_bytes":peak_bytes,"peak_resident":peak_resident,"peak_high_limit":HIGH_LIMIT,
+		"peak_attached_in_frame":peak_attached,"loads_ms":async_ms.duplicate(),"errors":errors.duplicate()}

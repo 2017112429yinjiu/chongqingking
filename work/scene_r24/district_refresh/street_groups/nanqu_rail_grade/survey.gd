@@ -91,6 +91,19 @@ func verify() -> void:
 		camera.reset_physics_interpolation()
 		camera.force_update_transform()
 		await frames(3)
+		if plan.get("wait_for_cells",false):
+			var pager=scene.get_node_or_null("DistrictCells")
+			var ready:=false
+			var state:Dictionary={}
+			if pager:
+				for tick in 1500:
+					await process_frame
+					state=pager.snapshot()
+					if state.high.size()==5 and state.pending.is_empty() and state.wanted.all(func(id):return id in state.high):
+						ready=true
+						break
+			check("resident_"+str(v.id), ready, {"wanted":state.get("wanted",[]),"high":state.get("high",[])})
+			FileAccess.open(output.path_join("resident-views.json"),FileAccess.WRITE).store_string(JSON.stringify(checks," "))
 		RenderingServer.force_draw(false,1.0/60.0)
 		var frame:=root.get_texture().get_image()
 		var error:=frame.save_png(output.path_join(v.id+".png"))

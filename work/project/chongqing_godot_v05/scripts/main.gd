@@ -227,6 +227,12 @@ func _ready() -> void:
 	else:
 		# Start at the pedestrian-scale material review view without reordering shortcuts.
 		explorer.go_to_view("r23_main_road" if street_block else "central_steps")
+	if district_500_enabled and FileAccess.file_exists(preload("res://scripts/district_cells.gd").archive_path()) and not "--qa-bake-cells" in OS.get_cmdline_user_args() and not "--qa-full-detail" in OS.get_cmdline_user_args():
+		var cache := preload("res://scripts/district_cells.gd").new()
+		cache.name = "DistrictCells"
+		add_child(cache)
+		if not cache.install(self):
+			cache.queue_free()
 	_mode_changed(explorer.walking)
 	print("CQ_READY ", JSON.stringify({"engine": Engine.get_version_info().string, "renderer": RenderingServer.get_current_rendering_method(), "collisions": collision_stats, "spawn": config.get("walk_spawn")}))
 	if "--r23-test" in OS.get_cmdline_user_args():
