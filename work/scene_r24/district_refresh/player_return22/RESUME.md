@@ -53,3 +53,9 @@
 原先两块石铺地形填到了窗格内；第一版降低原顶点时出现锯齿形侧坡。按两窗长度重新裁出窄的采光院，铺低位石板、做闭合侧挡和压顶。首测图随档保留。原眼同矩阵复拍有 46,246 个像素的最大通道差超过 12。玩家沿两窗去回走了 6.643/6.569 米，12 个运行断面逐点量了真窗台到步面的净高。
 
 [改前](evidence/mapped_window/05-mapped-window-before.png) · [改后](evidence/mapped_window/05-mapped-window-after.png) · [窗前实走](evidence/mapped_window/window-verge.json) · [逐窗断面](evidence/mapped_window/built-sections.json) · [原街门洞](evidence/mapped_window/doors.json)
+
+## 03 红展栏、06 蓝篷巷与 07 后梯
+
+给 41 号原展墙接了石铺平台、背坡和端部压顶。墙后 23 个断面均有实物承托。末端一条射线恰在裁边上，精确边线结果和向内 3 厘米复测一并保留。两楼间石铺巷接回凉亭子低位路线；46 号后门继续使用原先的 33 级踏步，双手栏净距 2.198 米。三个去回依次是 13.753/13.722、13.188/13.235、13.642/13.746 米。
+
+[红展栏原眼](evidence/north_yards/03-retaining-display-after.png) · [蓝篷巷原眼](evidence/north_yards/06-blue-awning-lane-after.png) · [后梯原眼](evidence/north_yards/07-rear-stair-after.png) · [实走及逐点截面](evidence/north_yards/north-yard-walks.json)
