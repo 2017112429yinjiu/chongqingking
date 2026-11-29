@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 南区路分隔墙脚
+
+用 `--explore-500 --refresh-plot=nanqu-wall` 从登记街面的原沥青起步，朝东侧汇口看墙脚。固定机位另有两张贴近墙脚的正反观察图。[登记眼与可编辑网格](nanqu_wall_foot/README.md)
+
 ## 东界住宅路
 
 住宅路 734116595 可从原城接头骑至中兴路；游戏定位点为 `residential734`、`residential734-return` 和 `residential734-footpath`。[沿线地图、可编辑源与实测入口](east_residential_seam/README.md) · [住宅路固定前后图、双向实骑与车轮剖面](evidence/grid-return/residential-734116595/README.md)

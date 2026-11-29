@@ -371,6 +371,7 @@ static func install(city: Node3D) -> Dictionary:
 	var residential_base := "res://assets/district_500/residential-734116595"
 	install_street_group(district, residential_base + ".glb", residential_base + ".json", "ResidentialRoad734")
 	var residential_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(residential_base + ".json"))
+	preload("res://scripts/nanqu_wall_banks.gd").install(city, district)
 	var player_points: Dictionary = district.get_meta("acceptance_player_points", {})
 	for pair: Array in [[district.get_node("EastRoadSeam"),seam_plan],[district.get_node("ResidentialRoad734"),residential_plan]]:
 		var layer: Node3D = pair[0]
@@ -381,6 +382,7 @@ static func install(city: Node3D) -> Dictionary:
 			assert(part and donor, mesh_name)
 			part.material_override = donor.get_active_material(0)
 		player_points.merge(road_plan.player_points)
+	player_points["nanqu-wall"] = [[95.896706, -90.406746, 9.124645], [103.896706, -92.006746, 9.038132]]
 	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
