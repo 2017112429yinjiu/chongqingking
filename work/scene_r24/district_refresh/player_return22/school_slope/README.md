@@ -5,3 +5,5 @@
 建模以正常场景的 2,809 个有效地面采样控制道路、低挡墙和树池。长屋占地 168.1 平方米，轮廓取自 Shi 等的东亚建筑开放数据，经 Overture 2026-11-18.0 获取；屋面分段辅以航片观察。屋高、门后用途和材料缺少现场量测。新长屋只建外壳，邻近的 35.8 平方米小轮廓受阴影影响，作为避让空间。石铺宽度、树池的位置与种植是玩法设计。航片保留出处，仓库发布开放轮廓与自行建模的模型。[两个源轮廓、署名与图源](roof-control.json) · [数据分片](source-catalog.json) · [查询记录](source-query.log)
 
 用 Blender 4.3.2 的后台模式运行本目录 court.py，将输出目录放在 -- 之后。与游戏工程同一目录结构下可重开 tiled-mati-court.blend。引擎复测入口为 walk.gd，使用 Godot 4.6.3 正常 first_shift.tscn、--day-one-test 与独立 CQ_QA_DIR。[22 个承托断面及真实去回](../evidence/mati_slope/mati-court-walk.json)
+
+原 200 米西侧住宅连接路在第一座树池下急转。实测树池石边横压原轨迹，原输入停在第 89/92 个目标。该玩法树池沿北向退入院内 3.40 米，新边重测，骑行与院坝步行路线分别验证。[原停点、车轮探针和修后实走](../evidence/final/west-residential/README.md)

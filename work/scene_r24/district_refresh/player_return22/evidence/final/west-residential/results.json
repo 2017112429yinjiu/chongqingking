@@ -1,0 +1,50 @@
+{
+ "previous_game": "cb8f8eaaabf0b9afeb7d0779e1fe2b5087a3e8de",
+ "route_id": 25,
+ "name": "West residential link",
+ "old_original_targets": 89,
+ "old_formal_targets": 89,
+ "total_targets": 92,
+ "old_end_godot": "(-66.77138, 32.80909, -95.35674)",
+ "touched_wall": [
+  {
+   "at": "(-66.84296, 32.82487, -95.34031)",
+   "body_path": "City/OuterDistrict500/PlayerReturnMatiCourtyard/COL_Player11_TerraceWallsAndSeatEdges/CQ_StaticCollision",
+   "contact": "(-67.06877, 33.10865, -96.0507)",
+   "count": 21,
+   "first_tick": 2562,
+   "normal": "(0.488535, 0.0, 0.872545)"
+  }
+ ],
+ "twelve_wheel_height_rays_hitting_wall_old": 8,
+ "twelve_wheel_height_rays_hitting_wall_new": 0,
+ "fixed_original_targets_out_back": [
+  92,
+  92
+ ],
+ "physical_road_width_m": 2.7,
+ "planter_center_en_old_new": [
+  [
+   -66.4,
+   97.8
+  ],
+  [
+   -66.4,
+   101.2
+  ]
+ ],
+ "nearest_route_axis_m": 2.6534511494129225,
+ "clearance_to_nominal_road_edge_m": 1.3034511494129224,
+ "clearance_to_stone_court_walk_edge_m": 4.403357879998084,
+ "original_source": "work/scene_r24/district_age/road_queries.json",
+ "distance_method": "Closest horizontal separation of the planter perimeter sampled at 161 points per side to all measured road centreline segments. The original perimeter intersects the original road.",
+ "preflight_26_road_directions": {
+  "out": 26,
+  "back": 26
+ },
+ "stone_court": {
+  "sections": 22,
+  "checks": 8,
+  "passed": 8
+ }
+}

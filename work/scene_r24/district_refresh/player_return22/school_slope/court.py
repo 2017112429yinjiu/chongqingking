@@ -83,7 +83,8 @@ def build(out):
             top(garden,[(*in_a,higha[2]-.055),(*in_b,highb[2]-.055),(*inner_b,highb[2]-.064),(*inner_a,higha[2]-.064)],gravel)
             top(garden,[(*inner_a,higha[2]-.064),(*inner_b,highb[2]-.064),(*c,topz-.065)],turf)
         trees.append({'name':'Player11_CourtTree_'+str(num),'donor':donor,'enu':[*c,topz-.083]})
-    terrace([-66.4,97.8],[.75,.42],2.41,1.20,'Outer500_Plant_018',1)
+    # The original 2.7 m residential road turns below this court. Keep the planter inside the yard.
+    terrace([-66.4,101.2],[.75,.42],2.41,1.20,'Outer500_Plant_018',1)
     terrace([-57.6,106.9],[.48,.88],2.17,1.24,'Outer500_Plant_010',2)
     terrace([-55.9,117.8],[-.45,.89],3.10,1.42,'Outer500_Plant_018',3)
     # The public satellite and independent footprint agree on the long low rear roof.
