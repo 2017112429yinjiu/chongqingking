@@ -20,11 +20,15 @@ func observe(args:Array)->void:
 	view.force_update_transform();view.reset_physics_interpolation()
 	for i in 4: await process_frame
 	var prediction:Array=[];var legacy:Array=[];var mismatches:Array=[]
+	var planes:=view.get_frustum()
+	var recorded:Array=[]
+	for plane:Plane in planes:recorded.append([plane.normal.x,plane.normal.y,plane.normal.z,plane.d])
+	if planes.size()!=6:mismatches.append("camera plane count")
 	for i in regions.size():
 		var c:=Vector2(-200+(i%5)*100,-200+floori(float(i)/5)*100)
 		var diff:=c-en;var dist:float=(diff.abs()-Vector2(50,50)).max(Vector2.ZERO).length()
 		var band:=-1 if dist<.001 else floori(dist/12.0)
-		var vis:=corner_class(regions[i],view.get_frustum())
+		var vis:=corner_class(regions[i],planes)
 		prediction.append([band,vis,dist,i]);legacy.append([dist-maxf(0.,diff.normalized().dot(Vector2(sin(yaw),cos(yaw))))*minf(.26*dist,23.),i])
 	prediction.sort_custom(func(a:Array,b:Array)->bool:
 		for k in 4:
@@ -40,9 +44,9 @@ func observe(args:Array)->void:
 			actual=cache.snapshot()
 			if actual.high.size()==5 and actual.pending.is_empty() and actual.wanted.all(func(id):return id in actual.high):ready=true;break
 		for row:Dictionary in actual.ranking:
-			if row.visibility!=corner_class(regions[row.id],view.get_frustum()):mismatches.append(row.id)
+			if row.visibility!=corner_class(regions[row.id],planes):mismatches.append(row.id)
 		if actual.wanted!=wanted:mismatches.append("ranking")
-	var row:={"pose":args,"eight_corner_ranking":prediction,"wanted":wanted,"former_dot_wanted":old,
+	var row:={"pose":args,"measured_viewport":[root.size.x,root.size.y],"world_planes":recorded,"eight_corner_ranking":prediction,"wanted":wanted,"former_dot_wanted":old,
 		"actual_high":actual.get("high",[]),"ready":ready,"errors":mismatches,"physics":support(en.x,en.y)}
 	rows.append(row)
 	if not ready or not mismatches.is_empty():misses.append(row)
