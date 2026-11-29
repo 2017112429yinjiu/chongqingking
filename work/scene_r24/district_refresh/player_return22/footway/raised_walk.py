@@ -66,6 +66,14 @@ def build(out):
             distance=row['inner_first_contact_m']-.12+.42*abs(s-row['s'])
             inner=min(inner,distance)
         return min(0.,inner-1.55),inner
+    # The original 42 approach crosses this ridge almost perpendicular to the wall.
+    # Its second station is the foot of the existing residential stair.
+    stair_base = np.array([85.299676, 191.684520])
+    gate_s = float((stair_base - pts[0]) @ axis[0])
+    def crossing_weight(s):
+        distance = abs(s - gate_s)
+        t = float(np.clip((3.20 - distance) / 1.95, 0., 1.))
+        return t * t * (3. - 2. * t)
     def at(s,v):
         outer,inner=edges(s)
         actual=outer+v if v<0 else outer+v*(inner-outer)/3.48
@@ -74,18 +82,38 @@ def build(out):
         blend=np.clip(min((s+5.)/5.,(cum[-1]+5.-s)/5.),0,1)
         target=np.interp(s,cum,chain[:,2])+.05+.012*v
         if actual>max(.10,inner*.58):target+=(z+.018-target)*np.clip((actual-max(.10,inner*.58))/max(.05,inner-max(.10,inner*.58)),0,1)
+        # Behind the retained stone crest, meet the lower original stair landing.
+        landward = float(np.clip((actual - .10) / .98, 0., 1.))
+        target += (z + .024 - target) * crossing_weight(s) * landward
         return (*en,z+.018+blend*(target-z-.018))
-    stations=np.unique(np.r_[np.arange(-5.,cum[-1]+5.,.54),cum,cum[-1]+5.])
+    def approach(s, fraction):
+        lip = at(s, -.08)
+        outer, _ = edges(s)
+        depth = 2.10 * crossing_weight(s)
+        en = plan(s, outer - .08 - depth * fraction)
+        smooth = fraction * fraction * (3. - 2. * fraction)
+        return (*en, lip[2] * (1. - smooth) + (land(en) + .020) * smooth)
+
+    stations=np.unique(np.r_[np.arange(-5.,cum[-1]+5.,.54),cum,cum[-1]+5.,gate_s+np.array([-3.20,-1.25,0.,1.25,3.20])])
     for i,(s,t) in enumerate(zip(stations,stations[1:])):
         if t-s<.006:continue
         for l,r,mat in [(-.08,.12,cap),(.12,.92,flag),(.92,1.93,flag),(1.93,2.12,cap),(2.12,3.48,flag)]:
             p=[at(s,l),at(t,l),at(t,r),at(s,r)]
             orient(slab,p,mat,[(s/2,l/2),(t/2,l/2),(t/2,r/2),(s/2,r/2)],(0,0,1))
+        if max(crossing_weight(s), crossing_weight(t)) > .001:
+            # Make the short street-side apron meet the lip and existing pavement
+            # as actual UV-mapped stone faces that also support the walking body.
+            bands = [0., .09, .25, .50, .75, 1.]
+            for inner, outer in zip(bands, bands[1:]):
+                corners = [approach(s, inner), approach(t, inner),
+                           approach(t, outer), approach(s, outer)]
+                mat = cap if inner == 0. else flag
+                orient(slab, corners, mat, [(x/2., y/2.) for x,y,z in corners], (0,0,1))
         l,r=at(s,-.08),at(t,-.08)
         low=[(*q[:2],min(q[2]-.024,land(q[:2])-.075)) for q in (l,r)]
         vec=plan(t,-.08)-plan(s,-.08)
         orient(skirt,[*low,r,l],masonry,[(s/2,low[0][2]/2),(t/2,low[1][2]/2),(t/2,r[2]/2),(s/2,l[2]/2)],(vec[1],-vec[0],0))
     group.save(out)
     route=[at(s,1.28) for s in np.linspace(-4.8,cum[-1]+4.8,19)]
-    (out/'footway-route.json').write_text(json.dumps({'ridge_parent':'COL_Outer500_Retaining_and_boundaries','old_top_enu':chain.tolist(),'outermost_shift_toward_shoulder_m':min(edges(s)[0] for s in stations),'actual_minimum_width_m':min(edges(s)[1]-edges(s)[0] for s in stations),'width_next_to_occupied_fronts_m':[min(frontage(t) for t in stations),max(frontage(t) for t in stations)],'walking_enu':route},indent=1)+'\n')
+    (out/'footway-route.json').write_text(json.dumps({'ridge_parent':'COL_Outer500_Retaining_and_boundaries','old_top_enu':chain.tolist(),'outermost_shift_toward_shoulder_m':min(edges(s)[0] for s in stations),'actual_minimum_width_m':min(edges(s)[1]-edges(s)[0] for s in stations),'width_next_to_occupied_fronts_m':[min(frontage(t) for t in stations),max(frontage(t) for t in stations)],'walking_enu':route,'residential_crossing':{'original_stair_base_en':stair_base.tolist(),'ridge_station_m':gate_s,'street_apron_depth_m':2.10,'full_width_along_ridge_m':2.50,'taper_each_side_m':1.95,'type':'authored graded stone apron between the retained ridge and the original residential stair'}},indent=1)+'\n')
 if __name__=='__main__':build(Path(sys.argv[sys.argv.index('--')+1]).resolve())
