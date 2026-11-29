@@ -67,3 +67,7 @@
 ## 17 铁路北桥台
 
 玩家图与原生实拍有 222 个三维／图像对应点。两股铁路的明暗线交接控制保留在独立源中。11 条截线首撞新承托，原铁路双墩仍在，玩家沿桥脚公共侧步行 17.637 米后折返 17.482 米。原生画面退出时 Mesa 报两项释放纹理提示，前后图与矩阵均已写出。[登记眼改前](evidence/rail/17-rail-abutment-before.png) · [改后](evidence/rail/17-rail-abutment-after.png) · [实走](evidence/rail/rail-portal-walk.json) · [公路平面核对](evidence/rail/public-road-clearance.json)
+
+## 04 校门方向的公共步道
+
+旧石墙侧面和原地形经 Windows 图与父版的 56 个对应点锁住。补成石铺步道和回接坡端后，首次走到 42 号仍撞窗台。按四个身体高度读取实际突出尺寸，局部向既有路肩渐宽 1.335 米。最窄 1.55 米，19 处承托逐点命中，实走去程 30.247 米、返程 29.992 米并回到原脚点。[原机位前后](evidence/footway/native-comparison.json) · [改后画面](evidence/footway/04-registered-footway-after.png) · [两次旧障碍](evidence/footway/first-attempt) · [实际轨迹](evidence/footway/footway-trip.json)

@@ -342,6 +342,9 @@ static func install(city: Node3D) -> Dictionary:
 	if not "--qa-parent-player-rail" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var rail := "res://assets/district_500/return22-rail"
 		install_street_group(district, rail + ".glb", rail + ".json", "PlayerReturnRailTransition")
+	if not "--qa-parent-player-footway" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
+		var footway := "res://assets/district_500/return22-footway"
+		install_street_group(district, footway + ".glb", footway + ".json", "PlayerReturnRidgeFootway")
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))
