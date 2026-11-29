@@ -126,7 +126,7 @@ def waist(scope, part, edge, route, ground_at):
     pillars=scope.mesh('COL_Player43_StairLandingBearings')
     mat=scope.finish('stair bearing masonry',(.65,.64,.57),'stone_wall_05_diff_2k.jpg',.22)
     records=[]
-    for u,v,up in [(2.72,-3.05,4.00),(9.00,-2.24,3.14),(15.45,-1.53,2.13)]:
+    for u,v,up in [(4.02,-3.16,3.833),(9.00,-2.24,3.14),(15.45,-1.53,2.13)]:
         e,n,_=edge.world(u,v,0);ground=ground_at(e,n)-edge.height
         box(pillars,edge.world,u-.16,u+.16,v-.24,v+.24,ground-.18,up-.17,mat)
         box(pillars,edge.world,u-.24,u+.24,v-.32,v+.32,up-.23,up+.01,mat)
