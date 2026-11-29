@@ -1,6 +1,10 @@
 # 500 米城区试玩与玩家返图
 
-当前实测制作提交 `07aaf97b804fc32e76026c3283db31e403ed059e`。下方云端命令指定实际安装的 Godot 4.6.3 与 X11 显示。使用 `--explore-500 --refresh-plot=00-tool-eye` 可从工作台斜近脚点开始；`--repair-court` 从街肩进场打气。从解放西路街肩走向 05 星辰花园可用已有的 `--refresh-plot=26`。07 原核铺面、11 坡面观察及地图人行路有各自的复核脚点。[最终实测与原生玩家窗口](evidence/final/build-07aaf97b/README.md) · [05／07／11 原机位对照](evidence/grid-return/README.md) · [渲染成本与硬件复核范围](evidence/cells/render-cost/README.md)
+## 09b 东界道路
+
+正常首班中用 `--explore-500 --refresh-plot=grid09-east-road` 从南区路看向共路口，用 `--refresh-plot=grid09-walkway` 从中兴路石铺徒步。原报告的回望入口是 `--refresh-plot=grid09-original-eye`。[地图、增量源和运行方式](east_road_seam/README.md)
+
+此前 05／07／11 联合实测制作提交 `07aaf97b804fc32e76026c3283db31e403ed059e`。下方云端命令指定实际安装的 Godot 4.6.3 与 X11 显示。使用 `--explore-500 --refresh-plot=00-tool-eye` 可从工作台斜近脚点开始；`--repair-court` 从街肩进场打气。从解放西路街肩走向 05 星辰花园可用已有的 `--refresh-plot=26`。07 原核铺面、11 坡面观察及地图人行路有各自的复核脚点。[最终实测与原生玩家窗口](evidence/final/build-07aaf97b/README.md) · [05／07／11 原机位对照](evidence/grid-return/README.md) · [渲染成本与硬件复核范围](evidence/cells/render-cost/README.md)
 
 从仓库根目录启动正常首班场景。已安装固定版 Godot 的 Windows 工作站可直接双击 [试玩500米城区.cmd](../../../试玩500米城区.cmd)。要从某张返图的位置进入，把下例中的 14 改为 01 至 22。
 

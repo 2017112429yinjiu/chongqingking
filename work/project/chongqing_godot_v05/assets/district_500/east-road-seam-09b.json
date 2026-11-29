@@ -1,0 +1,195 @@
+{
+ "new_meshes": [
+  "COL_EastSeam_Nanqu",
+  "COL_EastSeam_ZhongxingSouth",
+  "COL_EastSeam_BatteredShoulder",
+  "COL_EastSeam_Kerb",
+  "COL_EastSeam_Walkway",
+  "COL_EastSeam_Splitter",
+  "COL_EastSeam_SplitterWall",
+  "EastSeam_LanePaint",
+  "COL_EastSeam_Jiefang",
+  "COL_EastSeam_ZhongxingNorth"
+ ],
+ "replacement_meshes": [
+  "COL_Outer500_Surface_07_02",
+  "COL_Outer500_Surface_07_03",
+  "COL_Outer500_Surface_07_04",
+  "COL_Outer500_Surface_08_02",
+  "COL_Outer500_Surface_08_03",
+  "COL_Outer500_Surface_09_02"
+ ],
+ "retired_objects": [],
+ "verge_trees": {
+  "Outer500_Plant_016": {
+   "mesh_enu": [
+    136.0,
+    -30.0,
+    18.748073
+   ],
+   "soil_up": 18.836052
+  },
+  "Outer500_Plant_065": {
+   "mesh_enu": [
+    170.0,
+    -103.0,
+    16.357093
+   ],
+   "soil_up": 16.390381
+  },
+  "Outer500_Plant_236": {
+   "mesh_enu": [
+    118.0,
+    -86.0,
+    10.573546
+   ],
+   "soil_up": 10.700027
+  },
+  "Outer500_Plant_260": {
+   "mesh_enu": [
+    113.0,
+    -85.4,
+    10.044306
+   ],
+   "soil_up": 10.07904
+  }
+ },
+ "core_ground_tip": {
+  "east": 100.0,
+  "north": -88.0,
+  "old_up": 9.814,
+  "new_up": 9.13
+ },
+ "footway_stations_enu": [
+  [
+   102.27516,
+   -82.59168,
+   10.13884
+  ],
+  [
+   104.529,
+   -84.61994,
+   9.72348
+  ],
+  [
+   107.0,
+   -85.93523,
+   9.36114
+  ],
+  [
+   109.5,
+   -87.24442,
+   9.16372
+  ],
+  [
+   112.0,
+   -88.55361,
+   9.12748
+  ],
+  [
+   114.5,
+   -89.8628,
+   9.15748
+  ],
+  [
+   117.0,
+   -91.172,
+   9.18748
+  ],
+  [
+   119.4434,
+   -92.56623,
+   9.21181
+  ],
+  [
+   122.2434,
+   -94.90034,
+   9.04878
+  ],
+  [
+   125.0434,
+   -95.90295,
+   9.31889
+  ],
+  [
+   127.8434,
+   -96.60214,
+   9.59257
+  ],
+  [
+   130.6434,
+   -97.33404,
+   9.98413
+  ],
+  [
+   133.4434,
+   -98.15795,
+   10.4351
+  ],
+  [
+   136.2434,
+   -98.91719,
+   10.94454
+  ]
+ ],
+ "player_points": {
+  "grid09-walkway": [
+   [
+    102.27516,
+    -82.59168,
+    10.13884
+   ],
+   [
+    107.0,
+    -85.93523,
+    10.911140000000001
+   ]
+  ],
+  "grid09-east-road": [
+   [
+    99.594,
+    -90.448,
+    9.184
+   ],
+   [
+    118.0434,
+    -95.5934,
+    10.08
+   ]
+  ],
+  "grid09-original-eye": [
+   [
+    99.594,
+    -90.448,
+    9.184
+   ],
+   [
+    98.67404,
+    -90.056,
+    10.79102
+   ]
+  ]
+ },
+ "material_donors": {
+  "COL_EastSeam_Nanqu": "COL_Road_1189963547_0_asphalt",
+  "COL_EastSeam_ZhongxingSouth": "COL_Road_1189963547_0_asphalt",
+  "COL_EastSeam_Kerb": "COL_Road_1189963552_0_curb_concrete",
+  "COL_EastSeam_Walkway": "COL_Road_1189963552_0_pavement",
+  "COL_EastSeam_Splitter": "COL_Road_1189963552_0_pavement",
+  "COL_EastSeam_SplitterWall": "COL_R23_PathFoundations",
+  "EastSeam_LanePaint": "Road_paint_1189963547_line_white",
+  "COL_EastSeam_Jiefang": "COL_Road_1189963547_0_asphalt",
+  "COL_EastSeam_ZhongxingNorth": "COL_Road_1189963547_0_asphalt"
+ },
+ "surface_textures": {
+  "East seam Shoulder": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg"
+ },
+ "pbr_maps": {
+  "East seam Shoulder": [
+   "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   false,
+   0.78
+  ]
+ }
+}

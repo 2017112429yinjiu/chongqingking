@@ -364,6 +364,19 @@ static func install(city: Node3D) -> Dictionary:
 		var grid_points: Dictionary = district.get_meta("acceptance_player_points")
 		grid_points.merge(grid_plan.player_points)
 		preload("res://scripts/grid07_pavement.gd").install(city)
+	var seam := "res://assets/district_500/east-road-seam-09b"
+	install_street_group(district, seam + ".glb", seam + ".json", "EastRoadSeam")
+	var seam_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(seam + ".json"))
+	preload("res://scripts/east_road_core_tip.gd").install(city,seam_plan.core_ground_tip)
+	var seam_layer := district.get_node("EastRoadSeam")
+	for mesh_name: String in seam_plan.material_donors:
+		var part := seam_layer.find_child(mesh_name, true, false) as MeshInstance3D
+		var donor := city.find_child(seam_plan.material_donors[mesh_name], true, false) as MeshInstance3D
+		assert(part and donor, mesh_name)
+		part.material_override = donor.get_active_material(0)
+	var player_points: Dictionary = district.get_meta("acceptance_player_points", {})
+	player_points.merge(seam_plan.player_points)
+	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))
@@ -450,12 +463,19 @@ static func install(city: Node3D) -> Dictionary:
 			if prior:
 				prior.hide()
 			continue
+		var trunk_base_up: float=p[2]
+		if seam_plan.get("verge_trees", {}).has(name):
+			var verge: Dictionary=seam_plan.verge_trees[name]
+			p=verge.mesh_enu
+			trunk_base_up=verge.soil_up
+			var retained:=district.find_child(name,true,false) as MeshInstance3D
+			retained.position=enu(p)
 		var cylinder := CylinderShape3D.new()
 		cylinder.radius = 0.13 * tree.width_scale
 		cylinder.height = 1.8 * tree.height_scale
 		var shape := CollisionShape3D.new()
 		shape.shape = cylinder
-		shape.position = Vector3(p[0], p[2] + cylinder.height / 2.0, -p[1])
+		shape.position = Vector3(p[0], trunk_base_up + cylinder.height / 2.0, -p[1])
 		trunks.add_child(shape)
 		var scan_height := 4.54 if int(tree.species) == 0 else 5.02
 		distant_trees.append({"position":[p[0], p[2], -p[1]], "height":scan_height * float(tree.height_scale),
