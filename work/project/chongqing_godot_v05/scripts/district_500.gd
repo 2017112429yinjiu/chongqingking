@@ -324,6 +324,9 @@ static func install(city: Node3D) -> Dictionary:
 	if not "--qa-parent-player-canopies" in OS.get_cmdline_user_args() and not "--qa-parent-player-library" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
 		var canopy_layer := "res://assets/district_500/return22-library"
 		install_street_group(district, canopy_layer + ".glb", canopy_layer + ".json", "PlayerReturnLibrary")
+	if arcade10_active and not "--qa-parent-player-glazing" in OS.get_cmdline_user_args() and not "--qa-parent-player-rooms" in OS.get_cmdline_user_args():
+		var layer := "res://assets/district_500/return22-glazing"
+		install_street_group(district, layer + ".glb", layer + ".json", "PlayerReturnArcades")
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
 	ground.set_shader_parameter("street_mask", load("res://assets/district_500/surface_mask.png"))

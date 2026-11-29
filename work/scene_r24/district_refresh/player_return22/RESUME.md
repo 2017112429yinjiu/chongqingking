@@ -35,3 +35,9 @@
 二层外廊的玩家原眼复原后，沿屋架还查出四组穿窗树冠。保留两株实装树根，按校舍外包体留出 0.22 米；十个树网格最终余交为零。三组固定机位保留同投影和同视图。原取件交接按 E 完成，走到收件点 83.525 米，再沿楼内路线走到上层教室 53.841 米。
 
 [玩家原眼改前](evidence/library/13-player-gallery-before.png) · [改后](evidence/library/13-player-gallery-after.png) · [修枝测量](evidence/library/canopy-clearance.json) · [取件和交付](evidence/library/delivery_take.json)
+
+## 20 国浩通廊与 21 中兴街铺
+
+国浩两侧裙房加入 0.26 米窗洞进深和连廊底部节点。中兴四铺逐个落槛，局部开掉原先遮住中间两铺的旧竖面。四铺的 12 条取景射线现在首撞玻璃或把手。实装材质逐面核到颜色、法线、粗糙度和 UV。街到廊店去回 25.867/25.907 米；国浩两塔间 47.787/47.827 米，上街 43.512/43.496 米。下街旧线两向仍撞 25 号石门翼，与禁用本次图层的同输入停点相距不足 1 毫米。
+
+[20 原眼](evidence/arcades/20-guoco-passage-after.png) · [21 原眼](evidence/arcades/21-arcade-doors-after.png) · [门口首撞](evidence/arcades/first-visible-doors.json) · [运行材质](evidence/arcades/live-glass-materials.json) · [国浩原线](evidence/arcades/guoco-original.json) · [国浩复测](evidence/arcades/guoco-candidate.json)
