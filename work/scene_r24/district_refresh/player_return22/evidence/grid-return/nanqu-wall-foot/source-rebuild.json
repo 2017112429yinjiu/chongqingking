@@ -1,0 +1,34 @@
+{
+ "tested_game": "b2f9e25430899c5d02275af8e755719586c15808",
+ "versions": {
+  "Python": "3.12.14",
+  "numpy": "2.3.5",
+  "shapely": "2.2.0",
+  "Pillow": "13.0.0"
+ },
+ "commands": [
+  [
+   "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+   "/workspace/chongqing-refresh/work/scene_r24/district_refresh/player_return22/nanqu_wall_foot/build.py",
+   "/workspace/work/runtime/district-refresh/nanqu-wall-foot-e19b0c34/post-timing-rebuild"
+  ],
+  [
+   "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+   "/workspace/chongqing-refresh/work/scene_r24/district_refresh/player_return22/nanqu_wall_foot/measure_overlap.py",
+   "/workspace/work/runtime/district-refresh/nanqu-wall-foot-e19b0c34/post-timing-rebuild"
+  ]
+ ],
+ "files": [
+  {
+   "name": "nanqu-wall-bank.glb",
+   "stored_and_rebuilt_sha256": "72f8aadb209f43f3ea4687a65a6a558e063fda191c9a31f57fef5d0010f68b76",
+   "bytes": 1954740
+  },
+  {
+   "name": "nanqu-wall-soil.glb",
+   "stored_and_rebuilt_sha256": "e2890aaaab341ada83c7055552ead0ee55e9a8be643fa322cd9fda49638f0fd8",
+   "bytes": 153688
+  }
+ ],
+ "same_exposed_area_and_construction_record": true
+}

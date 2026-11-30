@@ -1,0 +1,128 @@
+{
+ "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+ "normal_window": {
+  "pid": 216523,
+  "window": "0x200003",
+  "map_state": "IsViewable",
+  "native_display": ":0",
+  "pixels": [
+   800,
+   450
+  ],
+  "scene": "res://first_shift.tscn",
+  "normal_entry_arguments": [
+   "--explore-500",
+   "--refresh-plot=nanqu-wall"
+  ],
+  "engine_ready": {
+   "collisions": {
+    "bodies": 676,
+    "by_kind": {
+     "refined_structure": 676
+    },
+    "created": 676,
+    "failed": [],
+    "props": {
+     "method": "deduplicated root-aligned cylinders; foliage excluded",
+     "trunks_and_posts": 57
+    },
+    "reused": 0,
+    "skipped_meshes": 4580,
+    "triangles": 1372133
+   },
+   "engine": "4.6.3-stable (official)",
+   "renderer": "gl_compatibility",
+   "spawn": [
+    20.0,
+    9.4995,
+    76.0
+   ]
+  },
+  "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+  "screenshot_sha256": "7a3bb72156a206434a91014881edabb761c2acb9d2a8eb9416ec599c209ae992",
+  "seconds_to_image": 123.19,
+  "dominant_pixel_fraction": 0.04666666666666667,
+  "alive_at_screenshot": true
+ },
+ "real_render_timing": {
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "viewport": "(692.0, 389.0)",
+  "views": [
+   {
+    "gpu_p50_ms": 16733.6640625,
+    "gpu_p95_ms": 20982.13671875,
+    "samples": 150,
+    "view": "switchback",
+    "wall_p95_ms": 21030.123
+   },
+   {
+    "gpu_p50_ms": 22565.591796875,
+    "gpu_p95_ms": 28134.86328125,
+    "samples": 150,
+    "view": "crossing",
+    "wall_p95_ms": 28195.251
+   },
+   {
+    "gpu_p50_ms": 21414.25390625,
+    "gpu_p95_ms": 28695.734375,
+    "samples": 150,
+    "view": "301",
+    "wall_p95_ms": 28735.865
+   }
+  ],
+  "window": "(1152, 648)"
+ },
+ "separate_sparse_software_timing": {
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "viewport": "(692.0, 389.0)",
+  "views": [
+   {
+    "median_ms": 17901.723,
+    "samples": 8,
+    "view": "switchback",
+    "wall_frame_intervals_ms": [
+     17313.602,
+     16320.593,
+     16454.857,
+     17628.516,
+     19014.436,
+     22464.198,
+     20347.448,
+     18174.93
+    ]
+   },
+   {
+    "median_ms": 22080.6715,
+    "samples": 8,
+    "view": "crossing",
+    "wall_frame_intervals_ms": [
+     21752.283,
+     21739.191,
+     21653.565,
+     22559.589,
+     22825.946,
+     21491.225,
+     22409.06,
+     22810.453
+    ]
+   },
+   {
+    "median_ms": 24255.821,
+    "samples": 8,
+    "view": "301",
+    "wall_frame_intervals_ms": [
+     26384.261,
+     24344.536,
+     26451.608,
+     25554.674,
+     21457.669,
+     20123.778,
+     20091.042,
+     24167.106
+    ]
+   }
+  ],
+  "warm_frames_per_view": 4,
+  "window": "(1152, 648)"
+ }
+}

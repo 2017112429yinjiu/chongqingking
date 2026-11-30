@@ -1,0 +1,552 @@
+{
+ "tested_game": "b2f9e25430899c5d02275af8e755719586c15808",
+ "entry": "Linux equivalent of R24 build 25b -AllRoads -Timing",
+ "runs": 27,
+ "cases": {
+  "bridge": {
+   "exit": 0,
+   "native_images": 12,
+   "engine_errors": [],
+   "passed": 42,
+   "count": 42
+  },
+  "counter": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 7,
+   "count": 7
+  },
+  "ground": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "below_another_level": 324.0,
+   "registered_bridge_grade_rays": 1043,
+   "underground_projection": 2004.0,
+   "samples_by_field": {
+    "contacts": 14,
+    "grid": 10000,
+    "routes": 30,
+    "sections": 16004,
+    "south_joint": 3240,
+    "void_samples": 48,
+    "western_extra": 310,
+    "western_median": 2798
+   }
+  },
+  "home": {
+   "exit": 0,
+   "native_images": 3,
+   "engine_errors": [],
+   "passed": 13,
+   "count": 13
+  },
+  "junction_profiles": {
+   "exit": 0,
+   "native_images": 4,
+   "engine_errors": [],
+   "passed": 67,
+   "count": 67
+  },
+  "lunch": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 35,
+   "count": 35
+  },
+  "market": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 5,
+   "count": 5
+  },
+  "north": {
+   "exit": 2,
+   "native_images": 2,
+   "engine_errors": [],
+   "passed": 45,
+   "count": 305
+  },
+  "older_crossings": {
+   "exit": 0,
+   "native_images": 12,
+   "engine_errors": [],
+   "passed": 19,
+   "count": 19
+  },
+  "pavement": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 10,
+   "count": 10
+  },
+  "repair": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 10,
+   "count": 10
+  },
+  "restore": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 5,
+   "count": 5
+  },
+  "ride": {
+   "exit": 0,
+   "native_images": 14,
+   "engine_errors": [],
+   "routes": 14,
+   "completed_legs": 28,
+   "total_legs": 28,
+   "travelled_metres": 3454.03
+  },
+  "save_resume": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 4,
+   "count": 4
+  },
+  "sections": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 3,
+   "count": 3
+  },
+  "single": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 8,
+   "count": 8
+  },
+  "sites": {
+   "exit": 0,
+   "native_images": 13,
+   "engine_errors": [],
+   "passed": 15,
+   "count": 15
+  },
+  "software-frame-intervals": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "measurement": {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "viewport": "(692.0, 389.0)",
+    "views": [
+     {
+      "median_ms": 17901.723,
+      "samples": 8,
+      "view": "switchback",
+      "wall_frame_intervals_ms": [
+       17313.602,
+       16320.593,
+       16454.857,
+       17628.516,
+       19014.436,
+       22464.198,
+       20347.448,
+       18174.93
+      ]
+     },
+     {
+      "median_ms": 22080.6715,
+      "samples": 8,
+      "view": "crossing",
+      "wall_frame_intervals_ms": [
+       21752.283,
+       21739.191,
+       21653.565,
+       22559.589,
+       22825.946,
+       21491.225,
+       22409.06,
+       22810.453
+      ]
+     },
+     {
+      "median_ms": 24255.821,
+      "samples": 8,
+      "view": "301",
+      "wall_frame_intervals_ms": [
+       26384.261,
+       24344.536,
+       26451.608,
+       25554.674,
+       21457.669,
+       20123.778,
+       20091.042,
+       24167.106
+      ]
+     }
+    ],
+    "warm_frames_per_view": 4,
+    "window": "(1152, 648)"
+   }
+  },
+  "teaching": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "passed": 85,
+   "count": 85
+  },
+  "timing": {
+   "exit": 0,
+   "native_images": 1,
+   "engine_errors": [],
+   "measurement": {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "viewport": "(692.0, 389.0)",
+    "views": [
+     {
+      "gpu_p50_ms": 16733.6640625,
+      "gpu_p95_ms": 20982.13671875,
+      "samples": 150,
+      "view": "switchback",
+      "wall_p95_ms": 21030.123
+     },
+     {
+      "gpu_p50_ms": 22565.591796875,
+      "gpu_p95_ms": 28134.86328125,
+      "samples": 150,
+      "view": "crossing",
+      "wall_p95_ms": 28195.251
+     },
+     {
+      "gpu_p50_ms": 21414.25390625,
+      "gpu_p95_ms": 28695.734375,
+      "samples": 150,
+      "view": "301",
+      "wall_p95_ms": 28735.865
+     }
+    ],
+    "window": "(1152, 648)"
+   }
+  },
+  "turns": {
+   "exit": 0,
+   "native_images": 3,
+   "engine_errors": [],
+   "passed": 7,
+   "count": 7
+  },
+  "player_out_0": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "total": 9,
+   "completed": 9,
+   "roads": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    24,
+    27
+   ]
+  },
+  "player_out_1": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "total": 9,
+   "completed": 9,
+   "roads": [
+    1,
+    4,
+    7,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28
+   ]
+  },
+  "player_out_2": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "total": 8,
+   "completed": 8,
+   "roads": [
+    2,
+    5,
+    8,
+    14,
+    17,
+    23,
+    26,
+    29
+   ]
+  },
+  "player_back_0": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "total": 9,
+   "completed": 9,
+   "roads": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    24,
+    27
+   ]
+  },
+  "player_back_1": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "total": 9,
+   "completed": 9,
+   "roads": [
+    1,
+    4,
+    7,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28
+   ]
+  },
+  "player_back_2": {
+   "exit": 0,
+   "native_images": 0,
+   "engine_errors": [],
+   "total": 8,
+   "completed": 8,
+   "roads": [
+    2,
+    5,
+    8,
+    14,
+    17,
+    23,
+    26,
+    29
+   ]
+  }
+ },
+ "north": {
+  "prior_failures": 260,
+  "current_failures": 260,
+  "same_identity_and_multiplicity": true,
+  "additional": [],
+  "resolved": [],
+  "same_named_checks": true,
+  "changed_check_details": [],
+  "pass_fail_flips": []
+ },
+ "original_report_exit": 1,
+ "core_ground": {
+  "grid": {
+   "previous": 10000,
+   "current": 10000
+  },
+  "void_samples": {
+   "previous": 48,
+   "current": 48
+  },
+  "sections": {
+   "previous": 16004,
+   "current": 16004
+  },
+  "underground_projection": {
+   "previous": 2004.0,
+   "current": 2004.0
+  },
+  "below_another_level": {
+   "previous": 324.0,
+   "current": 324.0
+  },
+  "registered_bridge_grade_rays": {
+   "previous": 1043,
+   "current": 1043
+  }
+ },
+ "native_ground_comparison": {
+  "grid": {
+   "samples": 10000,
+   "no_hit_prior": 240,
+   "no_hit_current": 240,
+   "different_heights": 0,
+   "owner_only": 0,
+   "support_present_absent_flips": []
+  },
+  "sections": {
+   "samples": 16004,
+   "no_hit_prior": 48,
+   "no_hit_current": 48,
+   "different_heights": 0,
+   "owner_only": 0,
+   "support_present_absent_flips": []
+  },
+  "road_section_missing_queries_identical": true
+ },
+ "parent_gameplay_outcomes": {
+  "bridge": {
+   "test_rows": 42,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "counter": {
+   "test_rows": 7,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "home": {
+   "test_rows": 13,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "junction_profiles": {
+   "test_rows": 67,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "lunch": {
+   "test_rows": 35,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "market": {
+   "test_rows": 5,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "north": {
+   "test_rows": 305,
+   "parent_exit": 2,
+   "candidate_exit": 2,
+   "same_per_check_or_road_outcome": true
+  },
+  "older_crossings": {
+   "test_rows": 19,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "pavement": {
+   "test_rows": 10,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "repair": {
+   "test_rows": 10,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "restore": {
+   "test_rows": 5,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "ride": {
+   "test_rows": 28,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "save_resume": {
+   "test_rows": 4,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "sections": {
+   "test_rows": 3,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "single": {
+   "test_rows": 8,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "sites": {
+   "test_rows": 15,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "teaching": {
+   "test_rows": 85,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "turns": {
+   "test_rows": 7,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "player_out_0": {
+   "test_rows": 9,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "player_out_1": {
+   "test_rows": 9,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "player_out_2": {
+   "test_rows": 8,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "player_back_0": {
+   "test_rows": 9,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "player_back_1": {
+   "test_rows": 9,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  },
+  "player_back_2": {
+   "test_rows": 8,
+   "parent_exit": 0,
+   "candidate_exit": 0,
+   "same_per_check_or_road_outcome": true
+  }
+ }
+}

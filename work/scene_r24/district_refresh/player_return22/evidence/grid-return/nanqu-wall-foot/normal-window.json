@@ -1,0 +1,44 @@
+{
+ "pid": 216523,
+ "window": "0x200003",
+ "map_state": "IsViewable",
+ "native_display": ":0",
+ "pixels": [
+  800,
+  450
+ ],
+ "scene": "res://first_shift.tscn",
+ "normal_entry_arguments": [
+  "--explore-500",
+  "--refresh-plot=nanqu-wall"
+ ],
+ "engine_ready": {
+  "collisions": {
+   "bodies": 676,
+   "by_kind": {
+    "refined_structure": 676
+   },
+   "created": 676,
+   "failed": [],
+   "props": {
+    "method": "deduplicated root-aligned cylinders; foliage excluded",
+    "trunks_and_posts": 57
+   },
+   "reused": 0,
+   "skipped_meshes": 4580,
+   "triangles": 1372133
+  },
+  "engine": "4.6.3-stable (official)",
+  "renderer": "gl_compatibility",
+  "spawn": [
+   20.0,
+   9.4995,
+   76.0
+  ]
+ },
+ "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+ "screenshot_sha256": "7a3bb72156a206434a91014881edabb761c2acb9d2a8eb9416ec599c209ae992",
+ "seconds_to_image": 123.19,
+ "dominant_pixel_fraction": 0.04666666666666667,
+ "alive_at_screenshot": true
+}

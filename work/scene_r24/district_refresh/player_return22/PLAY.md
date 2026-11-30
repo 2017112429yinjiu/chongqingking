@@ -2,7 +2,7 @@
 
 ## 南区路分隔墙脚
 
-用 `--explore-500 --refresh-plot=nanqu-wall` 从登记街面的原沥青起步，朝东侧汇口看墙脚。固定机位另有两张贴近墙脚的正反观察图。[登记眼与可编辑网格](nanqu_wall_foot/README.md) · [墙脚三组原生前后图、逐像素首碰和实骑](evidence/grid-return/nanqu-wall-foot/README.md)
+用 `--explore-500 --refresh-plot=nanqu-wall` 从登记街面的原沥青起步，朝东侧汇口看墙脚。固定机位另有两张贴近墙脚的正反观察图。[登记眼与可编辑网格](nanqu_wall_foot/README.md) · [墙脚三组原生前后图、逐像素首碰和实骑](evidence/grid-return/nanqu-wall-foot/README.md) · [南区路墙脚本版全路巡检与正常游戏窗口](evidence/grid-return/nanqu-wall-foot/final-play.md)
 
 ## 东界住宅路
 
