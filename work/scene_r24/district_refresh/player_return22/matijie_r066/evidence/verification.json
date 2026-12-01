@@ -1,0 +1,2753 @@
+{
+ "scene_before_art": "7652bb61c367ca1f2e822ccf16192f94b420a94e",
+ "first_push_sha": "c266b86ba73a06f75447fd65cb05835b1d30baaf",
+ "renderer": "gl_compatibility",
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "windows_hardware_run_in_this_batch": false,
+ "scene": "res://first_shift.tscn",
+ "views": [
+  {
+   "id": "north-185",
+   "eye_enu": [
+    -60.71,
+    185.13,
+    49.58
+   ],
+   "pixels": [
+    900,
+    560
+   ],
+   "same_matrix_projection_sun": true,
+   "max_channel_delta_over_12_fraction": 0.76718,
+   "paged_high": [
+    21,
+    22,
+    16,
+    17,
+    15
+   ]
+  },
+  {
+   "id": "bend-177",
+   "eye_enu": [
+    -62.91,
+    176.94,
+    48.8
+   ],
+   "pixels": [
+    900,
+    560
+   ],
+   "same_matrix_projection_sun": true,
+   "max_channel_delta_over_12_fraction": 0.60111,
+   "paged_high": [
+    21,
+    22,
+    16,
+    17,
+    15
+   ]
+  },
+  {
+   "id": "south-166",
+   "eye_enu": [
+    -63.66,
+    165.5,
+    46.96
+   ],
+   "pixels": [
+    900,
+    560
+   ],
+   "same_matrix_projection_sun": true,
+   "max_channel_delta_over_12_fraction": 0.72091,
+   "paged_high": [
+    21,
+    22,
+    16,
+    17,
+    15
+   ]
+  }
+ ],
+ "runs": {
+  "walk-street": {
+   "metres": {
+    "main_down": 47.16490304842583,
+    "lower_osm_join_out": 12.7262608138844,
+    "lower_osm_join_back": 12.7554593216628,
+    "main_up": 47.208856618031874,
+    "east_footway_out": 53.703364233952,
+    "east_footway_back": 54.0671752840281,
+    "old_34_join_out": 49.0757182920352,
+    "old_34_join_back": 49.2231295742095,
+    "old_35_join_out": 28.6591577129439,
+    "old_35_join_back": 28.3883985793218
+   },
+   "visited_grids": [
+    17,
+    22,
+    23
+   ],
+   "journeys": [
+    {
+     "end_enu": [
+      -62.4149971008301,
+      146.845306396484,
+      39.5713920593262
+     ],
+     "id": "main_down",
+     "legs": [
+      "down_0",
+      "down_2",
+      "down_4",
+      "down_6",
+      "down_8"
+     ],
+     "start_enu": [
+      -53.6199989318848,
+      192.063003540039,
+      48.0328674316406
+     ]
+    },
+    {
+     "gap_m": 0.122591033577919,
+     "id": "lower_osm_join",
+     "legs": [
+      "lower_osm_join_out",
+      "lower_osm_join_back"
+     ]
+    },
+    {
+     "end_enu": [
+      -53.65966796875,
+      191.99983215332,
+      48.0464363098145
+     ],
+     "id": "main_up",
+     "legs": [
+      "up_8",
+      "up_6",
+      "up_4",
+      "up_2",
+      "up_0"
+     ],
+     "start_enu": [
+      -62.3493309020996,
+      146.945449829102,
+      39.5976181030273
+     ]
+    },
+    {
+     "gap_m": 0.0609852187335491,
+     "id": "east_footway",
+     "legs": [
+      "east_footway_out",
+      "east_footway_back"
+     ]
+    },
+    {
+     "gap_m": 0.0524161159992218,
+     "id": "old_34_join",
+     "legs": [
+      "old_34_join_out",
+      "old_34_join_back"
+     ]
+    },
+    {
+     "gap_m": 0.0481482297182083,
+     "id": "old_35_join",
+     "legs": [
+      "old_35_join_out",
+      "old_35_join_back"
+     ]
+    }
+   ],
+   "actual_segments": 18,
+   "goals_reached": 98,
+   "maximum_single_physics_step_m": 0.209817230701447,
+   "material_count": 16,
+   "runtime_materials": {
+    "R066 blue grey ashlar": {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+     "owner": "COL_R066_LowerFacingPublicFront",
+     "roughness": "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+     "uv_span": [
+      151.807113647461,
+      42.6617736816406
+     ]
+    },
+    "R066 damp ashlar": {
+     "albedo": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_stone_wall_05_nor_gl_2k.jpg",
+     "owner": "R066_Stair34StreetSideCourses",
+     "roughness": "res://assets/chongqing_district_stone_wall_05_rough_2k.png",
+     "uv_span": [
+      233.630554199219,
+      53.3173217773438
+     ]
+    },
+    "R066 dark courtyard brick": {
+     "albedo": "res://assets/chongqing_district_brick_wall_08_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_brick_wall_08_nor_gl_2k.jpg",
+     "owner": "R066_CourtyardFenceAndBrick",
+     "roughness": "res://assets/chongqing_district_brick_wall_08_rough_2k.png",
+     "uv_span": [
+      247.223602294922,
+      65.3066558837891
+     ]
+    },
+    "R066 grey flags": {
+     "albedo": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+     "owner": "COL_R066_FlaggedFootway",
+     "roughness": "res://assets/chongqing_district_stone_floor_rough_2k.png",
+     "uv_span": [
+      8.75210952758789,
+      29.5824356079102
+     ]
+    },
+    "R066 light cut stone": {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+     "owner": "COL_R066_LowerFacingPublicFront",
+     "roughness": "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+     "uv_span": [
+      151.931121826172,
+      33.0865478515625
+     ]
+    },
+    "R066 old red brick": {
+     "albedo": "res://assets/chongqing_district_brick_wall_09_diff_1k.jpg",
+     "normal": "res://assets/chongqing_district_brick_wall_09_nor_gl_1k.jpg",
+     "owner": "R066_CourtyardFenceAndBrick",
+     "roughness": "res://assets/chongqing_district_brick_wall_09_rough_1k.png",
+     "uv_span": [
+      239.492431640625,
+      62.7561798095703
+     ]
+    },
+    "R066 painted iron": {
+     "albedo": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+     "owner": "R066_ExternalServicesAndAwning",
+     "roughness": "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+     "uv_span": [
+      267.901611328125,
+      64.3390960693359
+     ]
+    },
+    "R066 planted ledge": {
+     "albedo": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+     "owner": "R066_PlantedShelf",
+     "roughness": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+     "uv_span": [
+      247.146957397461,
+      70.3516616821289
+     ]
+    },
+    "R066 pole safety yellow": {
+     "albedo": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+     "owner": "R066_RegisteredUtilityPoles",
+     "roughness": "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+     "uv_span": [
+      257.150634765625,
+      55.2397346496582
+     ]
+    },
+    "R066 rail oxblood": {
+     "albedo": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+     "owner": "R066_RoundRailsAndDownpipes",
+     "roughness": "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+     "uv_span": [
+      272.702270507812,
+      70.5214996337891
+     ]
+    },
+    "R066 scanned broadleaf": {
+     "albedo": "res://assets/chongqing_district_island_tree_01_leaves_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_island_tree_01_leaves_nor_gl_2k.jpg",
+     "owner": "R066_LeafCrown_07",
+     "roughness": "res://assets/chongqing_district_island_tree_01_leaves_arm_2k.jpg",
+     "uv_span": [
+      0.594995021820068,
+      0.883009076118469
+     ]
+    },
+    "R066 shaded glass": {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+     "owner": "R066_ExternalServicesAndAwning",
+     "roughness": "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+     "uv_span": [
+      230.573364257812,
+      61.8157424926758
+     ]
+    },
+    "R066 stairwell tile": {
+     "albedo": "res://assets/chongqing_district_rounded_square_tiled_wall_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_rounded_square_tiled_wall_nor_gl_2k.jpg",
+     "owner": "COL_R066_StreetFacingMasonry",
+     "roughness": "res://assets/chongqing_district_rounded_square_tiled_wall_rough_2k.png",
+     "uv_span": [
+      227.080917358398,
+      60.9868316650391
+     ]
+    },
+    "R066 street plaster": {
+     "albedo": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+     "owner": "COL_R066_LowerFacingPublicFront",
+     "roughness": "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+     "uv_span": [
+      151.807540893555,
+      42.3778190612793
+     ]
+    },
+    "R066 weathered blue awning": {
+     "albedo": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+     "owner": "R066_ExternalServicesAndAwning",
+     "roughness": "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+     "uv_span": [
+      226.002990722656,
+      46.8797760009766
+     ]
+    },
+    "R066 worn lane": {
+     "albedo": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg",
+     "normal": "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+     "owner": "COL_R066_BentCarriageway",
+     "roughness": "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+     "uv_span": [
+      11.3542461395264,
+      29.5824356079102
+     ]
+    }
+   },
+   "scene_binding_checks": [
+    {
+     "detail": [
+      "R066_CourtyardTree_00",
+      "R066_CourtyardTree_01",
+      "R066_CourtyardTree_02",
+      "R066_CourtyardTree_03",
+      "R066_CourtyardTree_04",
+      "R066_CourtyardTree_05",
+      "R066_CourtyardTree_06",
+      "R066_CourtyardTree_07"
+     ],
+     "name": "installed_original_tree_stems",
+     "pass": true
+    },
+    {
+     "detail": [
+      "Aged stucco.004",
+      "Concrete bands.005",
+      "Painted window and rail trim.004",
+      "Red painted steel.002",
+      "Jade painted steel.002",
+      "Ochre canvas.002",
+      "Off-white road pigment.002",
+      "Door and shutter recess.006",
+      "Cream glazed wall skirting.003",
+      "Worn timber joinery.004",
+      "Weathered sheet metal.002",
+      "Faded covered market roofing.003",
+      "Used tyre casing.002",
+      "Brown earthenware.002"
+     ],
+     "name": "inherited_furniture_surfaces",
+     "pass": true
+    }
+   ],
+   "teleports_between_legs": 0
+  },
+  "film-street": {
+   "metres": {
+    "main_down": 47.16490304842583,
+    "lower_osm_join_out": 12.7262608138844,
+    "lower_osm_join_back": 12.7554593216628,
+    "main_up": 47.208856618031874,
+    "east_footway_out": 53.7028824496083,
+    "east_footway_back": 55.0657589978073,
+    "old_34_join_out": 49.074153162539,
+    "old_34_join_back": 49.2221050364897,
+    "old_35_join_out": 28.6557433987036,
+    "old_35_join_back": 28.3871634909883
+   },
+   "visited_grids": [
+    17,
+    22,
+    23
+   ],
+   "journeys": [
+    {
+     "end_enu": [
+      -62.4149971008301,
+      146.845306396484,
+      39.5713920593262
+     ],
+     "id": "main_down",
+     "legs": [
+      "down_0",
+      "down_2",
+      "down_4",
+      "down_6",
+      "down_8"
+     ],
+     "start_enu": [
+      -53.6199989318848,
+      192.063003540039,
+      48.0328674316406
+     ]
+    },
+    {
+     "gap_m": 0.122591033577919,
+     "id": "lower_osm_join",
+     "legs": [
+      "lower_osm_join_out",
+      "lower_osm_join_back"
+     ]
+    },
+    {
+     "end_enu": [
+      -53.65966796875,
+      191.99983215332,
+      48.0464363098145
+     ],
+     "id": "main_up",
+     "legs": [
+      "up_8",
+      "up_6",
+      "up_4",
+      "up_2",
+      "up_0"
+     ],
+     "start_enu": [
+      -62.3493309020996,
+      146.945449829102,
+      39.5976181030273
+     ]
+    },
+    {
+     "gap_m": 0.0732873976230621,
+     "id": "east_footway",
+     "legs": [
+      "east_footway_out",
+      "east_footway_back"
+     ]
+    },
+    {
+     "gap_m": 0.0781745985150337,
+     "id": "old_34_join",
+     "legs": [
+      "old_34_join_out",
+      "old_34_join_back"
+     ]
+    },
+    {
+     "gap_m": 0.0480213984847069,
+     "id": "old_35_join",
+     "legs": [
+      "old_35_join_out",
+      "old_35_join_back"
+     ]
+    }
+   ],
+   "actual_segments": 18,
+   "goals_reached": 98,
+   "maximum_single_physics_step_m": 0.20704060792923,
+   "material_count": 16,
+   "runtime_materials": {
+    "R066 blue grey ashlar": {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+     "owner": "COL_R066_LowerFacingPublicFront",
+     "roughness": "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+     "uv_span": [
+      151.807113647461,
+      42.6617736816406
+     ]
+    },
+    "R066 damp ashlar": {
+     "albedo": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_stone_wall_05_nor_gl_2k.jpg",
+     "owner": "R066_Stair34StreetSideCourses",
+     "roughness": "res://assets/chongqing_district_stone_wall_05_rough_2k.png",
+     "uv_span": [
+      233.630554199219,
+      53.3173217773438
+     ]
+    },
+    "R066 dark courtyard brick": {
+     "albedo": "res://assets/chongqing_district_brick_wall_08_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_brick_wall_08_nor_gl_2k.jpg",
+     "owner": "R066_CourtyardFenceAndBrick",
+     "roughness": "res://assets/chongqing_district_brick_wall_08_rough_2k.png",
+     "uv_span": [
+      247.223602294922,
+      65.3066558837891
+     ]
+    },
+    "R066 grey flags": {
+     "albedo": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+     "owner": "COL_R066_FlaggedFootway",
+     "roughness": "res://assets/chongqing_district_stone_floor_rough_2k.png",
+     "uv_span": [
+      8.75210952758789,
+      29.5824356079102
+     ]
+    },
+    "R066 light cut stone": {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+     "owner": "COL_R066_LowerFacingPublicFront",
+     "roughness": "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+     "uv_span": [
+      151.931121826172,
+      33.0865478515625
+     ]
+    },
+    "R066 old red brick": {
+     "albedo": "res://assets/chongqing_district_brick_wall_09_diff_1k.jpg",
+     "normal": "res://assets/chongqing_district_brick_wall_09_nor_gl_1k.jpg",
+     "owner": "R066_CourtyardFenceAndBrick",
+     "roughness": "res://assets/chongqing_district_brick_wall_09_rough_1k.png",
+     "uv_span": [
+      239.492431640625,
+      62.7561798095703
+     ]
+    },
+    "R066 painted iron": {
+     "albedo": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+     "owner": "R066_ExternalServicesAndAwning",
+     "roughness": "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+     "uv_span": [
+      267.901611328125,
+      64.3390960693359
+     ]
+    },
+    "R066 planted ledge": {
+     "albedo": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+     "owner": "R066_PlantedShelf",
+     "roughness": "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+     "uv_span": [
+      247.146957397461,
+      70.3516616821289
+     ]
+    },
+    "R066 pole safety yellow": {
+     "albedo": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+     "owner": "R066_RegisteredUtilityPoles",
+     "roughness": "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+     "uv_span": [
+      257.150634765625,
+      55.2397346496582
+     ]
+    },
+    "R066 rail oxblood": {
+     "albedo": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+     "owner": "R066_RoundRailsAndDownpipes",
+     "roughness": "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+     "uv_span": [
+      272.702270507812,
+      70.5214996337891
+     ]
+    },
+    "R066 scanned broadleaf": {
+     "albedo": "res://assets/chongqing_district_island_tree_01_leaves_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_island_tree_01_leaves_nor_gl_2k.jpg",
+     "owner": "R066_LeafCrown_07",
+     "roughness": "res://assets/chongqing_district_island_tree_01_leaves_arm_2k.jpg",
+     "uv_span": [
+      0.594995021820068,
+      0.883009076118469
+     ]
+    },
+    "R066 shaded glass": {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+     "owner": "R066_ExternalServicesAndAwning",
+     "roughness": "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+     "uv_span": [
+      230.573364257812,
+      61.8157424926758
+     ]
+    },
+    "R066 stairwell tile": {
+     "albedo": "res://assets/chongqing_district_rounded_square_tiled_wall_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_rounded_square_tiled_wall_nor_gl_2k.jpg",
+     "owner": "COL_R066_StreetFacingMasonry",
+     "roughness": "res://assets/chongqing_district_rounded_square_tiled_wall_rough_2k.png",
+     "uv_span": [
+      227.080917358398,
+      60.9868316650391
+     ]
+    },
+    "R066 street plaster": {
+     "albedo": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+     "owner": "COL_R066_LowerFacingPublicFront",
+     "roughness": "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+     "uv_span": [
+      151.807540893555,
+      42.3778190612793
+     ]
+    },
+    "R066 weathered blue awning": {
+     "albedo": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+     "normal": "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+     "owner": "R066_ExternalServicesAndAwning",
+     "roughness": "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+     "uv_span": [
+      226.002990722656,
+      46.8797760009766
+     ]
+    },
+    "R066 worn lane": {
+     "albedo": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg",
+     "normal": "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+     "owner": "COL_R066_BentCarriageway",
+     "roughness": "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+     "uv_span": [
+      11.3542461395264,
+      29.5824356079102
+     ]
+    }
+   },
+   "scene_binding_checks": [
+    {
+     "detail": [
+      "R066_CourtyardTree_00",
+      "R066_CourtyardTree_01",
+      "R066_CourtyardTree_02",
+      "R066_CourtyardTree_03",
+      "R066_CourtyardTree_04",
+      "R066_CourtyardTree_05",
+      "R066_CourtyardTree_06",
+      "R066_CourtyardTree_07"
+     ],
+     "name": "installed_original_tree_stems",
+     "pass": true
+    },
+    {
+     "detail": [
+      "Aged stucco.004",
+      "Concrete bands.005",
+      "Painted window and rail trim.004",
+      "Red painted steel.002",
+      "Jade painted steel.002",
+      "Ochre canvas.002",
+      "Off-white road pigment.002",
+      "Door and shutter recess.006",
+      "Cream glazed wall skirting.003",
+      "Worn timber joinery.004",
+      "Weathered sheet metal.002",
+      "Faded covered market roofing.003",
+      "Used tyre casing.002",
+      "Brown earthenware.002"
+     ],
+     "name": "inherited_furniture_surfaces",
+     "pass": true
+    }
+   ],
+   "teleports_between_legs": 0,
+   "consecutive_crossing": [
+    {
+     "camera_enu": [
+      -62.6703834533691,
+      150.027420043945,
+      41.8853340148926
+     ],
+     "foot_enu": [
+      -62.6828804016113,
+      150.166854858398,
+      40.2353324890137
+     ],
+     "high": [
+      21,
+      22,
+      16,
+      17,
+      15
+     ],
+     "image": "crossing-00.png",
+     "pending": [],
+     "tick": 770,
+     "wanted": [
+      21,
+      16,
+      17,
+      22,
+      15
+     ],
+     "written": true
+    },
+    {
+     "camera_enu": [
+      -62.6638832092285,
+      149.954895019531,
+      41.8672676086426
+     ],
+     "foot_enu": [
+      -62.6763801574707,
+      150.094329833984,
+      40.2172660827637
+     ],
+     "high": [
+      21,
+      22,
+      16,
+      17,
+      15
+     ],
+     "image": "crossing-01.png",
+     "pending": [],
+     "tick": 771,
+     "wanted": [
+      16,
+      21,
+      17,
+      22,
+      15
+     ],
+     "written": true
+    },
+    {
+     "camera_enu": [
+      -62.6573715209961,
+      149.882369995117,
+      41.8492012023926
+     ],
+     "foot_enu": [
+      -62.6698760986328,
+      150.02180480957,
+      40.1991996765137
+     ],
+     "high": [
+      21,
+      22,
+      16,
+      17,
+      15
+     ],
+     "image": "crossing-02.png",
+     "pending": [],
+     "tick": 772,
+     "wanted": [
+      16,
+      21,
+      17,
+      22,
+      15
+     ],
+     "written": true
+    },
+    {
+     "camera_enu": [
+      -62.6508712768555,
+      149.809844970703,
+      41.8311347961426
+     ],
+     "foot_enu": [
+      -62.6633720397949,
+      149.949279785156,
+      40.1811332702637
+     ],
+     "high": [
+      21,
+      22,
+      16,
+      17,
+      15
+     ],
+     "image": "crossing-03.png",
+     "pending": [],
+     "tick": 773,
+     "wanted": [
+      16,
+      21,
+      17,
+      22,
+      15
+     ],
+     "written": true
+    },
+    {
+     "camera_enu": [
+      -62.6443710327148,
+      149.737365722656,
+      41.8159980773926
+     ],
+     "foot_enu": [
+      -62.6568756103516,
+      149.876800537109,
+      40.1659965515137
+     ],
+     "high": [
+      21,
+      22,
+      16,
+      17,
+      15
+     ],
+     "image": "crossing-04.png",
+     "pending": [],
+     "tick": 774,
+     "wanted": [
+      16,
+      21,
+      17,
+      22,
+      15
+     ],
+     "written": true
+    }
+   ],
+   "crossing_frame_sha256": [
+    "eaae3cd7c294cdbc2fc760d49e716d75424776c0dacccc703620eb9093a46c59",
+    "5e5dcacd20ee224430a506cb75fa6587e3ff4ed9cf3a2c185c897f1f9518d2ca",
+    "c72b8a37c3ce13e79aaaedc86999d7d296e856c5e2615126a6ab5fd786094900",
+    "98c0b10b8d3d54b90b553aae6ad88e955979055c5943a5524b693d862f57f048",
+    "ea6d6497c41cc00ff3baed06568e92f86b44b548deac1f088414929c2cb183ee"
+   ],
+   "successive_crossing_changed_pixels": [
+    186698,
+    186825,
+    186373,
+    185023
+   ]
+  }
+ },
+ "sections": [
+  {
+   "id": "north-185",
+   "columns": 145,
+   "prior_foot_h_m": 47.2556648254395,
+   "foot_support": {
+    "distance_m": 0.157459259033203,
+    "enu": [
+     -60.7099990844727,
+     185.130004882812,
+     47.2825393676758
+    ],
+    "owner": "COL_R066_BentCarriageway"
+   },
+   "eye_height_first_sides": [
+    {
+     "first": {
+      "distance_m": 13.4172697067261,
+      "enu": [
+       -47.5859298706055,
+       182.340393066406,
+       48.9099998474121
+      ],
+      "owner": "OuterDistrict500"
+     },
+     "offset_above_foot": 1.65,
+     "side": -1.0
+    },
+    {
+     "first": {},
+     "offset_above_foot": 1.65,
+     "side": 1.0
+    }
+   ],
+   "distance_marks": [
+    {
+     "en": [
+      -61.1258239746094,
+      183.173706054688
+     ],
+     "horizontal_m": 2.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       47.098,
+       0.986
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       47.071,
+       0.986
+      ]
+     ]
+    },
+    {
+     "en": [
+      -61.7495574951172,
+      180.239273071289
+     ],
+     "horizontal_m": 5.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       46.814,
+       0.986
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       46.787,
+       0.986
+      ]
+     ]
+    },
+    {
+     "en": [
+      -62.7891159057617,
+      175.348526000977
+     ],
+     "horizontal_m": 10.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       46.416,
+       0.99
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       46.389,
+       0.99
+      ]
+     ]
+    },
+    {
+     "en": [
+      -63.8286743164062,
+      170.457794189453
+     ],
+     "horizontal_m": 15.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       45.626,
+       0.981
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       45.6,
+       0.981
+      ]
+     ]
+    },
+    {
+     "en": [
+      -64.8682327270508,
+      165.567047119141
+     ],
+     "horizontal_m": 20.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       44.561,
+       0.973
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       44.534,
+       0.973
+      ]
+     ]
+    },
+    {
+     "en": [
+      -66.9473495483398,
+      155.785583496094
+     ],
+     "horizontal_m": 30.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       41.831,
+       0.95
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       41.805,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bend-177",
+   "columns": 145,
+   "prior_foot_h_m": 46.4845886230469,
+   "foot_support": {
+    "distance_m": 0.148479461669922,
+    "enu": [
+     -62.9099998474121,
+     176.940002441406,
+     46.5115203857422
+    ],
+    "owner": "COL_R066_BentCarriageway"
+   },
+   "eye_height_first_sides": [
+    {
+     "first": {
+      "distance_m": 4.77092361450195,
+      "enu": [
+       -58.2433319091797,
+       175.94807434082,
+       48.1300010681152
+      ],
+      "owner": "COL_R066_StreetFacingMasonry"
+     },
+     "offset_above_foot": 1.65,
+     "side": -1.0
+    },
+    {
+     "first": {
+      "distance_m": 8.95808792114258,
+      "enu": [
+       -71.6723327636719,
+       178.802490234375,
+       48.1300010681152
+      ],
+      "owner": "COL_R066_StreetFacingMasonry"
+     },
+     "offset_above_foot": 1.65,
+     "side": 1.0
+    }
+   ],
+   "distance_marks": [
+    {
+     "en": [
+      -63.3258247375488,
+      174.983703613281
+     ],
+     "horizontal_m": 2.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       46.332,
+       0.992
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       46.305,
+       0.992
+      ]
+     ]
+    },
+    {
+     "en": [
+      -63.9495582580566,
+      172.049270629883
+     ],
+     "horizontal_m": 5.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       45.894,
+       0.985
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       45.867,
+       0.985
+      ]
+     ]
+    },
+    {
+     "en": [
+      -64.9891204833984,
+      167.15852355957
+     ],
+     "horizontal_m": 10.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       44.887,
+       0.976
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       44.86,
+       0.976
+      ]
+     ]
+    },
+    {
+     "en": [
+      -66.0286712646484,
+      162.267791748047
+     ],
+     "horizontal_m": 15.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       43.712,
+       0.971
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       43.685,
+       0.971
+      ]
+     ]
+    },
+    {
+     "en": [
+      -67.0682373046875,
+      157.377044677734
+     ],
+     "horizontal_m": 20.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       42.326,
+       0.955
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       42.299,
+       0.955
+      ]
+     ]
+    },
+    {
+     "en": [
+      -69.1473541259766,
+      147.595581054688
+     ],
+     "horizontal_m": 30.0,
+     "layers": [
+      [
+       "COL_Outer500_Surface_03_07",
+       39.461,
+       0.972
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "south-166",
+   "columns": 145,
+   "prior_foot_h_m": 44.6168403625488,
+   "foot_support": {
+    "distance_m": 0.176364898681641,
+    "enu": [
+     -63.6599998474121,
+     165.5,
+     44.6436347961426
+    ],
+    "owner": "COL_R066_BentCarriageway"
+   },
+   "eye_height_first_sides": [
+    {
+     "first": {
+      "distance_m": 5.31215572357178,
+      "enu": [
+       -58.4639282226562,
+       164.395538330078,
+       46.2900009155273
+      ],
+      "owner": "COL_R066_StreetFacingMasonry"
+     },
+     "offset_above_foot": 1.65,
+     "side": -1.0
+    },
+    {
+     "first": {
+      "distance_m": 3.78265953063965,
+      "enu": [
+       -67.3600006103516,
+       166.28645324707,
+       46.2900009155273
+      ],
+      "owner": "COL_Review34_RegisteredStairSideWall"
+     },
+     "offset_above_foot": 1.65,
+     "side": 1.0
+    }
+   ],
+   "distance_marks": [
+    {
+     "en": [
+      -64.0758209228516,
+      163.543701171875
+     ],
+     "horizontal_m": 2.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       44.167,
+       0.97
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       44.14,
+       0.97
+      ]
+     ]
+    },
+    {
+     "en": [
+      -64.6995544433594,
+      160.609268188477
+     ],
+     "horizontal_m": 5.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       43.405,
+       0.968
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       43.379,
+       0.968
+      ]
+     ]
+    },
+    {
+     "en": [
+      -65.7391204833984,
+      155.718521118164
+     ],
+     "horizontal_m": 10.0,
+     "layers": [
+      [
+       "COL_R066_BentCarriageway",
+       41.845,
+       0.945
+      ],
+      [
+       "COL_Outer500_Surface_03_08",
+       41.818,
+       0.945
+      ]
+     ]
+    },
+    {
+     "en": [
+      -66.7786712646484,
+      150.827789306641
+     ],
+     "horizontal_m": 15.0,
+     "layers": [
+      [
+       "COL_Outer500_Surface_03_08",
+       40.279,
+       0.965
+      ]
+     ]
+    },
+    {
+     "en": [
+      -67.8182373046875,
+      145.937042236328
+     ],
+     "horizontal_m": 20.0,
+     "layers": [
+      [
+       "COL_Outer500_Surface_03_07",
+       39.078,
+       0.979
+      ]
+     ]
+    },
+    {
+     "en": [
+      -69.8973541259766,
+      136.155578613281
+     ],
+     "horizontal_m": 30.0,
+     "layers": [
+      [
+       "COL_Outer500_Surface_03_07",
+       37.202,
+       0.985
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "retaining_opening": {
+  "opening_m": 8.94447326660156,
+  "passed": true,
+  "shots": [
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     45.791,
+     0.991
+    ],
+    "en": [
+     -68.8978118896484,
+     174.790161132812
+    ],
+    "fraction": -0.0625,
+    "ridge_back": true,
+    "ridge_out": true
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     45.825,
+     0.991
+    ],
+    "en": [
+     -68.3582229614258,
+     174.644027709961
+    ],
+    "fraction": 0.0,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     45.86,
+     0.992
+    ],
+    "en": [
+     -67.8186340332031,
+     174.497894287109
+    ],
+    "fraction": 0.0625,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     45.897,
+     0.992
+    ],
+    "en": [
+     -67.2790374755859,
+     174.351760864258
+    ],
+    "fraction": 0.125,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     45.932,
+     0.992
+    ],
+    "en": [
+     -66.7394485473633,
+     174.205627441406
+    ],
+    "fraction": 0.1875,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     45.968,
+     0.992
+    ],
+    "en": [
+     -66.1998596191406,
+     174.059478759766
+    ],
+    "fraction": 0.25,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     45.998,
+     0.985
+    ],
+    "en": [
+     -65.660270690918,
+     173.913345336914
+    ],
+    "fraction": 0.3125,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.022,
+     0.985
+    ],
+    "en": [
+     -65.1206741333008,
+     173.767211914062
+    ],
+    "fraction": 0.375,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.047,
+     0.985
+    ],
+    "en": [
+     -64.5810852050781,
+     173.621078491211
+    ],
+    "fraction": 0.4375,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.072,
+     0.985
+    ],
+    "en": [
+     -64.0414962768555,
+     173.474945068359
+    ],
+    "fraction": 0.5,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.096,
+     0.985
+    ],
+    "en": [
+     -63.5019035339355,
+     173.328811645508
+    ],
+    "fraction": 0.5625,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.121,
+     0.986
+    ],
+    "en": [
+     -62.9623107910156,
+     173.182678222656
+    ],
+    "fraction": 0.625,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.145,
+     0.986
+    ],
+    "en": [
+     -62.422721862793,
+     173.036544799805
+    ],
+    "fraction": 0.6875,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.169,
+     0.985
+    ],
+    "en": [
+     -61.883129119873,
+     172.890411376953
+    ],
+    "fraction": 0.75,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.192,
+     0.985
+    ],
+    "en": [
+     -61.3435401916504,
+     172.744262695312
+    ],
+    "fraction": 0.8125,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.215,
+     0.985
+    ],
+    "en": [
+     -60.8039474487305,
+     172.598129272461
+    ],
+    "fraction": 0.875,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.235,
+     0.985
+    ],
+    "en": [
+     -60.2643585205078,
+     172.451995849609
+    ],
+    "fraction": 0.9375,
+    "ridge_back": false,
+    "ridge_out": false
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.255,
+     0.984
+    ],
+    "en": [
+     -59.7247657775879,
+     172.305862426758
+    ],
+    "fraction": 1.0,
+    "ridge_back": true,
+    "ridge_out": true
+   },
+   {
+    "base": [
+     "COL_Outer500_Surface_03_08",
+     46.272,
+     0.984
+    ],
+    "en": [
+     -59.185173034668,
+     172.159729003906
+    ],
+    "fraction": 1.0625,
+    "ridge_back": true,
+    "ridge_out": true
+   }
+  ]
+ },
+ "foreground_owners": {
+  "software_scene_same_station_pixels": true,
+  "targeted_lamp_rays": 10,
+  "remaining_target_lamp_first_hits": 0,
+  "control": "Other rays are retained on the original 34 stair cheek. Its support and collision remain in the normal scene.",
+  "eyes": {
+   "bend-177": [
+    {
+     "pixel": [
+      570.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.73780512809753,
+      "at_enu": [
+       -64.1966323852539,
+       174.532699584961,
+       48.5877571105957
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/Review34_CloseRegisteredBlackRailCorner",
+      "m": 12.1117906570435,
+      "at_enu": [
+       -68.6019515991211,
+       166.290328979492,
+       47.8610534667969
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.1088562011719,
+      "at_enu": [
+       -73.3000793457031,
+       157.500091552734,
+       47.0860481262207
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.1088562011719,
+      "at_enu": [
+       -73.3000793457031,
+       157.500091552734,
+       47.0860481262207
+      ]
+     }
+    },
+    {
+     "pixel": [
+      572.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.73089694976807,
+      "at_enu": [
+       -64.2040481567383,
+       174.544479370117,
+       48.5885620117188
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry",
+      "m": 22.1615009307861,
+      "at_enu": [
+       -73.4113311767578,
+       157.500091552734,
+       47.0841751098633
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.1615009307861,
+      "at_enu": [
+       -73.4113311767578,
+       157.500091552734,
+       47.0841751098633
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.1615009307861,
+      "at_enu": [
+       -73.4113311767578,
+       157.500091552734,
+       47.0841751098633
+      ]
+     }
+    },
+    {
+     "pixel": [
+      574.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.72411060333252,
+      "at_enu": [
+       -64.2114105224609,
+       174.55615234375,
+       48.5893630981445
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/Review34_CloseRegisteredBlackRailCorner",
+      "m": 12.0140800476074,
+      "at_enu": [
+       -68.6495971679688,
+       166.426574707031,
+       47.871036529541
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.2146968841553,
+      "at_enu": [
+       -73.5228271484375,
+       157.500091552734,
+       47.0822982788086
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.2146968841553,
+      "at_enu": [
+       -73.5228271484375,
+       157.500091552734,
+       47.0822982788086
+      ]
+     }
+    },
+    {
+     "pixel": [
+      576.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.71741914749146,
+      "at_enu": [
+       -64.2187194824219,
+       174.567749023438,
+       48.5901565551758
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry",
+      "m": 22.268440246582,
+      "at_enu": [
+       -73.6345672607422,
+       157.500091552734,
+       47.0804176330566
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.268440246582,
+      "at_enu": [
+       -73.6345672607422,
+       157.500091552734,
+       47.0804176330566
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.268440246582,
+      "at_enu": [
+       -73.6345672607422,
+       157.500091552734,
+       47.0804176330566
+      ]
+     }
+    },
+    {
+     "pixel": [
+      578.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.71296882629395,
+      "at_enu": [
+       -64.2270050048828,
+       174.577392578125,
+       48.5907821655273
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry",
+      "m": 22.322732925415,
+      "at_enu": [
+       -73.7465515136719,
+       157.500091552734,
+       47.0785331726074
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.322732925415,
+      "at_enu": [
+       -73.7465515136719,
+       157.500091552734,
+       47.0785331726074
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.322732925415,
+      "at_enu": [
+       -73.7465515136719,
+       157.500091552734,
+       47.0785331726074
+      ]
+     }
+    },
+    {
+     "pixel": [
+      580.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.71963477134705,
+      "at_enu": [
+       -64.2406463623047,
+       174.577392578125,
+       48.5905532836914
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/Review34_CloseRegisteredBlackRailCorner",
+      "m": 11.8069219589233,
+      "at_enu": [
+       -68.6868286132812,
+       166.683059692383,
+       47.8907165527344
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.3775749206543,
+      "at_enu": [
+       -73.8587799072266,
+       157.500091552734,
+       47.0766448974609
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.3775749206543,
+      "at_enu": [
+       -73.8587799072266,
+       157.500091552734,
+       47.0766448974609
+      ]
+     }
+    },
+    {
+     "pixel": [
+      582.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.72636771202087,
+      "at_enu": [
+       -64.2543182373047,
+       174.577392578125,
+       48.5903244018555
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry",
+      "m": 22.4329643249512,
+      "at_enu": [
+       -73.9712524414062,
+       157.500091552734,
+       47.0747528076172
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.4329643249512,
+      "at_enu": [
+       -73.9712524414062,
+       157.500091552734,
+       47.0747528076172
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.4329643249512,
+      "at_enu": [
+       -73.9712524414062,
+       157.500091552734,
+       47.0747528076172
+      ]
+     }
+    },
+    {
+     "pixel": [
+      584.0,
+      313.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 2.73316788673401,
+      "at_enu": [
+       -64.2680206298828,
+       174.577392578125,
+       48.5900917053223
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/Review34_CloseRegisteredBlackRailCorner",
+      "m": 11.6814098358154,
+      "at_enu": [
+       -68.7140960693359,
+       166.842330932617,
+       47.9028701782227
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.4889030456543,
+      "at_enu": [
+       -74.0839691162109,
+       157.500091552734,
+       47.0728569030762
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 22.4889030456543,
+      "at_enu": [
+       -74.0839691162109,
+       157.500091552734,
+       47.0728569030762
+      ]
+     }
+    },
+    {
+     "pixel": [
+      545.400024414062,
+      420.0
+     ],
+     "in_lane_lamp_before": false,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall",
+      "m": 11.1076345443726,
+      "at_enu": [
+       -67.3600006103516,
+       167.371963500977,
+       45.3316192626953
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/R066_Stair34StreetSideCourses",
+      "m": 11.0626926422119,
+      "at_enu": [
+       -67.3419952392578,
+       167.410675048828,
+       45.3456535339355
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 11.1076345443726,
+      "at_enu": [
+       -67.3600006103516,
+       167.371963500977,
+       45.3316192626953
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 11.1076345443726,
+      "at_enu": [
+       -67.3600006103516,
+       167.371963500977,
+       45.3316192626953
+      ]
+     }
+    },
+    {
+     "pixel": [
+      540.0,
+      394.799987792969
+     ],
+     "in_lane_lamp_before": false,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall",
+      "m": 11.2309074401855,
+      "at_enu": [
+       -67.3600006103516,
+       167.053421020508,
+       45.8697624206543
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/R066_Stair34StreetSideCourses",
+      "m": 11.185474395752,
+      "at_enu": [
+       -67.3419952392578,
+       167.093414306641,
+       45.8816184997559
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 11.2309074401855,
+      "at_enu": [
+       -67.3600006103516,
+       167.053421020508,
+       45.8697624206543
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 11.2309074401855,
+      "at_enu": [
+       -67.3600006103516,
+       167.053421020508,
+       45.8697624206543
+      ]
+     }
+    }
+   ],
+   "north-185": [
+    {
+     "pixel": [
+      496.799987792969,
+      341.600006103516
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 11.243540763855,
+      "at_enu": [
+       -64.2269973754883,
+       174.577392578125,
+       47.9397888183594
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry",
+      "m": 34.0503311157227,
+      "at_enu": [
+       -71.3610000610352,
+       153.172103881836,
+       44.6127281188965
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 34.0503311157227,
+      "at_enu": [
+       -71.3610000610352,
+       153.172103881836,
+       44.6127281188965
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_StreetFacingMasonry/CQ_StaticCollision",
+      "m": 34.0503311157227,
+      "at_enu": [
+       -71.3610000610352,
+       153.172103881836,
+       44.6127281188965
+      ]
+     }
+    },
+    {
+     "pixel": [
+      497.700012207031,
+      386.399993896484
+     ],
+     "in_lane_lamp_before": true,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Outer500_Street_furniture",
+      "m": 11.4864358901978,
+      "at_enu": [
+       -64.2521133422852,
+       174.577392578125,
+       46.7455711364746
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_BentCarriageway",
+      "m": 20.2604579925537,
+      "at_enu": [
+       -66.9577865600586,
+       166.516677856445,
+       44.5804672241211
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_BentCarriageway/CQ_StaticCollision",
+      "m": 20.259162902832,
+      "at_enu": [
+       -66.957389831543,
+       166.517868041992,
+       44.5807838439941
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/COL_R066_BentCarriageway/CQ_StaticCollision",
+      "m": 20.2604579925537,
+      "at_enu": [
+       -66.9577865600586,
+       166.516677856445,
+       44.5804672241211
+      ]
+     }
+    },
+    {
+     "pixel": [
+      513.900024414062,
+      361.760009765625
+     ],
+     "in_lane_lamp_before": false,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall",
+      "m": 19.1213397979736,
+      "at_enu": [
+       -67.3600006103516,
+       167.578536987305,
+       45.9263534545898
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/R066_Stair34StreetSideCourses",
+      "m": 19.0695610046387,
+      "at_enu": [
+       -67.3419952392578,
+       167.626068115234,
+       45.9362449645996
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 19.1213397979736,
+      "at_enu": [
+       -67.3600006103516,
+       167.578536987305,
+       45.9263534545898
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 19.1213397979736,
+      "at_enu": [
+       -67.3600006103516,
+       167.578536987305,
+       45.9263534545898
+      ]
+     }
+    },
+    {
+     "pixel": [
+      515.700012207031,
+      360.640014648438
+     ],
+     "in_lane_lamp_before": false,
+     "in_lane_lamp_after": false,
+     "first_visible_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall",
+      "m": 18.9004077911377,
+      "at_enu": [
+       -67.3600006103516,
+       167.80029296875,
+       46.0185394287109
+      ]
+     },
+     "first_visible_after": {
+      "owner": "City/OuterDistrict500/MatijieR066/R066_Stair34StreetSideCourses",
+      "m": 18.8614654541016,
+      "at_enu": [
+       -67.3462982177734,
+       167.835998535156,
+       46.02587890625
+      ]
+     },
+     "first_physical_before": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 18.9004077911377,
+      "at_enu": [
+       -67.3600006103516,
+       167.80029296875,
+       46.0185394287109
+      ]
+     },
+     "first_physical_after": {
+      "owner": "City/OuterDistrict500/Acceptance_west/COL_Review34_RegisteredStairSideWall/CQ_StaticCollision",
+      "m": 18.9004077911377,
+      "at_enu": [
+       -67.3600006103516,
+       167.80029296875,
+       46.0185394287109
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "blender_reopen": {
+  "blender": "4.3.2",
+  "source": "matijie-r066.blend",
+  "meshes": {
+   "R066_LeafCrown_00": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -69.69490814208984,
+     140.3169708251953,
+     41.975276947021484
+    ],
+    "max_enu": [
+     -63.98866653442383,
+     145.22750854492188,
+     46.93414306640625
+    ]
+   },
+   "R066_LeafCrown_01": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -71.46024322509766,
+     144.71168518066406,
+     43.1077880859375
+    ],
+    "max_enu": [
+     -65.44486236572266,
+     151.18209838867188,
+     48.311973571777344
+    ]
+   },
+   "R066_LeafCrown_02": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -72.91030883789062,
+     149.62254333496094,
+     44.4567756652832
+    ],
+    "max_enu": [
+     -65.1572265625,
+     157.0641326904297,
+     49.2816162109375
+    ]
+   },
+   "R066_LeafCrown_03": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -73.26406860351562,
+     154.8413543701172,
+     46.287757873535156
+    ],
+    "max_enu": [
+     -65.3499984741211,
+     162.76315307617188,
+     51.692108154296875
+    ]
+   },
+   "R066_LeafCrown_04": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -72.61336517333984,
+     157.34951782226562,
+     45.884437561035156
+    ],
+    "max_enu": [
+     -67.00192260742188,
+     163.18124389648438,
+     49.97215270996094
+    ]
+   },
+   "R066_LeafCrown_05": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -72.64408874511719,
+     171.33106994628906,
+     48.369266510009766
+    ],
+    "max_enu": [
+     -67.59635925292969,
+     176.03602600097656,
+     52.30577087402344
+    ]
+   },
+   "R066_LeafCrown_06": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -72.09989929199219,
+     177.46546936035156,
+     49.10327911376953
+    ],
+    "max_enu": [
+     -67.83861541748047,
+     182.3944091796875,
+     53.52605056762695
+    ]
+   },
+   "R066_LeafCrown_07": {
+    "faces": 16720,
+    "uv": [
+     "Float2"
+    ],
+    "min_enu": [
+     -64.951416015625,
+     188.8702392578125,
+     50.50313186645508
+    ],
+    "max_enu": [
+     -59.878135681152344,
+     193.57431030273438,
+     54.639793395996094
+    ]
+   },
+   "COL_R066_BentCarriageway": {
+    "faces": 737,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -67.87999725341797,
+     135.8303985595703,
+     36.85981750488281
+    ],
+    "max_enu": [
+     -45.16999816894531,
+     195.0,
+     48.255523681640625
+    ]
+   },
+   "COL_R066_FlaggedFootway": {
+    "faces": 205,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -61.55500030517578,
+     135.8303985595703,
+     37.0399284362793
+    ],
+    "max_enu": [
+     -44.04999923706055,
+     195.0,
+     48.40026092529297
+    ]
+   },
+   "COL_R066_KerbAndReturns": {
+    "faces": 348,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -61.6350212097168,
+     140.00900268554688,
+     37.90953063964844
+    ],
+    "max_enu": [
+     -45.15277862548828,
+     194.99099731445312,
+     48.33473587036133
+    ]
+   },
+   "R066_DrainSlotsAndJoints": {
+    "faces": 378,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -61.771820068359375,
+     143.5,
+     38.90577697753906
+    ],
+    "max_enu": [
+     -50.43899917602539,
+     191.32000732421875,
+     48.2689094543457
+    ]
+   },
+   "COL_R066_EastMasonryAndCoping": {
+    "faces": 594,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -60.48634338378906,
+     140.0,
+     37.695640563964844
+    ],
+    "max_enu": [
+     -43.75851821899414,
+     195.0,
+     49.21768569946289
+    ]
+   },
+   "R066_StaggeredAshlar": {
+    "faces": 888,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -60.46746063232422,
+     140.00999450683594,
+     38.06998062133789
+    ],
+    "max_enu": [
+     -44.132198333740234,
+     194.99000549316406,
+     49.09843063354492
+    ]
+   },
+   "R066_RoundRailsAndDownpipes": {
+    "faces": 760,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -71.84782409667969,
+     139.9770050048828,
+     38.18196105957031
+    ],
+    "max_enu": [
+     -43.96166229248047,
+     195.03598022460938,
+     60.4715690612793
+    ]
+   },
+   "COL_R066_WestRetainingFoot": {
+    "faces": 600,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -68.9902114868164,
+     140.0,
+     37.25263214111328
+    ],
+    "max_enu": [
+     -56.43101119995117,
+     194.0,
+     48.650665283203125
+    ]
+   },
+   "R066_CourtyardFenceAndBrick": {
+    "faces": 3186,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -68.50020599365234,
+     139.98976135253906,
+     38.60425567626953
+    ],
+    "max_enu": [
+     -56.511009216308594,
+     194.0201873779297,
+     49.741058349609375
+    ]
+   },
+   "R066_PlantedShelf": {
+    "faces": 300,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -70.4402084350586,
+     140.0,
+     38.37006378173828
+    ],
+    "max_enu": [
+     -57.11600875854492,
+     194.0,
+     48.55632781982422
+    ]
+   },
+   "COL_R066_StreetFacingMasonry": {
+    "faces": 2448,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -75.05572509765625,
+     142.0,
+     37.58038330078125
+    ],
+    "max_enu": [
+     -48.76775360107422,
+     188.1999969482422,
+     60.801570892333984
+    ]
+   },
+   "R066_WindowRevealsAndBalconies": {
+    "faces": 7520,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -72.23377227783203,
+     131.80165100097656,
+     36.030242919921875
+    ],
+    "max_enu": [
+     -50.23188400268555,
+     188.1999969482422,
+     60.586570739746094
+    ]
+   },
+   "R066_RegisteredUtilityPoles": {
+    "faces": 252,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -68.64649963378906,
+     171.01258850097656,
+     45.09210968017578
+    ],
+    "max_enu": [
+     -67.60089874267578,
+     173.635498046875,
+     54.039634704589844
+    ]
+   },
+   "R066_ExternalServicesAndAwning": {
+    "faces": 896,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -71.20042419433594,
+     144.08326721191406,
+     40.90198516845703
+    ],
+    "max_enu": [
+     -54.13158416748047,
+     185.58999633789062,
+     52.83057403564453
+    ]
+   },
+   "R066_Stair34StreetSideCourses": {
+    "faces": 372,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -67.36399841308594,
+     165.60000610351562,
+     44.296295166015625
+    ],
+    "max_enu": [
+     -67.34200286865234,
+     168.21400451660156,
+     47.03538131713867
+    ]
+   },
+   "COL_R066_LowerFacingPublicFront": {
+    "faces": 462,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -59.63706588745117,
+     130.78330993652344,
+     35.70931625366211
+    ],
+    "max_enu": [
+     -50.18761444091797,
+     135.0180206298828,
+     49.70619201660156
+    ]
+   },
+   "COL_Outer500_Retaining_and_boundaries": {
+    "faces": 3433,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -250.0,
+     -250.0,
+     -15.942394256591797
+    ],
+    "max_enu": [
+     250.0,
+     250.0,
+     63.2269287109375
+    ]
+   },
+   "Outer500_Street_furniture": {
+    "faces": 12902,
+    "uv": [
+     "UVMap"
+    ],
+    "min_enu": [
+     -244.6251220703125,
+     -214.5328826904297,
+     -9.942306518554688
+    ],
+    "max_enu": [
+     229.05047607421875,
+     203.13131713867188,
+     52.27460479736328
+    ]
+   }
+  },
+  "materials": {
+   "R066 blue grey ashlar": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_rough_2k.png"
+   ],
+   "R066 damp ashlar": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_wall_05_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_wall_05_rough_2k.png"
+   ],
+   "R066 dark courtyard brick": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_brick_wall_08_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_brick_wall_08_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_brick_wall_08_rough_2k.png"
+   ],
+   "R066 grey flags": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_stone_floor_rough_2k.png"
+   ],
+   "R066 light cut stone": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_rough_2k.png"
+   ],
+   "R066 old red brick": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_brick_wall_09_diff_1k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_brick_wall_09_nor_gl_1k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_brick_wall_09_rough_1k.png"
+   ],
+   "R066 painted iron": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rusty_painted_metal_rough_2k.png"
+   ],
+   "R066 planted ledge": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_leaf_scattered_gravel_rough_2k.png"
+   ],
+   "R066 pole safety yellow": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_floor_worn_001_rough_2k.png"
+   ],
+   "R066 rail oxblood": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rusty_painted_metal_rough_2k.png"
+   ],
+   "R066 scanned broadleaf": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_island_tree_01_leaves_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_island_tree_01_leaves_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_island_tree_01_leaves_arm_2k.jpg"
+   ],
+   "R066 shaded glass": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_concrete_wall_006_rough_2k.png"
+   ],
+   "R066 stairwell tile": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rounded_square_tiled_wall_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rounded_square_tiled_wall_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_rounded_square_tiled_wall_rough_2k.png"
+   ],
+   "R066 street plaster": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_plastered_wall_04_rough_2k.png"
+   ],
+   "R066 weathered blue awning": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_plastered_wall_04_rough_2k.png"
+   ],
+   "R066 worn lane": [
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_diff_1k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+    "//../../../../project/chongqing_godot_v05/assets/chongqing_district_asphalt_02_rough_1k.png"
+   ]
+  },
+  "retaining_audit": {
+   "parent_blend_sha256": "50e349a995e4c913446bfedf58ece523e4f0ba9a9da454dae8e6e9e55679d666",
+   "unchanged_faces_with_material_and_uv": 3431,
+   "original_faces": 3437,
+   "result_faces": 3433,
+   "clipped_end_faces": 2
+  },
+  "furniture_audit": {
+   "parent_blend_sha256": "a14985c7f7ff8e356c0fb0ccad6239358b779978e9739e68b931c8b8ba0c19c2",
+   "original_faces": 12920,
+   "unchanged_faces_with_material_and_uv": 12902,
+   "removed_faces": 18
+  }
+ },
+ "cell_bake": {
+  "all_resource_hashes_match": true,
+  "members": 878,
+  "changed_members": [
+   ".cq_district_cells/g809.res",
+   ".cq_district_cells/g810.res",
+   ".cq_district_cells/g811.res",
+   ".cq_district_cells/g812.res",
+   ".cq_district_cells/g813.res",
+   ".cq_district_cells/g814.res",
+   ".cq_district_cells/g815.res",
+   ".cq_district_cells/g816.res",
+   ".cq_district_cells/g817.res",
+   ".cq_district_cells/g818.res",
+   ".cq_district_cells/g819.res",
+   ".cq_district_cells/g820.res",
+   ".cq_district_cells/g821.res",
+   ".cq_district_cells/g822.res",
+   ".cq_district_cells/g823.res",
+   ".cq_district_cells/g824.res",
+   ".cq_district_cells/g825.res",
+   ".cq_district_cells/g826.res",
+   ".cq_district_cells/far16.res",
+   ".cq_district_cells/near16.res",
+   ".cq_district_cells/far21.res",
+   ".cq_district_cells/near21.res",
+   ".cq_district_cells/manifest.json"
+  ],
+  "manifest_sha256": "2d90154302b6c24a6c79aa2fd1fe0311d4275de13d1ae4e0f6da6940f8497014",
+  "patch_sha256": "fc26b34b52e905421e497a289658109f089700af176c1d2e080b7630b92e7059"
+ },
+ "candidate_text_sha256": {
+  "district_500.gd": "e5d8b4b4de4b52d25dc3e89da22e766e4f75eb1cd75fe7924438dccec35ef49e",
+  "district_cells.gd": "9c505f3ac5ec5959eb05da3c456ecd678d4c3e081749868de3be9acf423053de",
+  "walk.gd": "66929ffbea7e657031b382478d1b592f6afd19e3509e42d593c766e67a3c40bc",
+  "survey.gd": "0e67101848c262a345bcdaee8a450666e2364830f8fb303e074761013df89d46"
+ },
+ "editable_blend_sha256": "5778fa56728830db180421c7562ed4dc6eda8184355c68672c91144984122653",
+ "runtime_asset_sha256": {
+  "matijie-r066.glb": "c8583e023722fbb767a7b09371b81c4039ca64667648db934ce1fe84d61283a4",
+  "matijie-r066.json": "5a6c49d624eaf87669c9cabf7bc594e84a6bd95dab76c31a2506109822c6bb5f",
+  "matijie-r066-cells.zip": "fc26b34b52e905421e497a289658109f089700af176c1d2e080b7630b92e7059"
+ },
+ "playable_window": {
+  "entry": "--explore-500 --refresh-plot=matijie-r066-bend",
+  "window": "_NET_WM_NAME(UTF8_STRING) = \"重庆外卖王 · 梯坎里 R24 构建 25b (DEBUG)\"\nWM_CLASS(STRING) = \"Godot_Engine\", \"\\351\\207\\215\\345\\272\\206\\345\\244\\226\\345\\215\\226\\347\\216\\213 \\302\\267 \\346\\242\\257\\345\\235\\216\\351\\207\\214 R20 \\345\\274\\200\\345\\217\\221\\344\\270\\255\"\n_NET_WM_PID(CARDINAL) = 4688",
+  "renderer_mode": "gl_compatibility",
+  "software_play_sh_sun_shadows": false,
+  "x11_window_id": "0x2000003",
+  "native_frame_sha256": "ae0d14c7ba0147a7976ccd886a421598c0c2b63a96007303f052853cf2ea3730",
+  "capture": "X11 visible window",
+  "x11_presented_sha256": "ae0d14c7ba0147a7976ccd886a421598c0c2b63a96007303f052853cf2ea3730",
+  "worktree_head_before_evidence_commit": "c266b86ba73a06f75447fd65cb05835b1d30baaf",
+  "presented_image": "play-window.png",
+  "user_control": "normal first_shift player window"
+ }
+}

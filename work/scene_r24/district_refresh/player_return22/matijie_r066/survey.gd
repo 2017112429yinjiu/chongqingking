@@ -14,7 +14,7 @@ func section_hit(origin: Vector3, end: Vector3) -> Dictionary:
 
 func ground_faces() -> Dictionary:
 	var result := {}
-	var area := AABB(Vector3(-90,-30,-204),Vector3(56,170,70))
+	var area := AABB(Vector3(-90,-30,-204),Vector3(56,170,77))
 	for shape: CollisionShape3D in scene.find_children("*","CollisionShape3D",true,false):
 		if not shape.shape is ConcavePolygonShape3D:
 			continue
@@ -35,6 +35,43 @@ func ground_faces() -> Dictionary:
 		if not kept.is_empty():
 			result[str(owner.name)] = kept
 	return result
+
+func ridge_present(start: Vector3, finish: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(start,finish,1)
+	ray.hit_back_faces = true
+	var skip: Array[RID] = []
+	for i in 16:
+		ray.exclude = skip
+		var hit := scene.get_world_3d().direct_space_state.intersect_ray(ray)
+		if hit.is_empty():return false
+		if hit.collider.get_parent().name == &"COL_Outer500_Retaining_and_boundaries":return true
+		skip.append(hit.rid)
+	return false
+
+func ridge_section(path: String) -> Dictionary:
+	var spec: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
+	var ends: Array=spec.endpoints_en
+	var lo:=Vector2(ends[0][0],ends[0][1])
+	var hi:=Vector2(ends[1][0],ends[1][1])
+	var along:=(hi-lo).normalized()
+	var normal:=Vector3(-along.y,0,-along.x)
+	var rows: Array=[]
+	var valid:=true
+	for i in range(-1,18):
+		var fraction:=float(i)/16.0
+		var en:=lo.lerp(hi,fraction)
+		var layers:=column([en.x,en.y])
+		var support:=layers.filter(func(row):return str(row[0]).begins_with("COL_Outer500_Surface_"))
+		if support.is_empty():
+			valid=false
+			continue
+		var eye:=Vector3(en.x,float(support[0][1])+.27,-en.y)
+		var found:=ridge_present(eye-normal*.24,eye+normal*.24)
+		var reverse:=ridge_present(eye+normal*.24,eye-normal*.24)
+		if i>0 and i<16:valid=valid and not found and not reverse
+		if i<0 or i>16:valid=valid and found and reverse
+		rows.append({"en":[en.x,en.y],"fraction":fraction,"base":support[0],"ridge_out":found,"ridge_back":reverse})
+	return {"passed":valid,"opening_m":lo.distance_to(hi),"shots":rows}
 
 func verify() -> void:
 	output = OS.get_environment("CQ_QA_DIR")
@@ -77,9 +114,14 @@ func verify() -> void:
 		complete = complete and not feet.is_empty() and absf(float(feet.enu[2])-float(p[2])) < .15
 	var faces := ground_faces()
 	complete = complete and not faces.is_empty()
+	var opening := {}
+	var cut_path: String=plan_path.get_base_dir().path_join("evidence/retaining-cut.json")
+	if FileAccess.file_exists(cut_path):
+		opening=ridge_section(cut_path)
+		complete=complete and bool(opening.passed)
 	var record := {"engine":Engine.get_version_info().string,"normal_scene":scene.scene_file_path,"entry":OS.get_cmdline_user_args(),
 		"sample_interval_m":CROSS_STEP,"positive_offset":"right of 192 degrees, downhill west side","first_hit_limit_m":HALF_WIDTH,
-		"sections":sections,"all_original_feet_and_ground_measured":complete}
+		"sections":sections,"retaining_opening":opening,"all_original_feet_and_ground_measured":complete}
 	FileAccess.open(output.path_join("sections.json"),FileAccess.WRITE).store_string(JSON.stringify(record))
 	FileAccess.open(output.path_join("ground-faces.json"),FileAccess.WRITE).store_string(JSON.stringify(faces))
 	print("R066_SECTIONS ",sections.size()," rows per station ",sections[0].cross.size()," supported ",complete)

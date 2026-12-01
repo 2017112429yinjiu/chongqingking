@@ -172,8 +172,26 @@ func bake() -> void:
 	var manifest_path:=CACHE+"manifest.json"
 	FileAccess.open(manifest_path,FileAccess.WRITE).store_string(JSON.stringify(manifest))
 	pack_paths.append(manifest_path)
+	# When requested, still bake every resource and only pack members whose bytes differ.
+	var filename := "district-cells.zip"
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--qa-delta-hashes="):
+			continue
+		var digests: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(arg.trim_prefix("--qa-delta-hashes=")))
+		var changes: Array[String] = []
+		for path: String in pack_paths:
+			var name := path.trim_prefix("res://")
+			if digests.get(name, "") != FileAccess.get_sha256(path):
+				changes.append(path)
+			digests.erase(name)
+		if not digests.is_empty():
+			push_error("Cell bake removed parent resources")
+			quit(2)
+			return
+		pack_paths = changes
+		filename = "district-cells-delta.zip"
 	var zip:=ZIPPacker.new()
-	var code:=zip.open(output.path_join("district-cells.zip"))
+	var code:=zip.open(output.path_join(filename))
 	assert(code==OK)
 	for path in pack_paths:
 		assert(zip.start_file(path.trim_prefix("res://"))==OK,path)

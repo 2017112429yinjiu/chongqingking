@@ -5,6 +5,8 @@ const ARCHIVE := "res://assets/district_500/district-cells.zip"
 const ROOT := "res://.cq_district_cells/"
 const R002_BASE_MANIFEST := "87463e2fd3efac8d2c0c547bc5f325ee9b03c62c2135a9c968cb344a2b48fbfa"
 const R002_PATCH := "res://assets/district_500/zhongxing-r002-cells.zip"
+const R066_BASE_MANIFEST := "e5867fe9a54ee3e06bab78fb2c91a9c8c77618338d4921c41c92d795ac55e052"
+const R066_PATCH := "res://assets/district_500/matijie-r066-cells.zip"
 const HIGH_LIMIT := 5
 const RESIDENT_LIMIT := 8
 const LOAD_LIMIT := 2
@@ -54,6 +56,9 @@ func install(scene: Node3D) -> bool:
 	# The market moves in one baked cell. A newer full bake already owns its matching meshes.
 	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == R002_BASE_MANIFEST:
 		if not ProjectSettings.load_resource_pack(R002_PATCH,true):
+			return false
+	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == R066_BASE_MANIFEST:
+		if not ProjectSettings.load_resource_pack(R066_PATCH,true):
 			return false
 	var guide: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
 	if guide.get("version",0)!=1 or guide.get("cells",[]).size()!=25:return false

@@ -1,0 +1,475 @@
+{
+ "new_meshes": [
+  "COL_R066_BentCarriageway",
+  "COL_R066_FlaggedFootway",
+  "COL_R066_KerbAndReturns",
+  "R066_DrainSlotsAndJoints",
+  "COL_R066_EastMasonryAndCoping",
+  "R066_StaggeredAshlar",
+  "R066_RoundRailsAndDownpipes",
+  "COL_R066_WestRetainingFoot",
+  "R066_CourtyardFenceAndBrick",
+  "R066_PlantedShelf",
+  "COL_R066_StreetFacingMasonry",
+  "R066_WindowRevealsAndBalconies",
+  "R066_RegisteredUtilityPoles",
+  "R066_ExternalServicesAndAwning",
+  "R066_Stair34StreetSideCourses",
+  "COL_R066_LowerFacingPublicFront",
+  "R066_LeafCrown_00",
+  "R066_LeafCrown_01",
+  "R066_LeafCrown_02",
+  "R066_LeafCrown_03",
+  "R066_LeafCrown_04",
+  "R066_LeafCrown_05",
+  "R066_LeafCrown_06",
+  "R066_LeafCrown_07"
+ ],
+ "replacement_meshes": [
+  "COL_Outer500_Retaining_and_boundaries",
+  "Outer500_Street_furniture"
+ ],
+ "borrowed_materials": {
+  "COL_Outer500_Retaining_and_boundaries": {
+   "CQEastParentSlot016": "Grey stone walkway.002",
+   "CQEastParentSlot017": "Coursed retaining masonry.002",
+   "CQEastParentSlot018": "Concrete bands.002",
+   "CQEastParentSlot019": "Door and shutter recess.003",
+   "CQEastParentSlot020": "Aged galvanized drain pipe.001",
+   "CQEastParentSlot021": "Salvaged service-door steel.001"
+  },
+  "Outer500_Street_furniture": {
+   "CQEastParentSlot032": "Aged stucco.004",
+   "CQEastParentSlot033": "Concrete bands.005",
+   "CQEastParentSlot035": "Painted window and rail trim.004",
+   "CQEastParentSlot036": "Red painted steel.002",
+   "CQEastParentSlot037": "Jade painted steel.002",
+   "CQEastParentSlot038": "Ochre canvas.002",
+   "CQEastParentSlot039": "Off-white road pigment.002",
+   "CQEastParentSlot040": "Door and shutter recess.006",
+   "CQEastParentSlot044": "Cream glazed wall skirting.003",
+   "CQEastParentSlot045": "Worn timber joinery.004",
+   "CQEastParentSlot046": "Weathered sheet metal.002",
+   "CQEastParentSlot047": "Faded covered market roofing.003",
+   "CQEastParentSlot048": "Used tyre casing.002",
+   "CQEastParentSlot049": "Brown earthenware.002"
+  }
+ },
+ "retired_objects": [],
+ "surface_textures": {
+  "R066 worn lane": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg",
+  "R066 grey flags": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+  "R066 light cut stone": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "R066 blue grey ashlar": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "R066 damp ashlar": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+  "R066 dark courtyard brick": "res://assets/chongqing_district_brick_wall_08_diff_2k.jpg",
+  "R066 old red brick": "res://assets/chongqing_district_brick_wall_09_diff_1k.jpg",
+  "R066 street plaster": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+  "R066 stairwell tile": "res://assets/chongqing_district_rounded_square_tiled_wall_diff_2k.jpg",
+  "R066 painted iron": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+  "R066 rail oxblood": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+  "R066 shaded glass": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "R066 weathered blue awning": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+  "R066 planted ledge": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg",
+  "R066 pole safety yellow": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+  "R066 scanned broadleaf": "res://assets/chongqing_district_island_tree_01_leaves_diff_2k.jpg"
+ },
+ "pbr_maps": {
+  "R066 worn lane": [
+   "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 grey flags": [
+   "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_floor_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 light cut stone": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 blue grey ashlar": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 damp ashlar": [
+   "res://assets/chongqing_district_stone_wall_05_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_wall_05_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 dark courtyard brick": [
+   "res://assets/chongqing_district_brick_wall_08_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_brick_wall_08_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 old red brick": [
+   "res://assets/chongqing_district_brick_wall_09_nor_gl_1k.jpg",
+   "res://assets/chongqing_district_brick_wall_09_rough_1k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 street plaster": [
+   "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 stairwell tile": [
+   "res://assets/chongqing_district_rounded_square_tiled_wall_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rounded_square_tiled_wall_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 painted iron": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 rail oxblood": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 shaded glass": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.13,
+   0.34
+  ],
+  "R066 weathered blue awning": [
+   "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 planted ledge": [
+   "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 pole safety yellow": [
+   "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 scanned broadleaf": [
+   "res://assets/chongqing_district_island_tree_01_leaves_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_island_tree_01_leaves_arm_2k.jpg",
+   true,
+   0.36,
+   0.34
+  ]
+ },
+ "surface_tints": {
+  "R066 worn lane": [
+   0.83,
+   0.83,
+   0.82
+  ],
+  "R066 grey flags": [
+   0.83,
+   0.85,
+   0.83
+  ],
+  "R066 light cut stone": [
+   0.85,
+   0.85,
+   0.81
+  ],
+  "R066 blue grey ashlar": [
+   0.71,
+   0.75,
+   0.76
+  ],
+  "R066 damp ashlar": [
+   0.72,
+   0.72,
+   0.66
+  ],
+  "R066 dark courtyard brick": [
+   0.61,
+   0.64,
+   0.65
+  ],
+  "R066 old red brick": [
+   0.76,
+   0.61,
+   0.53
+  ],
+  "R066 street plaster": [
+   0.82,
+   0.8,
+   0.74
+  ],
+  "R066 stairwell tile": [
+   0.74,
+   0.8,
+   0.76
+  ],
+  "R066 painted iron": [
+   0.34,
+   0.36,
+   0.36
+  ],
+  "R066 rail oxblood": [
+   0.58,
+   0.34,
+   0.29
+  ],
+  "R066 shaded glass": [
+   0.26,
+   0.34,
+   0.36
+  ],
+  "R066 weathered blue awning": [
+   0.26,
+   0.4,
+   0.5
+  ],
+  "R066 planted ledge": [
+   0.69,
+   0.73,
+   0.6
+  ],
+  "R066 pole safety yellow": [
+   0.92,
+   0.73,
+   0.31
+  ],
+  "R066 scanned broadleaf": [
+   0.66,
+   0.82,
+   0.53
+  ]
+ },
+ "trees": [
+  {
+   "name": "R066_CourtyardTree_00",
+   "donor": "Outer500_Plant_022",
+   "enu": [
+    -66.80708423326135,
+    142.8,
+    39.03562501966884
+   ],
+   "scale": 1.84,
+   "yaw": 0.0
+  },
+  {
+   "name": "R066_CourtyardTree_01",
+   "donor": "Outer500_Plant_031",
+   "enu": [
+    -68.5501841240636,
+    147.9,
+    40.09423006729714
+   ],
+   "scale": 1.64,
+   "yaw": 1.83
+  },
+  {
+   "name": "R066_CourtyardTree_02",
+   "donor": "Outer500_Plant_001",
+   "enu": [
+    -69.05096346431857,
+    153.3,
+    41.59603205162442
+   ],
+   "scale": 1.72,
+   "yaw": 3.66
+  },
+  {
+   "name": "R066_CourtyardTree_03",
+   "donor": "Outer500_Plant_022",
+   "enu": [
+    -69.23950789570327,
+    158.9,
+    43.159063973711234
+   ],
+   "scale": 1.96,
+   "yaw": 5.49
+  },
+  {
+   "name": "R066_CourtyardTree_04",
+   "donor": "Outer500_Plant_031",
+   "enu": [
+    -69.81254545454546,
+    160.3,
+    43.457700615406615
+   ],
+   "scale": 1.39,
+   "yaw": 1.04
+  },
+  {
+   "name": "R066_CourtyardTree_05",
+   "donor": "Outer500_Plant_001",
+   "enu": [
+    -70.12744107744108,
+    173.6,
+    46.0849130087757
+   ],
+   "scale": 1.39,
+   "yaw": 2.87
+  },
+  {
+   "name": "R066_CourtyardTree_06",
+   "donor": "Outer500_Plant_022",
+   "enu": [
+    -69.94605911330049,
+    179.9,
+    46.479264512998675
+   ],
+   "scale": 1.48,
+   "yaw": 4.7
+  },
+  {
+   "name": "R066_CourtyardTree_07",
+   "donor": "Outer500_Plant_031",
+   "enu": [
+    -62.4506352873231,
+    191.3,
+    48.103638142803824
+   ],
+   "scale": 1.37,
+   "yaw": 0.25
+  }
+ ],
+ "player_points": {
+  "matijie-r066": [
+   [
+    -53.62,
+    192.063,
+    48.04540696632504
+   ],
+   [
+    -60.71,
+    185.13,
+    47.29566489843019
+   ]
+  ],
+  "matijie-r066-return": [
+   [
+    -62.394,
+    146.945,
+    39.5858246296761
+   ],
+   [
+    -63.081,
+    154.554,
+    41.5599302795122
+   ]
+  ],
+  "matijie-r066-footway": [
+   [
+    -48.89,
+    192.063,
+    48.28147295292499
+   ],
+   [
+    -56.08,
+    185.13,
+    47.90970187316963
+   ]
+  ],
+  "matijie-r066-north": [
+   [
+    -60.71,
+    185.13,
+    47.294999999999995
+   ],
+   [
+    -63.2049403,
+    173.3922288,
+    48.937
+   ]
+  ],
+  "matijie-r066-bend": [
+   [
+    -62.91,
+    176.94,
+    46.51499999999999
+   ],
+   [
+    -65.4049403,
+    165.2022288,
+    48.157
+   ]
+  ],
+  "matijie-r066-south": [
+   [
+    -63.66,
+    165.5,
+    44.675
+   ],
+   [
+    -66.1549403,
+    153.7622288,
+    46.317
+   ]
+  ]
+ },
+ "shaded_surface_fill": {
+  "R066 street plaster": [
+   0.16,
+   0.79,
+   0.81,
+   0.78
+  ],
+  "R066 blue grey ashlar": [
+   0.15,
+   0.79,
+   0.81,
+   0.78
+  ],
+  "R066 light cut stone": [
+   0.12,
+   0.79,
+   0.81,
+   0.78
+  ],
+  "R066 grey flags": [
+   0.13,
+   0.79,
+   0.81,
+   0.78
+  ],
+  "R066 scanned broadleaf": [
+   0.21,
+   0.79,
+   0.81,
+   0.78
+  ],
+  "R066 dark courtyard brick": [
+   0.12,
+   0.79,
+   0.81,
+   0.78
+  ]
+ }
+}

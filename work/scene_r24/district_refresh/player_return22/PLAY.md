@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 格 22 马蹄街 R066
+
+从上坡街口步行下马蹄街，用 `--explore-500 --refresh-plot=matijie-r066`。要在三处原眼位置用玩家身高观察街墙，可以分别进入 `matijie-r066-north`、`matijie-r066-bend`、`matijie-r066-south`。下坡端和东侧步带另有 `matijie-r066-return`、`matijie-r066-footway`。[三站机位、往返路线与实测](matijie_r066/README.md)
+
 ## 20、25 格中兴路市场
 
 从候车人行道进入，用 `--explore-500 --refresh-plot=zhongxing-r002-stop`，沿店面向北可到主厅，室内另通侧阶。`--refresh-plot=zhongxing-r002` 从第一处登记街眼朝东看公交湾、站亭和市场。三个原街眼的朝向都是 84°，沿街去回沿约 349°。[现场定位、可编辑源与复测命令](zhongxing_r002/README.md)

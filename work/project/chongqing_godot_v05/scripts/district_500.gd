@@ -406,6 +406,13 @@ static func install(city: Node3D) -> Dictionary:
 			part.material_override = donor.get_active_material(0)
 		player_points.merge(road_plan.player_points)
 	player_points["nanqu-wall"] = [[95.896706, -90.406746, 9.124645], [103.896706, -92.006746, 9.038132]]
+	if arcade10_active and district.has_node("PlayerReturnRooms"):
+		# Extend the installed arcade wall and the later house-rooms furniture mesh.
+		var mati_asset := "res://assets/district_500/matijie-r066"
+		var mati_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(mati_asset + ".json"))
+		install_street_group(district, mati_asset + ".glb", mati_asset + ".json", "MatijieR066")
+		add_public_edge_trees(district, district.get_node("MatijieR066"), mati_plan.trees)
+		player_points.merge(mati_plan.player_points)
 	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
