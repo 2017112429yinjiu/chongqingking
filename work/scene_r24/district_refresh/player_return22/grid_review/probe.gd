@@ -151,6 +151,10 @@ func verify()->void:
 	camera_mask = camera.cull_mask
 	scene.add_child(camera);camera.current=true
 	for view:Dictionary in guide.views:
+		if guide.get("per_view_resolution",false):
+			var dims: Array=view.get("resolution",viewport_pixels)
+			root.size=Vector2i(int(dims[0]),int(dims[1]))
+			aspect=float(dims[0])/float(dims[1])
 		var a:=point(view.eye_enu)
 		camera.fov=view.fov_deg;camera.global_position=a;camera.look_at(point(view.target_enu));camera.force_update_transform()
 		camera.reset_physics_interpolation()

@@ -60,6 +60,9 @@ func capture() -> void:
 		"sun_energy":sun.light_energy, "normal_paging":cells!=null, "frames":frames}
 	var register_body: bool = spec.get("actor_from_reported_eye", false)
 	for pose: Dictionary in spec.views:
+		if spec.get("per_view_resolution",false):
+			var dims: Array=pose.get("resolution",pixels)
+			root.size=Vector2i(int(dims[0]),int(dims[1]))
 		var requested := world_point(pose.eye_enu) - Vector3.UP * 1.65
 		var settled_foot := Vector3.ZERO
 		var grounded := false
