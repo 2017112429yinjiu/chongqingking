@@ -1,0 +1,366 @@
+{
+ "base": "85c38c4c39d815c89678dae7f2581ef0119fc80c",
+ "scene": "res://first_shift.tscn",
+ "engine": "4.6.3-stable (official)",
+ "renderer": "gl_compatibility",
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "fixed_views": {
+  "scene": "res://first_shift.tscn",
+  "engine": "4.6.3-stable (official)",
+  "renderer": "gl_compatibility",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "sun_shadows": true,
+  "sun_energy": 0.819999992847443,
+  "sun_rotation_rad": [
+   -0.498543679714203,
+   1.08210408687592,
+   0.0
+  ],
+  "root_3d_scale": 1.0,
+  "normal_paging": true,
+  "views": [
+   {
+    "id": "front-walk",
+    "same_matrix_projection_and_sun": true,
+    "size_px": [
+     800,
+     500
+    ],
+    "fov_deg": 70.0,
+    "pixels_over_12": 265653,
+    "total_pixels": 400000,
+    "resident": [
+     23,
+     22,
+     18,
+     17,
+     24
+    ],
+    "before_sha256": "fdb352c944676994995aa64235e878f11114bb889242ae05b98d6bc25ad6ae6a",
+    "after_sha256": "08b3107f28dfb9b3660e5ccc42197d31c6382fb59a7172ea566a0a8789197c86"
+   },
+   {
+    "id": "along-wall",
+    "same_matrix_projection_and_sun": true,
+    "size_px": [
+     800,
+     500
+    ],
+    "fov_deg": 70.0,
+    "pixels_over_12": 99376,
+    "total_pixels": 400000,
+    "resident": [
+     23,
+     22,
+     18,
+     17,
+     24
+    ],
+    "before_sha256": "812107c6c43f858ecbdd35ff61dd4a7b9afc4d90a23255d6d42f1c8e2fdb3111",
+    "after_sha256": "8a9d0d527f8ba2a6727203ee98a53cdfead6b9d946e96b4a2d4ba0322b623db7"
+   }
+  ]
+ },
+ "compared_to_reported_candidate": {
+  "scene": "res://first_shift.tscn",
+  "engine": "4.6.3-stable (official)",
+  "renderer": "gl_compatibility",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "sun_shadows": true,
+  "sun_energy": 0.819999992847443,
+  "sun_rotation_rad": [
+   -0.498543679714203,
+   1.08210408687592,
+   0.0
+  ],
+  "root_3d_scale": 1.0,
+  "normal_paging": true,
+  "views": [
+   {
+    "id": "front-walk",
+    "same_matrix_projection_and_sun": true,
+    "size_px": [
+     800,
+     500
+    ],
+    "fov_deg": 70.0,
+    "pixels_over_12": 95792,
+    "total_pixels": 400000,
+    "resident": [
+     23,
+     22,
+     18,
+     17,
+     24
+    ],
+    "before_sha256": "780b51655e288f03af5e4d84dd8d405c086202e19f72e7007dedea3671af5198",
+    "after_sha256": "08b3107f28dfb9b3660e5ccc42197d31c6382fb59a7172ea566a0a8789197c86"
+   },
+   {
+    "id": "along-wall",
+    "same_matrix_projection_and_sun": true,
+    "size_px": [
+     800,
+     500
+    ],
+    "fov_deg": 70.0,
+    "pixels_over_12": 18157,
+    "total_pixels": 400000,
+    "resident": [
+     23,
+     22,
+     18,
+     17,
+     24
+    ],
+    "before_sha256": "569d2c1fcf4c2a1aca3469d83bd1fc7e2c900f85152695ae372507414098421f",
+    "after_sha256": "8a9d0d527f8ba2a6727203ee98a53cdfead6b9d946e96b4a2d4ba0322b623db7"
+   }
+  ]
+ },
+ "window_qa": "Xvfb / Mesa llvmpipe; fixed 60 Hz physics",
+ "walks": {
+  "street": {
+   "legs": [
+    {
+     "distance_m": 17.568731947802,
+     "end": "(103.7491, 44.8758, -193.3565)",
+     "goals": 7,
+     "max_frame_displacement_m": 0.0718589499592781,
+     "name": "along_pavement",
+     "pass": true,
+     "reached": 7,
+     "stall_contacts": []
+    },
+    {
+     "distance_m": 17.575651277788,
+     "end": "(88.5713, 42.17387, -184.2808)",
+     "goals": 7,
+     "max_frame_displacement_m": 0.0745881125330925,
+     "name": "back_on_pavement",
+     "pass": true,
+     "reached": 7,
+     "stall_contacts": []
+    }
+   ],
+   "closure_m": 0.0524975210428238,
+   "same_body": true,
+   "teleports_between_legs": 0,
+   "materials_with_three_maps_and_uv": 16,
+   "fixed_eye_height_actual_m": {
+    "along-wall": 1.64999980419922,
+    "front-walk": 1.65016409301758
+   }
+  },
+  "original_line": {
+   "legs": [
+    {
+     "distance_m": 17.1622070586309,
+     "end": "(102.8051, 45.02281, -194.1771)",
+     "goals": 7,
+     "max_frame_displacement_m": 0.0718589499592781,
+     "name": "along_pavement",
+     "pass": true,
+     "reached": 7,
+     "stall_contacts": []
+    },
+    {
+     "distance_m": 17.1341203534976,
+     "end": "(88.55212, 42.17054, -184.2705)",
+     "goals": 7,
+     "max_frame_displacement_m": 0.0746779516339302,
+     "name": "back_on_pavement",
+     "pass": true,
+     "reached": 7,
+     "stall_contacts": []
+    }
+   ],
+   "closure_m": 0.0431539379060268,
+   "same_body": true,
+   "teleports_between_legs": 0,
+   "materials_with_three_maps_and_uv": 16,
+   "fixed_eye_height_actual_m": {
+    "along-wall": 1.64999980419922,
+    "front-walk": 1.65016409301758
+   }
+  },
+  "forecourt": {
+   "legs": [
+    {
+     "distance_m": 10.8860725341365,
+     "end": "(88.05721, 43.47071, -189.2513)",
+     "goals": 8,
+     "max_frame_displacement_m": 0.166152358055115,
+     "name": "along_pavement",
+     "pass": true,
+     "reached": 8,
+     "stall_contacts": []
+    },
+    {
+     "distance_m": 10.7753299158067,
+     "end": "(88.56016, 42.17163, -184.2748)",
+     "goals": 8,
+     "max_frame_displacement_m": 0.116283282637596,
+     "name": "back_on_pavement",
+     "pass": true,
+     "reached": 8,
+     "stall_contacts": []
+    }
+   ],
+   "closure_m": 0.0459342785179615,
+   "same_body": true,
+   "teleports_between_legs": 0,
+   "materials_with_three_maps_and_uv": 16,
+   "fixed_eye_height_actual_m": {
+    "along-wall": 1.64999980419922,
+    "front-walk": 1.65016409301758
+   }
+  }
+ },
+ "historical_stalled_walk": {
+  "distance_m": 17.1964237256907,
+  "end": "(102.8439, 44.898, -193.6356)",
+  "goals": 7,
+  "max_frame_displacement_m": 0.0718589499592781,
+  "name": "along_pavement",
+  "pass": false,
+  "reached": 6,
+  "stall_contacts": [
+   {
+    "mesh": "COL_Outer500_Retaining_and_boundaries",
+    "normal": "(0.190931, 0.0, 0.981603)",
+    "position": "(102.7851, 45.49567, -193.9469)"
+   }
+  ]
+ },
+ "street_wall_rays": {
+  "ray_count": 30,
+  "selected_centres": 6,
+  "before_first_visual_sheet": 9,
+  "after_first_visual_sheet": 0,
+  "before_first_physical_sheet": 9,
+  "after_first_physical_sheet": 0
+ },
+ "retaining_source": {
+  "parent_source": "matijie_r066/matijie-r066.blend",
+  "owner": "COL_Outer500_Retaining_and_boundaries",
+  "original_polygons": 3433,
+  "final_polygons": 3419,
+  "removed_quads": 14,
+  "unmodified_faces_with_same_position_winding_uv_and_slot": 3419,
+  "remove_length_m": 28.000024847300544,
+  "width_m": 0,
+  "unchanged_face_digest": "5e18e1f505c11957e10e57903d51d90e8fe609b3c37532b8b3697b4e71e33923"
+ },
+ "earlier_upper_footway": {
+  "checks": 4,
+  "legs": [
+   [
+    "from_grade_across_retaining_edge_out",
+    30.0542065417394
+   ],
+   [
+    "from_grade_across_retaining_edge_back",
+    30.0471455380321
+   ]
+  ]
+ },
+ "school_steps_and_neighbor": {
+  "checks": 9,
+  "legs": [
+   [
+    "42_school_in",
+    2.86225438769907
+   ],
+   [
+    "42_school_out",
+    2.77329267375171
+   ],
+   [
+    "43_shop_in",
+    1.59926279820502
+   ],
+   [
+    "43_shop_out",
+    1.59497702680528
+   ],
+   [
+    "43_rear_two_flights_in",
+    22.2056414596736
+   ],
+   [
+    "43_rear_two_flights_out",
+    22.205045029521
+   ]
+  ]
+ },
+ "blender": {
+  "version": "4.3.2",
+  "meshes": 6,
+  "material_bindings": 16,
+  "mosaic": {
+   "faces": 1,
+   "minimum_normal_z": 1.0,
+   "height_span_m": 0.0,
+   "min_game_height_m": 43.46786880493164,
+   "max_game_height_m": 43.46786880493164
+  },
+  "source_sha256": "01ee936155ab775e2d999f15de49a68a4312d92f56f8d1b0094ec26c55d6fc5f"
+ },
+ "rebuild": {
+  "school-sidewalk.glb": "1a596daddc1cfd2347ae0088c3d0bb5d23f6c37d59b785316241f6ebe23f2d3a",
+  "school-sidewalk.json": "4214728d25e0520a69c228d40d004bcf6f20a938c1d29fc42c6390fb78491bdc",
+  "independent_rebuild": true,
+  "texture_sha256": {
+   "crown-albedo.jpg": "108f49493ae917b62d79cd4f0ba1e1db3482ce668b8f6fb6b319121ff27752b0",
+   "crown-normal.jpg": "32d6cd3c299cfda0f24ec8603ce90ef1481cde708c50cd7d2be1833da8dff6c6",
+   "crown-rough.jpg": "66357064c391cc6c52782be2ab2765d299fa95a75776180f158f17c3028929d5",
+   "fan-albedo.jpg": "ad020708d299c3ad7576314508a111240b69ef301da5ef400541e0f95b0740dc",
+   "fan-normal.jpg": "71222bd43ca2179122506255ee214643cd90279dd8fae1235d94d634a6864b23",
+   "fan-rough.jpg": "9c31dca794b41cfa853b99272c2134ae005efde7a5a7782e732c193d5afffab4",
+   "school-name.jpg": "246d72744d89d9fade021736b6d3b3de0f3275edd9c381b5e989de577813b737",
+   "school-placard.jpg": "478e1208df3b7c43a39c4c92b549cddbde2f9f2f74fddf94d3906bc219cc1040"
+  }
+ },
+ "overlay": {
+  "all_resource_hashes_match": true,
+  "members": 886,
+  "changed_members": [
+   ".cq_district_cells/g705.res",
+   ".cq_district_cells/g706.res",
+   ".cq_district_cells/g707.res",
+   ".cq_district_cells/g708.res",
+   ".cq_district_cells/g834.res",
+   ".cq_district_cells/far23.res",
+   ".cq_district_cells/near23.res",
+   ".cq_district_cells/manifest.json"
+  ],
+  "manifest_sha256": "3e86f949bde1a5f2dbeea06d4468ba3eef1643b068aa9044d8a9176b02af5b1a",
+  "patch_sha256": "6e88ed0783d0cb9a41765ae23e3e090930c4d9049f991ce9721bfec9ce8cd8b1"
+ },
+ "raw_log_sha256": "0f68cc39e3ac8213eabbdb789f7c880b02ae21c88393db8fc83a626094198758",
+ "software_engine_messages": {
+  "fixed-v5": [
+   "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+   "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+   "ERROR: Texture with GL ID of 765: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 766: leaked 349524 bytes."
+  ],
+  "walk-v5": [
+   "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+   "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+   "ERROR: Texture with GL ID of 767: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 768: leaked 349524 bytes."
+  ],
+  "old-direct-v5": [],
+  "apron-v5": [
+   "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+   "WARNING: Subsurface scattering is only available when using the Forward+ renderer.",
+   "ERROR: Texture with GL ID of 767: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 768: leaked 349524 bytes."
+  ],
+  "edge-v5": [],
+  "ridge-v5": [],
+  "fronts-v5": []
+ }
+}
