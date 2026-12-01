@@ -34,3 +34,5 @@ CQ_QA_DIR="$out/sidewalk" godot --headless --fixed-fps 60 --path "$p" --script "
 ```
 
 室内复测入口为 `work/scene_r24/district_refresh/street_groups/zhongxing/collectibles/walk.gd`，参数为 `--explore-500 --zhongxing-collectibles --day-one-test --qa-still-frames`。另开一轮加 `--qa-market-side` 实走侧阶。两轮各自从街面出发、到达室内后原地回转。读取发布包时，正常游戏先载入原分格，再按原分格清单的 SHA-256 载入本街口的增量。完整复烘后的各成员可用上述 `cell_delta.py` 逐一核对。
+
+[三站五组原生前后图、正常街面与主侧厅去回、启动窗口](evidence/README.md)

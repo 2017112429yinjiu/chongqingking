@@ -1,0 +1,869 @@
+{
+ "reference_map_sha256": "02c98c9be22bf53ff921acc46da5d9575011ac900113d3dcb0f1e5eedcf1f00d",
+ "map_attribution": "© OpenStreetMap contributors, ODbL 1.0",
+ "grid22": {
+  "source_views": [
+   {
+    "id": "near",
+    "pano": "0902920012230515152124711AU",
+    "heading": 329,
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230515152124711AU&heading=329&pitch=0&fovy=55&width=960&height=540",
+    "sha256": "cbae5fef3f667a316dbdf244e2ac1f35c64d91fc42cd1ed7fb5419f66322f23c",
+    "pixels": [
+     960,
+     540
+    ],
+    "http": 200
+   },
+   {
+    "id": "south",
+    "pano": "0902920012230515152126789AU",
+    "heading": 343,
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230515152126789AU&heading=343&pitch=0&fovy=55&width=960&height=540",
+    "sha256": "2f9cf4354564f03b2b39a95e0f4d5a0743f82ca1c20ecb55575dc0234292bdc5",
+    "pixels": [
+     960,
+     540
+    ],
+    "http": 200
+   },
+   {
+    "id": "north",
+    "pano": "0902920012230515152122226AU",
+    "heading": 233,
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230515152122226AU&heading=233&pitch=0&fovy=55&width=960&height=540",
+    "sha256": "f92805bcb0780b43812e2f4633de45246a8295d7c0d3e9cebd8f4f44d4db359b",
+    "pixels": [
+     960,
+     540
+    ],
+    "http": 200
+   }
+  ],
+  "registration": {
+   "source_pixels": {
+    "front_rail_corner": [
+     [
+      261,
+      575,
+      135
+     ],
+     [
+      324,
+      570,
+      190
+     ],
+     [
+      210,
+      444,
+      178
+     ]
+    ],
+    "grey_pole_top_paint": [
+     [
+      329,
+      504,
+      103
+     ],
+     [
+      343,
+      514,
+      164
+     ],
+     [
+      233,
+      498,
+      76
+     ]
+    ],
+    "brown_pole_top_paint": [
+     [
+      329,
+      374,
+      119
+     ],
+     [
+      343,
+      480,
+      177
+     ],
+     [
+      233,
+      407,
+      135
+     ]
+    ]
+   },
+   "station_order": [
+    "mati34-261",
+    "mati34-324",
+    "mati34-210"
+   ],
+   "models": {
+    "nominal": {
+     "front_rail_corner": {
+      "estimated_en": [
+       -68.4786,
+       165.5944
+      ],
+      "pair_range_m": 0.077,
+      "horizontal_max_m": 0.022,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -0.634,
+       -1.003
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     },
+     "grey_pole_top_paint": {
+      "estimated_en": [
+       -67.7519,
+       173.4845
+      ],
+      "pair_range_m": 1.659,
+      "horizontal_max_m": 0.208,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -1.091,
+       0.663
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     },
+     "brown_pole_top_paint": {
+      "estimated_en": [
+       -68.4905,
+       171.1686
+      ],
+      "pair_range_m": 1.629,
+      "horizontal_max_m": 0.316,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -1.01,
+       0.055
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     }
+    },
+    "metadata_pitch": {
+     "front_rail_corner": {
+      "estimated_en": [
+       -68.5074,
+       165.4342
+      ],
+      "pair_range_m": 0.139,
+      "horizontal_max_m": 0.04,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -2.049,
+       0.614
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     },
+     "grey_pole_top_paint": {
+      "estimated_en": [
+       -67.8011,
+       173.2002
+      ],
+      "pair_range_m": 1.721,
+      "horizontal_max_m": 0.228,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -2.574,
+       2.145
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     },
+     "brown_pole_top_paint": {
+      "estimated_en": [
+       -68.5325,
+       170.9236
+      ],
+      "pair_range_m": 1.595,
+      "horizontal_max_m": 0.32,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -2.506,
+       1.544
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     }
+    },
+    "metadata_pitch_and_roll": {
+     "front_rail_corner": {
+      "estimated_en": [
+       -68.5216,
+       165.4666
+      ],
+      "pair_range_m": 0.055,
+      "horizontal_max_m": 0.016,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -2.232,
+       0.612
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     },
+     "grey_pole_top_paint": {
+      "estimated_en": [
+       -67.8034,
+       173.2293
+      ],
+      "pair_range_m": 2.113,
+      "horizontal_max_m": 0.288,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -2.726,
+       2.163
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     },
+     "brown_pole_top_paint": {
+      "estimated_en": [
+       -68.5362,
+       170.954
+      ],
+      "pair_range_m": 1.796,
+      "horizontal_max_m": 0.363,
+      "implied_relative_camera_height_m": [
+       0.0,
+       -2.685,
+       1.555
+      ],
+      "sdata_relative_z_m": [
+       0.0,
+       -1.29,
+       1.52
+      ],
+      "game_foot_relative_m": [
+       0.0,
+       -3.096,
+       1.868
+      ]
+     }
+    }
+   }
+  },
+  "scope": "Two poles in the publicly visible raised planting shelf. Vehicle orientation tests leave multiple possible absolute grades."
+ },
+ "grid24": {
+  "window_station_near_grid": "09029200121906291520096251L",
+  "verified_game_on_11acadf8": "binjiang_r061/evidence/accepted/neighbor-checks/school-shop-rear-stairs.json",
+  "dated_eyes": [
+   {
+    "id": "42-front",
+    "pano": "09029200121906291520041841L",
+    "en": [
+     92.48036717061433,
+     187.06829492892462
+    ],
+    "azimuth": 310,
+    "date": "20190629",
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291520041841L&heading=310&pitch=0&fovy=70&width=800&height=500",
+    "sha256": "ce492e3286d7d3b060fba3eecbe30bd396b4a5a8ac2b43f1967f655b5d8b9134",
+    "width_height": [
+     800,
+     500
+    ],
+    "http": 200
+   },
+   {
+    "id": "42-east",
+    "pano": "09029200121906291520096251L",
+    "en": [
+     102.84799000013598,
+     194.25191748274824
+    ],
+    "azimuth": 277,
+    "date": "20190629",
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291520096251L&heading=277&pitch=0&fovy=70&width=800&height=500",
+    "sha256": "669b1cb1eaf3e0ec089e45206c9a0bd73f407a59edaf39e0fa2294887beb1c37",
+    "width_height": [
+     800,
+     500
+    ],
+    "http": 200
+   },
+   {
+    "id": "43-front",
+    "pano": "09029200121906291519265961L",
+    "en": [
+     110.95106333310167,
+     161.25602223941422
+    ],
+    "azimuth": 329,
+    "date": "20190629",
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291519265961L&heading=329&pitch=0&fovy=70&width=800&height=500",
+    "sha256": "7d8bcfb149e7ddf5510c26bb850dbfc2379d679ace298975a71c0044393e0e39",
+    "width_height": [
+     800,
+     500
+    ],
+    "http": 200
+   },
+   {
+    "id": "43-west",
+    "pano": "09029200121906291519229851L",
+    "en": [
+     120.58746479930738,
+     166.98881355192253
+    ],
+    "azimuth": 287,
+    "date": "20190629",
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291519229851L&heading=287&pitch=0&fovy=70&width=800&height=500",
+    "sha256": "c8b1d545058aac0aa24c6fa1a9ba7e95085218cab35ccf0ec9fb992ac9d49500",
+    "width_height": [
+     800,
+     500
+    ],
+    "http": 200
+   },
+   {
+    "id": "43-east",
+    "pano": "09029200121906291519293591L",
+    "en": [
+     97.34838042582098,
+     153.35911965948682
+    ],
+    "azimuth": 22,
+    "date": "20190629",
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291519293591L&heading=22&pitch=0&fovy=70&width=800&height=500",
+    "sha256": "7652fa1aa48515ce93787c27155ef644bdece8d12cd31a1c3e0ee3204b64ce2f",
+    "width_height": [
+     800,
+     500
+    ],
+    "http": 200
+   },
+   {
+    "id": "42-east-lane",
+    "pano": "09029200121906291520096251L",
+    "en": [
+     102.84799000013598,
+     194.25191748274824
+    ],
+    "azimuth": 252,
+    "date": "20190629",
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291520096251L&heading=252&pitch=0&fovy=70&width=800&height=500",
+    "sha256": "683ed07e71ccd7d2edca51bec9c7cf3c25f97904d214eeda9e41dc669512e0c9",
+    "width_height": [
+     800,
+     500
+    ],
+    "http": 200
+   }
+  ]
+ },
+ "grid09": {
+  "2019_sources": [
+   {
+    "pano": "09029200121906291727000531L",
+    "date": "20190629",
+    "source_z": 1.8,
+    "device_height": 2.32,
+    "project_en": [
+     104.8155,
+     -88.3537
+    ],
+    "gap_to_grid_m": 5.6258470242266645,
+    "road": "中兴路",
+    "views": [
+     {
+      "heading": 103,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727000531L&heading=103&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "6b9e356afee19a255f6373819f5e29ef96592a1dc23536826c5ac0289ccab5e3"
+     },
+     {
+      "heading": 113,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727000531L&heading=113&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "9a9801e6beb93c2ad6a4134e20883e46911afe5092aabc593578da59b3a3a5b6"
+     },
+     {
+      "heading": 293,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727000531L&heading=293&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "0cee401b36aec26cbb9956f2635683938b841122b51a01d250c44367d1e338a3"
+     }
+    ]
+   },
+   {
+    "pano": "09029200121906291727018921L",
+    "date": "20190629",
+    "source_z": 1.8,
+    "device_height": 2.32,
+    "project_en": [
+     95.4483,
+     -77.8162
+    ],
+    "gap_to_grid_m": 13.294705703023286,
+    "road": "中兴路",
+    "views": [
+     {
+      "heading": 103,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727018921L&heading=103&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "c9181c831499a4e849ab980e0856c2cb51bb9982ac5670fb01e700556dc505f6"
+     },
+     {
+      "heading": 113,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727018921L&heading=113&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "cd13315fb6ec5969e6ef35eb8854af1cf37877cf5c16a4059b873863be13bb22"
+     },
+     {
+      "heading": 293,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727018921L&heading=293&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "af80631f044f7a363ced40622a1c10cc43db8b5b9936c65827255a219062632f"
+     }
+    ]
+   },
+   {
+    "pano": "09029200121906291727036541L",
+    "date": "20190629",
+    "source_z": 1.8,
+    "device_height": 2.32,
+    "project_en": [
+     92.4822,
+     -65.3145
+    ],
+    "gap_to_grid_m": 26.120308602503144,
+    "road": "中兴路",
+    "views": [
+     {
+      "heading": 103,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727036541L&heading=103&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "a75c7b1c76fcfd107e6491fe4619339fa6d369b9a547697eff6f10e2937dec62"
+     },
+     {
+      "heading": 113,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727036541L&heading=113&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "ad98b0c7b2cb4396627ef93980e22f5a346b64dbe7e43ac3bdc84188a5673e27"
+     },
+     {
+      "heading": 293,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727036541L&heading=293&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "2992894d33961cabedc27bb1c910031f7e7e3bd42c4665fc4e352374c0e4e53e"
+     }
+    ]
+   },
+   {
+    "pano": "09029200121906291727055341L",
+    "date": "20190629",
+    "source_z": 1.8,
+    "device_height": 2.32,
+    "project_en": [
+     98.3439,
+     -52.4949
+    ],
+    "gap_to_grid_m": 37.97368232894987,
+    "road": "中兴路",
+    "views": [
+     {
+      "heading": 103,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727055341L&heading=103&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "6b19c492d0444583de14a598055b80aeec6ef1420628ab59b093562146706d05"
+     },
+     {
+      "heading": 113,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727055341L&heading=113&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "8a53983eb53a73cf2feee5c5d353f9ff07385007a5b7716bd3caf82fa44b351a"
+     },
+     {
+      "heading": 293,
+      "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=09029200121906291727055341L&heading=293&pitch=0&fovy=68&width=900&height=560",
+      "sha256": "74ab3d234dddff3b069f6088367d6c36b67341465a7b4ac80b070bafa5d8b839"
+     }
+    ]
+   }
+  ],
+  "2023_sources": [
+   {
+    "pano": "0902920012230514155820465AU",
+    "heading": 143,
+    "device_height": 2.32,
+    "date": "20230514",
+    "rname": "南区路",
+    "z": 172.79,
+    "station_en": [
+     93.3179,
+     -90.2228
+    ],
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230514155820465AU&heading=143&pitch=0&fovy=68&width=900&height=560",
+    "sha256": "bf3897c936ae62de0852bdc8ca4e6e54fd2112564b5ad5bfa621aaa0618cd54d"
+   },
+   {
+    "pano": "0902920012230514155818402AU",
+    "heading": 155,
+    "device_height": 2.32,
+    "date": "20230514",
+    "rname": "南区路",
+    "z": 172.07,
+    "station_en": [
+     107.2856,
+     -93.5236
+    ],
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230514155818402AU&heading=155&pitch=0&fovy=68&width=900&height=560",
+    "sha256": "9a2e40a063626796c91b2a9e440a6d14d7026056a8ec2e6c0a04507770d87be2"
+   },
+   {
+    "pano": "0902920012230514155814246AU",
+    "heading": 185,
+    "device_height": 2.32,
+    "date": "20230514",
+    "rname": "南区路",
+    "z": 170.99,
+    "station_en": [
+     130.019,
+     -98.113
+    ],
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230514155814246AU&heading=185&pitch=0&fovy=68&width=900&height=560",
+    "sha256": "9e87dfd5075797c10647524d925e194268d4308b077ac257cbfa9e9cc6cab982"
+   },
+   {
+    "pano": "0902920012230514155812311AU",
+    "heading": 202,
+    "device_height": 2.32,
+    "date": "20230514",
+    "rname": "南区路",
+    "z": 170.56,
+    "station_en": [
+     140.446,
+     -100.8992
+    ],
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230514155812311AU&heading=202&pitch=0&fovy=68&width=900&height=560",
+    "sha256": "0bd272eba096426dea56ed2c0d266d7c377314a1acbb3351b01d54129298d095"
+   },
+   {
+    "pano": "0902920012230514155810217AU",
+    "heading": 224,
+    "device_height": 2.32,
+    "date": "20230514",
+    "rname": "南区路",
+    "z": 169.83,
+    "station_en": [
+     156.2119,
+     -103.8178
+    ],
+    "url": "https://mapsv0.bdimg.com/?qt=pr3d&panoid=0902920012230514155810217AU&heading=224&pitch=0&fovy=68&width=900&height=560",
+    "sha256": "483330a65dc286e36836a5cf8e71082afb4081699eb6cad5e5598f389ca5a1e3"
+   }
+  ],
+  "podium": {
+   "controls": {
+    "outer_cornice": {
+     "station_pixels": [
+      [
+       542,
+       109
+      ],
+      [
+       550,
+       109
+      ],
+      [
+       540,
+       148
+      ]
+     ],
+     "station_en": [
+      [
+       130.019,
+       -98.113
+      ],
+      [
+       140.446,
+       -100.8992
+      ],
+      [
+       156.2119,
+       -103.8178
+      ]
+     ],
+     "headings_deg": [
+      185,
+      202,
+      224
+     ],
+     "estimate_en": [
+      120.92504636339395,
+      -127.61961252652314
+     ],
+     "max_perpendicular_m": 0.3501282640075374,
+     "pairwise_en": [
+      [
+       120.21436452529139,
+       -129.216612103484
+      ],
+      [
+       120.74571775215954,
+       -127.53098037336274
+      ],
+      [
+       122.0341695890172,
+       -126.66950364050528
+      ]
+     ],
+     "map_edges": [
+      {
+       "way": "704006726",
+       "edge_m": 10.616,
+       "edge_en": [
+        125.6699,
+        -137.1162
+       ],
+       "levels": "29",
+       "name": null
+      },
+      {
+       "way": "1128648941",
+       "edge_m": 23.1328,
+       "edge_en": [
+        97.86,
+        -125.8506
+       ],
+       "levels": "40",
+       "name": null
+      },
+      {
+       "way": "1374780313",
+       "edge_m": 49.086,
+       "edge_en": [
+        141.4587,
+        -83.0348
+       ],
+       "levels": "42",
+       "name": "T2幢"
+      },
+      {
+       "way": "704006725",
+       "edge_m": 57.5216,
+       "edge_en": [
+        175.0583,
+        -147.0703
+       ],
+       "levels": "26",
+       "name": null
+      },
+      {
+       "way": "704006706",
+       "edge_m": 97.3657,
+       "edge_en": [
+        217.4986,
+        -115.2246
+       ],
+       "levels": "1",
+       "name": "火柴原料厂旧址"
+      },
+      {
+       "way": "809889626",
+       "edge_m": 98.5013,
+       "edge_en": [
+        74.8295,
+        -40.5696
+       ],
+       "levels": null,
+       "name": null
+      }
+     ]
+    },
+    "curved_window_band_end": {
+     "station_pixels": [
+      [
+       432,
+       119
+      ],
+      [
+       441,
+       108
+      ],
+      [
+       466,
+       135
+      ]
+     ],
+     "station_en": [
+      [
+       130.019,
+       -98.113
+      ],
+      [
+       140.446,
+       -100.8992
+      ],
+      [
+       156.2119,
+       -103.8178
+      ]
+     ],
+     "headings_deg": [
+      185,
+      202,
+      224
+     ],
+     "estimate_en": [
+      128.86122965343932,
+      -130.29870648906774
+     ],
+     "max_perpendicular_m": 0.41294097262320406,
+     "pairwise_en": [
+      [
+       128.51242090772408,
+       -132.3840973195294
+      ],
+      [
+       128.60467913188805,
+       -130.28544176599092
+      ],
+      [
+       129.70924029885086,
+       -129.22647500452436
+      ]
+     ],
+     "map_edges": [
+      {
+       "way": "704006726",
+       "edge_m": 7.1964,
+       "edge_en": [
+        127.8562,
+        -137.4245
+       ],
+       "levels": "29",
+       "name": null
+      },
+      {
+       "way": "1128648941",
+       "edge_m": 31.2506,
+       "edge_en": [
+        97.7021,
+        -127.9089
+       ],
+       "levels": "40",
+       "name": null
+      },
+      {
+       "way": "1374780313",
+       "edge_m": 48.9139,
+       "edge_en": [
+        141.4587,
+        -83.0348
+       ],
+       "levels": "42",
+       "name": "T2幢"
+      },
+      {
+       "way": "704006725",
+       "edge_m": 49.1473,
+       "edge_en": [
+        175.0583,
+        -147.0703
+       ],
+       "levels": "26",
+       "name": null
+      },
+      {
+       "way": "704006706",
+       "edge_m": 89.91,
+       "edge_en": [
+        217.4986,
+        -115.2246
+       ],
+       "levels": "1",
+       "name": "火柴原料厂旧址"
+      },
+      {
+       "way": "1374780314",
+       "edge_m": 93.1082,
+       "edge_en": [
+        211.8974,
+        -88.1783
+       ],
+       "levels": "42",
+       "name": "T1幢"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "0902920012230514155814246AU",
+    "0902920012230514155812311AU",
+    "0902920012230514155810217AU"
+   ],
+   "vertical_fov": 68,
+   "pixels": [
+    900,
+    560
+   ],
+   "year": 2023,
+   "note": "Two points on the street-visible podium. Plan distances to an OSM tower outline do not give the outer podium boundary."
+  },
+  "scope": "29-storey 704006726 is the nearest tower footprint to both measured podium points. The podium corners lie outside that footprint. No private entrance or full property boundary inferred."
+ }
+}

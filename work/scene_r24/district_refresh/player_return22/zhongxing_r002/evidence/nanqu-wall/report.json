@@ -1,0 +1,183 @@
+{
+ "production": "e649fbd6ebbab1421228d8e96ef74d2048db9d62",
+ "source_wall": "b2f9e25430899c5d02275af8e755719586c15808",
+ "reference": "11acadf87785e8ec6261f02702b37e8b8f8ec030",
+ "physical": {
+  "dense": {
+   "count": 4845,
+   "differences": 0
+  },
+  "guards": {
+   "count": 345,
+   "differences": 0
+  },
+  "upper": {
+   "count": 17,
+   "differences": 0
+  },
+  "resident_meshes": {
+   "inspected": [
+    "COL_EastRoad_1256840008",
+    "COL_EastSeam_Kerb",
+    "COL_EastSeam_Nanqu",
+    "COL_EastSeam_Splitter",
+    "COL_EastSeam_SplitterWall",
+    "COL_EastSeam_ZhongxingSouth",
+    "COL_R23_PathFoundations",
+    "COL_Residential734_Road",
+    "COL_Road_1189963547_0_asphalt"
+   ],
+   "all_present_match": true
+  }
+ },
+ "rays": {
+  "low-along-the-wall": {
+   "checked": 4,
+   "different": 0
+  },
+  "low-back-to-the-core": {
+   "checked": 3,
+   "different": 0
+  },
+  "windows-nanqu-wall": {
+   "checked": 8,
+   "different": 0
+  }
+ },
+ "original_five": [
+  {
+   "pixel": [
+    274.5,
+    433.5
+   ],
+   "render": "COL_EastSeam_Nanqu",
+   "physics": "COL_EastSeam_Nanqu",
+   "enh": [
+    100.84203338623,
+    -88.1521530151367,
+    9.18863010406494
+   ]
+  },
+  {
+   "pixel": [
+    252.5,
+    426.5
+   ],
+   "render": "COL_EastSeam_SplitterWall",
+   "physics": "COL_EastSeam_SplitterWall",
+   "enh": [
+    100.777969360352,
+    -88.0226745605469,
+    9.28337574005127
+   ]
+  },
+  {
+   "pixel": [
+    286.5,
+    447.5
+   ],
+   "render": "COL_Road_1189963547_0_asphalt",
+   "physics": "COL_Road_1189963547_0_asphalt",
+   "enh": [
+    100.472122192383,
+    -88.3923492431641,
+    9.18328475952148
+   ]
+  },
+  {
+   "pixel": [
+    299.5,
+    453.5
+   ],
+   "render": "COL_Road_1189963547_0_asphalt",
+   "physics": "COL_Road_1189963547_0_asphalt",
+   "enh": [
+    100.315277099609,
+    -88.547004699707,
+    9.18146324157715
+   ]
+  },
+  {
+   "pixel": [
+    265.5,
+    454.5
+   ],
+   "render": "COL_EastSeam_Nanqu",
+   "physics": "COL_EastSeam_Nanqu",
+   "enh": [
+    100.322975158691,
+    -88.3038787841797,
+    9.18939971923828
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "windows-nanqu-wall",
+   "matched": true,
+   "png_sha256": "d8c23266b95451e025df870db601044d1266ff2aee80ba323dffde67d713634d",
+   "comparisons": {
+    "e19_report": {
+     "pixels_over_12": 4166,
+     "changed_over_12_lower_half": 4166,
+     "peak_in_reported_wall_foot": 182
+    },
+    "b7_fixed": {
+     "pixels_over_12": 0,
+     "changed_over_12_lower_half": 0,
+     "peak_in_reported_wall_foot": 0
+    },
+    "11acadf8": {
+     "pixels_over_12": 0,
+     "changed_over_12_lower_half": 0,
+     "peak_in_reported_wall_foot": 0
+    }
+   }
+  },
+  {
+   "id": "low-along-the-wall",
+   "matched": true,
+   "png_sha256": "b7bc79ab774e694c3a9690f836b189b2dd2ef3cc68368df256880789a20127c4",
+   "comparisons": {
+    "e19_report": {
+     "pixels_over_12": 22132,
+     "changed_over_12_lower_half": 13497,
+     "peak_in_reported_wall_foot": 0
+    },
+    "b7_fixed": {
+     "pixels_over_12": 387,
+     "changed_over_12_lower_half": 0,
+     "peak_in_reported_wall_foot": 0
+    },
+    "11acadf8": {
+     "pixels_over_12": 0,
+     "changed_over_12_lower_half": 0,
+     "peak_in_reported_wall_foot": 0
+    }
+   }
+  },
+  {
+   "id": "low-back-to-the-core",
+   "matched": true,
+   "png_sha256": "fe5c0a99b8dc5d5987e799a69340a396a0524f5fcf8420117792344cb25f63b8",
+   "comparisons": {
+    "e19_report": {
+     "pixels_over_12": 21022,
+     "changed_over_12_lower_half": 8119,
+     "peak_in_reported_wall_foot": 0
+    },
+    "b7_fixed": {
+     "pixels_over_12": 344,
+     "changed_over_12_lower_half": 0,
+     "peak_in_reported_wall_foot": 0
+    },
+    "11acadf8": {
+     "pixels_over_12": 0,
+     "changed_over_12_lower_half": 0,
+     "peak_in_reported_wall_foot": 0
+    }
+   }
+  }
+ ],
+ "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)"
+}
