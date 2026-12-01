@@ -65,6 +65,11 @@ class Grades:
             at_edge=max(natural,bank,ramp)+.065
             blend=ease((-t-4.8)/2.5)
             u=max(natural+.045, u+(at_edge-u)*blend)
-        at_edge=max(natural,bank,ramp)+.045
-        end=ease((e-SERVICE_WEST)/13.)*ease((SERVICE_EAST-e)/13.)
-        return at_edge+(u-at_edge)*end if end<1. else u
+        # The loading street meets bare ground to the river side of an older,
+        # higher lane. Its optical river skin is not wheel support. Start just
+        # beneath the measured physical surface and run into it tangentially.
+        end = ease((e-SERVICE_WEST)/15.) * ease((SERVICE_EAST-e)/15.)
+        if end == 1.:
+            return u
+        threshold = max(natural, ramp) - .012
+        return threshold + (u - threshold) * end

@@ -1,0 +1,417 @@
+{
+ "blender": "4.3.2",
+ "opened": "acceptance-r061.blend",
+ "parts": {
+  "COL_R061_RiversideUpper": {
+   "faces": 2107,
+   "vertices": 8428,
+   "uv_loops": 8428,
+   "bounds": [
+    [
+     -42.0,
+     -212.3979949951172,
+     1.6561315059661865
+    ],
+    [
+     259.0,
+     -177.10494995117188,
+     9.050000190734863
+    ]
+   ],
+   "finishes": [
+    "R061 review upper aggregate",
+    "R061 review bridge concrete"
+   ]
+  },
+  "R061_FasciasAndGirders": {
+   "faces": 1638,
+   "vertices": 6552,
+   "uv_loops": 6552,
+   "bounds": [
+    [
+     -42.0,
+     -211.0736541748047,
+     1.0729312896728516
+    ],
+    [
+     258.0,
+     -178.14495849609375,
+     8.51113510131836
+    ]
+   ],
+   "finishes": [
+    "R061 review underside girders",
+    "R061 review steel bearings"
+   ]
+  },
+  "COL_R061_DeckParapets": {
+   "faces": 1494,
+   "vertices": 6972,
+   "uv_loops": 6972,
+   "bounds": [
+    [
+     -19.0,
+     -212.3979949951172,
+     2.1432223320007324
+    ],
+    [
+     259.0,
+     -180.34048461914062,
+     9.57446002960205
+    ]
+   ],
+   "finishes": [
+    "R061 review bridge concrete"
+   ]
+  },
+  "R061_CopingAndBlueWhitePipe": {
+   "faces": 7474,
+   "vertices": 36936,
+   "uv_loops": 36936,
+   "bounds": [
+    [
+     -8.996506690979004,
+     -212.37547302246094,
+     -6.303759574890137
+    ],
+    [
+     259.0071105957031,
+     -181.0215606689453,
+     9.924039840698242
+    ]
+   ],
+   "finishes": [
+    "R061 review exposed coping",
+    "R061 review blue pipe collars",
+    "R061 review white enamel",
+    "R061 review steel bearings"
+   ]
+  },
+  "R061_RoadPaint": {
+   "faces": 746,
+   "vertices": 2984,
+   "uv_loops": 2984,
+   "bounds": [
+    [
+     -42.0,
+     -211.77499389648438,
+     -5.449807167053223
+    ],
+    [
+     259.0,
+     -177.8479461669922,
+     9.024443626403809
+    ]
+   ],
+   "finishes": [
+    "R061 review worn lane paint"
+   ]
+  },
+  "COL_R061_PiersAndCrossheads": {
+   "faces": 480,
+   "vertices": 1920,
+   "uv_loops": 1920,
+   "bounds": [
+    [
+     -10.789999961853027,
+     -210.67764282226562,
+     -9.342867851257324
+    ],
+    [
+     245.7899932861328,
+     -180.9429473876953,
+     7.576765060424805
+    ]
+   ],
+   "finishes": [
+    "R061 review bridge concrete",
+    "R061 review exposed coping"
+   ]
+  },
+  "COL_R061_LoadingStreet": {
+   "faces": 2535,
+   "vertices": 10140,
+   "uv_loops": 10140,
+   "bounds": [
+    [
+     58.0,
+     -206.14805603027344,
+     -6.373930931091309
+    ],
+    [
+     214.0,
+     -182.1111602783203,
+     1.8626569509506226
+    ]
+   ],
+   "finishes": [
+    "R061 review loading street asphalt"
+   ]
+  },
+  "COL_R061_LoadingApron": {
+   "faces": 1365,
+   "vertices": 5460,
+   "uv_loops": 5460,
+   "bounds": [
+    [
+     58.0,
+     -208.64805603027344,
+     -6.8195672035217285
+    ],
+    [
+     214.0,
+     -175.16116333007812,
+     2.529951810836792
+    ]
+   ],
+   "finishes": [
+    "R061 review worn loading apron"
+   ]
+  },
+  "R061_EdgeFoundations": {
+   "faces": 390,
+   "vertices": 1560,
+   "uv_loops": 1560,
+   "bounds": [
+    [
+     58.0,
+     -208.64805603027344,
+     -9.73334789276123
+    ],
+    [
+     214.0,
+     -175.16116333007812,
+     2.529951810836792
+    ]
+   ],
+   "finishes": [
+    "R061 review bridge concrete"
+   ]
+  }
+ },
+ "materials": {
+  "R061 review blue pipe collars": [
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "size": 482906,
+    "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "size": 870609,
+    "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_rough_2k.png",
+    "size": 3861266,
+    "sha256": "7ce8796fded6cfc0969044065657ec358f6e5e0e4fa011ddbf9cddb4d2bc0025",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review bridge concrete": [
+   {
+    "file": "chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "size": 3109558,
+    "sha256": "daee26f5b5dae37e3fb2947c64f4045fd4e6d3b89884eb0d878ba6414746e8e8",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "size": 4939794,
+    "sha256": "22bd9c17a6dfe3441f671cba1b40e2329767c79b6472004d1633aeac368d5210",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_concrete_wall_006_rough_2k.png",
+    "size": 2526688,
+    "sha256": "ca7a817ef12b6ea577ea505d528ef0bbc5d6440310129bbf72ab43e986e57bc8",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review exposed coping": [
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "size": 482906,
+    "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "size": 870609,
+    "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_rough_2k.png",
+    "size": 3861266,
+    "sha256": "7ce8796fded6cfc0969044065657ec358f6e5e0e4fa011ddbf9cddb4d2bc0025",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review loading street asphalt": [
+   {
+    "file": "chongqing_district_asphalt_02_diff_1k.jpg",
+    "size": 731707,
+    "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_asphalt_02_nor_gl_1k.jpg",
+    "size": 1240122,
+    "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_asphalt_02_rough_1k.png",
+    "size": 1218103,
+    "sha256": "aa2028e4f30818804d54615ec529d50d84dfac8194b8e988780c3d98b0467689",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review steel bearings": [
+   {
+    "file": "chongqing_district_rusty_painted_metal_diff_2k.jpg",
+    "size": 1930544,
+    "sha256": "883118fafabb56304f9e33ea2da3c183379b1c1b1c5a4702fdc335b0cf84614f",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+    "size": 2293576,
+    "sha256": "2289c10422d5082aea3cf37661008b281c4aec20f6d0b574df6d7887573eb70c",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_rusty_painted_metal_rough_2k.png",
+    "size": 2880902,
+    "sha256": "4b0d85d4acdebdba8ac4a3c698abb5cc6f0ab3818df7fef1cc7e752cf06a2c6c",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review underside girders": [
+   {
+    "file": "chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "size": 3109558,
+    "sha256": "daee26f5b5dae37e3fb2947c64f4045fd4e6d3b89884eb0d878ba6414746e8e8",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "size": 4939794,
+    "sha256": "22bd9c17a6dfe3441f671cba1b40e2329767c79b6472004d1633aeac368d5210",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_concrete_wall_006_rough_2k.png",
+    "size": 2526688,
+    "sha256": "ca7a817ef12b6ea577ea505d528ef0bbc5d6440310129bbf72ab43e986e57bc8",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review upper aggregate": [
+   {
+    "file": "chongqing_district_asphalt_02_diff_1k.jpg",
+    "size": 731707,
+    "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_asphalt_02_nor_gl_1k.jpg",
+    "size": 1240122,
+    "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_asphalt_02_rough_1k.png",
+    "size": 1218103,
+    "sha256": "aa2028e4f30818804d54615ec529d50d84dfac8194b8e988780c3d98b0467689",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review white enamel": [
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "size": 482906,
+    "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "size": 870609,
+    "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_rough_2k.png",
+    "size": 3861266,
+    "sha256": "7ce8796fded6cfc0969044065657ec358f6e5e0e4fa011ddbf9cddb4d2bc0025",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review worn lane paint": [
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "size": 482906,
+    "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "size": 870609,
+    "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_rough_2k.png",
+    "size": 3861266,
+    "sha256": "7ce8796fded6cfc0969044065657ec358f6e5e0e4fa011ddbf9cddb4d2bc0025",
+    "color_space": "Non-Color"
+   }
+  ],
+  "R061 review worn loading apron": [
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "size": 482906,
+    "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+    "color_space": "sRGB"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "size": 870609,
+    "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef",
+    "color_space": "Non-Color"
+   },
+   {
+    "file": "chongqing_district_concrete_floor_worn_001_rough_2k.png",
+    "size": 3861266,
+    "sha256": "7ce8796fded6cfc0969044065657ec358f6e5e0e4fa011ddbf9cddb4d2bc0025",
+    "color_space": "Non-Color"
+   }
+  ]
+ },
+ "registered_layers": [
+  {
+   "station": "s3-05",
+   "levels_m": {
+    "COL_R061_RiversideUpper": 3.6908645629882812,
+    "COL_R061_LoadingStreet": -5.817848205566406
+   }
+  },
+  {
+   "station": "s3-06",
+   "levels_m": {
+    "COL_R061_RiversideUpper": 3.6141128540039062,
+    "COL_R061_LoadingStreet": -6.2654876708984375
+   }
+  },
+  {
+   "station": "s3-07",
+   "levels_m": {
+    "COL_R061_RiversideUpper": 3.6311874389648438,
+    "COL_R061_LoadingStreet": -5.7630767822265625
+   }
+  }
+ ]
+}

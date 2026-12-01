@@ -1,0 +1,327 @@
+{
+ "checkpoint": "5642db30d8800c6f036b7cd98f5ebeed75947069",
+ "engine": "4.6.3-stable (official)",
+ "scene": "res://first_shift.tscn",
+ "controller": "res://scripts/scooter_controller.gd",
+ "physics_hz": 60,
+ "placements_during_each_drive": 0,
+ "old_and_final_horizontal_goals_identical": true,
+ "v1_checks": [
+  {
+   "detail": {
+    "expected": "COL_R061_RiversideUpper",
+    "stations": 83
+   },
+   "name": "upper_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.104073931987,
+    "reached": 82,
+    "same_level_samples": 492,
+    "samples": 492,
+    "targets": 82
+   },
+   "name": "upper_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.140428855317,
+    "reached": 82,
+    "same_level_samples": 487,
+    "samples": 487,
+    "targets": 82
+   },
+   "name": "upper_back",
+   "pass": true
+  },
+  {
+   "detail": {
+    "expected": "COL_R061_LoadingStreet",
+    "stations": 62
+   },
+   "name": "lower_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 54,
+    "metres": 6.92926529946271,
+    "reached": 1,
+    "same_level_samples": 27,
+    "samples": 27,
+    "targets": 61
+   },
+   "name": "lower_out",
+   "pass": false
+  },
+  {
+   "detail": {
+    "airborne_frames": 18,
+    "metres": 168.60600369249,
+    "reached": 61,
+    "same_level_samples": 282,
+    "samples": 282,
+    "targets": 61
+   },
+   "name": "lower_back",
+   "pass": false
+  }
+ ],
+ "normal_checks": [
+  {
+   "detail": {
+    "expected": "COL_R061_RiversideUpper",
+    "stations": 83
+   },
+   "name": "upper_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.104073931987,
+    "reached": 82,
+    "same_level_samples": 492,
+    "samples": 492,
+    "targets": 82
+   },
+   "name": "upper_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.140428855317,
+    "reached": 82,
+    "same_level_samples": 487,
+    "samples": 487,
+    "targets": 82
+   },
+   "name": "upper_back",
+   "pass": true
+  },
+  {
+   "detail": {
+    "expected": "COL_R061_LoadingStreet",
+    "stations": 62
+   },
+   "name": "lower_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 168.31535488728,
+    "reached": 61,
+    "same_level_samples": 272,
+    "samples": 272,
+    "targets": 61
+   },
+   "name": "lower_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 168.49222724128,
+    "reached": 61,
+    "same_level_samples": 282,
+    "samples": 282,
+    "targets": 61
+   },
+   "name": "lower_back",
+   "pass": true
+  }
+ ],
+ "lower_walks": {
+  "lower-loading-walk": [
+   {
+    "distance_m": 83.1654476327822,
+    "end": "(157.0364, -4.286472, 195.9073)",
+    "goals": 28,
+    "max_frame_displacement_m": 0.0732886791229248,
+    "name": "binjiang-r061-lower_out",
+    "pass": true,
+    "reached": 28,
+    "stall_contacts": []
+   },
+   {
+    "distance_m": 83.2366187041625,
+    "end": "(73.92255, -3.632492, 187.4178)",
+    "goals": 28,
+    "max_frame_displacement_m": 0.0730870440602303,
+    "name": "binjiang-r061-lower_back",
+    "pass": true,
+    "reached": 28,
+    "stall_contacts": []
+   }
+  ],
+  "lower-west-join-walk": [
+   {
+    "distance_m": 21.8717700019479,
+    "end": "(51.94735, -5.641094, 185.039)",
+    "goals": 7,
+    "max_frame_displacement_m": 0.0750979855656624,
+    "name": "binjiang-r061-west-join_out",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   },
+   {
+    "distance_m": 21.9312628256157,
+    "end": "(74.06242, -3.62599, 187.37)",
+    "goals": 7,
+    "max_frame_displacement_m": 0.0719580501317978,
+    "name": "binjiang-r061-west-join_back",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   }
+  ]
+ },
+ "observed_wheels": {
+  "upper-out": {
+   "physics_frames": 5850,
+   "front_missing_bed": 0,
+   "rear_missing_bed": 0
+  },
+  "upper-back": {
+   "physics_frames": 5828,
+   "front_missing_bed": 0,
+   "rear_missing_bed": 0
+  },
+  "lower-out": {
+   "physics_frames": 3329,
+   "front_missing_bed": 0,
+   "rear_missing_bed": 0
+  },
+  "lower-back": {
+   "physics_frames": 3327,
+   "front_missing_bed": 0,
+   "rear_missing_bed": 0
+  }
+ },
+ "v1_first_airborne_body": {
+  "lower-out": {
+   "contacts": [
+    {
+     "enu": [
+      58.0,
+      -185.578094482422,
+      -5.46413803100586
+     ],
+     "normal": [
+      -0.823314249515533,
+      -0.318951994180679,
+      0.469492495059967
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    },
+    {
+     "enu": [
+      58.0,
+      -185.578094482422,
+      -5.46414279937744
+     ],
+     "normal": [
+      -0.823223173618317,
+      -0.319026172161102,
+      0.469601720571518
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    }
+   ],
+   "enu": [
+    57.2960891723633,
+    -185.625274658203,
+    -5.60946702957153
+   ],
+   "floor": false,
+   "from_enu": [
+    57.2509613037109,
+    -185.618225097656,
+    -5.76175022125244
+   ],
+   "surface": {
+    "body": "COL_Outer500_Surface_06_01",
+    "normal_y": 0.979804873466492,
+    "y": -5.77548217773438
+   },
+   "tick": 137,
+   "vertical_velocity_mps": -0.0199999995529652
+  },
+  "lower-back": {
+   "contacts": [
+    {
+     "enu": [
+      59.5810165405273,
+      -185.710983276367,
+      -5.35925722122192
+     ],
+     "normal": [
+      -0.128849253058434,
+      -0.530989110469818,
+      0.837525188922882
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    },
+    {
+     "enu": [
+      59.5809860229492,
+      -185.710983276367,
+      -5.35925626754761
+     ],
+     "normal": [
+      -0.128849253058434,
+      -0.530989110469818,
+      0.837525188922882
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    }
+   ],
+   "enu": [
+    59.0774192810059,
+    -185.807266235352,
+    -5.39856910705566
+   ],
+   "floor": false,
+   "from_enu": [
+    59.1280174255371,
+    -185.812164306641,
+    -5.39540529251099
+   ],
+   "surface": {
+    "body": "COL_R061_LoadingStreet",
+    "normal_y": 0.837525188922882,
+    "y": -5.49777460098267
+   },
+   "tick": 3256,
+   "vertical_velocity_mps": -0.300000011920929
+  }
+ },
+ "west_threshold": {
+  "at_v1": {
+   "e": 58.0,
+   "n": -185.66117,
+   "offset": -0.8,
+   "terrain": -5.75884,
+   "visual_bank": -5.88096,
+   "old_road": -50.0,
+   "loading": -5.52031
+  },
+  "at_final": {
+   "e": 58.0,
+   "n": -185.66117,
+   "offset": -0.8,
+   "terrain": -5.75884,
+   "visual_bank": -5.88096,
+   "old_road": -50.0,
+   "loading": -5.77084
+  }
+ }
+}

@@ -142,7 +142,11 @@ def main(out):
         prism(piers,e-.56,e+.56,SOUTH+.22,NORTH-.22,lambda x,t:deck-1.37,lambda x,t:deck-.92,slab)
         for t in [-4.8,-1.8,1.04]:
             prism(structure,e-.44,e+.44,t-.36,t+.36,lambda x,q:deck-.97,lambda x,q:deck-.85,bearing)
-    ribbon(lower,g.lower,lowerxs,[-4.8,-3.,-1.2,.65,2.75],service)
+    # Near the joins the older lane ends across the transverse section. Keep its
+    # raised edge out of the wheel track. Continue the same rings across the
+    # transition so that a shared edge never ends halfway along another face.
+    lane_offsets = [-4.8, -3., -1.8, -1.45, -1.15, -.8, -.45, -.15, .15, .4, .65, 1.15, 1.8, 2.75]
+    ribbon(lower,g.lower,lowerxs,lane_offsets,service)
     ribbon(apron,g.lower,lowerxs,[-7.3,-6.25,-4.8],walkway)
     ribbon(apron,g.lower,lowerxs,[2.75,3.7,5.,6.5,8.,9.7],walkway)
     for a,b in zip(lowerxs,lowerxs[1:]):

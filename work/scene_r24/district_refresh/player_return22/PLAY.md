@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 04 格长江滨江路
+
+在正常探索入口加 `--refresh-plot=binjiang-r061` 可从江侧上层车道向东看。`--refresh-plot=binjiang-r061-lower` 从桥下装卸街进入，朝西步行约 22 米可穿过 E58 接坡，原地转身即可回到起点。两层使用同一首班场景。附近绿墩车道另有自己的路线。[来源、可编辑模型与启动命令](binjiang_r061/README.md) · [正常实骑、实走与原生画面](binjiang_r061/evidence/accepted)
+
 ## 南区路分隔墙脚
 
 用 `--explore-500 --refresh-plot=nanqu-wall` 从登记街面的原沥青起步，朝东侧汇口看墙脚。固定机位另有两张贴近墙脚的正反观察图。[登记眼与可编辑网格](nanqu_wall_foot/README.md) · [墙脚三组原生前后图、逐像素首碰和实骑](evidence/grid-return/nanqu-wall-foot/README.md) · [南区路墙脚本版全路巡检与正常游戏窗口](evidence/grid-return/nanqu-wall-foot/final-play.md)
