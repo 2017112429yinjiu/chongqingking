@@ -1,0 +1,67 @@
+{
+ "geometry_commit": "11923fefa2fcbe05baddf92ee7cfc501ff2cf7bf",
+ "scene": "res://first_shift.tscn",
+ "engine": "4.6.3-stable (official)",
+ "renderer": "gl_compatibility",
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "player_flag": "--explore-500 --player-return=school-front",
+ "original_numbered_entries_identical": 22,
+ "requested": {
+  "id": "front-walk",
+  "eye_enu": [
+   92.48036717061433,
+   187.06829492892462,
+   44.539
+  ],
+  "target_enu": [
+   84.81992273942456,
+   193.49617102579,
+   44.539
+  ],
+  "fov_deg": 70,
+  "resolution": [
+   800,
+   500
+  ]
+ },
+ "normal_player_measured": {
+  "bearing_error_deg": 3.55169888950871e-05,
+  "eye_enu": [
+   92.4803695678711,
+   187.068298339844,
+   44.5386848449707
+  ],
+  "eye_error_m": 0.000316619873046875,
+  "fov_deg": 70.0
+ },
+ "legs": [
+  {
+   "distance_m": 6.1571890655905,
+   "end": "(88.04494, 43.47069, -189.2434)",
+   "goals": 6,
+   "max_frame_displacement_m": 0.0981406718492508,
+   "name": "along_pavement",
+   "pass": true,
+   "reached": 6,
+   "stall_contacts": []
+  },
+  {
+   "distance_m": 5.93447572551668,
+   "end": "(92.42324, 42.91637, -187.0994)",
+   "goals": 6,
+   "max_frame_displacement_m": 0.118937224149704,
+   "name": "back_on_pavement",
+   "pass": true,
+   "reached": 6,
+   "stall_contacts": []
+  }
+ ],
+ "closure_m": 0.206051245331764,
+ "same_actor": true,
+ "teleports": 0,
+ "previous_geometry_tests": "../verification.json",
+ "images_sha256": {
+  "left-return-from-apron.png": "fa6cc4b1c4841ed49122aef0e48b3f1f0f5a54a76bc40fa35ee07412d1e32b88",
+  "normal-front-entry.png": "4132542807cfeec2c8c5afc747e003cca0dab86590de35034d0888d2ecbe0189"
+ }
+}

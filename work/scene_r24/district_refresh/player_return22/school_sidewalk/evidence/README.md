@@ -1,6 +1,8 @@
 # 第 24 格校前街面实测
 
-正常首班场景从坡下街边进入。石牌后的铺花前坪和左边退进的门面可在玩家眼高直接看见。[玩家从前坪看左侧](walk/left-return-from-apron.png) · [正常街面回望](walk/turn-on-pavement.png)
+正常游戏可从街眼正面或坡下街边进入。[校门正面定位及本机位实走](front-entry/README.md)
+
+街面模型和下表三组往返在 `11923fef` 实测。石牌后的铺花前坪和左边退进的门面可在玩家眼高直接看见。[玩家从前坪看左侧](walk/left-return-from-apron.png) · [正常街面回望](walk/turn-on-pavement.png)
 
 ![两组固定机位的修前和修后](two-views.jpg)
 

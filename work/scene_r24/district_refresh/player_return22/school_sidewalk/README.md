@@ -1,6 +1,14 @@
 # 第 24 格校前人行街面
 
-正常首班场景的探索入口为 `--explore-500 --refresh-plot=school-sidewalk`。玩家从坡下人行道起步，经过低石牌和三级踏步，可沿灰砖弯墙走到坡上并原路返回。[两组原生前后图与玩家回望](evidence/README.md)
+正常游戏可直接打开原街景机位，玩家站在人行道上面向校牌、前坪和左边第二道门。
+
+```sh
+bash work/scene_r24/district_500/play.sh --software -- --explore-500 --player-return=school-front
+```
+
+这个定位沿用登记的70°视场，可立即用 WASD 步行。[正面入口原帧与去回](evidence/front-entry/README.md)
+
+从坡下完整走一段街面的入口为 `--explore-500 --refresh-plot=school-sidewalk`。玩家从坡下人行道起步，经过低石牌和三级踏步，可沿灰砖弯墙走到坡上并原路返回。[两组原生前后图与玩家回望](evidence/README.md)
 
 ## 2025 至 2026 年的校点
 
@@ -65,6 +73,8 @@ CQ_QA_DIR="$out/walk" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --fixed-fps 60 -
     --rendering-method gl_compatibility --disable-render-loop --script "$school/walk.gd" \
     -- --explore-500 --refresh-plot=school-sidewalk --day-one-test --qa-still-frames
 ```
+
+新正眼入口的原生测试也用 `walk.gd`。在独立的 `CQ_QA_DIR` 运行，玩家参数为 `--explore-500 --player-return=school-front --day-one-test --qa-still-frames --forecourt`。脚本先测正常出生相机并保存带 HUD 的首帧，再从同一处登阶和返回。
 
 用相同的行走命令追加 `--old-contact` 可复测旧挡墙停点。追加 `--forecourt` 可从游戏街面走到石牌后的前坪，再转身返回。每次使用独立的 `CQ_QA_DIR`。
 

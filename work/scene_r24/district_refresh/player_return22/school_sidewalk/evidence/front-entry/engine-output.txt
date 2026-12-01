@@ -1,0 +1,40 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CQ_INTERIOR_LIGHTS {"interior_candidate_count":9,"interior_lights":[{"energy":0.239999994635582,"name":"B_809889627_blue_apartments_room_lamp","position":[82.391,28.184,-13.942],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_809889628_clinic_room_lamp","position":[15.883,31.615,-53.5],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_809889629_artisan_room_lamp","position":[47.205,34.774,-72.476],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1335306665_civic_room_lamp","position":[-24.373,26.707,-30.861],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1335306666_heritage_room_lamp","position":[-50.162,26.057,-36.511],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1335306667_brick_home_room_lamp","position":[-62.888,23.169,-17.653],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_1413081560_old_tile_room_lamp","position":[-33.476,29.533,-53.924],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_A03_blue_apartments_room_lamp","position":[-91.543,16.767,15.033],"range":2.70000004768372,"shadows":false},{"energy":0.239999994635582,"name":"B_A04_courtyard_home_room_lamp","position":[-55.09,17.775,14.621],"range":2.70000004768372,"shadows":false}],"street_lights":22}
+CQ_BRANCH_OVERRIDE {"baked_primary":true,"imported_uv1_offset":[0.0,0.0,0.0],"imported_uv1_scale":[1.0,1.0,1.0],"imported_uv2_offset":[0.0,0.0,0.0],"imported_uv2_scale":[1.0,1.0,1.0],"normal_and_pbr_textures":false,"offset":[0.0,0.0],"scale":[1.0,1.0],"texcoord":0,"texture":"res://assets/chongqing_district_island_tree_01_branches_diff_2k.jpg"}
+CQ_BRANCH_OVERRIDE {"baked_primary":true,"imported_uv1_offset":[0.0,0.0,0.0],"imported_uv1_scale":[1.0,1.0,1.0],"imported_uv2_offset":[0.0,0.0,0.0],"imported_uv2_scale":[1.0,1.0,1.0],"normal_and_pbr_textures":false,"offset":[0.0,0.0],"scale":[1.0,1.0],"texcoord":0,"texture":"res://assets/chongqing_district_tree_small_02_branch_diff_2k.jpg"}
+CQ_STREET_USE { "dressed": 2, "paving": 56, "facades": 83, "asphalt": 15, "workday": true, "resident_pots": 2, "furniture_volumes": 2 }
+CQ_NEIGHBORHOOD {"missing":[],"plants":35,"removed":["COL_Handrails_Central_stair_lane_painted_metal","COL_Handrails_West_residential_link_painted_metal","Court_entry_rails_frame","Utility_cables_dark","COL_R20_Returned_handrail_steel","COL_R20_Returned_handrail_rail_enamel","COL_R20_Returned_handrail_pin","COL_R20_Returned_handrail_iron","Resident_waste_13_bin_00","Resident_waste_13_bin_01","Resident_waste_13_bin_02","Resident_waste_13_bin_03","Resident_waste_13_bagA_00","Resident_waste_13_bagB_00","Resident_waste_13_crate_00"],"shifted":87,"spans":4,"tree_distance_meshes":288,"trunks":5}
+WARNING: Subsurface scattering is only available when using the Forward+ renderer.
+     at: set_code (drivers/gles3/storage/material_storage.cpp:3118)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://scripts/shopkeeper.gd:76)
+         [1] setup (res://scripts/gameplay.gd:70)
+         [2] _ready (res://scripts/main.gd:190)
+CQ_READY {"collisions":{"bodies":696,"by_kind":{"refined_structure":696},"created":696,"failed":[],"props":{"method":"deduplicated root-aligned cylinders; foliage excluded","trunks_and_posts":57},"reused":0,"skipped_meshes":4632,"triangles":1410366},"engine":"4.6.3-stable (official)","renderer":"gl_compatibility","spawn":[20.0,9.4995,76.0]}
+DAY1 {"detail":{"bearing_error_deg":0.0000355169888950871,"eye_enu":[92.4803695678711,187.068298339844,44.5386848449707],"eye_error_m":0.000316619873046875,"fov_deg":70.0},"name":"registered_normal_front_entry","pass":true}
+DAY1 {"detail":"","name":"normal-front-entry_paging","pass":true}
+DAY1 {"detail":"","name":"normal-front-entry_saved","pass":true}
+DAY1 {"detail":{"gap_m":0.138191595673561},"name":"normal_sidewalk_spawn","pass":true}
+CQ_DELIVERY_STAGE {"distance_m":6.1571890655905,"end":"(88.04494, 43.47069, -189.2434)","goals":6,"max_frame_displacement_m":0.0981406718492508,"name":"along_pavement","pass":true,"reached":6,"stall_contacts":[]}
+DAY1 {"detail":{"distance_m":6.1571890655905,"end":"(88.04494, 43.47069, -189.2434)","goals":6,"max_frame_displacement_m":0.0981406718492508,"name":"along_pavement","pass":true,"reached":6,"stall_contacts":[]},"name":"along_pavement","pass":true}
+DAY1 {"detail":"","name":"left-return-from-apron_paging","pass":true}
+DAY1 {"detail":"","name":"left-return-from-apron_saved","pass":true}
+CQ_DELIVERY_STAGE {"distance_m":5.93447572551668,"end":"(92.42324, 42.91637, -187.0994)","goals":6,"max_frame_displacement_m":0.118937224149704,"name":"back_on_pavement","pass":true,"reached":6,"stall_contacts":[]}
+DAY1 {"detail":{"distance_m":5.93447572551668,"end":"(92.42324, 42.91637, -187.0994)","goals":6,"max_frame_displacement_m":0.118937224149704,"name":"back_on_pavement","pass":true,"reached":6,"stall_contacts":[]},"name":"back_on_pavement","pass":true}
+DAY1 {"detail":"","name":"back-at-start_paging","pass":true}
+DAY1 {"detail":"","name":"back-at-start_saved","pass":true}
+DAY1 {"detail":{"gap_m":0.206051245331764},"name":"round_trip","pass":true}
+DAY1 {"detail":{"expected":["Aged galvanized drain pipe.001","Concrete bands.002","Coursed retaining masonry.002","Door and shutter recess.003","Grey stone walkway.002","Salvaged service-door steel.001"],"installed":["Aged galvanized drain pipe.001","Concrete bands.002","Coursed retaining masonry.002","Door and shutter recess.003","Grey stone walkway.002","Salvaged service-door steel.001"],"uv":true},"name":"original_retaining_materials_and_uv","pass":true}
+DAY1 {"detail":{"expected":16,"found":16,"problems":[]},"name":"mapped_street_finishes","pass":true}
+DAY1 {"detail":"","name":"front-walk_foot_support","pass":true}
+DAY1 {"detail":{"eye_height_m":1.65016409301758,"support":"COL_Outer500_Surface_06_08"},"name":"front-walk_eye_height","pass":true}
+DAY1 {"detail":"","name":"along-wall_foot_support","pass":true}
+DAY1 {"detail":{"eye_height_m":1.64999980419922,"support":"COL_Outer500_Surface_07_08"},"name":"along-wall_eye_height","pass":true}
+ERROR: Texture with GL ID of 767: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 768: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)

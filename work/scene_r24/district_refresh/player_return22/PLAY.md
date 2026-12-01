@@ -2,6 +2,8 @@
 
 ## 格 24 校前人行道
 
+要直接看到石牌、铺花前坪和左边退进的第二道门，用 `--explore-500 --player-return=school-front`。这是可直接步行的正面街景机位。[玩家打开时的原帧和往返](school_sidewalk/evidence/front-entry/README.md)
+
 从坡下街边起步，用 `--explore-500 --refresh-plot=school-sidewalk`。在精一民族小学的低石牌旁看三级灰石踏步、铺花前坪与左边退进的门面，沿双色砖墙上坡后原路回街。2019年旧图中这里挂杏林中学校牌。[两组同机位前后图与实走回望](school_sidewalk/evidence/README.md)
 
 ## 格 24 凉亭子生活超市

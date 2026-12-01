@@ -1,0 +1,600 @@
+{
+ "checks": [
+  {
+   "detail": {
+    "bearing_error_deg": 0.0000355169888950871,
+    "eye_enu": [
+     92.4803695678711,
+     187.068298339844,
+     44.5386848449707
+    ],
+    "eye_error_m": 0.000316619873046875,
+    "fov_deg": 70.0
+   },
+   "name": "registered_normal_front_entry",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "normal-front-entry_paging",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "normal-front-entry_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "gap_m": 0.138191595673561
+   },
+   "name": "normal_sidewalk_spawn",
+   "pass": true
+  },
+  {
+   "detail": {
+    "distance_m": 6.1571890655905,
+    "end": "(88.04494, 43.47069, -189.2434)",
+    "goals": 6,
+    "max_frame_displacement_m": 0.0981406718492508,
+    "name": "along_pavement",
+    "pass": true,
+    "reached": 6,
+    "stall_contacts": []
+   },
+   "name": "along_pavement",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "left-return-from-apron_paging",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "left-return-from-apron_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "distance_m": 5.93447572551668,
+    "end": "(92.42324, 42.91637, -187.0994)",
+    "goals": 6,
+    "max_frame_displacement_m": 0.118937224149704,
+    "name": "back_on_pavement",
+    "pass": true,
+    "reached": 6,
+    "stall_contacts": []
+   },
+   "name": "back_on_pavement",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "back-at-start_paging",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "back-at-start_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "gap_m": 0.206051245331764
+   },
+   "name": "round_trip",
+   "pass": true
+  },
+  {
+   "detail": {
+    "expected": [
+     "Aged galvanized drain pipe.001",
+     "Concrete bands.002",
+     "Coursed retaining masonry.002",
+     "Door and shutter recess.003",
+     "Grey stone walkway.002",
+     "Salvaged service-door steel.001"
+    ],
+    "installed": [
+     "Aged galvanized drain pipe.001",
+     "Concrete bands.002",
+     "Coursed retaining masonry.002",
+     "Door and shutter recess.003",
+     "Grey stone walkway.002",
+     "Salvaged service-door steel.001"
+    ],
+    "uv": true
+   },
+   "name": "original_retaining_materials_and_uv",
+   "pass": true
+  },
+  {
+   "detail": {
+    "expected": 16,
+    "found": 16,
+    "problems": []
+   },
+   "name": "mapped_street_finishes",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "front-walk_foot_support",
+   "pass": true
+  },
+  {
+   "detail": {
+    "eye_height_m": 1.65016409301758,
+    "support": "COL_Outer500_Surface_06_08"
+   },
+   "name": "front-walk_eye_height",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "along-wall_foot_support",
+   "pass": true
+  },
+  {
+   "detail": {
+    "eye_height_m": 1.64999980419922,
+    "support": "COL_Outer500_Surface_07_08"
+   },
+   "name": "along-wall_eye_height",
+   "pass": true
+  }
+ ],
+ "closure_m": 0.206051245331764,
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "end_body": 728215083037,
+ "end_enu": [
+  92.4232406616211,
+  187.099426269531,
+  42.916374206543
+ ],
+ "engine": "4.6.3-stable (official)",
+ "fixed_eye_heights": {
+  "along-wall": {
+   "eye_height_m": 1.64999980419922,
+   "support": "COL_Outer500_Surface_07_08"
+  },
+  "front-walk": {
+   "eye_height_m": 1.65016409301758,
+   "support": "COL_Outer500_Surface_06_08"
+  }
+ },
+ "journey": [
+  {
+   "finish_enu": [
+    88.0449371337891,
+    189.243377685547,
+    43.4706878662109
+   ],
+   "id": "along_pavement",
+   "result": {
+    "distance_m": 6.1571890655905,
+    "end": "(88.04494, 43.47069, -189.2434)",
+    "goals": 6,
+    "max_frame_displacement_m": 0.0981406718492508,
+    "name": "along_pavement",
+    "pass": true,
+    "reached": 6,
+    "stall_contacts": []
+   },
+   "start_enu": [
+    92.5876159667969,
+    186.978302001953,
+    42.8886833190918
+   ],
+   "trace_enu": [
+    [
+     92.5876159667969,
+     186.978302001953,
+     42.8886833190918
+    ],
+    [
+     92.2201843261719,
+     187.374496459961,
+     42.9588088989258
+    ],
+    [
+     91.6973037719727,
+     188.020492553711,
+     43.0102005004883
+    ],
+    [
+     91.1752777099609,
+     188.679733276367,
+     43.0097465515137
+    ],
+    [
+     90.651008605957,
+     189.335891723633,
+     43.1098403930664
+    ],
+    [
+     90.1933822631836,
+     189.907165527344,
+     43.4655380249023
+    ],
+    [
+     89.5205535888672,
+     190.25016784668,
+     43.4706878662109
+    ],
+    [
+     88.86376953125,
+     189.805725097656,
+     43.4706878662109
+    ],
+    [
+     88.195671081543,
+     189.312789916992,
+     43.4706878662109
+    ],
+    [
+     88.0449371337891,
+     189.243377685547,
+     43.4706878662109
+    ],
+    [
+     88.0449371337891,
+     189.243377685547,
+     43.4706878662109
+    ]
+   ]
+  },
+  {
+   "finish_enu": [
+    92.4232406616211,
+    187.099426269531,
+    42.916374206543
+   ],
+   "id": "back_on_pavement",
+   "result": {
+    "distance_m": 5.93447572551668,
+    "end": "(92.42324, 42.91637, -187.0994)",
+    "goals": 6,
+    "max_frame_displacement_m": 0.118937224149704,
+    "name": "back_on_pavement",
+    "pass": true,
+    "reached": 6,
+    "stall_contacts": []
+   },
+   "start_enu": [
+    88.0449371337891,
+    189.243377685547,
+    43.4706878662109
+   ],
+   "trace_enu": [
+    [
+     88.0449371337891,
+     189.243377685547,
+     43.4706878662109
+    ],
+    [
+     88.4770202636719,
+     189.558685302734,
+     43.4706878662109
+    ],
+    [
+     89.2207489013672,
+     189.948455810547,
+     43.4706878662109
+    ],
+    [
+     89.9245071411133,
+     190.220275878906,
+     43.4706878662109
+    ],
+    [
+     90.3984146118164,
+     189.693939208984,
+     43.3060188293457
+    ],
+    [
+     90.9361801147461,
+     188.990570068359,
+     43.0023078918457
+    ],
+    [
+     91.4634704589844,
+     188.334365844727,
+     43.0080680847168
+    ],
+    [
+     91.9901657104492,
+     187.679290771484,
+     43.011100769043
+    ],
+    [
+     92.4208450317383,
+     187.11897277832,
+     42.916374206543
+    ],
+    [
+     92.4232406616211,
+     187.099426269531,
+     42.916374206543
+    ],
+    [
+     92.4232406616211,
+     187.099426269531,
+     42.916374206543
+    ]
+   ]
+  }
+ ],
+ "live_materials": {
+  "School-Sidewalk review board": {
+   "maps": [
+    "res://assets/district_500/school_sidewalk/school-placard.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-normal.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-rough.jpg"
+   ],
+   "uv_count": 4,
+   "uv_span": [
+    1.0,
+    1.0
+   ]
+  },
+  "School-Sidewalk review buff upper masonry": {
+   "maps": [
+    "res://assets/district_r21/terraces_washed_sandstone.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-normal.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-rough.jpg"
+   ],
+   "uv_count": 3600,
+   "uv_span": [
+    282.704193115234,
+    68.6409912109375
+   ]
+  },
+  "School-Sidewalk review clipped hedge leaf": {
+   "maps": [
+    "res://assets/chongqing_district_shrub_01_diff_2k.jpg",
+    "res://assets/chongqing_district_shrub_01_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_shrub_01_arm_2k.jpg"
+   ],
+   "uv_count": 15600,
+   "uv_span": [
+    0.125001907348633,
+    0.1300068795681
+   ]
+  },
+  "School-Sidewalk review cool dressed stone": {
+   "maps": [
+    "res://assets/district_r21/terraces_washed_sandstone.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-normal.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-rough.jpg"
+   ],
+   "uv_count": 48,
+   "uv_span": [
+    265.304077148438,
+    67.3942413330078
+   ]
+  },
+  "School-Sidewalk review dark painted street iron": {
+   "maps": [
+    "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+    "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png"
+   ],
+   "uv_count": 5856,
+   "uv_span": [
+    308.026519775391,
+    68.6151504516602
+   ]
+  },
+  "School-Sidewalk review fine woody stems": {
+   "maps": [
+    "res://assets/chongqing_district_island_tree_01_diff_2k.jpg",
+    "res://assets/chongqing_district_island_tree_01_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_island_tree_01_arm_2k.jpg"
+   ],
+   "uv_count": 906,
+   "uv_span": [
+    288.867797851562,
+    65.9291763305664
+   ]
+  },
+  "School-Sidewalk review graphite brick plinth": {
+   "maps": [
+    "res://assets/chongqing_district_brick_wall_08_diff_2k.jpg",
+    "res://assets/chongqing_district_brick_wall_08_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_brick_wall_08_rough_2k.png"
+   ],
+   "uv_count": 182,
+   "uv_span": [
+    4.52169942855835,
+    0.605268478393555
+   ]
+  },
+  "School-Sidewalk review ivory and sage setts": {
+   "maps": [
+    "res://assets/district_500/school_sidewalk/fan-albedo.jpg",
+    "res://assets/district_500/school_sidewalk/fan-normal.jpg",
+    "res://assets/district_500/school_sidewalk/fan-rough.jpg"
+   ],
+   "uv_count": 4,
+   "uv_span": [
+    2.35751962661743,
+    1.13780426979065
+   ]
+  },
+  "School-Sidewalk review muted sage entrance render": {
+   "maps": [
+    "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+    "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_plastered_wall_04_rough_2k.png"
+   ],
+   "uv_count": 24,
+   "uv_span": [
+    252.083602905273,
+    63.8500900268555
+   ]
+  },
+  "School-Sidewalk review pale weathered coping": {
+   "maps": [
+    "res://assets/district_r21/terraces_washed_sandstone.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-normal.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-rough.jpg"
+   ],
+   "uv_count": 1477,
+   "uv_span": [
+    264.878875732422,
+    100.421501159668
+   ]
+  },
+  "School-Sidewalk review plaque": {
+   "maps": [
+    "res://assets/district_500/school_sidewalk/school-name.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-normal.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-rough.jpg"
+   ],
+   "uv_count": 4,
+   "uv_span": [
+    1.0,
+    1.0
+   ]
+  },
+  "School-Sidewalk review recessed grey joints": {
+   "maps": [
+    "res://assets/district_r21/terraces_washed_sandstone.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-normal.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-rough.jpg"
+   ],
+   "uv_count": 72,
+   "uv_span": [
+    260.910461425781,
+    64.9310150146484
+   ]
+  },
+  "School-Sidewalk review small leaf clusters": {
+   "maps": [
+    "res://assets/district_500/school_sidewalk/crown-albedo.jpg",
+    "res://assets/district_500/school_sidewalk/crown-normal.jpg",
+    "res://assets/district_500/school_sidewalk/crown-rough.jpg"
+   ],
+   "uv_count": 1460,
+   "uv_span": [
+    7.12983322143555,
+    3.81078624725342
+   ]
+  },
+  "School-Sidewalk review weathered entrance glazing": {
+   "maps": [
+    "res://assets/district_500/return22_textures/patinated-glass.jpg",
+    "res://assets/district_500/return22_textures/glass-normal.png",
+    "res://assets/district_500/return22_textures/glass-roughness.png"
+   ],
+   "uv_count": 72,
+   "uv_span": [
+    252.979827880859,
+    61.340934753418
+   ]
+  },
+  "School-Sidewalk review weathered lime render": {
+   "maps": [
+    "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+    "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_plastered_wall_04_rough_2k.png"
+   ],
+   "uv_count": 72,
+   "uv_span": [
+    254.013336181641,
+    65.2580642700195
+   ]
+  },
+  "School-Sidewalk review worn public footway flags": {
+   "maps": [
+    "res://assets/district_r21/terraces_washed_sandstone.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-normal.jpg",
+    "res://assets/district_500/acceptance_textures/washed-stone-rough.jpg"
+   ],
+   "uv_count": 14521,
+   "uv_span": [
+    18.4094581604004,
+    8.26375961303711
+   ]
+  }
+ },
+ "player_views": [
+  {
+   "eye_enu": [
+    92.4803695678711,
+    187.068298339844,
+    44.5386848449707
+   ],
+   "foot_enu": [
+    92.5876159667969,
+    186.978302001953,
+    42.8886833190918
+   ],
+   "high": [
+    23,
+    22,
+    18,
+    17,
+    24
+   ],
+   "id": "normal-front-entry",
+   "pending": [],
+   "tick": 37
+  },
+  {
+   "eye_enu": [
+    87.9123382568359,
+    189.198471069336,
+    45.1206893920898
+   ],
+   "foot_enu": [
+    88.0449371337891,
+    189.243377685547,
+    43.4706878662109
+   ],
+   "high": [
+    23,
+    22,
+    18,
+    17,
+    24
+   ],
+   "id": "left-return-from-apron",
+   "pending": [],
+   "tick": 155
+  },
+  {
+   "eye_enu": [
+    92.3364715576172,
+    187.20930480957,
+    44.5663757324219
+   ],
+   "foot_enu": [
+    92.4232406616211,
+    187.099426269531,
+    42.916374206543
+   ],
+   "high": [
+    23,
+    22,
+    18,
+    17,
+    24
+   ],
+   "id": "back-at-start",
+   "pending": [],
+   "tick": 269
+  }
+ ],
+ "renderer": "gl_compatibility",
+ "scene": "res://first_shift.tscn",
+ "start_body": 728215083037,
+ "start_enu": [
+  92.5876159667969,
+  186.978302001953,
+  42.8886833190918
+ ],
+ "teleports_between_legs": 0
+}

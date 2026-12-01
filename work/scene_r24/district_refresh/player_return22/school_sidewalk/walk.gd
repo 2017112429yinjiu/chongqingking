@@ -11,9 +11,10 @@ func street_point(station: Vector2) -> Vector3:
 	var p := Vector2(89.55,188.28) + station.x*axis + station.y*Vector2(-axis.y,axis.x)
 	return Vector3(p.x,0,-p.y)
 
-func street_frame(label: String, toward: Vector3) -> void:
+func street_frame(label: String, toward: Variant = null) -> void:
 	var actor = scene.explorer
-	actor.aim_route_test(toward)
+	if toward != null:
+		actor.aim_route_test(toward)
 	await frames(3)
 	var pager := scene.get_node("DistrictCells")
 	var state: Dictionary
@@ -97,8 +98,20 @@ func verify() -> void:
 	current_scene=scene
 	while not scene.get("gameplay"):await physics_frame
 	await frames(24)
-	scene.hud.hide()
 	var actor=scene.explorer
+	var front_entry := "--player-return=school-front" in OS.get_cmdline_user_args()
+	if front_entry:
+		var reference: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(get_script().resource_path.get_base_dir().path_join("views.json"))).views[0]
+		var published: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/district_500/return22-views.json"))["school-front"]
+		var eye := Vector3(reference.eye_enu[0], reference.eye_enu[2], -reference.eye_enu[1])
+		var aim := Vector3(reference.target_enu[0], reference.target_enu[2], -reference.target_enu[1])
+		var eye_error: float = actor.camera.global_position.distance_to(eye)
+		var heading_error := rad_to_deg((aim-eye).angle_to(-actor.camera.global_basis.z))
+		check("registered_normal_front_entry", published==reference and actor.walking and actor.body.is_on_floor()
+				and eye_error<0.10 and heading_error<0.10 and is_equal_approx(actor.camera.fov, float(reference.fov_deg)),
+				{"eye_enu":enu(actor.camera.global_position),"eye_error_m":eye_error,"bearing_error_deg":heading_error,"fov_deg":actor.camera.fov})
+		await street_frame("normal-front-entry")
+	scene.hud.hide()
 	var body_id:int=actor.body.get_instance_id()
 	var start:Vector3=actor.body.global_position
 	var goals:Array=[]
@@ -111,6 +124,8 @@ func verify() -> void:
 		stations = [STATIONS[0], STATIONS[1], STATIONS[2], Vector2(1.52,-0.63),
 			Vector2(1.52,0.25), Vector2(1.52,0.73), Vector2(1.52,1.35),
 			Vector2(0.47,1.59), Vector2(-0.63,1.66)]
+	if front_entry:
+		stations = stations.slice(2)
 	for st:Vector2 in stations:goals.append(street_point(st))
 	var start_gap:=Vector2(start.x-goals[0].x,start.z-goals[0].z).length()
 	var good:=check("normal_sidewalk_spawn",actor.walking and actor.body.is_on_floor() and start_gap<.18,{"gap_m":start_gap})
