@@ -144,7 +144,9 @@ func verify()->void:
 	report["runtime_surfaces"] = surface_inventory()
 	var camera:=Camera3D.new()
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
-	root.size=Vector2i(1280,720)
+	var viewport_pixels: Array = guide.get("viewport_pixels", [1280,720])
+	root.size = Vector2i(int(viewport_pixels[0]),int(viewport_pixels[1]))
+	var aspect := float(root.size.x) / float(root.size.y)
 	camera.cull_mask=scene.explorer.camera.cull_mask
 	camera_mask = camera.cull_mask
 	scene.add_child(camera);camera.current=true
@@ -166,10 +168,10 @@ func verify()->void:
 				for iy in range(-3,4):
 					if ix!=0 or iy!=0:pixels.append([.435+ix*.004,.267+iy*.004])
 		for pixel:Array in pixels:
-			var p:=Vector2(pixel[0]*1280.,pixel[1]*720.)
+			var p:=Vector2(float(pixel[0])*root.size.x,float(pixel[1])*root.size.y)
 			var basis:=camera.get_camera_transform().basis
 			var tangent:=tan(deg_to_rad(camera.fov*.5))
-			var direction:=(-basis.z+basis.x*((2.*float(pixel[0])-1.)*1280./720.*tangent)+basis.y*((1.-2.*float(pixel[1]))*tangent)).normalized()
+			var direction:=(-basis.z+basis.x*((2.*float(pixel[0])-1.)*aspect*tangent)+basis.y*((1.-2.*float(pixel[1]))*tangent)).normalized()
 			var b:=a+direction*max_distance
 			rays.append({"pixel01":pixel,"screen_px":[p.x,p.y],"direction_enu":enu(direction),"physical":physical_line(a,b),"visible":render_hits(a,b)})
 		report.views[view.id]={"eye_enu":view.eye_enu,"target_enu":view.target_enu,"rays":rays,"down":physical_line(a,a+Vector3.DOWN*55.0),"up":physical_line(a,a+Vector3.UP*65.0)}

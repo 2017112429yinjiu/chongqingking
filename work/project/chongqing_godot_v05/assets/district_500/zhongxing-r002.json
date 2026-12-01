@@ -1,0 +1,141 @@
+{
+ "new_meshes": [
+  "COL_R002_Carriageway",
+  "COL_R002_PublicFootway",
+  "COL_R002_Kerb",
+  "COL_R002_MainAndSideAprons",
+  "R002_BusBayMarking"
+ ],
+ "replacement_meshes": [
+  "COL_Huihuigou_SharedPodium",
+  "Huihuigou_Recessed_Glazing_Louvers_and_Plinths"
+ ],
+ "retired_objects": [],
+ "borrowed_materials": {
+  "COL_Huihuigou_SharedPodium": {
+   "R002 original Huihuigou warm course brick": "Huihuigou warm course brick",
+   "R002 original Huihuigou damp base brick": "Huihuigou damp base brick",
+   "R002 original Huihuigou charcoal coated steel": "Huihuigou charcoal coated steel"
+  },
+  "Huihuigou_Recessed_Glazing_Louvers_and_Plinths": {
+   "R002 original Huihuigou ivory cap bands": "Huihuigou ivory cap bands",
+   "R002 original Huihuigou warm course brick": "Huihuigou warm course brick",
+   "R002 original Huihuigou blue grey shop glazing": "Huihuigou blue grey shop glazing",
+   "R002 original Huihuigou aluminium trim": "Huihuigou aluminium trim",
+   "R002 original Huihuigou charcoal coated steel": "Huihuigou charcoal coated steel",
+   "R002 original Huihuigou fluorescent tubes": "Huihuigou fluorescent tubes",
+   "R002 original Huihuigou blue grey street flags": "Huihuigou blue grey street flags",
+   "R002 original Huihuigou cement hall and side lane": "Huihuigou cement hall and side lane"
+  }
+ },
+ "surface_textures": {
+  "R002 road asphalt": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg",
+  "R002 muted bus bay": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+  "R002 grey public flags": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+  "R002 stone kerb": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "R002 worn painted margin": "res://assets/chongqing_district_concrete_floor_worn_001_diff_2k.jpg"
+ },
+ "pbr_maps": {
+  "R002 road asphalt": [
+   "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+   false,
+   0.65,
+   0.4
+  ],
+  "R002 muted bus bay": [
+   "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+   false,
+   0.65,
+   0.4
+  ],
+  "R002 grey public flags": [
+   "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_floor_rough_2k.png",
+   false,
+   0.65,
+   0.4
+  ],
+  "R002 stone kerb": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.65,
+   0.4
+  ],
+  "R002 worn painted margin": [
+   "res://assets/chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_floor_worn_001_rough_2k.png",
+   false,
+   0.65,
+   0.4
+  ]
+ },
+ "surface_tints": {
+  "R002 grey public flags": [
+   0.8100000023841858,
+   0.8299999833106995,
+   0.8199999928474426
+  ],
+  "R002 muted bus bay": [
+   0.6100000143051147,
+   0.3199999928474426,
+   0.28999999165534973
+  ],
+  "R002 road asphalt": [
+   0.7900000214576721,
+   0.800000011920929,
+   0.800000011920929
+  ],
+  "R002 stone kerb": [
+   0.7200000286102295,
+   0.75,
+   0.7300000190734863
+  ],
+  "R002 worn painted margin": [
+   0.9200000166893005,
+   0.9300000071525574,
+   0.8899999856948853
+  ]
+ },
+ "original_bay_en": [
+  223.45,
+  180.45
+ ],
+ "join_to_arcade_en": [
+  240.72452189999973,
+  175.84323715342032
+ ],
+ "facade_axis_en": [
+  -0.09913066942737543,
+  0.9950744245426472
+ ],
+ "hall_vertical_offset_m": -0.12,
+ "player_points": {
+  "zhongxing-r002": [
+   [
+    231.58,
+    146.83,
+    45.651
+   ],
+   [
+    243.58,
+    148.09,
+    47.81
+   ]
+  ],
+  "zhongxing-r002-stop": [
+   [
+    237.70341090970095,
+    170.86223861178627,
+    49.76999823019143
+   ],
+   [
+    241.18767848770779,
+    175.2291459207236,
+    52.45
+   ]
+  ]
+ }
+}

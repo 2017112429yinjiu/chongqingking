@@ -58,6 +58,7 @@ const XINGCHEN := "res://assets/district_500/xingchen.glb"
 const XINGCHEN_SITE := "res://assets/district_500/xingchen.json"
 const PAVILION_62 := "res://assets/district_500/pavilion62.glb"
 const PAVILION_62_SITE := "res://assets/district_500/pavilion62.json"
+const R002Market := preload("res://scripts/r002_market.gd")
 const COLLECTIBLES := "res://assets/district_500/collectibles-market.glb"
 const COLLECTIBLES_SITE := "res://assets/district_500/collectibles-market.json"
 const MARKET_STALL_ROW := "res://assets/district_500/market-stall-row.glb"
@@ -380,6 +381,21 @@ static func install(city: Node3D) -> Dictionary:
 	preload("res://scripts/nanqu_wall_banks.gd").install(city, district, "res://assets/district_500/r061-bank.glb")
 	var player_points: Dictionary = district.get_meta("acceptance_player_points", {})
 	player_points.merge(riverside_plan.player_points)
+	var legacy_market := district.get_node_or_null("ZhongxingCollectiblesMarket") as Node3D
+	if legacy_market:
+		var market_site: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(COLLECTIBLES_SITE))
+		var r002: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(R002Market.PLAN))
+		install_street_group(district, "res://assets/district_500/zhongxing-r002.glb", R002Market.PLAN, "ZhongxingR002")
+		var adjustment := R002Market.frame(r002)
+		R002Market.orient_parts(legacy_market,market_site.new_meshes,adjustment)
+		var stall_group := district.get_node_or_null("ZhongxingMarketEastStalls") as Node3D
+		if stall_group:
+			var stalls: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MARKET_STALL_ROW_SITE))
+			R002Market.orient_parts(stall_group,stalls.new_meshes,adjustment)
+		var fixtures := district.get_node("HuihuigouSignAndLights") as Node3D
+		fixtures.transform=adjustment*fixtures.transform
+		district.set_meta("r002_market_frame",adjustment)
+		player_points.merge(r002.player_points)
 	for pair: Array in [[district.get_node("EastRoadSeam"),seam_plan],[district.get_node("ResidentialRoad734"),residential_plan]]:
 		var layer: Node3D = pair[0]
 		var road_plan: Dictionary = pair[1]
@@ -737,6 +753,9 @@ static func finish_park_trees(district: Node3D) -> void:
 		park.add_child(tree)
 
 static func add_collectibles_details(district: Node3D, plan: Dictionary) -> void:
+	var fixtures := Node3D.new()
+	fixtures.name = "HuihuigouSignAndLights"
+	district.add_child(fixtures)
 	var sign := Label3D.new()
 	sign.name = "ZhongxingMarketName"
 	sign.text = "中兴路收藏品交易市场"
@@ -748,14 +767,14 @@ static func add_collectibles_details(district: Node3D, plan: Dictionary) -> void
 	sign.outline_modulate = Color("#411c16")
 	sign.rotation.y = -PI / 2.0
 	sign.position = enu(plan.sign_east_north_up)
-	district.add_child(sign)
+	fixtures.add_child(sign)
 	for enu_position: Array in [[227.0,193.15,56.22],[231.0,189.87,56.05],[230.0,197.56,56.12]]:
 		var light := OmniLight3D.new()
 		light.position = enu(enu_position)
 		light.light_color = Color("#edeee1")
 		light.light_energy = .91
 		light.omni_range = 6.2
-		district.add_child(light)
+		fixtures.add_child(light)
 
 static func place_worker(district: Node3D,p: Dictionary, tea_site: Array = []) -> void:
 	var tea := not tea_site.is_empty()
@@ -874,8 +893,11 @@ static func start_exploration(scene: Node3D) -> void:
 		scene.explorer.set_walk_origin(Vector3(a[0],a[2],-a[1]),Vector3(b[0],b[1],b[2]))
 	elif "--zhongxing-collectibles" in OS.get_cmdline_user_args():
 		var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(COLLECTIBLES_SITE))
+		var district := scene.get_node("City/OuterDistrict500") as Node3D
+		var adjustment: Transform3D = district.get_meta("r002_market_frame", Transform3D.IDENTITY)
+		plan=R002Market.visit_plan(plan,adjustment)
 		var point: Array = plan.route_east_north[0]
-		var street := collision.raycast_ground(scene, Vector3(point[0], 52.1, -point[1]), 8.0)
+		var street := collision.raycast_ground(scene, Vector3(point[0], plan.hall_floor_m+1.4, -point[1]), 8.0)
 		if not street.is_empty():
 			scene.explorer.set_walk_origin(street.position + Vector3.UP * .035,
 				enu(plan.street_eye_target_east_north_up))

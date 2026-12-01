@@ -1,0 +1,389 @@
+{
+ "parent": "5d714ee1f425f607307d8523ebb93b467826f33b",
+ "parent_game": "11acadf87785e8ec6261f02702b37e8b8f8ec030",
+ "godot": "4.6.3.stable.official.7d41c59c4",
+ "engine_import_exit": 0,
+ "blender_reopen": {
+  "blender": "4.3.2",
+  "libraries": [
+   {
+    "source": "//../../street_groups/zhongxing/collectibles/collectibles-market.blend",
+    "available": true
+   },
+   {
+    "source": "//../../street_groups/zhongxing/collectibles/stall_row/stall-row.blend",
+    "available": true
+   },
+   {
+    "source": "//../../street_groups/zhongxing_arcade10/zhongxing-arcade10.blend",
+    "available": true
+   }
+  ],
+  "required_parts": [
+   "COL_R002_Carriageway",
+   "COL_R002_PublicFootway",
+   "COL_Huihuigou_SharedPodium",
+   "Context COL_Huihuigou_HighStreetHall",
+   "Context COL_Zhongxing10_PublicStopShelter",
+   "Context Huihuigou_Registered_Tower_Outlines",
+   "Context COL_Huihuigou_MarketFurnishings"
+  ],
+  "collections": {
+   "Registered housing": 2,
+   "Repositioned hall": 6,
+   "Current market stock": 9,
+   "Registered arcade and stop": 12
+  },
+  "road_materials_uv_and_three_maps": {
+   "R002 road asphalt": [
+    "chongqing_district_asphalt_02_diff_1k.jpg",
+    "chongqing_district_asphalt_02_nor_gl_1k.jpg",
+    "chongqing_district_asphalt_02_rough_1k.png"
+   ],
+   "R002 muted bus bay": [
+    "chongqing_district_concrete_floor_worn_001_diff_2k.jpg",
+    "chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "chongqing_district_concrete_floor_worn_001_rough_2k.png"
+   ],
+   "R002 grey public flags": [
+    "chongqing_district_stone_floor_diff_2k.jpg",
+    "chongqing_district_stone_floor_nor_gl_2k.jpg",
+    "chongqing_district_stone_floor_rough_2k.png"
+   ],
+   "R002 stone kerb": [
+    "chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "chongqing_district_concrete_wall_006_rough_2k.png"
+   ]
+  }
+ },
+ "cell_delta": {
+  "base_manifest_sha256": "87463e2fd3efac8d2c0c547bc5f325ee9b03c62c2135a9c968cb344a2b48fbfa",
+  "result_manifest_sha256": "e5867fe9a54ee3e06bab78fb2c91a9c8c77618338d4921c41c92d795ac55e052",
+  "original_members": 855,
+  "result_members": 860,
+  "replacement_members": [
+   ".cq_district_cells/far24.res",
+   ".cq_district_cells/g400.res",
+   ".cq_district_cells/g401.res",
+   ".cq_district_cells/g804.res",
+   ".cq_district_cells/g805.res",
+   ".cq_district_cells/g806.res",
+   ".cq_district_cells/g807.res",
+   ".cq_district_cells/g808.res",
+   ".cq_district_cells/manifest.json",
+   ".cq_district_cells/near24.res"
+  ],
+  "patch_bytes": 1370117,
+  "patch_sha256": "7f2bb7455774b65d9f457c5489ab74d840e9034012a1bbfd7a0f6075c9229388",
+  "checked_all_members": true
+ },
+ "engine_opened_patch": {
+  "after": "e5867fe9a54ee3e06bab78fb2c91a9c8c77618338d4921c41c92d795ac55e052",
+  "base_load": true,
+  "before": "87463e2fd3efac8d2c0c547bc5f325ee9b03c62c2135a9c968cb344a2b48fbfa",
+  "far24": "932973c41e3934238f89c01e51c0ec7e0a6ac08b1edf7521dd3998b8eabe3e45",
+  "patch_load": true
+ },
+ "runs": {
+  "before": {
+   "exit": 2,
+   "log_sha256": "45340cd17d4ebad80ae93dfcfd26d51ad41e5156673ab9f93d4ab2a8c7edf0d7",
+   "raw_sha256": "ebc486e766b7fa9ca7f4b42c291cbd850d64d04cbf02bae03dcb061221d42ada",
+   "resets_between_legs": 1,
+   "section_count": 225,
+   "meshes": {
+    "COL_Huihuigou_HighStreetHall": true,
+    "COL_Huihuigou_SharedPodium": true
+   },
+   "legs": [
+    {
+     "id": "market_three_stations_north",
+     "first_enu": [
+      231.580413818359,
+      146.828170776367,
+      45.664436340332
+     ],
+     "last_enu": [
+      224.477279663086,
+      187.337280273438,
+      51.819881439209
+     ],
+     "distance_m": 54.8868018090725,
+     "reached": 1,
+     "goals": 2,
+     "pass": false,
+     "stall_contacts": [
+      {
+       "mesh": "COL_Huihuigou_HighStreetHall",
+       "normal": "(0.0, -0.100276, 0.99496)",
+       "position": "(224.4773, 53.3, -187.65)"
+      },
+      {
+       "mesh": "COL_Huihuigou_SharedPodium",
+       "normal": "(1.0, 0.0, 0.0)",
+       "position": "(224.17, 53.26988, -187.3373)"
+      }
+     ]
+    },
+    {
+     "id": "market_three_stations_south",
+     "first_enu": [
+      223.015747070312,
+      190.669998168945,
+      52.0915946960449
+     ],
+     "last_enu": [
+      223.715866088867,
+      184.827514648438,
+      51.9538192749023
+     ],
+     "distance_m": 23.634855279699,
+     "reached": 0,
+     "goals": 2,
+     "pass": false,
+     "stall_contacts": [
+      {
+       "mesh": "COL_Huihuigou_SharedPodium",
+       "normal": "(-1.0, 0.0, 0.0)",
+       "position": "(224.03, 53.40382, -184.8275)"
+      },
+      {
+       "mesh": "COL_Huihuigou_SharedPodium",
+       "normal": "(0.0, 0.0, -1.0)",
+       "position": "(223.7159, 53.20635, -184.5202)"
+      }
+     ]
+    }
+   ]
+  },
+  "hall-main": {
+   "exit": 2,
+   "log_sha256": "648f3458ca27c481750b6552480bda5776405434d801b94b6dd1d0630d5c12df",
+   "raw_sha256": "265d52494456f6253739b31362ab81f0e6ee895709f510bfb45104750e402b6a",
+   "resets_between_legs": 0,
+   "section_count": 8,
+   "meshes": {},
+   "legs": [
+    {
+     "id": "zhongxing_collectibles_out",
+     "first_enu": [
+      235.695938110352,
+      179.412322998047,
+      50.4716453552246
+     ],
+     "last_enu": [
+      234.853469848633,
+      186.245300292969,
+      51.5596389770508
+     ],
+     "distance_m": 7.40879318013322,
+     "reached": 1,
+     "goals": 7,
+     "pass": false,
+     "stall_contacts": [
+      {
+       "mesh": "COL_R002_MainAndSideAprons",
+       "normal": "(0.099523, 0.0, 0.995035)",
+       "position": "(234.8253, 52.24314, -186.5513)"
+      }
+     ]
+    }
+   ]
+  },
+  "final-street": {
+   "exit": 0,
+   "log_sha256": "cfb2a2abbed743a3b5514591c5746a10558b04aab8347e390f7d3a9d31791427",
+   "raw_sha256": "3ae1a580dea0f775152113b904231b7bf28c2196a2e8b170414d0cd1db796c3c",
+   "resets_between_legs": 0,
+   "section_count": 225,
+   "meshes": {
+    "COL_Huihuigou_HighStreetHall": true,
+    "COL_Huihuigou_SharedPodium": true,
+    "COL_Zhongxing10_PublicStopShelter": true,
+    "Huihuigou_Registered_Tower_Outlines": true
+   },
+   "legs": [
+    {
+     "id": "market_three_stations_north",
+     "first_enu": [
+      231.580001831055,
+      146.830001831055,
+      45.653003692627
+     ],
+     "last_enu": [
+      223.222122192383,
+      190.684585571289,
+      52.1592330932617
+     ],
+     "distance_m": 44.3520680852234,
+     "reached": 2,
+     "goals": 2,
+     "pass": true,
+     "stall_contacts": []
+    },
+    {
+     "id": "market_three_stations_south",
+     "first_enu": [
+      223.222122192383,
+      190.684585571289,
+      52.1592330932617
+     ],
+     "last_enu": [
+      231.543655395508,
+      146.748001098633,
+      45.6576347351074
+     ],
+     "distance_m": 44.4188840873539,
+     "reached": 2,
+     "goals": 2,
+     "pass": true,
+     "stall_contacts": []
+    }
+   ]
+  },
+  "final-footway": {
+   "exit": 0,
+   "log_sha256": "7c8438ee657332e7658f84630e021a129855acaf58bce72bb38491bc23c18d61",
+   "raw_sha256": "1de95b82205ea64e9ff2e51261ddd9cea78ba66c4c2b84f0b02ed39357911246",
+   "resets_between_legs": 0,
+   "section_count": 225,
+   "meshes": {
+    "COL_Huihuigou_HighStreetHall": true,
+    "COL_Huihuigou_SharedPodium": true,
+    "COL_Zhongxing10_PublicStopShelter": true,
+    "Huihuigou_Registered_Tower_Outlines": true
+   },
+   "legs": [
+    {
+     "id": "market_public_footway_north",
+     "first_enu": [
+      239.935546875,
+      149.37614440918,
+      46.8639373779297
+     ],
+     "last_enu": [
+      234.091262817383,
+      195.66960144043,
+      53.0303421020508
+     ],
+     "distance_m": 46.6308354418725,
+     "reached": 10,
+     "goals": 10,
+     "pass": true,
+     "stall_contacts": []
+    },
+    {
+     "id": "market_public_footway_south",
+     "first_enu": [
+      234.091262817383,
+      195.66960144043,
+      53.0303421020508
+     ],
+     "last_enu": [
+      239.918838500977,
+      149.30158996582,
+      46.8561935424805
+     ],
+     "distance_m": 46.6836773054674,
+     "reached": 10,
+     "goals": 10,
+     "pass": true,
+     "stall_contacts": []
+    }
+   ]
+  },
+  "hall-main-v2": {
+   "exit": 0,
+   "log_sha256": "1c7104f0dc61fc76e29bd98e249c757fe0247b5089e3804e7dc11a6306931f45",
+   "raw_sha256": "634f7b7a2ba66424cbb740e86d16c4d07cd36fc1c7e198efa40f9043ae690055",
+   "resets_between_legs": 0,
+   "section_count": 8,
+   "meshes": {},
+   "legs": [
+    {
+     "id": "zhongxing_collectibles_out",
+     "first_enu": [
+      235.695938110352,
+      179.412322998047,
+      50.4716453552246
+     ],
+     "last_enu": [
+      247.171463012695,
+      192.014739990234,
+      53.1939697265625
+     ],
+     "distance_m": 23.1072423569858,
+     "reached": 7,
+     "goals": 7,
+     "pass": true,
+     "stall_contacts": []
+    },
+    {
+     "id": "zhongxing_collectibles_back",
+     "first_enu": [
+      247.171463012695,
+      192.014739990234,
+      53.1939697265625
+     ],
+     "last_enu": [
+      235.646331787109,
+      179.349472045898,
+      50.4612197875977
+     ],
+     "distance_m": 23.1207842305303,
+     "reached": 7,
+     "goals": 7,
+     "pass": true,
+     "stall_contacts": []
+    }
+   ]
+  },
+  "hall-side-v2": {
+   "exit": 0,
+   "log_sha256": "600883f9b94bef990bb96cb8f1603e1813fcd77b25eacb70c5a4ddba82d80d9c",
+   "raw_sha256": "05b02c3004c667a6e200f56507d179a5a93b00d1e3419274e12d24d3d92e3260",
+   "resets_between_legs": 0,
+   "section_count": 10,
+   "meshes": {},
+   "legs": [
+    {
+     "id": "zhongxing_collectibles_side_out",
+     "first_enu": [
+      235.695938110352,
+      179.412322998047,
+      50.4716453552246
+     ],
+     "last_enu": [
+      244.083221435547,
+      179.788299560547,
+      51.450267791748
+     ],
+     "distance_m": 26.2846503779292,
+     "reached": 9,
+     "goals": 9,
+     "pass": true,
+     "stall_contacts": []
+    },
+    {
+     "id": "zhongxing_collectibles_side_back",
+     "first_enu": [
+      244.083221435547,
+      179.788299560547,
+      51.450267791748
+     ],
+     "last_enu": [
+      235.645980834961,
+      179.349533081055,
+      50.4623146057129
+     ],
+     "distance_m": 26.3913632556796,
+     "reached": 9,
+     "goals": 9,
+     "pass": true,
+     "stall_contacts": []
+    }
+   ]
+  }
+ }
+}

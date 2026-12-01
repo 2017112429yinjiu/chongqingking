@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 10 格中兴路市场
+
+从候车人行道进入，用 `--explore-500 --refresh-plot=zhongxing-r002-stop`，沿店面向北可到主厅，室内另通侧阶。`--refresh-plot=zhongxing-r002` 从第一处登记街眼朝东看公交湾、站亭和市场。三个原街眼的朝向都是 84°，沿街去回沿约 349°。[现场定位、可编辑源与复测命令](zhongxing_r002/README.md)
+
 ## 04 格长江滨江路
 
 在正常探索入口加 `--refresh-plot=binjiang-r061` 可从江侧上层车道向东看。`--refresh-plot=binjiang-r061-lower` 从桥下装卸街进入，朝西步行约 22 米可穿过 E58 接坡，原地转身即可回到起点。两层使用同一首班场景。附近绿墩车道另有自己的路线。[来源、可编辑模型与启动命令](binjiang_r061/README.md) · [正常实骑、实走与原生画面](binjiang_r061/evidence/accepted)

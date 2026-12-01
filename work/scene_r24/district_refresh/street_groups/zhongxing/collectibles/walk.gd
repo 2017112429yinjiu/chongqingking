@@ -1,12 +1,16 @@
 extends "../../../continuous_site_walk.gd"
 
 var art := {}
+var market_frame := Transform3D.IDENTITY
 var stock_eye := Vector3.INF
 const STALL_FOCUS := Vector3(233.22, 55.02, -193.45)
 
 func site_plan() -> Dictionary:
 	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
 		"res://assets/district_500/collectibles-market.json"))
+	var district := scene.get_node("City/OuterDistrict500") as Node3D
+	market_frame=district.get_meta("r002_market_frame",Transform3D.IDENTITY)
+	plan=preload("res://scripts/r002_market.gd").visit_plan(plan,market_frame)
 	var side := "--qa-market-side" in OS.get_cmdline_user_args()
 	if not "--qa-without-collectibles" in OS.get_cmdline_user_args():
 		art = plan.interior_art
@@ -39,8 +43,8 @@ func check_aisle_clearance(hall_floor: float) -> void:
 	var space := scene.get_world_3d().direct_space_state
 	var report := []
 	for section: Array in sections:
-		var p := Vector3(section[1],hall_floor+.38,-section[2])
-		var cross := Vector3(section[3],0.,section[4]).normalized()
+		var p := market_frame*Vector3(section[1],hall_floor-market_frame.origin.y+.38,-section[2])
+		var cross := market_frame.basis*Vector3(section[3],0.,section[4]).normalized()
 		var ground := space.intersect_ray(PhysicsRayQueryParameters3D.create(p,p-Vector3.UP*4.,1))
 		if ground.is_empty():
 			continue
@@ -63,13 +67,13 @@ func leg_without_placement(label: String, goals: Array) -> Dictionary:
 		return await super.leg_without_placement(label,goals)
 	var actor = scene.explorer
 	var capture_eye := func() -> void:
-		if not stock_eye.is_finite() and actor.body.global_position.x>=225.68:
+		if not stock_eye.is_finite() and (market_frame.affine_inverse()*actor.body.global_position).x>=225.68:
 			stock_eye=actor.camera.global_position
 	physics_frame.connect(capture_eye)
 	var result := await super.leg_without_placement(label,goals)
 	physics_frame.disconnect(capture_eye)
 	if stock_eye.is_finite():
-		await art_frame("guest_entering_eye",enu(stock_eye),enu(STALL_FOCUS))
+		await art_frame("guest_entering_eye",enu(stock_eye),enu(market_frame*STALL_FOCUS))
 	return result
 
 func check_finish(mesh_name: String, prefix: String, expected_repeat: float, min_x: float, should_have_normal: bool) -> void:
