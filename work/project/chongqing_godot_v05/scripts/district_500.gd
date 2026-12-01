@@ -413,6 +413,12 @@ static func install(city: Node3D) -> Dictionary:
 		install_street_group(district, mati_asset + ".glb", mati_asset + ".json", "MatijieR066")
 		add_public_edge_trees(district, district.get_node("MatijieR066"), mati_plan.trees)
 		player_points.merge(mati_plan.player_points)
+	if district.has_node("PlayerReturnPublicFronts"):
+		var shop_asset := "res://assets/district_500/liangting-shop"
+		var shop: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(shop_asset + ".json"))
+		install_street_group(district, shop_asset + ".glb", shop_asset + ".json", "LiangtingShop")
+		district.set_meta("liangting_shop_rear_stair", shop.rear_stair)
+		player_points.merge(shop.player_points)
 	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")

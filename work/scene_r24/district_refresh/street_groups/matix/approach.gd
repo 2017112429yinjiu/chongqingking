@@ -31,7 +31,8 @@ func verify() -> void:
 		break
 	assert(checks.size() == 2)
 	var rear: Array[Vector3] = []
-	for point: Array in plan.rear_stair.path_east_north_up:
+	var route: Dictionary=scene.get_node("City/OuterDistrict500").get_meta("liangting_shop_rear_stair",plan.rear_stair)
+	for point: Array in route.path_east_north_up:
 		rear.append(Vector3(point[0], point[2] + .045, -point[1]))
 	await walk_pair("rear_stair_43", rear)
 	FileAccess.open(output.path_join("approaches.json"), FileAccess.WRITE).store_string(JSON.stringify(checks, "  "))

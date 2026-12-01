@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 格 24 凉亭子生活超市
+
+从店前街边进入，用 `--explore-500 --refresh-plot=liangting-shop`。从绿色字牌下的三级台阶回到街上，再沿灰砖墙向东经过树池，就能从两跑楼梯到达楼上回廊和原 43 号后门。玩家原返图编号为 22。[四组原生前后图与实际去回](liangting_shop/README.md)
+
 ## 格 22 马蹄街 R066
 
 从上坡街口步行下马蹄街，用 `--explore-500 --refresh-plot=matijie-r066`。要在三处原眼位置用玩家身高观察街墙，可以分别进入 `matijie-r066-north`、`matijie-r066-bend`、`matijie-r066-south`。下坡端和东侧步带另有 `matijie-r066-return`、`matijie-r066-footway`。[三站机位、往返路线与实测](matijie_r066/README.md)

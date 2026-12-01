@@ -1,0 +1,688 @@
+{
+  "parent_commit": "d043a57517c380fd88159364e4731db793c1169e",
+  "published_baseline_measurements": "c8b2e234fe612d23794c9d09e2a3a5c4791f1da2",
+  "scene": "res://first_shift.tscn",
+  "engine": "4.6.3-stable (official)",
+  "renderer": "gl_compatibility",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "captures": {
+    "22-south-shop": {
+      "same_camera_and_projection": true,
+      "high_cells": [
+        [
+          23,
+          18,
+          24,
+          19,
+          22
+        ],
+        [
+          23,
+          18,
+          24,
+          19,
+          22
+        ]
+      ],
+      "fraction_rgb_delta_gt12": 0.6183217592592593,
+      "sign_before": {
+        "Review43_RegisteredGreenFascia": 15
+      },
+      "sign_after": {
+        "Review43_RegisteredGreenFascia": 15
+      }
+    },
+    "43-front-street-eye": {
+      "same_camera_and_projection": true,
+      "high_cells": [
+        [
+          23,
+          18,
+          24,
+          19,
+          22
+        ],
+        [
+          23,
+          18,
+          24,
+          19,
+          22
+        ]
+      ],
+      "fraction_rgb_delta_gt12": 0.9142425,
+      "sign_before": {
+        "Review43_RegisteredGreenFascia": 15
+      },
+      "sign_after": {
+        "Review43_RegisteredGreenFascia": 12,
+        "COL_Shop43_ThreeStreetTrees": 3
+      }
+    },
+    "43-west-street-eye": {
+      "same_camera_and_projection": true,
+      "high_cells": [
+        [
+          23,
+          18,
+          24,
+          19,
+          22
+        ],
+        [
+          23,
+          18,
+          24,
+          19,
+          22
+        ]
+      ],
+      "fraction_rgb_delta_gt12": 0.85873,
+      "sign_before": {
+        "COL_Liangtingzi_RearStair_43": 15
+      },
+      "sign_after": {
+        "Review43_RegisteredGreenFascia": 15
+      }
+    },
+    "43-east-street-eye": {
+      "same_camera_and_projection": true,
+      "high_cells": [
+        [
+          23,
+          18,
+          24,
+          22,
+          17
+        ],
+        [
+          23,
+          18,
+          24,
+          22,
+          17
+        ]
+      ],
+      "fraction_rgb_delta_gt12": 0.741905,
+      "sign_before": {
+        "Review43_RegisteredGreenFascia": 15
+      },
+      "sign_after": {
+        "Review43_RegisteredGreenFascia": 15
+      }
+    }
+  },
+  "rear_door_view_to_tree": {
+    "camera": "at_rear_door",
+    "eye_enu": [
+      108.4044189453125,
+      166.41683959960938,
+      42.939453125
+    ],
+    "direction_enu": [
+      0.1821260005235672,
+      -0.9832749962806702,
+      0.0
+    ],
+    "trees": [
+      {
+        "mesh": "Shop43_LeafSprays_0",
+        "nearest_leaf_m": 10.971503257751465,
+        "nearest_enu": [
+          99.96944427490234,
+          159.49224853515625,
+          41.810237884521484
+        ],
+        "rays": []
+      },
+      {
+        "mesh": "Shop43_LeafSprays_1",
+        "nearest_leaf_m": 0.8328485488891602,
+        "nearest_enu": [
+          108.4743881225586,
+          165.6162109375,
+          43.157936096191406
+        ],
+        "rays": [
+          {
+            "sample": [
+              0,
+              0
+            ],
+            "range_m": 3.448052406311035
+          },
+          {
+            "sample": [
+              0.45,
+              0
+            ],
+            "range_m": 1.6810227632522583
+          },
+          {
+            "sample": [
+              0,
+              0.3
+            ],
+            "range_m": 1.7836530208587646
+          },
+          {
+            "sample": [
+              0,
+              -0.3
+            ],
+            "range_m": 2.403721332550049
+          }
+        ]
+      },
+      {
+        "mesh": "Shop43_LeafSprays_2",
+        "nearest_leaf_m": 6.208835601806641,
+        "nearest_enu": [
+          114.37915802001953,
+          168.0469207763672,
+          43.38100814819336
+        ],
+        "rays": []
+      }
+    ]
+  },
+  "fixed_view_lighting": {
+    "sun_energy": 0.819999992847443,
+    "sun_rotation_rad": [
+      -0.498543679714203,
+      1.08210408687592,
+      0.0
+    ],
+    "sun_shadows": true,
+    "root_3d_scale": 1.0
+  },
+  "field_date": "2019-06-29",
+  "physically_walked_native": {
+    "spawn_to_west_eye": {
+      "m": 11.7629185477272,
+      "reached": 4,
+      "goals": 4,
+      "passed": true
+    },
+    "lane_west_to_east": {
+      "m": 26.7040756586939,
+      "reached": 7,
+      "goals": 7,
+      "passed": true
+    },
+    "street_to_stair_toe": {
+      "m": 4.46359430626035,
+      "reached": 3,
+      "goals": 3,
+      "passed": true
+    },
+    "two_flights_out": {
+      "m": 22.2926224805415,
+      "reached": 13,
+      "goals": 13,
+      "passed": true
+    },
+    "two_flights_back": {
+      "m": 22.2348114401102,
+      "reached": 13,
+      "goals": 13,
+      "passed": true
+    },
+    "stair_to_same_street": {
+      "m": 4.40288316365331,
+      "reached": 3,
+      "goals": 3,
+      "passed": true
+    },
+    "lane_east_to_west": {
+      "m": 26.7222620816901,
+      "reached": 7,
+      "goals": 7,
+      "passed": true
+    },
+    "west_eye_to_spawn": {
+      "m": 11.7016205731779,
+      "reached": 4,
+      "goals": 4,
+      "passed": true
+    },
+    "shop_steps_out": {
+      "m": 5.05735923722386,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    },
+    "shop_steps_back": {
+      "m": 5.02780908532441,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    }
+  },
+  "native_reached": 66,
+  "native_goals": 66,
+  "physically_walked_headless": {
+    "spawn_to_west_eye": {
+      "m": 11.7629185477272,
+      "reached": 4,
+      "goals": 4,
+      "passed": true
+    },
+    "lane_west_to_east": {
+      "m": 26.7040756586939,
+      "reached": 7,
+      "goals": 7,
+      "passed": true
+    },
+    "street_to_stair_toe": {
+      "m": 4.46359430626035,
+      "reached": 3,
+      "goals": 3,
+      "passed": true
+    },
+    "two_flights_out": {
+      "m": 22.2926224805415,
+      "reached": 13,
+      "goals": 13,
+      "passed": true
+    },
+    "two_flights_back": {
+      "m": 22.2344680931419,
+      "reached": 13,
+      "goals": 13,
+      "passed": true
+    },
+    "stair_to_same_street": {
+      "m": 4.40457343589514,
+      "reached": 3,
+      "goals": 3,
+      "passed": true
+    },
+    "lane_east_to_west": {
+      "m": 26.7196075925604,
+      "reached": 7,
+      "goals": 7,
+      "passed": true
+    },
+    "west_eye_to_spawn": {
+      "m": 11.7014660332352,
+      "reached": 4,
+      "goals": 4,
+      "passed": true
+    },
+    "shop_steps_out": {
+      "m": 5.05782091990113,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    },
+    "shop_steps_back": {
+      "m": 5.02800871990621,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    }
+  },
+  "parent_walk": {
+    "spawn_to_west_eye": {
+      "m": 11.7571851527318,
+      "reached": 4,
+      "goals": 4,
+      "passed": true
+    },
+    "lane_west_to_east": {
+      "m": 26.7018313873559,
+      "reached": 7,
+      "goals": 7,
+      "passed": true
+    },
+    "street_to_stair_toe": {
+      "m": 4.46495374292135,
+      "reached": 3,
+      "goals": 3,
+      "passed": true
+    },
+    "two_flights_out": {
+      "m": 17.606868557632,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    },
+    "two_flights_back": {
+      "m": 17.73126543127,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    },
+    "stair_to_same_street": {
+      "m": 4.40483960136771,
+      "reached": 3,
+      "goals": 3,
+      "passed": true
+    },
+    "lane_east_to_west": {
+      "m": 26.7219272768125,
+      "reached": 7,
+      "goals": 7,
+      "passed": true
+    },
+    "west_eye_to_spawn": {
+      "m": 11.7181842122227,
+      "reached": 4,
+      "goals": 4,
+      "passed": true
+    },
+    "shop_steps_out": {
+      "m": 5.00920678116381,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    },
+    "shop_steps_back": {
+      "m": 4.9647364821285,
+      "reached": 6,
+      "goals": 6,
+      "passed": true
+    }
+  },
+  "native_body_unchanged": true,
+  "between_leg_teleports": 0,
+  "final_to_start_m": 0.04337662923232521,
+  "native_turnarounds": [
+    {
+      "gap_m": 0.140248030424118,
+      "returned": true,
+      "route": "two_flights"
+    },
+    {
+      "gap_m": 0.082841083407402,
+      "returned": true,
+      "route": "shop_steps"
+    }
+  ],
+  "native_max_frame_displacement_m": 0.163961708545685,
+  "liangtingzi_OSM_1025797976": {
+    "liangtingzi_way_1025797976_out": {
+      "m": 172.431512823328,
+      "reached": 61,
+      "goals": 61,
+      "passed": true
+    },
+    "liangtingzi_way_1025797976_back": {
+      "m": 172.406018204056,
+      "reached": 61,
+      "goals": 61,
+      "passed": true
+    }
+  },
+  "full_lane_return_to_start_m": 0.0621987469494343,
+  "original_front_and_rear": [
+    {
+      "name": "street_43_out",
+      "m": 4.57675998285413,
+      "goals": 3,
+      "reached": 3,
+      "passed": true
+    },
+    {
+      "name": "street_43_back",
+      "m": 4.56550847738981,
+      "goals": 3,
+      "reached": 3,
+      "passed": true
+    },
+    {
+      "name": "rear_stair_43_out",
+      "m": 22.2056414596736,
+      "goals": 13,
+      "reached": 13,
+      "passed": true
+    },
+    {
+      "name": "rear_stair_43_back",
+      "m": 22.2552862558514,
+      "goals": 13,
+      "reached": 13,
+      "passed": true
+    }
+  ],
+  "previous_blocked_upper_gallery": {
+    "distance_m": 20.4719746944029,
+    "end": "(109.6437, 41.27787, -165.2478)",
+    "goals": 13,
+    "max_frame_displacement_m": 0.163961708545685,
+    "name": "two_flights_out",
+    "pass": false,
+    "reached": 11,
+    "stall_contacts": [
+      {
+        "mesh": "COL_Shop43_ThreeStreetTrees",
+        "normal": "(0.981285, 0.0, 0.192562)",
+        "position": "(109.3351, 42.0964, -165.3067)"
+      }
+    ]
+  },
+  "prior_tree_geometry": {
+    "upward_tread_and_landing_polygons": 28,
+    "headroom_sample_count": 140,
+    "gallery_to_tree_wood": {
+      "gallery_samples": 7888,
+      "sample_spacing_m": 0.05,
+      "axis_height_range_m": [
+        0.2,
+        1.6
+      ],
+      "axis_samples_within_0_32m": 231,
+      "closest": {
+        "distance_m": 0.007887303829193115,
+        "axis_enu": [
+          109.34549005360547,
+          165.31767200803364,
+          42.115436295571875
+        ],
+        "wood_enu": [
+          109.33792114257812,
+          165.31983947753906,
+          42.114952087402344
+        ]
+      }
+    },
+    "intrusions_below_1_8m": 1
+  },
+  "first_branch_prune": {
+    "upward_tread_and_landing_polygons": 28,
+    "headroom_sample_count": 140,
+    "gallery_to_tree_wood": {
+      "gallery_samples": 7888,
+      "sample_spacing_m": 0.05,
+      "axis_height_range_m": [
+        0.2,
+        1.6
+      ],
+      "axis_samples_within_0_32m": 0,
+      "closest": {
+        "distance_m": 0.33555302023887634,
+        "axis_enu": [
+          116.16304042736833,
+          168.47862221306673,
+          42.865436295571875
+        ],
+        "wood_enu": [
+          116.4639663696289,
+          168.5256805419922,
+          43.0062370300293
+        ]
+      }
+    },
+    "intrusions_below_1_8m": 1
+  },
+  "source_geometry": {
+    "upward_tread_and_landing_polygons": 28,
+    "headroom_sample_count": 140,
+    "gallery_to_tree_wood": {
+      "gallery_samples": 7888,
+      "sample_spacing_m": 0.05,
+      "axis_height_range_m": [
+        0.2,
+        1.6
+      ],
+      "axis_samples_within_0_32m": 0,
+      "closest": {
+        "distance_m": 0.7656266689300537,
+        "axis_enu": [
+          116.03406066997378,
+          169.26548219884648,
+          42.865436295571875
+        ],
+        "wood_enu": [
+          116.78208923339844,
+          169.38720703125,
+          42.974143981933594
+        ]
+      }
+    },
+    "intrusions_below_1_8m": 0
+  },
+  "cross_sections_m": [
+    "1.82",
+    "4.02",
+    "7.46",
+    "12.8"
+  ],
+  "source_meshes": 19,
+  "blender": "4.3.2",
+  "cut_foundation_faces": 4,
+  "untouched_upward_faces": 4077,
+  "terrain": {
+    "terrain": "COL_Outer500_Surface_07_08",
+    "local_along_bounds": [
+      3.7,
+      10.85
+    ],
+    "local_depth_bounds": [
+      -3.5,
+      2.55
+    ],
+    "changed_vertices": 2540,
+    "delta_height_minmax_m": [
+      -0.36066135616425044,
+      0.3265573737334506
+    ]
+  },
+  "stair": {
+    "original_lower_threshold_enu": [
+      121.31714630126953,
+      170.4392547607422,
+      38.57772735595703
+    ],
+    "original_rear_door_enu": [
+      108.33297729492188,
+      166.49684143066406,
+      41.265436295571874
+    ],
+    "width_m": 1.72,
+    "rise_m": 2.862440079751565,
+    "steps": [
+      6,
+      14
+    ]
+  },
+  "in_game_clearance_samples": 31,
+  "live_materials_with_colour_normal_roughness_and_uv": 16,
+  "assets": {
+    "work/scene_r24/district_refresh/player_return22/liangting_shop/liangting-shop.blend": {
+      "bytes": 3928770,
+      "sha256": "14833501477a89061abd2cab1dde1116ea5390731d386712062897d10a9f0841"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting-shop.glb": {
+      "bytes": 12871116,
+      "sha256": "26760851bff0defd54c20f13f6bd6adc985ceead4c104d3c21d6c1eea2f539cc"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting-shop-cells.zip": {
+      "bytes": 11515477,
+      "sha256": "34c2ca13cc79008aa978bcedc3aa9ffc0650a7ef5a53d5bc7a4457e3e5ebf41d"
+    }
+  },
+  "cell_members": 885,
+  "delta_members": 155,
+  "overlay_matches_native": true,
+  "play": {
+    "entry": "--explore-500 --refresh-plot=liangting-shop",
+    "renderer": "gl_compatibility",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "sun_shadows": false,
+    "window_id": "0x2000003",
+    "pixels": [
+      1180,
+      812
+    ],
+    "native_frame": {
+      "bytes": 972035,
+      "sha256": "2dfc6b43b3bee4f59468151ae0a3d5129b3edcc4178eea82b4efce76076ee1f0"
+    },
+    "head_before_evidence_commit": "c8b2e234fe612d23794c9d09e2a3a5c4791f1da2"
+  },
+  "host_note": "Linux Mesa 软件原生窗口及独立 headless 物理复跑。本次未测 Windows 或硬件 GPU。",
+  "working_game_inputs": {
+    "work/project/chongqing_godot_v05/assets/district_500/liangting-shop.glb": {
+      "bytes": 12871116,
+      "sha256": "26760851bff0defd54c20f13f6bd6adc985ceead4c104d3c21d6c1eea2f539cc"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting-shop.json": {
+      "bytes": 11880,
+      "sha256": "96da282c8c5caa5200c981f98ccb03ab9fe93263f569e4b96fd1a0bf001a739d"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting-shop-cells.zip": {
+      "bytes": 11515477,
+      "sha256": "34c2ca13cc79008aa978bcedc3aa9ffc0650a7ef5a53d5bc7a4457e3e5ebf41d"
+    },
+    "work/project/chongqing_godot_v05/scripts/district_cells.gd": {
+      "bytes": 11829,
+      "sha256": "cb98d9006380ba81009bb557b42581e115b02ee46a92c2e0b666eb94585548e1"
+    },
+    "work/project/chongqing_godot_v05/scripts/district_500.gd": {
+      "bytes": 65798,
+      "sha256": "46959670f714a786350631e9e3278b674490b3fdfefe9394a80d09586033cddf"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/celadon-albedo.jpg": {
+      "bytes": 283263,
+      "sha256": "223765635772d2684dbabd1296257a886c00880b7ba88da3dd0380f4fa7fad08"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/celadon-normal.jpg": {
+      "bytes": 538528,
+      "sha256": "c837b31b724790d52e3a9261d734a6ad9276656e2b666426808e4a431ac09628"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/celadon-rough.jpg": {
+      "bytes": 316774,
+      "sha256": "69b89cb7ff3ec3d76bdf754c292a09d895ab0083c54d65c77d36015e43f13325"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/enamel-shop.jpg": {
+      "bytes": 73047,
+      "sha256": "57e707a6c13be988b3736ac55af565db9481be785bb48419f20519e9674bf812"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/grey-brick-albedo.jpg": {
+      "bytes": 127005,
+      "sha256": "2e769b600397efc43094e0ea1935e4b9d4902b135c71c9d201b2eb6b3adff87b"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/grey-brick-normal.jpg": {
+      "bytes": 322776,
+      "sha256": "63370fabc5923490275f0f0ecfe273155c2449f7de8a0d87bd6e13657fea1a11"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/grey-brick-rough.jpg": {
+      "bytes": 99633,
+      "sha256": "4575751405f0bb0f489fb17d7447b32b660df9588801d852d1d0d025a0ff89ec"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/grey-flags-albedo.jpg": {
+      "bytes": 112334,
+      "sha256": "e16ad15d54fee438a40535135699eea3b8f8d056a914aa613e2172f4d0d1e2f8"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/grey-flags-normal.jpg": {
+      "bytes": 288011,
+      "sha256": "adf6638745c064daad1d0d7052e69b5b5a1e2a1e31f3c8fbf1d35a53d43dd054"
+    },
+    "work/project/chongqing_godot_v05/assets/district_500/liangting_shop/grey-flags-rough.jpg": {
+      "bytes": 88489,
+      "sha256": "8c5c50dcc998e5279ce420cf22f014c51dc80983ec2153a42a911b46a4490e82"
+    }
+  }
+}

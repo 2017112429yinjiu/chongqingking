@@ -2,7 +2,7 @@
 from pathlib import Path
 from hashlib import sha256
 from math import radians, tan
-import copy, json, sys
+import json, sys
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
@@ -62,8 +62,13 @@ def generate(parent_guide, parent_sections, output):
             p=project(v,row['target_enu'])
             if all(0<=x<1 for x in p):
                 v['pixels'].append(p);labels.append('sign_%.2f_%.2f'%(row['fraction'],row['height_fraction']))
+        if v['id']=='43-front-street-eye':
+            for x,y in [(654,365),(678,344),(701,337),(733,355),(757,336),(728,388),(610,386),(405,358),(320,267)]:
+                v['pixels'].append([x/800,y/500]);labels.append('apron_%d_%d'%(x,y))
         v['pixel_labels']=labels
-    obs['window_image_size']=list(views['22-south-shop']['resolution'])
+    obs['windows_original_file_dimensions']=[2560,1392]
+    obs['registered_comparison_size']=list(views['22-south-shop']['resolution'])
+    obs['windows_camera_fit']='../registration/public-02-22.json'
     output.mkdir(parents=True,exist_ok=True)
     (output/'stations.json').write_text(json.dumps(guide,ensure_ascii=False,indent=1)+'\n')
     (output/'field.json').write_text(json.dumps(obs,ensure_ascii=False,indent=2)+'\n')

@@ -1,0 +1,478 @@
+{
+ "new_meshes": [
+  "COL_Shop43_GreyBrickStreetReturns",
+  "Shop43_RecessedGateAndStoneCaps",
+  "Shop43_ShadowedShopJoinery",
+  "Shop43_FoldedCeladonLoggias",
+  "Shop43_RecessedSashesAndWindowGrilles",
+  "Shop43_WeatheredEavesAndPlanters",
+  "COL_Shop43_GalleryRailAndStairHandrail",
+  "COL_Shop43_GableAndGalleryBearings",
+  "Shop43_OccupiedGalleryReturn",
+  "COL_Shop43_PublicFootway",
+  "Shop43_LaneShoulderAndDrain",
+  "COL_Shop43_ThreeStreetTrees",
+  "Shop43_LeafSprays_0",
+  "Shop43_LeafSprays_1",
+  "Shop43_LeafSprays_2"
+ ],
+ "retired_objects": [
+  "COL_Player43_StairLandingBearings",
+  "Review43_TreadNosesAndMidLandingJoints",
+  "Review43_SouthRecessedBrickFrontage",
+  "Player43_JoinedMosaicStreetElevation",
+  "Player43_RecessedCasementsAndGuards",
+  "COL_Player43_ArcadeLoadBearingReturns",
+  "Player43_LaneAndShopThreshold",
+  "Review43_SouthStepsAndBrickPublicEdge"
+ ],
+ "replacement_meshes": [
+  "COL_Outer500_Surface_07_08",
+  "COL_Outer500_Building_envelopes",
+  "COL_Liangtingzi_RearStair_43",
+  "Review43_RegisteredGreenFascia"
+ ],
+ "borrowed_materials": {
+  "COL_Outer500_Building_envelopes": {
+   "CQEastParentSlot001": "Grey stone walkway.001",
+   "CQEastParentSlot002": "Coursed retaining masonry.001",
+   "CQEastParentSlot003": "Aged stucco.001",
+   "CQEastParentSlot004": "Red infill brick.001",
+   "CQEastParentSlot005": "Glazed blue tile.001",
+   "CQEastParentSlot006": "Concrete bands.001",
+   "CQEastParentSlot007": "Blue grey street reflection.001",
+   "CQEastParentSlot008": "Shaded window beyond mesh.001",
+   "CQEastParentSlot009": "Flax curtain behind glazing.001",
+   "CQEastParentSlot010": "Cloud reflection.001",
+   "CQEastParentSlot011": "Painted window and rail trim.001",
+   "CQEastParentSlot012": "Door and shutter recess.002",
+   "CQEastParentSlot013": "Cream glazed wall skirting.001",
+   "CQEastParentSlot014": "Worn timber joinery.001",
+   "CQEastParentSlot015": "Worn concrete floors.001"
+  }
+ },
+ "trees": [],
+ "pbr_maps": {
+  "Liangting-Shop review coursed grey street brick": [
+   "res://assets/district_500/liangting_shop/grey-brick-normal.jpg",
+   "res://assets/district_500/liangting_shop/grey-brick-rough.jpg",
+   false,
+   0.48,
+   0.5
+  ],
+  "Liangting-Shop review weathered celadon mosaic": [
+   "res://assets/district_500/liangting_shop/celadon-normal.jpg",
+   "res://assets/district_500/liangting_shop/celadon-rough.jpg",
+   false,
+   0.48,
+   0.5
+  ],
+  "Liangting-Shop review worn step and coping": [
+   "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_floor_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review grey cream plaster": [
+   "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review cast slab and reveals": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review dark enamelled gate": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review weathered steel rails": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review lane asphalt": [
+   "res://assets/chongqing_district_asphalt_02_nor_gl_1k.jpg",
+   "res://assets/chongqing_district_asphalt_02_rough_1k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review grey street paving": [
+   "res://assets/district_500/liangting_shop/grey-flags-normal.jpg",
+   "res://assets/district_500/liangting_shop/grey-flags-rough.jpg",
+   false,
+   0.48,
+   0.5
+  ],
+  "Liangting-Shop review smoked glass reflections": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review soot-dark recess": [
+   "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review painted old window wood": [
+   "res://assets/chongqing_district_wood_table_worn_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_wood_table_worn_rough_2k.png",
+   false,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review street tree bark": [
+   "res://assets/chongqing_district_island_tree_01_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_island_tree_01_arm_2k.jpg",
+   true,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review broadleaf canopy": [
+   "res://assets/chongqing_district_island_tree_01_leaves_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_island_tree_01_leaves_arm_2k.jpg",
+   true,
+   0.58,
+   0.34
+  ],
+  "Liangting-Shop review soft woven window shade": [
+   "res://assets/characters/shopkeeper_r18_cotton_jersey_nor_gl_1k.jpg",
+   "res://assets/characters/shopkeeper_r18_cotton_jersey_rough_1k.png",
+   false,
+   0.31,
+   0.5
+  ],
+  "Liangting-Shop review hand-lettered enamel board": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.17,
+   0.5
+  ]
+ },
+ "surface_tints": {
+  "Liangting-Shop review coursed grey street brick": [
+   0.86,
+   0.88,
+   0.88
+  ],
+  "Liangting-Shop review weathered celadon mosaic": [
+   0.91,
+   0.94,
+   0.91
+  ],
+  "Liangting-Shop review worn step and coping": [
+   0.73,
+   0.74,
+   0.72
+  ],
+  "Liangting-Shop review grey cream plaster": [
+   0.81,
+   0.81,
+   0.75
+  ],
+  "Liangting-Shop review cast slab and reveals": [
+   0.74,
+   0.75,
+   0.72
+  ],
+  "Liangting-Shop review dark enamelled gate": [
+   0.25,
+   0.29,
+   0.28
+  ],
+  "Liangting-Shop review weathered steel rails": [
+   0.61,
+   0.62,
+   0.59
+  ],
+  "Liangting-Shop review lane asphalt": [
+   0.72,
+   0.74,
+   0.72
+  ],
+  "Liangting-Shop review grey street paving": [
+   0.91,
+   0.94,
+   0.94
+  ],
+  "Liangting-Shop review smoked glass reflections": [
+   0.28,
+   0.34,
+   0.35
+  ],
+  "Liangting-Shop review soot-dark recess": [
+   0.27,
+   0.29,
+   0.28
+  ],
+  "Liangting-Shop review painted old window wood": [
+   0.53,
+   0.45,
+   0.36
+  ],
+  "Liangting-Shop review street tree bark": [
+   0.72,
+   0.68,
+   0.61
+  ],
+  "Liangting-Shop review broadleaf canopy": [
+   0.76,
+   0.8,
+   0.67
+  ],
+  "Liangting-Shop review soft woven window shade": [
+   0.8,
+   0.77,
+   0.69
+  ],
+  "Liangting-Shop review hand-lettered enamel board": [
+   0.97,
+   0.97,
+   0.91
+  ]
+ },
+ "surface_textures": {
+  "Liangting-Shop review coursed grey street brick": "res://assets/district_500/liangting_shop/grey-brick-albedo.jpg",
+  "Liangting-Shop review weathered celadon mosaic": "res://assets/district_500/liangting_shop/celadon-albedo.jpg",
+  "Liangting-Shop review worn step and coping": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+  "Liangting-Shop review grey cream plaster": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+  "Liangting-Shop review cast slab and reveals": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "Liangting-Shop review dark enamelled gate": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+  "Liangting-Shop review weathered steel rails": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+  "Liangting-Shop review lane asphalt": "res://assets/chongqing_district_asphalt_02_diff_1k.jpg",
+  "Liangting-Shop review grey street paving": "res://assets/district_500/liangting_shop/grey-flags-albedo.jpg",
+  "Liangting-Shop review smoked glass reflections": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "Liangting-Shop review soot-dark recess": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+  "Liangting-Shop review painted old window wood": "res://assets/chongqing_district_wood_table_worn_diff_2k.jpg",
+  "Liangting-Shop review street tree bark": "res://assets/chongqing_district_island_tree_01_diff_2k.jpg",
+  "Liangting-Shop review broadleaf canopy": "res://assets/chongqing_district_island_tree_01_leaves_diff_2k.jpg",
+  "Liangting-Shop review soft woven window shade": "res://assets/characters/shopkeeper_r18_cotton_jersey_diff_1k.jpg",
+  "Liangting-Shop review hand-lettered enamel board": "res://assets/district_500/liangting_shop/enamel-shop.jpg"
+ },
+ "shaded_surface_fill": {
+  "Liangting-Shop review coursed grey street brick": [
+   0.14,
+   0.86,
+   0.88,
+   0.88
+  ],
+  "Liangting-Shop review weathered celadon mosaic": [
+   0.14,
+   0.91,
+   0.94,
+   0.91
+  ],
+  "Liangting-Shop review worn step and coping": [
+   0.13,
+   0.73,
+   0.74,
+   0.72
+  ],
+  "Liangting-Shop review grey cream plaster": [
+   0.13,
+   0.81,
+   0.81,
+   0.75
+  ],
+  "Liangting-Shop review cast slab and reveals": [
+   0.13,
+   0.74,
+   0.75,
+   0.72
+  ],
+  "Liangting-Shop review dark enamelled gate": [
+   0.13,
+   0.25,
+   0.29,
+   0.28
+  ],
+  "Liangting-Shop review weathered steel rails": [
+   0.13,
+   0.61,
+   0.62,
+   0.59
+  ],
+  "Liangting-Shop review lane asphalt": [
+   0.13,
+   0.72,
+   0.74,
+   0.72
+  ],
+  "Liangting-Shop review grey street paving": [
+   0.14,
+   0.91,
+   0.94,
+   0.94
+  ],
+  "Liangting-Shop review smoked glass reflections": [
+   0.13,
+   0.28,
+   0.34,
+   0.35
+  ],
+  "Liangting-Shop review soot-dark recess": [
+   0.13,
+   0.27,
+   0.29,
+   0.28
+  ],
+  "Liangting-Shop review painted old window wood": [
+   0.13,
+   0.53,
+   0.45,
+   0.36
+  ],
+  "Liangting-Shop review street tree bark": [
+   0.13,
+   0.72,
+   0.68,
+   0.61
+  ],
+  "Liangting-Shop review broadleaf canopy": [
+   0.13,
+   0.76,
+   0.8,
+   0.67
+  ],
+  "Liangting-Shop review soft woven window shade": [
+   0.21,
+   0.79,
+   0.78,
+   0.67
+  ],
+  "Liangting-Shop review hand-lettered enamel board": [
+   0.15,
+   1,
+   1,
+   1
+  ]
+ },
+ "player_points": {
+  "liangting-shop": [
+   [
+    105.06,
+    162.1,
+    35.975
+   ],
+   [
+    107.2,
+    165.2,
+    38.37
+   ]
+  ]
+ },
+ "rear_stair": {
+  "path_east_north_up": [
+   [
+    108.33297729492188,
+    166.49684143066406,
+    41.265436295571874
+   ],
+   [
+    108.61501198541504,
+    165.2432046292112,
+    41.265436295571874
+   ],
+   [
+    109.4428871293642,
+    165.32760099187664,
+    41.265436295571874
+   ],
+   [
+    111.83857127862814,
+    165.8272983572544,
+    41.265436295571874
+   ],
+   [
+    115.43437443185609,
+    166.58353885024326,
+    41.265436295571874
+   ],
+   [
+    116.10253729918765,
+    166.87910336556817,
+    41.265436295571874
+   ],
+   [
+    116.3081426544372,
+    167.5934047290645,
+    41.265436295571874
+   ],
+   [
+    115.7519174506732,
+    170.98673841773967,
+    41.265436295571874
+   ],
+   [
+    115.30550295852592,
+    173.31948660415003,
+    40.46543629557188
+   ],
+   [
+    116.02266752657147,
+    173.5834467949744,
+    40.46543629557188
+   ],
+   [
+    117.8686779060988,
+    172.1568468710075,
+    39.64046026367125
+   ],
+   [
+    119.48393698818522,
+    170.90857193753644,
+    38.9186062357582
+   ],
+   [
+    120.36079191846072,
+    170.23093697365215,
+    38.526742620605404
+   ],
+   [
+    121.31714630126953,
+    170.4392547607422,
+    38.57772735595703
+   ]
+  ],
+  "steps": [
+   6,
+   14
+  ],
+  "width_m": 1.72,
+  "rise_m": 2.862440079751565,
+  "source": "Public shop gallery, east gable and two game flights",
+  "original_lower_threshold_enu": [
+   121.31714630126953,
+   170.4392547607422,
+   38.57772735595703
+  ],
+  "original_rear_door_enu": [
+   108.33297729492188,
+   166.49684143066406,
+   41.265436295571874
+  ],
+  "tread_tops": 20,
+  "old_toe_base_enu": [
+   120.63769347538981,
+   170.01694698505713,
+   38.40299621582031
+  ]
+ }
+}

@@ -35,7 +35,8 @@ func verify()->void:
 		await passage(site[0],route)
 	var spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/district_500/matix_streets.json"))
 	var stairs:Array=[]
-	for p:Array in spec.rear_stair.path_east_north_up:stairs.append(Vector3(p[0],p[2]+.075,-p[1]))
+	var route: Dictionary=scene.get_node("City/OuterDistrict500").get_meta("liangting_shop_rear_stair",spec.rear_stair)
+	for p:Array in route.path_east_north_up:stairs.append(Vector3(p[0],p[2]+.075,-p[1]))
 	await passage("43_rear_two_flights",stairs)
 	FileAccess.open(output.path_join("public-fronts.json"),FileAccess.WRITE).store_string(JSON.stringify({
 		"checks":checks,"sections":sections,"walks":walks,"engine":Engine.get_version_info().string,
