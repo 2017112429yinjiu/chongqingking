@@ -1,0 +1,41 @@
+{
+ "source_commit": "11acadf87785e8ec6261f02702b37e8b8f8ec030",
+ "window_id": "0x2000003",
+ "shared_display": ":0",
+ "window_state": "IsViewable",
+ "pixels": [
+  1180,
+  812
+ ],
+ "normal_game_command": "work/scene_r24/district_500/play.sh --software --display-driver x11 --audio-driver Dummy --max-fps 25 -- --explore-500 --refresh-plot=binjiang-r061",
+ "rendering_device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "ready": {
+  "collisions": {
+   "bodies": 681,
+   "by_kind": {
+    "refined_structure": 681
+   },
+   "created": 681,
+   "failed": [],
+   "props": {
+    "method": "deduplicated root-aligned cylinders; foliage excluded",
+    "trunks_and_posts": 57
+   },
+   "reused": 0,
+   "skipped_meshes": 4602,
+   "triangles": 1389091
+  },
+  "engine": "4.6.3-stable (official)",
+  "renderer": "gl_compatibility",
+  "spawn": [
+   20.0,
+   9.4995,
+   76.0
+  ]
+ },
+ "requested_resolution": [
+  800,
+  450
+ ],
+ "captured_after_loading": true
+}

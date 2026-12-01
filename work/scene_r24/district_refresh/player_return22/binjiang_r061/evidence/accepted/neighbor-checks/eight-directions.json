@@ -1,0 +1,354 @@
+{
+ "source_commit": "11acadf87785e8ec6261f02702b37e8b8f8ec030",
+ "entry": "explore",
+ "scene": "res://first_shift.tscn",
+ "engine": "4.6.3-stable (official)",
+ "rate_hz": 60,
+ "placements_during_drive": 0,
+ "targeted_directions": [
+  {
+   "road": "nanqu-across-100",
+   "direction": "back",
+   "distance_m": 56.4321294773836,
+   "ticks": 1097,
+   "pass": true,
+   "targets": 23,
+   "reached": 23,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "nanqu-across-100",
+   "direction": "out",
+   "distance_m": 56.398587262549,
+   "ticks": 1099,
+   "pass": true,
+   "targets": 23,
+   "reached": 23,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "zhongxing-north-across-100",
+   "direction": "back",
+   "distance_m": 68.1645289605949,
+   "ticks": 1316,
+   "pass": true,
+   "targets": 29,
+   "reached": 29,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "zhongxing-north-across-100",
+   "direction": "out",
+   "distance_m": 67.9454410454782,
+   "ticks": 1316,
+   "pass": true,
+   "targets": 29,
+   "reached": 29,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "zhongxing-south-across-100",
+   "direction": "back",
+   "distance_m": 54.0090554550989,
+   "ticks": 1061,
+   "pass": true,
+   "targets": 24,
+   "reached": 24,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "zhongxing-south-across-100",
+   "direction": "out",
+   "distance_m": 53.9861839547521,
+   "ticks": 1059,
+   "pass": true,
+   "targets": 24,
+   "reached": 24,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "734116595",
+   "direction": "back",
+   "distance_m": 44.0084099814121,
+   "ticks": 864,
+   "pass": true,
+   "targets": 24,
+   "reached": 24,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0,
+   "old_asphalt_end_wall_contacts": 0,
+   "wheel_crossings_e100": {
+    "front": [
+     {
+      "after": {
+       "axle_above_floor_m": 0.242637634277344,
+       "centre": [
+        99.9753952026367,
+        -3.25561428070068,
+        22.4460411071777
+       ],
+       "floor": {
+        "enu": [
+         99.9753952026367,
+         -3.25561428070068,
+         22.2034034729004
+        ],
+        "normal_y": 0.994380593299866,
+        "owner": "COL_Road_734116595_0_asphalt"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": 0.00663763427734376
+      },
+      "before": {
+       "axle_above_floor_m": 0.242658615112305,
+       "centre": [
+        100.00904083252,
+        -3.29587364196777,
+        22.4404582977295
+       ],
+       "floor": {
+        "enu": [
+         100.00904083252,
+         -3.29587364196777,
+         22.1977996826172
+        ],
+        "normal_y": 0.994353115558624,
+        "owner": "COL_Residential734_Road"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": 0.0066586151123047
+      },
+      "chassis_on_floor": true,
+      "tick": 616
+     }
+    ],
+    "rear": [
+     {
+      "after": {
+       "axle_above_floor_m": 0.242622375488281,
+       "centre": [
+        99.9880218505859,
+        -3.27076649665833,
+        22.4439258575439
+       ],
+       "floor": {
+        "enu": [
+         99.9880218505859,
+         -3.27076649665833,
+         22.2013034820557
+        ],
+        "normal_y": 0.994380593299866,
+        "owner": "COL_Road_734116595_0_asphalt"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": 0.00662237548828126
+      },
+      "before": {
+       "axle_above_floor_m": 0.24262809753418,
+       "centre": [
+        100.02172088623,
+        -3.31109714508057,
+        22.4383144378662
+       ],
+       "floor": {
+        "enu": [
+         100.02172088623,
+         -3.31109714508057,
+         22.195686340332
+        ],
+        "normal_y": 0.994353115558624,
+        "owner": "COL_Residential734_Road"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": 0.0066280975341797
+      },
+      "chassis_on_floor": true,
+      "tick": 639
+     }
+    ]
+   },
+   "max_vertical_tyre_change_and_clearance_at_seam_m": {
+    "front": {
+     "max": 0.00680166625976564,
+     "max_tick_change_m": 2.6702880859375e-05,
+     "min": 0.00662237548828126,
+     "samples": 139
+    },
+    "rear": {
+     "max": 0.00681501770019532,
+     "max_tick_change_m": 2.288818359375e-05,
+     "min": 0.00662237548828126,
+     "samples": 139
+    }
+   }
+  },
+  {
+   "road": "734116595",
+   "direction": "out",
+   "distance_m": 44.0656781038269,
+   "ticks": 861,
+   "pass": true,
+   "targets": 24,
+   "reached": 24,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0,
+   "old_asphalt_end_wall_contacts": 0,
+   "wheel_crossings_e100": {
+    "front": [
+     {
+      "after": {
+       "axle_above_floor_m": 0.234092712402344,
+       "centre": [
+        100.000061035156,
+        -3.28514695167542,
+        22.4333992004395
+       ],
+       "floor": {
+        "enu": [
+         100.000061035156,
+         -3.28514695167542,
+         22.1993064880371
+        ],
+        "normal_y": 0.994380593299866,
+        "owner": "COL_Road_734116595_0_asphalt"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": -0.00190728759765624
+      },
+      "before": {
+       "axle_above_floor_m": 0.234088897705078,
+       "centre": [
+        99.9660186767578,
+        -3.24441075325012,
+        22.4390468597412
+       ],
+       "floor": {
+        "enu": [
+         99.9660186767578,
+         -3.24441075325012,
+         22.2049579620361
+        ],
+        "normal_y": 0.994380593299866,
+        "owner": "COL_Road_734116595_0_asphalt"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": -0.00191110229492186
+      },
+      "chassis_on_floor": true,
+      "tick": 266
+     }
+    ],
+    "rear": [
+     {
+      "after": {
+       "axle_above_floor_m": 0.234071731567383,
+       "centre": [
+        100.023284912109,
+        -3.31293702125549,
+        22.429500579834
+       ],
+       "floor": {
+        "enu": [
+         100.023284912109,
+         -3.31293702125549,
+         22.1954288482666
+        ],
+        "normal_y": 0.994353115558624,
+        "owner": "COL_Residential734_Road"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": -0.00192826843261718
+      },
+      "before": {
+       "axle_above_floor_m": 0.234067916870117,
+       "centre": [
+        99.9894638061523,
+        -3.27245569229126,
+        22.4351348876953
+       ],
+       "floor": {
+        "enu": [
+         99.9894638061523,
+         -3.27245569229126,
+         22.2010669708252
+        ],
+        "normal_y": 0.994380593299866,
+        "owner": "COL_Road_734116595_0_asphalt"
+       },
+       "rolling_radius_m": 0.236,
+       "vertical_axle_minus_radius_m": -0.0019320831298828
+      },
+      "chassis_on_floor": true,
+      "tick": 290
+     }
+    ]
+   },
+   "max_vertical_tyre_change_and_clearance_at_seam_m": {
+    "front": {
+     "max": -0.00189012145996093,
+     "max_tick_change_m": 2.288818359375e-05,
+     "min": -0.00194543457031249,
+     "samples": 139
+    },
+    "rear": {
+     "max": -0.00188821411132811,
+     "max_tick_change_m": 1.71661376953125e-05,
+     "min": -0.00196641540527343,
+     "samples": 139
+    }
+   }
+  }
+ ],
+ "separate_other_directions": [
+  {
+   "road": "existing-upper-bridge",
+   "direction": "back",
+   "distance_m": 68.7838015204179,
+   "ticks": 1337,
+   "pass": true,
+   "targets": 28,
+   "reached": 28,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "existing-upper-bridge",
+   "direction": "out",
+   "distance_m": 68.7889286952559,
+   "ticks": 1336,
+   "pass": true,
+   "targets": 28,
+   "reached": 28,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "jiefang-to-east-edge",
+   "direction": "back",
+   "distance_m": 144.224464797415,
+   "ticks": 2754,
+   "pass": true,
+   "targets": 57,
+   "reached": 57,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  },
+  {
+   "road": "jiefang-to-east-edge",
+   "direction": "out",
+   "distance_m": 144.188845223049,
+   "ticks": 2747,
+   "pass": true,
+   "targets": 57,
+   "reached": 57,
+   "airborne_ticks": 0,
+   "ticks_either_wheel_off_road": 0
+  }
+ ]
+}

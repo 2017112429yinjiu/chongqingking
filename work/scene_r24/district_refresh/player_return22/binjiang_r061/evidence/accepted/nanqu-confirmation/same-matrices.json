@@ -1,0 +1,67 @@
+{
+ "source_commit": "e19b0c345888857339586f45f94608280a6dc319",
+ "fixed_wall": "b7a11076cee4452b8defdfcccff0f697aa7250ae",
+ "combined_game": "11acadf87785e8ec6261f02702b37e8b8f8ec030",
+ "method": "gl_compatibility",
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "fixed_views": [
+  {
+   "id": "windows-nanqu-wall",
+   "same_matrices": true,
+   "pixels": [
+    1280,
+    720
+   ],
+   "comparisons": {
+    "reported_parent": {
+     "changed_pixels_above_12": 4166,
+     "max_channel_difference": 182,
+     "former_soil_bounds_changed_over_12": 4166,
+     "former_soil_bounds_peak_delta": 182
+    },
+    "published_wall_fix": {
+     "changed_pixels_above_12": 0,
+     "max_channel_difference": 0,
+     "former_soil_bounds_changed_over_12": 0,
+     "former_soil_bounds_peak_delta": 0
+    }
+   }
+  },
+  {
+   "id": "low-along-the-wall",
+   "same_matrices": true,
+   "pixels": [
+    1280,
+    720
+   ],
+   "comparisons": {
+    "reported_parent": {
+     "changed_pixels_above_12": 22132,
+     "max_channel_difference": 226
+    },
+    "published_wall_fix": {
+     "changed_pixels_above_12": 387,
+     "max_channel_difference": 130
+    }
+   }
+  },
+  {
+   "id": "low-back-to-the-core",
+   "same_matrices": true,
+   "pixels": [
+    1280,
+    720
+   ],
+   "comparisons": {
+    "reported_parent": {
+     "changed_pixels_above_12": 21022,
+     "max_channel_difference": 209
+    },
+    "published_wall_fix": {
+     "changed_pixels_above_12": 344,
+     "max_channel_difference": 209
+    }
+   }
+  }
+ ]
+}

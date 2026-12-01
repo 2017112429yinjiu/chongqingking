@@ -1,0 +1,652 @@
+{
+ "checkpoint": "5642db30d8800c6f036b7cd98f5ebeed75947069",
+ "scene": "res://first_shift.tscn",
+ "physics_hz": 60,
+ "all_drive_checks": [
+  {
+   "detail": {
+    "expected": "COL_R061_RiversideUpper",
+    "stations": 83
+   },
+   "name": "upper_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.104073931987,
+    "reached": 82,
+    "same_level_samples": 492,
+    "samples": 492,
+    "targets": 82
+   },
+   "name": "upper_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.140428855317,
+    "reached": 82,
+    "same_level_samples": 487,
+    "samples": 487,
+    "targets": 82
+   },
+   "name": "upper_back",
+   "pass": true
+  },
+  {
+   "detail": {
+    "expected": "COL_R061_LoadingStreet",
+    "stations": 62
+   },
+   "name": "lower_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 168.31535488728,
+    "reached": 61,
+    "same_level_samples": 272,
+    "samples": 272,
+    "targets": 61
+   },
+   "name": "lower_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 168.49222724128,
+    "reached": 61,
+    "same_level_samples": 282,
+    "samples": 282,
+    "targets": 61
+   },
+   "name": "lower_back",
+   "pass": true
+  }
+ ],
+ "controller": "res://scripts/scooter_controller.gd",
+ "placements_during_driving": 0,
+ "inputs": {
+  "upper": {
+   "identical_xy": true,
+   "stations": 83,
+   "end_en": [
+    [
+     -47.0,
+     -178.869812011719
+    ],
+    [
+     247.0,
+     -205.025988426852
+    ]
+   ]
+  },
+  "lower": {
+   "identical_xy": true,
+   "stations": 62,
+   "end_en": [
+    [
+     52.0,
+     -185.006256103516
+    ],
+    [
+     219.0,
+     -202.686553955078
+    ]
+   ]
+  }
+ },
+ "axle_ground_rays": {
+  "upper-out": {
+   "front": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_04_01": 239,
+     "COL_R061_RiversideUpper": 5611
+    },
+    "axle_centre_to_floor_range_m": [
+     0.235557317733765,
+     0.240298748016357
+    ]
+   },
+   "rear": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_04_01": 262,
+     "COL_R061_RiversideUpper": 5588
+    },
+    "axle_centre_to_floor_range_m": [
+     0.235579967498779,
+     0.240296840667725
+    ]
+   },
+   "observed_physics_frames": 5850
+  },
+  "upper-back": {
+   "front": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_04_01": 223,
+     "COL_R061_RiversideUpper": 5605
+    },
+    "axle_centre_to_floor_range_m": [
+     0.234213352203369,
+     0.238746404647827
+    ]
+   },
+   "rear": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_04_01": 197,
+     "COL_R061_RiversideUpper": 5631
+    },
+    "axle_centre_to_floor_range_m": [
+     0.234597682952881,
+     0.238791704177856
+    ]
+   },
+   "observed_physics_frames": 5828
+  },
+  "lower-out": {
+   "front": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_06_01": 154,
+     "COL_Outer500_Surface_09_00": 126,
+     "COL_R061_LoadingStreet": 3049
+    },
+    "axle_centre_to_floor_range_m": [
+     0.233226299285889,
+     0.25217592716217
+    ]
+   },
+   "rear": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_06_01": 179,
+     "COL_Outer500_Surface_09_00": 101,
+     "COL_R061_LoadingStreet": 3049
+    },
+    "axle_centre_to_floor_range_m": [
+     0.233370304107666,
+     0.252194166183472
+    ]
+   },
+   "observed_physics_frames": 3329
+  },
+  "lower-back": {
+   "front": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_06_01": 138,
+     "COL_Outer500_Surface_09_00": 144,
+     "COL_R061_LoadingStreet": 3045
+    },
+    "axle_centre_to_floor_range_m": [
+     0.232907772064209,
+     0.244789123535156
+    ]
+   },
+   "rear": {
+    "ray_misses": 0,
+    "owner_counts": {
+     "COL_Outer500_Surface_06_01": 114,
+     "COL_Outer500_Surface_09_00": 169,
+     "COL_R061_LoadingStreet": 3044
+    },
+    "axle_centre_to_floor_range_m": [
+     0.232735395431519,
+     0.244772434234619
+    ]
+   },
+   "observed_physics_frames": 3327
+  }
+ },
+ "first_body_off_floor_v1": {
+  "lower-out": {
+   "contacts": [
+    {
+     "enu": [
+      58.0,
+      -185.578094482422,
+      -5.46413803100586
+     ],
+     "normal": [
+      -0.823314249515533,
+      -0.318951994180679,
+      0.469492495059967
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    },
+    {
+     "enu": [
+      58.0,
+      -185.578094482422,
+      -5.46414279937744
+     ],
+     "normal": [
+      -0.823223173618317,
+      -0.319026172161102,
+      0.469601720571518
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    }
+   ],
+   "enu": [
+    57.2960891723633,
+    -185.625274658203,
+    -5.60946702957153
+   ],
+   "floor": false,
+   "from_enu": [
+    57.2509613037109,
+    -185.618225097656,
+    -5.76175022125244
+   ],
+   "surface": {
+    "body": "COL_Outer500_Surface_06_01",
+    "normal_y": 0.979804873466492,
+    "y": -5.77548217773438
+   },
+   "tick": 137,
+   "vertical_velocity_mps": -0.0199999995529652
+  },
+  "lower-back": {
+   "contacts": [
+    {
+     "enu": [
+      59.5810165405273,
+      -185.710983276367,
+      -5.35925722122192
+     ],
+     "normal": [
+      -0.128849253058434,
+      -0.530989110469818,
+      0.837525188922882
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    },
+    {
+     "enu": [
+      59.5809860229492,
+      -185.710983276367,
+      -5.35925626754761
+     ],
+     "normal": [
+      -0.128849253058434,
+      -0.530989110469818,
+      0.837525188922882
+     ],
+     "owner": "COL_R061_LoadingStreet"
+    }
+   ],
+   "enu": [
+    59.0774192810059,
+    -185.807266235352,
+    -5.39856910705566
+   ],
+   "floor": false,
+   "from_enu": [
+    59.1280174255371,
+    -185.812164306641,
+    -5.39540529251099
+   ],
+   "surface": {
+    "body": "COL_R061_LoadingStreet",
+    "normal_y": 0.837525188922882,
+    "y": -5.49777460098267
+   },
+   "tick": 3256,
+   "vertical_velocity_mps": -0.300000011920929
+  }
+ },
+ "walks": {
+  "lower-loading-walk": [
+   {
+    "name": "binjiang-r061-lower_out",
+    "metres": 83.1654476327822,
+    "waypoints": 28,
+    "goals": 28,
+    "from": [
+     74.0,
+     -187.394958496094,
+     -3.64232301712036
+    ],
+    "to": [
+     157.036437988281,
+     -195.907287597656,
+     -4.28647184371948
+    ]
+   },
+   {
+    "name": "binjiang-r061-lower_back",
+    "metres": 83.2366187041625,
+    "waypoints": 28,
+    "goals": 28,
+    "from": [
+     157.036437988281,
+     -195.907287597656,
+     -4.28647184371948
+    ],
+    "to": [
+     73.9225463867188,
+     -187.417770385742,
+     -3.63249158859253
+    ]
+   }
+  ],
+  "lower-west-join-walk": [
+   {
+    "name": "binjiang-r061-west-join_out",
+    "metres": 21.8717700019479,
+    "waypoints": 7,
+    "goals": 7,
+    "from": [
+     74.0,
+     -187.394958496094,
+     -3.64232301712036
+    ],
+    "to": [
+     51.9473533630371,
+     -185.038955688477,
+     -5.64109373092651
+    ]
+   },
+   {
+    "name": "binjiang-r061-west-join_back",
+    "metres": 21.9312628256157,
+    "waypoints": 7,
+    "goals": 7,
+    "from": [
+     51.9473533630371,
+     -185.038955688477,
+     -5.64109373092651
+    ],
+    "to": [
+     74.0624237060547,
+     -187.369979858398,
+     -3.62599015235901
+    ]
+   }
+  ],
+  "upper-street-walk": [
+   {
+    "name": "binjiang-r061_out",
+    "metres": 53.8131009796634,
+    "waypoints": 15,
+    "goals": 15,
+    "from": [
+     122.040000915527,
+     -191.369995117188,
+     3.61423540115356
+    ],
+    "to": [
+     175.810546875,
+     -197.41357421875,
+     5.036536693573
+    ]
+   },
+   {
+    "name": "binjiang-r061_back",
+    "metres": 53.8441422879696,
+    "waypoints": 15,
+    "goals": 15,
+    "from": [
+     175.810546875,
+     -197.41357421875,
+     5.036536693573
+    ],
+    "to": [
+     122.004364013672,
+     -191.411560058594,
+     3.62880754470825
+    ]
+   }
+  ]
+ },
+ "original_green_pier": [
+  {
+   "detail": {
+    "metres": 213.244633880793,
+    "reached": 27,
+    "targets": 27
+   },
+   "name": "eastbound_upper_lane",
+   "pass": true
+  },
+  {
+   "detail": {
+    "metres": 213.256053296849,
+    "reached": 27,
+    "targets": 27
+   },
+   "name": "westbound_closed_replay",
+   "pass": true
+  }
+ ],
+ "western_threshold_enh": {
+  "v1": {
+   "e": 58.0,
+   "n": -185.66117,
+   "offset": -0.8,
+   "terrain": -5.75884,
+   "visual_bank": -5.88096,
+   "old_road": -50.0,
+   "loading": -5.52031
+  },
+  "final": {
+   "e": 58.0,
+   "n": -185.66117,
+   "offset": -0.8,
+   "terrain": -5.75884,
+   "visual_bank": -5.88096,
+   "old_road": -50.0,
+   "loading": -5.77084
+  }
+ },
+ "reopened": [
+  {
+   "station": "s3-05",
+   "levels_m": {
+    "COL_R061_RiversideUpper": 3.6908645629882812,
+    "COL_R061_LoadingStreet": -5.817848205566406
+   }
+  },
+  {
+   "station": "s3-06",
+   "levels_m": {
+    "COL_R061_RiversideUpper": 3.6141128540039062,
+    "COL_R061_LoadingStreet": -6.2654876708984375
+   }
+  },
+  {
+   "station": "s3-07",
+   "levels_m": {
+    "COL_R061_RiversideUpper": 3.6311874389648438,
+    "COL_R061_LoadingStreet": -5.7630767822265625
+   }
+  }
+ ],
+ "native": {
+  "join-v1": {
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "method": "gl_compatibility",
+   "count": 4,
+   "normal_paging": true,
+   "shadow": true
+  },
+  "join-final": {
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "method": "gl_compatibility",
+   "count": 4,
+   "normal_paging": true,
+   "shadow": true
+  },
+  "upper-b7": {
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "method": "gl_compatibility",
+   "count": 3,
+   "normal_paging": true,
+   "shadow": true
+  },
+  "upper-final": {
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "method": "gl_compatibility",
+   "count": 3,
+   "normal_paging": true,
+   "shadow": true
+  },
+  "registered-final": {
+   "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+   "method": "gl_compatibility",
+   "count": 3,
+   "normal_paging": true,
+   "shadow": true
+  }
+ },
+ "native_differences": {
+  "v1_to_final_joins": [
+   {
+    "id": "west-from-parent-road",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 32008,
+    "peak_channel_change": 173
+   },
+   {
+    "id": "west-facing-back",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 100604,
+    "peak_channel_change": 199
+   },
+   {
+    "id": "lower-loading-return",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 39,
+    "peak_channel_change": 93
+   },
+   {
+    "id": "upper-riverside-return",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 63,
+    "peak_channel_change": 92
+   }
+  ],
+  "parent_to_final_registered": [
+   {
+    "id": "s3-05",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 366219,
+    "peak_channel_change": 244
+   },
+   {
+    "id": "s3-06",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 375659,
+    "peak_channel_change": 246
+   },
+   {
+    "id": "s3-07",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 354789,
+    "peak_channel_change": 248
+   }
+  ],
+  "parent_to_final_upper": [
+   {
+    "id": "s3-05",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 167071,
+    "peak_channel_change": 232
+   },
+   {
+    "id": "s3-06",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 165867,
+    "peak_channel_change": 212
+   },
+   {
+    "id": "s3-07",
+    "same_camera": true,
+    "changed_pixels_channel_over_12": 158499,
+    "peak_channel_change": 200
+   }
+  ]
+ },
+ "engine_errors": {
+  "parent-join-v1": [
+   "ERROR: Texture with GL ID of 752: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 753: leaked 349524 bytes."
+  ],
+  "native-join-final": [
+   "ERROR: Texture with GL ID of 752: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 753: leaked 349524 bytes."
+  ],
+  "parent-upper-b7": [
+   "ERROR: Texture with GL ID of 752: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 753: leaked 349524 bytes."
+  ],
+  "native-upper-final": [
+   "ERROR: Texture with GL ID of 752: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 753: leaked 349524 bytes."
+  ],
+  "native-registered-final": [
+   "ERROR: Texture with GL ID of 752: leaked 349524 bytes.",
+   "ERROR: Texture with GL ID of 753: leaked 349524 bytes."
+  ]
+ },
+ "process_exit": {
+  "wheels-v1": 2,
+  "import-v2": 0,
+  "bake-final": 0,
+  "transport-final": 0,
+  "lower-walk-final": 0,
+  "lower-joint-walk-final": 0,
+  "upper-walk-final": 0,
+  "existing-upper-final": 0,
+  "profiles-final": 0,
+  "profiles-upper-final": 0,
+  "parent-join-v1": 0,
+  "native-join-final": 0,
+  "parent-upper-b7": 0,
+  "native-upper-final": 0,
+  "native-registered-final": 0
+ },
+ "unrecorded_exit_codes": [
+  "grade-diagnosis-v2"
+ ],
+ "profiles": {
+  "profiles-final": {
+   "station_cameras": 3,
+   "mapped_longitudinal_stations": 114,
+   "cross_sections_per_station": [
+    32,
+    32,
+    32
+   ],
+   "eye_rays_per_station": [
+    7,
+    7,
+    7
+   ]
+  },
+  "profiles-upper-final": {
+   "station_cameras": 3,
+   "mapped_longitudinal_stations": 114,
+   "cross_sections_per_station": [
+    32,
+    32,
+    32
+   ],
+   "eye_rays_per_station": [
+    7,
+    7,
+    7
+   ]
+  }
+ },
+ "geometry": "The 2020 source panoramas share provider Z=1.8. The vertical separation is the playable grade constrained by the west tie and lower clearance."
+}
