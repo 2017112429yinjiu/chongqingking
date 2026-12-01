@@ -29,7 +29,8 @@ func capture() -> void:
 	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	RenderingServer.render_loop_enabled = false
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	root.size = Vector2i(1280,720)
+	var pixels: Array = spec.get("viewport_pixels", [1280, 720])
+	root.size = Vector2i(int(pixels[0]), int(pixels[1]))
 	var scene := load("res://first_shift.tscn").instantiate() as Node3D
 	root.add_child(scene)
 	current_scene = scene

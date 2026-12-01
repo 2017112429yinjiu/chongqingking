@@ -371,8 +371,15 @@ static func install(city: Node3D) -> Dictionary:
 	var residential_base := "res://assets/district_500/residential-734116595"
 	install_street_group(district, residential_base + ".glb", residential_base + ".json", "ResidentialRoad734")
 	var residential_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(residential_base + ".json"))
-	preload("res://scripts/nanqu_wall_banks.gd").install(city, district)
+	var riverside_road := "res://assets/district_500/acceptance-r061"
+	install_street_group(district, riverside_road + ".glb", riverside_road + ".json", "BinjiangR061")
+	var riverside_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(riverside_road + ".json"))
+	add_public_edge_trees(district, district.get_node("BinjiangR061"), riverside_plan.trees)
+	var verge_trees: Dictionary = seam_plan.get("verge_trees", {}).duplicate()
+	verge_trees.merge(riverside_plan.verge_trees)
+	preload("res://scripts/nanqu_wall_banks.gd").install(city, district, "res://assets/district_500/r061-bank.glb")
 	var player_points: Dictionary = district.get_meta("acceptance_player_points", {})
+	player_points.merge(riverside_plan.player_points)
 	for pair: Array in [[district.get_node("EastRoadSeam"),seam_plan],[district.get_node("ResidentialRoad734"),residential_plan]]:
 		var layer: Node3D = pair[0]
 		var road_plan: Dictionary = pair[1]
@@ -474,8 +481,8 @@ static func install(city: Node3D) -> Dictionary:
 				prior.hide()
 			continue
 		var trunk_base_up: float=p[2]
-		if seam_plan.get("verge_trees", {}).has(name):
-			var verge: Dictionary=seam_plan.verge_trees[name]
+		if verge_trees.has(name):
+			var verge: Dictionary=verge_trees[name]
 			p=verge.mesh_enu
 			trunk_base_up=verge.soil_up
 			var retained:=district.find_child(name,true,false) as MeshInstance3D

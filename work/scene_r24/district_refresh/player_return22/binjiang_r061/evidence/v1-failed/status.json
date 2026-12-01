@@ -1,0 +1,78 @@
+{
+ "status": "failed_lower_rides",
+ "base": "b7a11076cee4452b8defdfcccff0f697aa7250ae",
+ "run": "binjiang-r061-b7a11076-QnL6RTOL",
+ "rides": [
+  {
+   "detail": {
+    "expected": "COL_R061_RiversideUpper",
+    "stations": 83
+   },
+   "name": "upper_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.104073931987,
+    "reached": 82,
+    "same_level_samples": 492,
+    "samples": 492,
+    "targets": 82
+   },
+   "name": "upper_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 0,
+    "metres": 295.140428855317,
+    "reached": 82,
+    "same_level_samples": 487,
+    "samples": 487,
+    "targets": 82
+   },
+   "name": "upper_back",
+   "pass": true
+  },
+  {
+   "detail": {
+    "expected": "COL_R061_LoadingStreet",
+    "stations": 62
+   },
+   "name": "lower_registered_surface",
+   "pass": true
+  },
+  {
+   "detail": {
+    "airborne_frames": 54,
+    "metres": 6.92926529946271,
+    "reached": 1,
+    "same_level_samples": 27,
+    "samples": 27,
+    "targets": 61
+   },
+   "name": "lower_out",
+   "pass": false
+  },
+  {
+   "detail": {
+    "airborne_frames": 18,
+    "metres": 168.60600369249,
+    "reached": 61,
+    "same_level_samples": 282,
+    "samples": 282,
+    "targets": 61
+   },
+   "name": "lower_back",
+   "pass": false
+  }
+ ],
+ "blender": "4.3.2",
+ "godot": "4.6.3-stable (official)",
+ "headless_exit": 2,
+ "native": {
+  "native-registered-v1": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "native-upper-v1": "llvmpipe (LLVM 19.1.7, 256 bits)"
+ }
+}

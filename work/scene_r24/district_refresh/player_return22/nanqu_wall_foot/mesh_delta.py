@@ -23,9 +23,9 @@ def enu(positions):
     return positions[..., [0, 2, 1]] * np.array([1.0, -1.0, 1.0])
 
 
-def write_mesh(path, name, rows):
+def write_mesh(path, name, rows, generator="Chongqing Nanqu roadbed"):
     blob = bytearray()
-    document = {"asset": {"version": "2.0", "generator": "Chongqing Nanqu roadbed"},
+    document = {"asset": {"version": "2.0", "generator": generator},
                 "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": name, "mesh": 0}],
                 "meshes": [{"name": name, "primitives": []}], "materials": [],
                 "bufferViews": [], "accessors": [], "buffers": []}

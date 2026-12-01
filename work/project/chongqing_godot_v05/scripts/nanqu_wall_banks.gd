@@ -11,9 +11,9 @@ static func replace_bank(original: MeshInstance3D, path: String) -> void:
 	original.mesh = edited.mesh
 	authored.free()
 
-static func install(city: Node3D, district: Node3D) -> void:
+static func install(city: Node3D, district: Node3D, river_path: String = "res://assets/district_500/nanqu-wall-bank.glb") -> void:
 	var soil := district.find_child("COL_Outer500_Surface_07_03", true, false) as MeshInstance3D
 	replace_bank(soil, "res://assets/district_500/nanqu-wall-soil.glb")
 	var river := city.find_child("R22_Bank_Outer", true, false) as MeshInstance3D
 	if river:
-		replace_bank(river, "res://assets/district_500/nanqu-wall-bank.glb")
+		replace_bank(river, river_path)
