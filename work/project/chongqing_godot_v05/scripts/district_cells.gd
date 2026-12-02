@@ -19,6 +19,8 @@ const COURT_BASE_MANIFEST := "69f4c3ac72ca12db4204c2cb1dbf05136bdc9a0ad1eee08b1e
 const COURT_PATCH := "res://assets/district_500/school-court-cells.zip"
 const GUOCO_LOW_BASE_MANIFEST := "c9772348a5b91343aea3838b6fbf309317a6c695a71a8f1914ef5fb3a0b6eb86"
 const GUOCO_LOW_PATCH := "res://assets/district_500/guoco-low-street-cells.zip"
+const DEC03_BASE_MANIFEST := "d560c67bde8f7abd03b40aad7cf0041cc7c49207e1f2ade3dd4e7d94d7ee625a"
+const DEC03_PATCH := "res://assets/district_500/dec03-street-cells.zip"
 const HIGH_LIMIT := 5
 const RESIDENT_LIMIT := 8
 const LOAD_LIMIT := 2
@@ -90,6 +92,8 @@ func install(scene: Node3D) -> bool:
 	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == GUOCO_LOW_BASE_MANIFEST:
 		if not ProjectSettings.load_resource_pack(GUOCO_LOW_PATCH,true):
 			return false
+	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == DEC03_BASE_MANIFEST:
+		if not ProjectSettings.load_resource_pack(DEC03_PATCH,true):return false
 	var guide: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
 	if guide.get("version",0)!=1 or guide.get("cells",[]).size()!=25:return false
 	# Resolve all paths before changing a single mesh. An incompatible pack leaves authored art available.

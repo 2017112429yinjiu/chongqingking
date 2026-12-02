@@ -10,7 +10,7 @@ bash work/scene_r24/district_500/play.sh --software -- --explore-500 --player-re
 
 街面校点使用区教委的现行校名。2019 年街眼支持石牌、踏步和铺花前坪。2025 与 2026 年的政府名录可证学校仍在此处。三期卫星观测的绝对精度均为 8.47 米。院内教学楼、球场、两边围墙、两扇开启铁门与陈设按游戏尺度原创。[校点沿革与卫星影像元数据](../school_sidewalk/site-history.json)
 
-[角色去回原帧及实测记录](evidence/README.md)
+[12 月 3 日实体校园与坡道](../dec03_feedback/README.md) · [较早版本角色去回原帧](evidence/README.md)
 
 ## 制作和运行
 
@@ -33,4 +33,4 @@ CQ_QA_DIR="$out/walk" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a godot --path "$game" \
   --script "$src/walk.gd" -- --explore-500 --player-return=school-front --day-one-test --qa-still-frames
 ```
 
-公共前坪修订沿用 [school_sidewalk 的 Blender 生成器](../school_sidewalk/build_sidewalk.py)。在其原有构建说明的分格输入末尾依次追加 school-sidewalk-cells.zip、podium09-cells.zip 和 corner10-cells.zip。本轮输出作为 school-court-cells.zip 覆盖，仓库内已含运行包。院内和街面共用角色、相机和朝向。门口跨过阈值时切换游戏坐标原点，来去各一次。门洞画面通过第二台渲染相机呈现另一侧，玩家输入及碰撞仍由正常场景控制。
+公共前坪修订沿用 [school_sidewalk 的 Blender 生成器](../school_sidewalk/build_sidewalk.py)。在其原有构建说明的分格输入末尾依次追加 school-sidewalk-cells.zip、podium09-cells.zip 和 corner10-cells.zip。本轮输出作为 school-court-cells.zip 覆盖，仓库内已含运行包。12 月 3 日的再修订将街口和原创校园放在同一物理场景。角色经连续坡道进入球场，穿门事件记录来自同一角色在门边的实际位移。完整分格叠加顺序见[本轮生成说明](../dec03_feedback/REBUILD.md)。

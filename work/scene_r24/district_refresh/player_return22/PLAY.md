@@ -14,6 +14,8 @@
 
 ## 格 24 校前人行道
 
+[12 月 3 日实体校园、坡侧墙和马蹄街复测](dec03_feedback/README.md)
+
 从人行道登三级石阶，在前坪左转，穿过敞开双门到原创球场和教学楼，原路可回街。Windows 可双击[试玩第24格校园](../../../试玩第24格校园.cmd)。已有探索入口为 `--explore-500 --player-return=school-front`。[完整玩家去回与原帧](school_court/README.md)
 
 从坡下街边起步，用 `--explore-500 --refresh-plot=school-sidewalk`。在精一民族小学的低石牌旁看三级灰石踏步、铺花前坪与左边退进的门面，沿双色砖墙上坡后原路回街。2019年旧图中这里挂杏林中学校牌。[两组同机位前后图与实走回望](school_sidewalk/evidence/README.md)

@@ -1,0 +1,301 @@
+{
+ "surface_textures": {
+  "R066 grey flags": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+  "R066 light cut stone": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "R066 damp ashlar": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+  "R066 dark courtyard brick": "res://assets/chongqing_district_brick_wall_08_diff_2k.jpg",
+  "R066 street plaster": "res://assets/chongqing_district_plastered_wall_04_diff_2k.jpg",
+  "R066 painted iron": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg",
+  "R066 shaded glass": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "R066 planted ledge": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg"
+ },
+ "surface_tints": {
+  "R066 grey flags": [
+   0.83,
+   0.85,
+   0.83
+  ],
+  "R066 light cut stone": [
+   0.85,
+   0.85,
+   0.81
+  ],
+  "R066 damp ashlar": [
+   0.72,
+   0.72,
+   0.66
+  ],
+  "R066 dark courtyard brick": [
+   0.61,
+   0.64,
+   0.65
+  ],
+  "R066 street plaster": [
+   0.82,
+   0.8,
+   0.74
+  ],
+  "R066 painted iron": [
+   0.34,
+   0.36,
+   0.36
+  ],
+  "R066 shaded glass": [
+   0.26,
+   0.34,
+   0.36
+  ],
+  "R066 planted ledge": [
+   0.69,
+   0.73,
+   0.6
+  ]
+ },
+ "pbr_maps": {
+  "R066 grey flags": [
+   "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_floor_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 light cut stone": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 damp ashlar": [
+   "res://assets/chongqing_district_stone_wall_05_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_wall_05_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 dark courtyard brick": [
+   "res://assets/chongqing_district_brick_wall_08_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_brick_wall_08_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 street plaster": [
+   "res://assets/chongqing_district_plastered_wall_04_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_plastered_wall_04_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 painted iron": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 shaded glass": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.13,
+   0.34
+  ],
+  "R066 planted ledge": [
+   "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ]
+ },
+ "new_meshes": [
+  "Dec03_MatiRearWindowsAndServices",
+  "COL_Dec03_MatiHousing01",
+  "COL_Dec03_MatiHousing02",
+  "COL_Dec03_MatiHousing03",
+  "COL_Dec03_MatiHousing04",
+  "COL_Dec03_MatiHousing05",
+  "COL_Dec03_MatiHousing06",
+  "COL_Dec03_MatiRootBeds",
+  "Dec03_MatiPlanterCoping",
+  "COL_Dec03_Mati34SupportedLanding",
+  "Dec03_Mati34LandingCoping",
+  "COL_Dec03_SlopedHouseFoundations",
+  "Dec03_SlopedFoundationDrainVents",
+  "COL_Dec03_West30JoinedLaneWalls",
+  "Dec03_West30CapsAndThreshold"
+ ],
+ "retired_objects": [
+  "R066_PlantedShelf",
+  "Mati35_LaneFenceIron",
+  "Review35_FineBlackRails",
+  "Review35_StoneRailFeetAndFixings"
+ ],
+ "replacement_meshes": [],
+ "borrowed_materials": {},
+ "sections": {
+  "closed_residential_shells": [
+   {
+    "id": 1,
+    "north_span": [
+     174.3,
+     188.2
+    ],
+    "side": 1,
+    "original_return": 3.05,
+    "finished_depth": 6.9,
+    "base": 47.221570761012586,
+    "roof": 60.621570761012585,
+    "rear_mid_enu": [
+     -48.31665385846942,
+     181.25,
+     50.721570761012586
+    ],
+    "foot_embed": 0.27
+   },
+   {
+    "id": 2,
+    "north_span": [
+     158.0,
+     173.15
+    ],
+    "side": 1,
+    "original_return": 3.05,
+    "finished_depth": 7.4,
+    "base": 44.56551228287875,
+    "roof": 57.96551228287875,
+    "rear_mid_enu": [
+     -50.51882308517913,
+     165.575,
+     48.06551228287875
+    ],
+    "foot_embed": 0.27
+   },
+   {
+    "id": 3,
+    "north_span": [
+     142.3,
+     156.65
+    ],
+    "side": 1,
+    "original_return": 3.05,
+    "finished_depth": 6.7,
+    "base": 40.17490497959666,
+    "roof": 53.57490497959666,
+    "rear_mid_enu": [
+     -48.975987167813216,
+     149.47500000000002,
+     43.67490497959666
+    ],
+    "foot_embed": 0.27
+   },
+   {
+    "id": 4,
+    "north_span": [
+     142.0,
+     157.5
+    ],
+    "side": -1,
+    "original_return": 3.05,
+    "finished_depth": 6.8,
+    "base": 39.63513893829425,
+    "roof": 53.035138938294246,
+    "rear_mid_enu": [
+     -76.99599684790549,
+     149.75,
+     43.13513893829425
+    ],
+    "foot_embed": 0.27
+   },
+   {
+    "id": 5,
+    "north_span": [
+     173.0,
+     184.9
+    ],
+    "side": -1,
+    "original_return": 3.05,
+    "finished_depth": 6.35,
+    "base": 45.37498124851135,
+    "roof": 56.094981248511345,
+    "rear_mid_enu": [
+     -77.62626388990796,
+     178.95,
+     48.87498124851135
+    ],
+    "foot_embed": 0.27
+   },
+   {
+    "id": 6,
+    "original_return": 1.1,
+    "finished_depth": 5.55,
+    "roof": 49.56619056872806,
+    "rear_mid_enu": [
+     -56.51411822336201,
+     128.16939233765888,
+     39.71619056872807
+    ]
+   }
+  ],
+  "rail35": {
+   "kept": "R066_CourtyardFenceAndBrick",
+   "retired": [
+    "Mati35_LaneFenceIron",
+    "Review35_FineBlackRails",
+    "Review35_StoneRailFeetAndFixings"
+   ],
+   "existing_approach": "COL_Mati35_PublicApproach"
+  },
+  "root_support": {
+   "count": 8,
+   "actual_mesh_root_above_original_ground_m": [
+    0.556,
+    0.558
+   ],
+   "new_bed_height_m": 0.64,
+   "new_outer_offset_m": 2.91
+  },
+  "corner34": {
+   "top_enu": [
+    -69.49,
+    167.6,
+    47.15
+   ],
+   "lower_enu": [
+    -77.76,
+    167.76,
+    43.71953430175781
+   ],
+   "risers": 20,
+   "riser_m": 0.17152328491210939,
+   "step_m": 0.33700000000000047,
+   "min_foot_embed_m": 0.2
+  },
+  "uphill_houses": [
+   {
+    "parent": "Context_authored_4_2_plaster_grey",
+    "max_parent_gap": 3.6999445849609316,
+    "min_parent_gap": -1.6005314892578184,
+    "inset_from_house_plan": 0.014,
+    "toe_embed": 0.22
+   }
+  ],
+  "west_lane30": {
+   "retained": "Review30_PublicWallWindowReturn",
+   "old_pier_stations": [
+    3.92,
+    5.41
+   ],
+   "public_through_width_m": 2.84,
+   "new_threshold_enu": [
+    -203.0968017578125,
+    135.0535430908203,
+    30.24048846435547
+   ]
+  }
+ },
+ "verge_trees": {},
+ "player_points": {},
+ "ground_control": "2467cc84 assembled metre-scale triangles or named original surface tile; see support.json"
+}

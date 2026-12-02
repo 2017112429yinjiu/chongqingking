@@ -18,7 +18,6 @@ func photo(id: String,target: Variant=null) -> void:
 		actor.camera.look_at(target,Vector3.UP)
 		actor._sync_angles()
 	await process_frame
-	venue.update_window()
 	RenderingServer.force_draw(false,1.0/60.0)
 	await process_frame
 	RenderingServer.force_draw(false,1.0/60.0)
@@ -84,10 +83,6 @@ func surface_audit() -> Dictionary:
 	var audit: Dictionary = {}
 	var problems: Array = []
 	for part: MeshInstance3D in venue.yard.find_children("*","MeshInstance3D",true,false):
-		if part==venue.inside_view:
-			var portal := part.get_active_material(0) as ShaderMaterial
-			check("gate_shows_live_viewport",portal!=null and portal.get_shader_parameter("gate_view")==venue.view.get_texture())
-			continue
 		for slot in part.mesh.get_surface_count():
 			var mat := part.get_active_material(slot) as BaseMaterial3D
 			if not mat or not mat.albedo_texture:
@@ -157,6 +152,7 @@ func verify() -> void:
 		FileAccess.open(output.path_join("materials.json"),FileAccess.WRITE).store_string(JSON.stringify(sample,"  ")+"\n")
 		quit(2 if ever_failed else 0)
 		return
+	check("single_physical_campus",venue.yard.get_world_3d()==scene.get_world_3d() and not venue.yard.find_child("*Viewport*",true,false) and venue.court_pose.origin.distance_to(venue.gate_pose.origin)<80.0)
 	var start:Vector3=actor.body.global_position
 	var player:int=actor.body.get_instance_id()
 	var start_camera:int=actor.camera.get_instance_id()
@@ -168,23 +164,25 @@ func verify() -> void:
 	await photo("01-street")
 	scene.hud.hide()
 	var apron:=[plaza(1.52,-.62),plaza(1.52,.34),plaza(1.52,.80),plaza(1.52,1.40),plaza(.64,2.08),plaza(-.76,2.91)]
-	var through:=[venue.local_goal(0,-1.08),venue.local_goal(0,.64),venue.local_goal(0,2.60)]
-	var on_court:=[venue.local_goal(1.84,6.30),venue.local_goal(.48,12.9)]
-	var to_wing:=[venue.local_goal(-2.1,18.66),venue.local_goal(-1.57,22.66),venue.local_goal(-1.44,24.52)]
+	var through:=[venue.local_goal(0,-1.08),venue.local_goal(0,.64),venue.link[1]]
+	var on_court: Array=venue.link.slice(2)+[venue.court_goal(1.84,6.30),venue.court_goal(.48,12.9)]
+	var to_wing:=[venue.court_goal(-2.1,18.66),venue.court_goal(-1.57,22.66),venue.court_goal(-1.44,24.52)]
 	if good:good=await walk_section("out","street_to_left_turn",apron)
 	if good:
 		await photo("02-left-facing-open-gates",venue.local_goal(0,5.6,1.44))
 		good=await walk_section("out","through_open_leaves",through)
 	if good:
 		good=check("entered_original_yard",venue.inside and venue.crossings.size()==1)
-		await photo("03-just-inside",venue.local_goal(-.6,24.0,4.1))
+		await photo("03-just-inside",venue.link[4]+Vector3.UP*1.40)
 	if good:good=await walk_section("out","walk_onto_ball_court",on_court)
 	if good:
-		await photo("04-court-and-hoop",venue.local_goal(8.15,15.41,2.31))
+		await photo("04-court-and-hoop",venue.court_goal(8.15,15.41,2.31))
 		good=await walk_section("out","reach_teaching_wing_arcade",to_wing)
 	if good:
-		await photo("05-arcade-look-back",venue.local_goal(.4,3.4,1.28))
-		var way_back:=[to_wing[1],to_wing[0],on_court[1],on_court[0],through[2]]
+		await photo("05-arcade-look-back",venue.court_goal(.4,3.4,1.28))
+		var reverse_court: Array=on_court.slice(0,-1)
+		reverse_court.reverse()
+		var way_back: Array=[to_wing[1],to_wing[0],on_court[-1]]+reverse_court+[through[2]]
 		good=await walk_section("back","court_back_to_gateway",way_back)
 	if good:
 		await photo("06-return-to-street-gate",venue.local_goal(0,-3.4,1.48))
@@ -205,7 +203,7 @@ func verify() -> void:
 	var report:={"live_finishes":materials,"scene":scene.scene_file_path,"school_space":"original fictional game court","engine":Engine.get_version_info().string,
 			"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"return_gap_m":gap,
 			"start_body":player,"end_body":actor.body.get_instance_id(),"camera":start_camera,"start_placements_by_test":0,
-			"between_leg_placements":0,"gate_world_translations":venue.crossings,"distance_m":distance_by_leg,
+			"between_leg_placements":0,"gate_crossings":venue.crossings,"world_translation_applied":false,"distance_m":distance_by_leg,
 			"tests":checks,"stages":route_log,"keyframes":shots,"samples":samples}
 	FileAccess.open(output.path_join("walk.json"),FileAccess.WRITE).store_string(JSON.stringify(report,"  ")+"\n")
 	quit(2 if ever_failed else 0)

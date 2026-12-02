@@ -18,7 +18,7 @@ def group(name):
 
 def gate(root):
     b=Batch("GateMasonry",root)
-    for left,right in [(-5.45,-1.54),(1.54,4.15)]:
+    for left,right in [(-2.94,-1.54),(1.54,2.30)]:
         b.box(left,right,-.20,.20,-.82,1.76,"Sage")
         b.box(left,right,-.225,.225,-.20,.45,"Stone")
         b.box(left-.035,right+.035,-.26,.26,1.76,1.86,"Cap")
@@ -145,6 +145,26 @@ def school(root):
         b.box(-12.83,12.83,23.70,26.10,floor+2.99,floor+3.19,"Sage")
     b.box(-12.96,12.96,23.62,31.72,9.67,10.16,"Cap")
     b.box(-12.87,12.87,23.75,31.63,10.15,10.45,"Sage")
+    # The wing shares world space with the neighbouring street. Give all three public-facing
+    # elevations their own brick returns, recessed-looking sash, drip and window reveals.
+    for level in range(3):
+        z = 3.22*level
+        for x in (-9.9,-6.6,-3.3,0.0,3.3,6.6,9.9):
+            b.box(x-.98,x+.98,31.48,31.57,z+.91,z+2.44,"Recess")
+            for offset in (-.43,.43):
+                b.box(x+offset-.39,x+offset+.39,31.565,31.61,z+1.00,z+2.32,"Glass")
+            b.box(x-1.06,x+1.06,31.48,31.71,z+.84,z+.95,"Cap")
+        for side in (-1,1):
+            def side_box(near,far,left,right,bottom,top,material):
+                x0,x1=sorted((side*near,side*far))
+                b.box(x0,x1,left,right,bottom,top,material)
+            for y in (27.3,29.95):
+                side_box(12.67,12.77,y-.74,y+.74,z+.95,z+2.4,"Recess")
+                side_box(12.76,12.79,y-.66,y+.66,z+1.04,z+2.29,"Glass")
+                side_box(12.77,12.82,y-.025,y+.025,z+1.04,z+2.29,"Rail")
+                side_box(12.66,12.94,y-.82,y+.82,z+.85,z+.96,"Cap")
+    for x in (-12.46,12.46):
+        b.tube((x,31.57,.04),(x,31.57,9.75),.072,"Rail",10)
     b.sign(0,23.64,6.42,3.30,.82,"Building")
     b.sign(-11.74,23.84,1.82,1.63,.41,"Yard")
     b.build()

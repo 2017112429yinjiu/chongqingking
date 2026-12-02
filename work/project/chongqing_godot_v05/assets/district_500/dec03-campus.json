@@ -1,0 +1,151 @@
+{
+ "surface_textures": {
+  "R066 grey flags": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+  "R066 light cut stone": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "R066 damp ashlar": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+  "R066 painted iron": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg"
+ },
+ "surface_tints": {
+  "R066 grey flags": [
+   0.83,
+   0.85,
+   0.83
+  ],
+  "R066 light cut stone": [
+   0.85,
+   0.85,
+   0.81
+  ],
+  "R066 damp ashlar": [
+   0.72,
+   0.72,
+   0.66
+  ],
+  "R066 painted iron": [
+   0.34,
+   0.36,
+   0.36
+  ]
+ },
+ "pbr_maps": {
+  "R066 grey flags": [
+   "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_floor_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 light cut stone": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 damp ashlar": [
+   "res://assets/chongqing_district_stone_wall_05_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_wall_05_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ],
+  "R066 painted iron": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.73,
+   0.34
+  ]
+ },
+ "new_meshes": [
+  "COL_Dec03_SchoolLinkFlags",
+  "COL_Dec03_SchoolTerraceMasonry",
+  "Dec03_SchoolWalkRailsAndWeeps",
+  "COL_Dec03_NorthFootwayStoneEdge"
+ ],
+ "retired_objects": [],
+ "replacement_meshes": [
+  "COL_Outer500_Retaining_and_boundaries"
+ ],
+ "borrowed_materials": {
+  "COL_Outer500_Retaining_and_boundaries": {
+   "CQEastParentSlot016": "Grey stone walkway.002",
+   "CQEastParentSlot017": "Coursed retaining masonry.002",
+   "CQEastParentSlot018": "Concrete bands.002",
+   "CQEastParentSlot019": "Door and shutter recess.003",
+   "CQEastParentSlot020": "Aged galvanized drain pipe.001",
+   "CQEastParentSlot021": "Salvaged service-door steel.001"
+  }
+ },
+ "sections": {
+  "terrace": {
+   "court_origin_enu": [
+    61.8,
+    205.95,
+    49.45
+   ],
+   "foot_height_range": [
+    43.51448272705078,
+    48.830000000000005
+   ],
+   "foot_embed_m": 0.26,
+   "width_m": 28,
+   "depth_m": 33.4,
+   "path_width_m": 2.06,
+   "crossing_existing_public_footway_enu": [
+    [
+     73.4,
+     188.5,
+     42.88
+    ],
+    [
+     71.1,
+     189.9,
+     42.735
+    ]
+   ],
+   "retained_house_frames": [
+    41,
+    42
+   ],
+   "new_space": "original game design"
+  },
+  "wall04": {
+   "parent_faces": 3419,
+   "removed_vertical_faces": 35,
+   "stone_run_m": 37.99949194828492,
+   "body_width_m": 0.32,
+   "cap_width_m": 0.37,
+   "grade_clearance_m": 0.337,
+   "open_ends": "Existing 41 and 42 public stair, original footway, crossing to game court"
+  }
+ },
+ "verge_trees": {
+  "Outer500_Plant_135": {
+   "mesh_enu": [
+    78.6,
+    223.6,
+    47.57761962890625
+   ],
+   "soil_up": 47.57761962890625
+  },
+  "Outer500_Plant_143": {
+   "mesh_enu": [
+    79.9,
+    235.5,
+    49.55816467285156
+   ],
+   "soil_up": 49.55816467285156
+  },
+  "Outer500_Plant_187": {
+   "mesh_enu": [
+    45.0,
+    231.5,
+    47.68186004638672
+   ],
+   "soil_up": 47.68186004638672
+  }
+ },
+ "player_points": {},
+ "ground_control": "2467cc84 assembled metre-scale triangles or named original surface tile; see support.json"
+}
