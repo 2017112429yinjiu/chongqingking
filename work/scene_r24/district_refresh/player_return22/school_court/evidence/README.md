@@ -22,3 +22,5 @@ Godot 4.6.3、OpenGL Compatibility、Mesa llvmpipe。在与云端试玩相同的
 Blender 4.3.2 独立重开街面和校院两份制作源。校院包含六个独立编辑的网格、35 张已打包图像，Godot 运行抽查 19 种材质的颜色图与 UV。首次材质检查将门洞的实时视图也当作普通颜色图，误报一项。用同一正常场景复查，19 种美术材质均有颜色图和 UV，门洞单独核实绑定了实时渲染纹理。[修正检查后的实测](live-materials.json)学校沿革按政府公开记录，球场和教学楼的布局为原创玩法场景。[校院重开](reopen-court.json) · [前坪重开](reopen-front.json) · [892 项分格资源合成校验](baked-cells.json) · [引擎输出及首次导入诊断](native-records.zip) · [返图指纹](verification.json)
 
 本次原生图由云端软件渲染。第一次导入遇到编辑器用户缓存目录不可写，切换到工作区可写缓存后已重新导入。兼容后端的旧街面和首次校园巡检退出时均报告两笔 349524 字节的 GL 纹理释放诊断。详情保存在原始记录中。
+
+正常云桌面实际开在校前街口。该窗口使用原有 play.sh 软件渲染入口，游戏运行时按 F12 留存原帧。20 个制作提交中的 LFS 文件已逐件回读。[正常窗口原帧](normal-play.png) · [窗口、命令与画面尺寸](normal-window.json) · [远端逐文件指纹](public-lfs-readback.json)

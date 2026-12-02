@@ -1,0 +1,49 @@
+{
+ "entry": "school-front",
+ "open": true,
+ "title": "重庆外卖王 · 梯坎里 R24 构建 25b (DEBUG)",
+ "desktop_client_size_px": [
+  1180,
+  812
+ ],
+ "window_id": "33554435",
+ "pid": 87614,
+ "desktop_pid": 8466,
+ "head_at_launch": "40e8d058694c95b585470f0d8c51df6be3ce7dd5",
+ "tested_model": "40e8d058694c95b585470f0d8c51df6be3ce7dd5",
+ "game_tree": "8206b0955ac2b4f35d5897c18d739b62e72f67d9",
+ "scene": "res://first_shift.tscn",
+ "mode": "normal walking / explore-500",
+ "renderer": "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+ "engine": "4.6.3-stable (official)",
+ "snapshot_size_px": [
+  1180,
+  663
+ ],
+ "snapshot_sha256": "1366827fb6dcbc3e66eb115a4299a95e10d5e4c31408fc810d0f74a0ff42baf0",
+ "recorded_local": "2026-12-02T11:43:01.387649+08:00",
+ "command": [
+  "/workspace/work/runtime/.cloud-dev/tools/bin/godot",
+  "--path",
+  "/workspace/chongqing-refresh/work/project/chongqing_godot_v05",
+  "--rendering-method",
+  "gl_compatibility",
+  "--resolution",
+  "800x450",
+  "--display-driver",
+  "x11",
+  "--audio-driver",
+  "Dummy",
+  "--max-fps",
+  "25",
+  "--",
+  "--qa-no-sun-shadows",
+  "--explore-500",
+  "--player-return=school-front"
+ ],
+ "observed_using": "shared cloud desktop, live process and normal F12 game action",
+ "startup_diagnostics": [
+  "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+  "WARNING: Subsurface scattering is only available when using the Forward+ renderer."
+ ]
+}
