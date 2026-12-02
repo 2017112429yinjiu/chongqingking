@@ -6,6 +6,7 @@ var journeys := []
 var cells: Node
 var audience := []
 var material_rows := {}
+var material_surfaces := {}
 var cell_visit := {}
 var the_actor: Node3D
 var crossing_frames := []
@@ -23,8 +24,13 @@ func settled_cell() -> Dictionary:
 
 func inspect_materials() -> void:
 	var group := scene.get_node("City/OuterDistrict500/MatijieR066") as Node3D
-	for part: MeshInstance3D in group.find_children("*","MeshInstance3D",true,false):
-		if not part.mesh or not "R066_" in String(part.name):continue
+	var street_meshes := group.find_children("*R066_*", "MeshInstance3D", true, false)
+	# The planted beds and several original street finishes now also occur in the Dec03 layer.
+	var repairs := scene.get_node_or_null("City/OuterDistrict500/Dec03MatiHousingAndEdges")
+	if repairs != null:
+		street_meshes.append_array(repairs.find_children("*", "MeshInstance3D", true, false))
+	for part: MeshInstance3D in street_meshes:
+		if not part.mesh:continue
 		for index in part.mesh.get_surface_count():
 			var mat := part.get_active_material(index) as StandardMaterial3D
 			if mat == null or not mat.resource_name.begins_with("R066 "):continue
@@ -32,10 +38,16 @@ func inspect_materials() -> void:
 			var tex: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 			var rect := Rect2(tex[0],Vector2.ZERO) if not tex.is_empty() else Rect2()
 			for uv in tex:rect=rect.expand(uv)
-			material_rows[mat.resource_name]={"owner":str(part.name),"uv_span":[rect.size.x,rect.size.y],
+			var row := {"owner":str(part.name),"uv_span":[rect.size.x,rect.size.y],
 				"albedo":mat.albedo_texture.resource_path if mat.albedo_texture else "",
 				"normal":mat.normal_texture.resource_path if mat.normal_enabled and mat.normal_texture else "",
 				"roughness":mat.roughness_texture.resource_path if mat.roughness_texture else ""}
+			material_rows[mat.resource_name] = row
+			var key := "%s/%s[%d]" % [scene.get_path_to(part), mat.resource_name, index]
+			material_surfaces[key] = row
+
+func has_runtime_maps(row: Dictionary) -> bool:
+	return row.albedo != "" and row.normal != "" and row.roughness != "" and row.uv_span[0] > .001 and row.uv_span[1] > .001
 
 func view(label: String, look: Array) -> void:
 	the_actor.aim_route_test(vector_goal(look))
@@ -170,11 +182,12 @@ func verify() -> void:
 		var surface := inherited.mesh.surface_get_material(i)
 		live_surfaces.append(str(surface.resource_name) if surface else "")
 	check("inherited_furniture_surfaces",live_surfaces.size()==art_plan.borrowed_materials["Outer500_Street_furniture"].size() and not live_surfaces.has(""),live_surfaces)
-	check("runtime_textures_and_uv",art_plan.pbr_maps.keys().all(func(k):return material_rows.has(k)) and material_rows.values().all(func(m):return m.albedo!="" and m.normal!="" and m.roughness!="" and m.uv_span[0]>.001 and m.uv_span[1]>.001),material_rows.size())
+	var all_present: bool = art_plan.pbr_maps.keys().all(func(k):return material_rows.has(k))
+	check("runtime_textures_and_uv", all_present and material_surfaces.values().all(has_runtime_maps), material_rows.size())
 	var record:={"scene":scene.scene_file_path,"engine":Engine.get_version_info().string,"mode":OS.get_cmdline_user_args(),
 		"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"native":graphics,
 		"spawn_enu":enu(origin),"teleports_between_legs":0,"cell_ticks":cell_visit,"journeys":journeys,"checks":checks,
-		"walks":walks,"frames":audience,"consecutive_crossing":crossing_frames,"materials":material_rows,"passed":not ever_failed}
+		"walks":walks,"frames":audience,"consecutive_crossing":crossing_frames,"materials":material_rows,"material_surfaces":material_surfaces,"passed":not ever_failed}
 	FileAccess.open(output.path_join("r066-walk.json"),FileAccess.WRITE).store_string(JSON.stringify(record," "))
 	print("R066_WALK ",journeys.size()," legs ",walks.size()," cells ",cell_visit," passed ",not ever_failed)
 	quit(2 if ever_failed else 0)

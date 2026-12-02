@@ -43,3 +43,5 @@ python "$s/matijie_r066/cell_hashes.py" "$out/bake/verified.json" "${packs[@]}" 
 ```
 
 `verify.ps1` 在安装后的工程上重跑校门与马蹄街行走、材质和碰撞抽查、分页往返及两套原生机位。取景时让分格系统跟随当前相机。角色实走另行记录，沿同一角色的普通物理输入完成去回。
+
+东侧赭灰色楼体的南尖伸入原 200 米边界。提取脚本同时读取该尖端的原铺面三角形。石基沿父版实测楼底轮廓分段闭合，外侧内收，基层埋入坡面。全细与分页的楼脚首碰、正常玩家眼高图和地面往返由 [East 楼脚巡检](evidence/east-foot/probe.gd) 复测。导出拓扑和埋脚可用 [GLB 实测脚本](evidence/east-foot/measure.py) 对照父版 GLB。

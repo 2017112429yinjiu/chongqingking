@@ -37,6 +37,11 @@ try {
     Invoke-Case "street-and-court" "school_court/walk.gd" $true @("--player-return=school-front")
     Invoke-Case "fixed-world-cameras" "dec03_feedback/capture.gd" $true @("--player-return=school-front")
     Invoke-Case "low-side-back" "dec03_feedback/capture.gd" $true @("--player-return=school-front","--detail-cameras")
+    Invoke-Case "school-street-registered" "dec03_feedback/evidence/school-street/capture.gd" $true @("--player-return=school-front")
+    $WallGuide = Join-Path $Root "$Scene/school_sidewalk/wall-rays.json"
+    Invoke-Case "original-wall-pixels" "school_sidewalk/surface_probe.gd" $false @("--grid-guide=$WallGuide")
+    Invoke-Case "east-foot-full" "dec03_feedback/evidence/east-foot/probe.gd" $true @("--player-return=school-front","--qa-full-detail","--expect-east-foundation")
+    Invoke-Case "east-foot-paged" "dec03_feedback/evidence/east-foot/probe.gd" $true @("--player-return=school-front","--expect-east-foundation")
     Invoke-Case "r066" "matijie_r066/walk.gd" $false @("--refresh-plot=matijie-r066")
     if (@($Results | Where-Object { $_.exit_code -ne 0 -or $_.reports.Count -eq 0 }).Count) { throw "A recorded case failed. See $OutputDirectory" }
 } finally {

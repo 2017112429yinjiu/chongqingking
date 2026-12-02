@@ -54,6 +54,10 @@ def recover(measured, project):
         if name.startswith("COL_Outer500_Surface_"):
             for _, vertices, indices in triangles(owner, buffer):
                 ground.extend(select(vertices, indices, REGIONS))
+        elif name.startswith("COL_Terrain_200m_"):
+            # The southern tip of the measured eastern house crosses the original 200 m boundary.
+            for _, vertices, indices in triangles(owner, buffer):
+                ground.extend(select(vertices, indices, ((85.0, 96.0, 98.0, 100.02),)))
         elif name in ("Context_809889603_plaster_ochre", "Context_authored_4_2_plaster_grey"):
             for _, vertices, indices in triangles(owner, buffer):
                 faces = vertices[indices]

@@ -124,7 +124,8 @@
   "COL_Dec03_SlopedHouseFoundations",
   "Dec03_SlopedFoundationDrainVents",
   "COL_Dec03_West30JoinedLaneWalls",
-  "Dec03_West30CapsAndThreshold"
+  "Dec03_West30CapsAndThreshold",
+  "COL_Dec03_EastOchrePlinth"
  ],
  "retired_objects": [
   "R066_PlantedShelf",
@@ -293,6 +294,73 @@
     135.0535430908203,
     30.24048846435547
    ]
+  },
+  "east_house_foundation": {
+   "parent": "Context_809889603_plaster_ochre",
+   "mesh": "COL_Dec03_EastOchrePlinth",
+   "original_floor_m": 36.60829,
+   "original_loop_enu": [
+    [
+     93.3182,
+     119.9796
+    ],
+    [
+     84.0635,
+     115.0135
+    ],
+    [
+     75.4963,
+     130.8306
+    ],
+    [
+     111.887,
+     150.3507
+    ],
+    [
+     120.4644,
+     134.5446
+    ],
+    [
+     100.1805,
+     123.6597
+    ],
+    [
+     101.9637,
+     120.3563
+    ],
+    [
+     124.0011,
+     132.1837
+    ],
+    [
+     131.2513,
+     118.8047
+    ],
+    [
+     93.7937,
+     98.7078
+    ],
+    [
+     86.5444,
+     112.0758
+    ],
+    [
+     95.1116,
+     116.6762
+    ],
+    [
+     93.3182,
+     119.9796
+    ]
+   ],
+   "perimeter_stations": 327,
+   "terrain_min_max_m": [
+    34.11248016357422,
+    37.234832763671875
+   ],
+   "outside_face_inset_m": 0.014,
+   "buried_toe_m": 0.22,
+   "top_overlap_m": 0.035
   }
  },
  "verge_trees": {},

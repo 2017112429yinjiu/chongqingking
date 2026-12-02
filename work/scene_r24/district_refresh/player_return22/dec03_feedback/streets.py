@@ -156,6 +156,53 @@ def foundations(s):
         data.append({"parent":name,"max_parent_gap":max(samples),"min_parent_gap":min(samples),"inset_from_house_plan":.014,"toe_embed":.22})
     s.sections["uphill_houses"]=data
 
+def east_house_foundation(s):
+    """Close the downhill underside without extending masonry onto the player's walking surface."""
+    house = "Context_809889603_plaster_ochre"
+    footprint = s.data["footprints"][house]
+    ring = np.asarray(footprint["en"][:-1], dtype=float)
+    twice_area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, np.roll(ring, -1, axis=0)))
+    if twice_area < 0:
+        ring = ring[::-1]
+    edges = np.roll(ring, -1, axis=0) - ring
+    lengths = np.linalg.norm(edges, axis=1)
+    inward = np.column_stack((-edges[:, 1], edges[:, 0])) / lengths[:, None]
+    # Intersect the offset faces of both adjoining walls at each original corner.
+    bisectors = np.roll(inward, 1, axis=0) + inward
+    offsets = bisectors / np.sum(bisectors * inward, axis=1)[:, None]
+    outside = ring + .014 * offsets
+    inside = ring + .29 * offsets
+    top = footprint["base"] + .035
+    stations = []
+    raw_ground = []
+    for edge, length in enumerate(lengths):
+        following = (edge + 1) % len(ring)
+        divisions = math.ceil(length / .70)
+        for index in range(divisions):
+            t = index / divisions
+            outer = (1 - t) * outside[edge] + t * outside[following]
+            inner = (1 - t) * inside[edge] + t * inside[following]
+            outer_z, inner_z = s.h(outer), s.h(inner)
+            raw_ground.append(outer_z)
+            stations.append(((*outer, min(outer_z - .22, top - .12)), (*inner, min(inner_z - .22, top - .12)),
+                             (*outer, top), (*inner, top)))
+    # One closed ring. Add each exposed face once, including roof and toe at all bends.
+    mesh = s.part("COL_Dec03_EastOchrePlinth")
+    for left, right in zip(stations, stations[1:] + stations[:1]):
+        a, b, c, d = left
+        e, f, g, h = right
+        mesh.face([a, e, g, c], "stone")
+        mesh.face([b, d, h, f], "stone")
+        mesh.face([c, g, h, d], "stone")
+        mesh.face([a, b, f, e], "stone")
+    s.sections["east_house_foundation"] = {
+        "parent": house, "mesh": mesh.name, "original_floor_m": footprint["base"],
+        "original_loop_enu": footprint["en"], "perimeter_stations": len(stations),
+        "terrain_min_max_m": [min(raw_ground), max(raw_ground)],
+        "outside_face_inset_m": .014, "buried_toe_m": .22, "top_overlap_m": .035,
+    }
+
+
 def lane30(s):
     from mathutils import Vector
     sys.path.insert(0,str(HERE.parents[1]/"street_groups/north_edges"))
@@ -188,3 +235,4 @@ def lane30(s):
 
 def build(s):
     finished_houses(s);planting(s);turn34(s);foundations(s);lane30(s)
+    east_house_foundation(s)
