@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 格 10 解放西路火柴坊
+
+用 `--explore-500 --refresh-plot=corner10` 从解放西路石铺步带出发，绕过火柴坊西端，登上另一层街面后可原路回到街边。[同机位返图和走测](corner10/evidence/README.md)
+
 ## 格 09 南区路裙房
 
 从 72 号街肩向弧窗西端走，用 `--explore-500 --refresh-plot=podium09`。沿赭红石面前的步带可以折返。[固定图和实走](podium09/README.md)

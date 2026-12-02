@@ -1,0 +1,234 @@
+{
+ "new_meshes": [
+  "COL_Grid10_FactoryPavementAndCorner",
+  "Grid10_StreetKerbAndGutter",
+  "Grid10_FactoryBrickStringcourses"
+ ],
+ "retired_objects": [],
+ "replacement_meshes": [],
+ "borrowed_materials": {},
+ "trees": [],
+ "pbr_maps": {
+  "Corner10 review street granite courses": [
+   "res://assets/district_500/jiefang_textures/factory-flags-nor.png",
+   "res://assets/district_500/jiefang_textures/factory-flags-rough.png",
+   false,
+   0.62,
+   0.5
+  ],
+  "Corner10 review mottled grey moulded brick": [
+   "res://assets/district_500/jiefang_textures/factory-bricks-nor.png",
+   "res://assets/district_500/jiefang_textures/factory-bricks-rough.png",
+   false,
+   0.62,
+   0.5
+  ],
+  "Corner10 review granite curb stone": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.49,
+   0.38
+  ],
+  "Corner10 review drain iron": [
+   "res://assets/chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_rusty_painted_metal_rough_2k.png",
+   false,
+   0.49,
+   0.62
+  ]
+ },
+ "surface_tints": {
+  "Corner10 review street granite courses": [
+   0.96,
+   0.97,
+   0.95
+  ],
+  "Corner10 review mottled grey moulded brick": [
+   0.96,
+   0.97,
+   0.95
+  ],
+  "Corner10 review granite curb stone": [
+   0.77,
+   0.79,
+   0.77
+  ],
+  "Corner10 review drain iron": [
+   0.34,
+   0.35,
+   0.35
+  ]
+ },
+ "surface_textures": {
+  "Corner10 review street granite courses": "res://assets/district_500/jiefang_textures/factory-flags-diff.png",
+  "Corner10 review mottled grey moulded brick": "res://assets/district_500/jiefang_textures/factory-bricks-diff.png",
+  "Corner10 review granite curb stone": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "Corner10 review drain iron": "res://assets/chongqing_district_rusty_painted_metal_diff_2k.jpg"
+ },
+ "shaded_surface_fill": {
+  "Corner10 review street granite courses": [
+   0.13,
+   0.96,
+   0.97,
+   0.95
+  ],
+  "Corner10 review mottled grey moulded brick": [
+   0.13,
+   0.96,
+   0.97,
+   0.95
+  ],
+  "Corner10 review granite curb stone": [
+   0.12,
+   0.77,
+   0.79,
+   0.77
+  ],
+  "Corner10 review drain iron": [
+   0.12,
+   0.34,
+   0.35,
+   0.35
+  ]
+ },
+ "player_points": {
+  "corner10": [
+   [
+    214.45,
+    -116.28,
+    11.74
+   ],
+   [
+    222.0,
+    -109.1,
+    15.05
+   ]
+  ]
+ },
+ "walk_route_en": [
+  [
+   214.45,
+   -116.28
+  ],
+  [
+   215.49,
+   -113.434
+  ],
+  [
+   216.87,
+   -109.68
+  ],
+  [
+   216.442,
+   -105.636
+  ],
+  [
+   218.93,
+   -104.04
+  ],
+  [
+   220.99,
+   -98.41
+  ],
+  [
+   222.5,
+   -94.28
+  ]
+ ],
+ "destination_height_m": 13.598,
+ "curb_sections": [
+  {
+   "u": 0.0,
+   "en": [
+    215.92568969726562,
+    -119.52235412597656
+   ],
+   "walk_h": 11.027852058410645,
+   "terrain_h": 11.171588897705078,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 3.85,
+   "en": [
+    219.6321258544922,
+    -120.59693908691406
+   ],
+   "walk_h": 10.740203857421875,
+   "terrain_h": 10.787052154541016,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 7.7,
+   "en": [
+    223.33856201171875,
+    -121.67155456542969
+   ],
+   "walk_h": 10.478132247924805,
+   "terrain_h": 10.541181564331055,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 11.55,
+   "en": [
+    227.0449981689453,
+    -122.74617004394531
+   ],
+   "walk_h": 10.218313217163086,
+   "terrain_h": 10.292285919189453,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 15.4,
+   "en": [
+    230.7514190673828,
+    -123.82078552246094
+   ],
+   "walk_h": 9.946622848510742,
+   "terrain_h": 9.971145629882812,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 19.25,
+   "en": [
+    234.45787048339844,
+    -124.8953628540039
+   ],
+   "walk_h": 9.651418685913086,
+   "terrain_h": 9.559093475341797,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 23.1,
+   "en": [
+    238.16429138183594,
+    -125.96997833251953
+   ],
+   "walk_h": 9.360347747802734,
+   "terrain_h": 9.106182098388672,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 26.95,
+   "en": [
+    241.87074279785156,
+    -127.0445556640625
+   ],
+   "walk_h": 9.070112228393555,
+   "terrain_h": 8.766450881958008,
+   "blend_width_m": 0.995
+  },
+  {
+   "u": 30.25,
+   "en": [
+    245.04766845703125,
+    -127.9656753540039
+   ],
+   "walk_h": 8.813419342041016,
+   "terrain_h": 8.565475463867188,
+   "blend_width_m": 0.995
+  }
+ ],
+ "historic_outline": 704006706,
+ "carriageway": "Existing COL_EastSeam_Jiefang and both wheel lines retained."
+}

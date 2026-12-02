@@ -13,6 +13,8 @@ const SIDEWALK_BASE_MANIFEST := "175b27b8499bd9377db4d5c12d65315e5c9df6b6559782c
 const SIDEWALK_PATCH := "res://assets/district_500/school-sidewalk-cells.zip"
 const PODIUM09_BASE_MANIFEST := "3e86f949bde1a5f2dbeea06d4468ba3eef1643b068aa9044d8a9176b02af5b1a"
 const PODIUM09_PATCH := "res://assets/district_500/podium09-cells.zip"
+const CORNER10_BASE_MANIFEST := "16531bf566f466b7a6830f9911e703cc9226efbfe8ddf268f3fa5e2e24ef9547"
+const CORNER10_PATCH := "res://assets/district_500/corner10-cells.zip"
 const HIGH_LIMIT := 5
 const RESIDENT_LIMIT := 8
 const LOAD_LIMIT := 2
@@ -74,6 +76,9 @@ func install(scene: Node3D) -> bool:
 			return false
 	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == PODIUM09_BASE_MANIFEST:
 		if not ProjectSettings.load_resource_pack(PODIUM09_PATCH,true):
+			return false
+	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == CORNER10_BASE_MANIFEST:
+		if not ProjectSettings.load_resource_pack(CORNER10_PATCH,true):
 			return false
 	var guide: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
 	if guide.get("version",0)!=1 or guide.get("cells",[]).size()!=25:return false
