@@ -259,7 +259,20 @@ func tick_cache() -> void:
 			resident[id]=keep
 			source_cells_reused+=1
 			continue
-		var result:=ResourceLoader.load_threaded_request(ROOT+"near%d.res"%id,"Resource",false)
+		var path := ROOT + "near%d.res" % id
+		# The headless dummy renderer can create the same mesh RID from two loader threads.
+		# Load one missing cell on the main thread, then attach it with the usual budget.
+		if DisplayServer.get_name() == "headless":
+			var started := Time.get_ticks_usec()
+			var loaded := ResourceLoader.load(path, "Resource") as Asset
+			if loaded == null:
+				errors.append([id, ERR_CANT_OPEN])
+			elif trim_cache(cells[id].bytes, 1):
+				resident[id] = loaded
+				async_ms.append([id, (Time.get_ticks_usec() - started) * 0.001])
+				streamed_cells += 1
+			break
+		var result:=ResourceLoader.load_threaded_request(path,"Resource",false)
 		if result==OK:
 			pending[id]=Time.get_ticks_usec()
 			streamed_cells+=1
