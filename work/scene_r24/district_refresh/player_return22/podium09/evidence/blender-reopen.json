@@ -1,0 +1,189 @@
+{
+ "source": "podium09.blend",
+ "blender": "4.3.2",
+ "objects": {
+  "COL_Binjiang_704006726_Curved_Podium": [
+   44.578514099121094,
+   43.17247009277344,
+   23.84000015258789
+  ],
+  "COL_Binjiang_73_Continuous_Bowed_Glazing": [
+   43.717742919921875,
+   14.245956420898438,
+   9.501114845275879
+  ],
+  "Binjiang_73_Fine_Mullions_And_Curtains": [
+   42.426231384277344,
+   14.527542114257812,
+   14.16791820526123
+  ],
+  "Binjiang_73_Pitched_Sills_And_Planted_Cornice": [
+   44.41791534423828,
+   16.76866912841797,
+   10.997088432312012
+  ],
+  "COL_Grid09_PodiumWestEnd": [
+   17.46080780029297,
+   21.0263671875,
+   15.54847526550293
+  ],
+  "Grid09_MasonrySoffitAndWindowReveals": [
+   20.428565979003906,
+   21.53094482421875,
+   14.598991394042969
+  ],
+  "COL_Grid09_PodiumShopApron": [
+   21.902565002441406,
+   24.566192626953125,
+   1.7195119857788086
+  ]
+ },
+ "pbr": [
+  [
+   "Podium09 review weathered russet panel",
+   [
+    "podium-stone-diff.png",
+    "podium-stone-nor.png",
+    "podium-stone-rough.png"
+   ]
+  ],
+  [
+   "Podium09 review bowed silver glass",
+   [
+    "podium-glass-diff.png",
+    "podium-glass-nor.png",
+    "podium-glass-rough.png"
+   ]
+  ],
+  [
+   "Podium09 review shadow joints",
+   [
+    "chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "chongqing_district_concrete_wall_006_rough_2k.png"
+   ]
+  ],
+  [
+   "Podium09 review bevelled pink stone",
+   [
+    "chongqing_district_stone_floor_diff_2k.jpg",
+    "chongqing_district_stone_floor_nor_gl_2k.jpg",
+    "chongqing_district_stone_floor_rough_2k.png"
+   ]
+  ],
+  [
+   "Podium09 review edge metal",
+   [
+    "chongqing_district_rusty_painted_metal_diff_2k.jpg",
+    "chongqing_district_rusty_painted_metal_nor_gl_2k.jpg",
+    "chongqing_district_rusty_painted_metal_rough_2k.png"
+   ]
+  ],
+  [
+   "Podium09 review pavement cut stone",
+   [
+    "binjiang-70-73_Binjiang-small-grey-street-flags.png",
+    "chongqing_district_concrete_floor_worn_001_nor_gl_2k.jpg",
+    "chongqing_district_concrete_floor_worn_001_rough_2k.png"
+   ]
+  ],
+  [
+   "Podium09 review deep ground floor glass",
+   [
+    "podium-glass-diff.png",
+    "podium-glass-nor.png",
+    "podium-glass-rough.png"
+   ]
+  ],
+  [
+   "Podium09 review enamel fascia",
+   [
+    "chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "chongqing_district_concrete_wall_006_rough_2k.png"
+   ]
+  ]
+ ],
+ "physical_controls": [
+  {
+   "object": "Grid09_MasonrySoffitAndWindowReveals",
+   "nearest_vertex_en_m": 0.15999914305171548,
+   "enu": [
+    120.76661682128906,
+    -127.59727478027344,
+    22.875686645507812
+   ]
+  },
+  {
+   "object": "COL_Binjiang_73_Continuous_Bowed_Glazing",
+   "nearest_vertex_en_m": 0.15960731652179244,
+   "enu": [
+    128.71685791015625,
+    -130.2306671142578,
+    19.81682777404785
+   ]
+  }
+ ],
+ "former_slab_edge_pixels": [
+  {
+   "pixel_fraction": [
+    0.339,
+    0.74
+   ],
+   "first_mesh": "COL_Grid09_PodiumWestEnd",
+   "material": "Podium09 review weathered russet panel",
+   "at_enu": [
+    136.73268127441406,
+    -136.69012451171875,
+    10.871654510498047
+   ],
+   "face_horizontal_span_m": 1.6799919562203982,
+   "face_vertical_span_m": 6.362853050231934
+  },
+  {
+   "pixel_fraction": [
+    0.21,
+    0.743
+   ],
+   "first_mesh": "COL_Binjiang_704006726_Curved_Podium",
+   "material": "Binjiang Closed lower entrance louvres",
+   "at_enu": [
+    145.8629608154297,
+    -139.65625,
+    10.802789688110352
+   ],
+   "face_horizontal_span_m": 0.5062431939960469,
+   "face_vertical_span_m": 4.760000228881836
+  },
+  {
+   "pixel_fraction": [
+    0.37,
+    0.738
+   ],
+   "first_mesh": "COL_Binjiang_704006726_Curved_Podium",
+   "material": "Podium09 review deep ground floor glass",
+   "at_enu": [
+    134.94760131835938,
+    -135.80860900878906,
+    10.90427017211914
+   ],
+   "face_horizontal_span_m": 0.5537559316072028,
+   "face_vertical_span_m": 5.2012434005737305
+  },
+  {
+   "pixel_fraction": [
+    0.39,
+    0.74
+   ],
+   "first_mesh": "COL_Binjiang_704006726_Curved_Podium",
+   "material": "Podium09 review deep ground floor glass",
+   "at_enu": [
+    133.78189086914062,
+    -135.0591583251953,
+    10.867833137512207
+   ],
+   "face_horizontal_span_m": 0.5413914487172401,
+   "face_vertical_span_m": 5.261935234069824
+  }
+ ]
+}

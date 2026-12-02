@@ -1,5 +1,9 @@
 # 500 米城区试玩与玩家返图
 
+## 格 09 南区路裙房
+
+从 72 号街肩向弧窗西端走，用 `--explore-500 --refresh-plot=podium09`。沿赭红石面前的步带可以折返。[固定图和实走](podium09/README.md)
+
 ## 格 24 校前人行道
 
 要直接看到石牌、铺花前坪和左边退进的第二道门，用 `--explore-500 --player-return=school-front`。这是可直接步行的正面街景机位。[玩家打开时的原帧和往返](school_sidewalk/evidence/front-entry/README.md)

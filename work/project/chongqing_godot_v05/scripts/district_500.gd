@@ -423,6 +423,11 @@ static func install(city: Node3D) -> Dictionary:
 		var street_plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(sidewalk + ".json"))
 		install_street_group(district, sidewalk + ".glb", sidewalk + ".json", "SchoolSidewalk")
 		player_points.merge(street_plan.player_points)
+	if district.has_node("BinjiangFrontages"):
+		var asset := "res://assets/district_500/podium09"
+		var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(asset + ".json"))
+		install_street_group(district, asset + ".glb", asset + ".json", "JiefangPodium09")
+		player_points.merge(plan.player_points)
 	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")
