@@ -2,7 +2,7 @@
 
 父版 `469666b589225163b39e339584ec0d057c69371a`。同一台云端 Linux 的 Godot 4.6.3 进入正常 `first_shift.tscn`，按同一视图矩阵、投影矩阵和日照复拍。原玩家格网两眼保持 1280×720、垂直视场 68°。现场朝向与玩家近眼另有分辨率登记。渲染使用 OpenGL Compatibility 和 Mesa llvmpipe。
 
-[查看同机位前后对照](comparison.jpg) · [矩阵、逐像素比较与渲染器](verification.json) · [原始引擎输出](native-run.zip)
+[查看同机位前后对照](comparison.jpg) · [矩阵、逐像素比较与渲染器](verification.json) · [原始引擎输出](native-run.zip) · [两条街与校前的联合实走及全路巡检](joint/README.md)
 
 | 机位 | 父版原帧 | 候选原帧 | 最大 RGB 通道变化超过 12 的像素占比 |
 |---|---|---|---:|

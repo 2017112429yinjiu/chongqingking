@@ -1,0 +1,74 @@
+{
+ "continuous_native_checks_passed": 23,
+ "continuous_native_checks_total": 24,
+ "first_material_audit": [
+  {
+   "detail": {
+    "finishes": 19,
+    "problems": [
+     [
+      "@MeshInstance3D@1063",
+      0,
+      "missing albedo"
+     ]
+    ]
+   },
+   "name": "game_yard_live_materials",
+   "pass": false
+  }
+ ],
+ "focused_material_checks": [
+  {
+   "detail": "",
+   "name": "first_shift_ready",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "gate_shows_live_viewport",
+   "pass": true
+  },
+  {
+   "detail": {
+    "finishes": 19,
+    "problems": []
+   },
+   "name": "game_yard_live_materials",
+   "pass": true
+  }
+ ],
+ "parent": "0e6395942048037a5d1e2b045d747b491dea138b",
+ "screen": "first_shift",
+ "photo_size": [
+  960,
+  600
+ ],
+ "native_without_sun_shadows": {
+  "back": 36.9598625209183,
+  "out": 36.8534605978057
+ },
+ "native_second_test_with_sun_shadows": {
+  "back": 36.9598625209183,
+  "out": 36.8534605978057
+ },
+ "candidate_street_wall": {
+  "ray_count": 30,
+  "selected_centres": 6,
+  "before_first_visual_sheet": 9,
+  "after_first_visual_sheet": 0,
+  "before_first_physical_sheet": 9,
+  "after_first_physical_sheet": 0
+ },
+ "keyframes_sha256": {
+  "01-street.png": "aefcb1eb3de8c32cf612b2e75b80c71fda6081bad078424b03d923f65f99a168",
+  "02-left-facing-open-gates.png": "d921abcd92aea7b7e1913f3c0072a916c225979f7fb8cb4a2c7621f74a78c6e7",
+  "03-just-inside.png": "87a53ec0067f7bb9e2d06ed23e5a01d09b3cd24afd597236c3c0fc555747ceb6",
+  "04-court-and-hoop.png": "e5ec7078678e46f36ed30b160076a4f5f51eb28a6b87696c5896fa93a66acc57",
+  "05-arcade-look-back.png": "11a5fbca4f2dec8acb2b50da15ee49e95a8801296c6e3092d437662fa157b102",
+  "06-return-to-street-gate.png": "81cefcc7ff11bcbff22b94f4df744763b88f7529997496f1c79cbeba89fbee6f",
+  "07-back-at-left-turn.png": "64f97069b6f7f9154af2a931d1fbd3c9b7fb78599bb0c94fd140ebdf68efb5c0",
+  "08-street-look-back.png": "5cd540e990293e61949a07d1967b2712e5ee2e87c656c9420433745d5f4a021a"
+ },
+ "earlier_open_version_logs": "walk-v1",
+ "headless_import_errors": []
+}

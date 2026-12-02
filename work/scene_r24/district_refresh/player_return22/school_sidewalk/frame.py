@@ -146,19 +146,6 @@ def materials(scope):
         "leaves": stock("clipped hedge leaf", "shrub_01", (0.47, 0.57, 0.39), True, 0.13, 0.24),
         "stem": stock("fine woody stems", "island_tree_01", (0.50, 0.47, 0.35), True, 0.16, 0.30),
     }
-    m["sage"] = stock("muted sage entrance render", "plastered_wall_04", (0.56, 0.72, 0.65))
-    glass = "district_500/return22_textures/"
-    m["glazing"] = scope.pbr(
-        "weathered entrance glazing",
-        (0.67, 0.74, 0.76),
-        glass + "patinated-glass.jpg",
-        glass + "glass-normal.png",
-        glass + "glass-roughness.png",
-        tint=(0.79, 0.86, 0.86),
-        ambient=0.22,
-        normal_strength=0.15,
-        specular=0.52,
-    )
     for key, file in [("plaque", "school-name.jpg"), ("board", "school-placard.jpg")]:
         m[key] = scope.pbr(
             key,

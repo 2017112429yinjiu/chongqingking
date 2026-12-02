@@ -189,6 +189,10 @@ func _ready() -> void:
 	add_child(gameplay)
 	gameplay.setup(self)
 	if district_500_enabled:
+		var school_court := preload("res://scripts/school_court.gd").new()
+		school_court.name = "SchoolCourt"
+		add_child(school_court)
+		school_court.setup(explorer)
 		gameplay.shancheng=preload("res://scripts/shancheng_delivery.gd").new()
 		gameplay.add_child(gameplay.shancheng)
 		gameplay.shancheng.setup(gameplay)

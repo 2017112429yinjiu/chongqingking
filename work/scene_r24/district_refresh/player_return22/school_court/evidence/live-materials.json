@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "first_shift_ready",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "gate_shows_live_viewport",
+      "pass": true
+    },
+    {
+      "detail": {
+        "finishes": 19,
+        "problems": []
+      },
+      "name": "game_yard_live_materials",
+      "pass": true
+    }
+  ],
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "materials": {
+    "Brick": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 480
+    },
+    "Building": {
+      "albedo_pixels": "(768.0, 192.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": false,
+      "uv_corners": 4
+    },
+    "Cap": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 192
+    },
+    "Court": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 24
+    },
+    "Flags": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 24
+    },
+    "Gate": {
+      "albedo_pixels": "(768.0, 192.0)",
+      "example_mesh": "GateMasonry",
+      "normal_bound": false,
+      "uv_corners": 4
+    },
+    "Glass": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": true,
+      "uv_corners": 1296
+    },
+    "Iron": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 528
+    },
+    "Leaves": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 3840
+    },
+    "Paint": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 1036
+    },
+    "Rail": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 5280
+    },
+    "Recess": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": true,
+      "uv_corners": 432
+    },
+    "Render": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 48
+    },
+    "Rim": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "BasketballHoopsAndNets",
+      "normal_bound": true,
+      "uv_corners": 3683
+    },
+    "Runoff": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 24
+    },
+    "Sage": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 48
+    },
+    "Stone": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 96
+    },
+    "Timber": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 3021
+    },
+    "Yard": {
+      "albedo_pixels": "(768.0, 192.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": false,
+      "uv_corners": 4
+    }
+  },
+  "renderer": "gl_compatibility",
+  "scene": "res://first_shift.tscn"
+}
