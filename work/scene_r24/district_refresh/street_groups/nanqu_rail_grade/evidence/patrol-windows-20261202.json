@@ -1,0 +1,185 @@
+{
+  "tested_git_commit": "dc6362cd90aac6c92dcdd5e9c17a118163e7a754",
+  "engine": "4.6.3-stable (official)",
+  "entry": "first_shift.tscn",
+  "run": "win500_dc6362cd_1202_162358",
+  "original_verify_command": "district_patrol/verify.ps1 -Run win500_dc6362cd_1202_162358 -AllRoads -Timing",
+  "original_exit": 0,
+  "supplemental_runs": {},
+  "surface_sections": 1081,
+  "grid_points": 222,
+  "sections_newly_bound_to_measured_deck": 38,
+  "grid_points_newly_bound_to_measured_deck": 222,
+  "largest_reference_residual_m": 0.0804858689262069,
+  "two_sided_joints": [
+    {
+      "center": [
+        32.969,
+        "COL_Road_59146775_0_asphalt"
+      ],
+      "negative": [
+        32.969,
+        "COL_R24_LinkDeck_R24_link_asphalt"
+      ],
+      "offset_xz": [
+        0.00999999977648258,
+        0.0
+      ],
+      "positive": [
+        32.969,
+        "COL_Road_59146775_0_asphalt"
+      ],
+      "reference_m": 32.9340253584821,
+      "source": "COL_R24_LinkDeck_R24_link_asphalt",
+      "xz": [
+        -100.0,
+        90.92
+      ]
+    },
+    {
+      "center": [
+        32.572,
+        "COL_R24_FlyoverBox_R24_link_concrete"
+      ],
+      "negative": [
+        32.927,
+        "COL_R24_LinkDeck_R24_link_asphalt"
+      ],
+      "offset_xz": [
+        0.00999999977648258,
+        0.0
+      ],
+      "positive": [
+        32.927,
+        "COL_Road_59146775_0_asphalt"
+      ],
+      "reference_m": 32.9222255854989,
+      "source": "COL_R24_LinkDeck_R24_link_asphalt",
+      "xz": [
+        -99.505,
+        88.739
+      ]
+    },
+    {
+      "center": [
+        32.274,
+        "COL_R24_LinkDeck_R24_link_asphalt"
+      ],
+      "negative": [
+        32.275,
+        "COL_Road_59146775_0_asphalt"
+      ],
+      "offset_xz": [
+        0.00999999977648258,
+        0.0
+      ],
+      "positive": [
+        32.274,
+        "COL_R24_LinkDeck_R24_link_asphalt"
+      ],
+      "reference_m": 32.2745373732392,
+      "source": "COL_Road_59146775_0_asphalt",
+      "xz": [
+        -20.51,
+        100.0
+      ]
+    },
+    {
+      "center": [
+        32.273,
+        "COL_Road_59146775_0_asphalt"
+      ],
+      "negative": [
+        32.273,
+        "COL_Road_59146775_0_asphalt"
+      ],
+      "offset_xz": [
+        0.00999999977648258,
+        0.0
+      ],
+      "positive": [
+        32.273,
+        "COL_R24_LinkDeck_R24_link_asphalt"
+      ],
+      "reference_m": 32.2730730436744,
+      "source": "COL_R24_LinkDeck_R24_link_asphalt",
+      "xz": [
+        -20.343,
+        97.77
+      ]
+    },
+    {
+      "center": [
+        30.991,
+        "COL_R24_FlyoverBox_R24_link_concrete"
+      ],
+      "negative": [
+        31.902,
+        "COL_R24_LinkDeck_R24_link_asphalt"
+      ],
+      "offset_xz": [
+        0.00999999977648258,
+        0.0
+      ],
+      "positive": [
+        31.901,
+        "COL_Road_59146775_1_asphalt"
+      ],
+      "reference_m": 31.9014088816542,
+      "source": "COL_Road_59146775_1_asphalt",
+      "xz": [
+        23.423,
+        100.0
+      ]
+    }
+  ],
+  "unresolved_graded_points": [],
+  "unaltered_north_fallback_rechecks": 28,
+  "ride_summary": {
+    "mentor_routes": 14,
+    "mentor_legs": 28,
+    "player_surface_routes_completed": {
+      "out": 26,
+      "back": 26
+    },
+    "district_probes": {
+      "sections": 16004,
+      "grid": 10000
+    }
+  },
+  "headless_failure_trials": [
+    {
+      "run": "win500_25412e3f_1202_135023",
+      "official_exit": 1,
+      "errors": [
+        {
+          "case": "player_back_0",
+          "first_error": "ERROR: Initializing already initialized RID",
+          "log_sha256": "00f631c4a6a669c3a8a4e560329c997c6840c435ed553a57f86168f469b0bd55"
+        }
+      ]
+    },
+    {
+      "run": "win500_25412e3f_1202_143359",
+      "official_exit": 1,
+      "errors": [
+        {
+          "case": "player_out_0",
+          "first_error": "ERROR: Initializing already initialized RID",
+          "log_sha256": "0d8d54565bb8cccc95cdd923ee717a13625d9c9ffe1b5690b16a83816cb75a37"
+        }
+      ]
+    },
+    {
+      "run": "win500_25412e3f_1202_151559",
+      "official_exit": 1,
+      "errors": [
+        {
+          "case": "player_out_2",
+          "first_error": "ERROR: Attempting to initialize the wrong RID",
+          "log_sha256": "8e22e446b0897ec57ce2250d38ccb9f3a20359351456f94f9fcf61a60461bc87"
+        }
+      ]
+    }
+  ]
+}

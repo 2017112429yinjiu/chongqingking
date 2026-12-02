@@ -29,3 +29,9 @@ Blender 4.3.2 用 `blender -b -P work/scene_r24/district_refresh/street_groups/n
 ```sh
 bash work/scene_r24/district_500/play.sh --software -- --explore-500 --nanqu-riverwalk
 ```
+
+## Windows 全路巡检的桥面标高
+
+旧巡检有 38 个道路断面和 222 个网格点沿用抬升前的南区路桥面标高。它们位于原街区南部。北侧人行道的 28 个复测点另行保留。巡检按原测量记录的承托网格选取桥面，再使用已有纵断面换算。五处两个网格的裁切缝另存中心射线和两侧相距 2 厘米的实测。
+
+Windows Godot 4.6.3 上，26 条路逐条骑行往返，共 52 趟，导师 14 条路线共 28 趟。无窗口运行时，每帧最多在主线程读取一块缺失的网格资源。图形版沿用异步分块读取。修前的资源句柄错误、五处接缝读数和本次完整巡检结果已保存。[2026 年 12 月 2 日 Windows 实测](evidence/patrol-windows-20261202.json)
