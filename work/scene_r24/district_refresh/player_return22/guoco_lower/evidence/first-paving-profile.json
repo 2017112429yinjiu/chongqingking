@@ -1,0 +1,2773 @@
+{
+ "checks": [
+  {
+   "detail": {
+    "COL_EastSeam_Walkway": 3,
+    "COL_GuocoLow_PublicReturnFlags": 45,
+    "COL_Jiefang25_JoinedFlags": 18,
+    "COL_Jiefang25_PublicFlags": 2,
+    "COL_Jiefang25_RegisteredStoneSteps": 18,
+    "COL_Outer500_Surface_08_03": 1
+   },
+   "name": "traversable_cross_sections",
+   "pass": true
+  },
+  {
+   "detail": 0.182151794433594,
+   "name": "new_ground_join",
+   "pass": false
+  },
+  {
+   "detail": {
+    "bindings": {
+     "Guoco-Low-Street review exposed bedding stone": {
+      "textures": [
+       "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+       "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+       "res://assets/chongqing_district_concrete_wall_006_rough_2k.png"
+      ],
+      "uv_span": [
+       27.5550365447998,
+       2.14276504516602
+      ],
+      "uv_vertices": 304
+     },
+     "Guoco-Low-Street review jointed grey street flags": {
+      "textures": [
+       "res://assets/district_500/jiefang_textures/factory-flags-diff.png",
+       "res://assets/district_500/jiefang_textures/factory-flags-nor.png",
+       "res://assets/district_500/jiefang_textures/factory-flags-rough.png"
+      ],
+      "uv_span": [
+       2.78449535369873,
+       8.24967098236084
+      ],
+      "uv_vertices": 288
+     },
+     "Guoco-Low-Street review sawn grey edging": {
+      "textures": [
+       "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+       "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+       "res://assets/chongqing_district_stone_floor_rough_2k.png"
+      ],
+      "uv_span": [
+       2.82579231262207,
+       8.33605766296387
+      ],
+      "uv_vertices": 282
+     }
+    },
+    "wrong": []
+   },
+   "name": "three_native_pbr_materials",
+   "pass": true
+  },
+  {
+   "detail": [
+    [
+     138.0,
+     -99.4
+    ],
+    [
+     216.0,
+     -94.0
+    ]
+   ],
+   "name": "frontage_lower_ground",
+   "pass": true
+  },
+  {
+   "detail": [
+    138.0,
+    -99.4000015258789,
+    11.2992877960205
+   ],
+   "name": "normal_spawn",
+   "pass": true
+  },
+  {
+   "detail": {
+    "distance_m": 83.5196572542191,
+    "end": "(216.0889, 14.02573, 94.01694)",
+    "end_support": {
+     "h": 14.0098333358765,
+     "mesh": "COL_Outer500_Surface_09_03",
+     "normal_y": 0.994387805461884
+    },
+    "floor_samples_by_mesh": {
+     "COL_EastSeam_BatteredShoulder": 15,
+     "COL_EastSeam_Walkway": 6,
+     "COL_GuocoLow_PublicReturnFlags": 24,
+     "COL_Jiefang24_PublicFlags": 7,
+     "COL_Jiefang25_JoinedFlags": 10,
+     "COL_Jiefang25_RegisteredStoneSteps": 9,
+     "COL_Outer500_Surface_08_03": 52,
+     "COL_Outer500_Surface_09_03": 31
+    },
+    "goals": 7,
+    "max_frame_displacement_m": 0.0885801240801811,
+    "max_unfloored_ticks": 0,
+    "name": "frontage_lower_out",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   },
+   "name": "frontage_lower_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "distance_m": 83.5847977520898,
+    "end": "(137.9177, 11.28775, 99.41916)",
+    "end_support": {
+     "h": 11.2685546875,
+     "mesh": "COL_Jiefang24_PublicFlags",
+     "normal_y": 0.982474565505981
+    },
+    "floor_samples_by_mesh": {
+     "COL_EastSeam_BatteredShoulder": 15,
+     "COL_EastSeam_Walkway": 5,
+     "COL_GuocoLow_PublicReturnFlags": 22,
+     "COL_Jiefang24_PublicFlags": 8,
+     "COL_Jiefang25_JoinedFlags": 12,
+     "COL_Jiefang25_PublicFlags": 1,
+     "COL_Jiefang25_RegisteredStoneSteps": 7,
+     "COL_Outer500_Surface_08_03": 52,
+     "COL_Outer500_Surface_09_03": 30
+    },
+    "goals": 7,
+    "max_frame_displacement_m": 0.104648314416409,
+    "max_unfloored_ticks": 0,
+    "name": "frontage_lower_back",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   },
+   "name": "frontage_lower_back",
+   "pass": true
+  },
+  {
+   "detail": {
+    "gap_m": 0.0852755308151245,
+    "turn_gap_m": 0.0
+   },
+   "name": "frontage_lower_continuous_return",
+   "pass": true
+  }
+ ],
+ "device": "",
+ "display": "headless",
+ "engine": "4.6.3-stable (official)",
+ "material_bindings": {
+  "Guoco-Low-Street review exposed bedding stone": {
+   "textures": [
+    "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+    "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_concrete_wall_006_rough_2k.png"
+   ],
+   "uv_span": [
+    27.5550365447998,
+    2.14276504516602
+   ],
+   "uv_vertices": 304
+  },
+  "Guoco-Low-Street review jointed grey street flags": {
+   "textures": [
+    "res://assets/district_500/jiefang_textures/factory-flags-diff.png",
+    "res://assets/district_500/jiefang_textures/factory-flags-nor.png",
+    "res://assets/district_500/jiefang_textures/factory-flags-rough.png"
+   ],
+   "uv_span": [
+    2.78449535369873,
+    8.24967098236084
+   ],
+   "uv_vertices": 288
+  },
+  "Guoco-Low-Street review sawn grey edging": {
+   "textures": [
+    "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+    "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+    "res://assets/chongqing_district_stone_floor_rough_2k.png"
+   ],
+   "uv_span": [
+    2.82579231262207,
+    8.33605766296387
+   ],
+   "uv_vertices": 282
+  }
+ },
+ "player_frames": [],
+ "profiles": [],
+ "registered_gate_axis": [
+  [
+   158.360538,
+   -94.836514
+  ],
+  [
+   167.986364,
+   -99.013881
+  ]
+ ],
+ "renderer": "forward_plus",
+ "routes": [
+  {
+   "back": {
+    "distance_m": 83.5847977520898,
+    "end": "(137.9177, 11.28775, 99.41916)",
+    "end_support": {
+     "h": 11.2685546875,
+     "mesh": "COL_Jiefang24_PublicFlags",
+     "normal_y": 0.982474565505981
+    },
+    "floor_samples_by_mesh": {
+     "COL_EastSeam_BatteredShoulder": 15,
+     "COL_EastSeam_Walkway": 5,
+     "COL_GuocoLow_PublicReturnFlags": 22,
+     "COL_Jiefang24_PublicFlags": 8,
+     "COL_Jiefang25_JoinedFlags": 12,
+     "COL_Jiefang25_PublicFlags": 1,
+     "COL_Jiefang25_RegisteredStoneSteps": 7,
+     "COL_Outer500_Surface_08_03": 52,
+     "COL_Outer500_Surface_09_03": 30
+    },
+    "goals": 7,
+    "max_frame_displacement_m": 0.104648314416409,
+    "max_unfloored_ticks": 0,
+    "name": "frontage_lower_back",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   },
+   "closure_m": 0.0852755308151245,
+   "end_body": 748616178438,
+   "initial_probe_placement": false,
+   "joined": true,
+   "label": "frontage_lower",
+   "out": {
+    "distance_m": 83.5196572542191,
+    "end": "(216.0889, 14.02573, 94.01694)",
+    "end_support": {
+     "h": 14.0098333358765,
+     "mesh": "COL_Outer500_Surface_09_03",
+     "normal_y": 0.994387805461884
+    },
+    "floor_samples_by_mesh": {
+     "COL_EastSeam_BatteredShoulder": 15,
+     "COL_EastSeam_Walkway": 6,
+     "COL_GuocoLow_PublicReturnFlags": 24,
+     "COL_Jiefang24_PublicFlags": 7,
+     "COL_Jiefang25_JoinedFlags": 10,
+     "COL_Jiefang25_RegisteredStoneSteps": 9,
+     "COL_Outer500_Surface_08_03": 52,
+     "COL_Outer500_Surface_09_03": 31
+    },
+    "goals": 7,
+    "max_frame_displacement_m": 0.0885801240801811,
+    "max_unfloored_ticks": 0,
+    "name": "frontage_lower_out",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   },
+   "placements_at_turn": 0,
+   "returned_enu": [
+    137.917709350586,
+    -99.4191589355469,
+    11.287748336792
+   ],
+   "reverse_start_enu": [
+    216.0888671875,
+    -94.0169372558594,
+    14.0257349014282
+   ],
+   "start_body": 748616178438,
+   "start_enu": [
+    138.0,
+    -99.4000015258789,
+    11.2992877960205
+   ],
+   "stations_en": [
+    [
+     138.0,
+     -99.4
+    ],
+    [
+     145.0,
+     -100.0
+    ],
+    [
+     157.0,
+     -99.6
+    ],
+    [
+     167.55792,
+     -105.15057
+    ],
+    [
+     176.0,
+     -95.5
+    ],
+    [
+     188.0,
+     -94.9
+    ],
+    [
+     202.0,
+     -95.0
+    ],
+    [
+     216.0,
+     -94.0
+    ]
+   ],
+   "turn_enu": [
+    216.0888671875,
+    -94.0169372558594,
+    14.0257349014282
+   ]
+  }
+ ],
+ "scene": "res://first_shift.tscn",
+ "sections": {
+  "changes": [
+   {
+    "next": {
+     "en": [
+      161.048065185547,
+      -101.728134155273
+     ],
+     "h": 15.5313234329224,
+     "mesh": "COL_Jiefang25_JoinedFlags"
+    },
+    "previous": {
+     "en": [
+      161.014053344727,
+      -101.710250854492
+     ],
+     "h": 15.5296001434326,
+     "mesh": "COL_Jiefang25_RegisteredStoneSteps"
+    },
+    "rise_m": 0.00172328948974609
+   },
+   {
+    "next": {
+     "en": [
+      165.742370605469,
+      -104.196128845215
+     ],
+     "h": 15.9505796432495,
+     "mesh": "COL_GuocoLow_PublicReturnFlags"
+    },
+    "previous": {
+     "en": [
+      165.708343505859,
+      -104.178253173828
+     ],
+     "h": 15.947265625,
+     "mesh": "COL_Jiefang25_JoinedFlags"
+    },
+    "rise_m": 0.00331401824951172
+   },
+   {
+    "next": {
+     "en": [
+      165.878433227539,
+      -104.26766204834
+     ],
+     "h": 15.8805360794067,
+     "mesh": "COL_EastSeam_Walkway"
+    },
+    "previous": {
+     "en": [
+      165.844421386719,
+      -104.249778747559
+     ],
+     "h": 15.9187812805176,
+     "mesh": "COL_GuocoLow_PublicReturnFlags"
+    },
+    "rise_m": 0.0382452011108398
+   },
+   {
+    "next": {
+     "en": [
+      166.320663452148,
+      -104.500129699707
+     ],
+     "h": 15.896089553833,
+     "mesh": "COL_GuocoLow_PublicReturnFlags"
+    },
+    "previous": {
+     "en": [
+      166.286651611328,
+      -104.482246398926
+     ],
+     "h": 15.7139377593994,
+     "mesh": "COL_EastSeam_Walkway"
+    },
+    "rise_m": 0.182151794433594
+   },
+   {
+    "next": {
+     "en": [
+      166.354690551758,
+      -104.518013000488
+     ],
+     "h": 15.7752666473389,
+     "mesh": "COL_EastSeam_Walkway"
+    },
+    "previous": {
+     "en": [
+      166.320663452148,
+      -104.500129699707
+     ],
+     "h": 15.896089553833,
+     "mesh": "COL_GuocoLow_PublicReturnFlags"
+    },
+    "rise_m": 0.120822906494141
+   },
+   {
+    "next": {
+     "en": [
+      167.814361572266,
+      -104.821586608887
+     ],
+     "h": 15.9781265258789,
+     "mesh": "COL_GuocoLow_PublicReturnFlags"
+    },
+    "previous": {
+     "en": [
+      167.776519775391,
+      -104.828979492188
+     ],
+     "h": 15.8230466842651,
+     "mesh": "COL_EastSeam_Walkway"
+    },
+    "rise_m": 0.15507984161377
+   }
+  ],
+  "cross_missing": 0,
+  "cross_owners": {
+   "COL_EastSeam_Walkway": 3,
+   "COL_GuocoLow_PublicReturnFlags": 45,
+   "COL_Jiefang25_JoinedFlags": 18,
+   "COL_Jiefang25_PublicFlags": 2,
+   "COL_Jiefang25_RegisteredStoneSteps": 18,
+   "COL_Outer500_Surface_08_03": 1
+  },
+  "cross_sections": [
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 14.7536163330078,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.975388884544373
+      },
+      "en": [
+       156.595184326172,
+       -100.370079040527
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 14.8505783081055,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.986535966396332
+      },
+      "en": [
+       157.0,
+       -99.5999984741211
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.0540466308594,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.988051354885101
+      },
+      "en": [
+       157.404815673828,
+       -98.8299179077148
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 0.0
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 14.8858852386475,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.975253522396088
+      },
+      "en": [
+       157.377578735352,
+       -100.781379699707
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 14.9946413040161,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.986987173557281
+      },
+      "en": [
+       157.78239440918,
+       -100.011299133301
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.1961069107056,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.987167000770569
+      },
+      "en": [
+       158.187210083008,
+       -99.2412185668945
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 0.884
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.0120391845703,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.97640186548233
+      },
+      "en": [
+       158.159942626953,
+       -101.192657470703
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.1315412521362,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.988273084163666
+      },
+      "en": [
+       158.564804077148,
+       -100.42259979248
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.3317813873291,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.988735556602478
+      },
+      "en": [
+       158.969665527344,
+       -99.6525421142578
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 1.768
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.1335325241089,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.976961493492126
+      },
+      "en": [
+       158.942337036133,
+       -101.604057312012
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.2645683288574,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.989304840564728
+      },
+      "en": [
+       159.347198486328,
+       -100.833999633789
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.3695211410522,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.98920089006424
+      },
+      "en": [
+       159.752059936523,
+       -100.063941955566
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 2.652
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.2504777908325,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.977876782417297
+      },
+      "en": [
+       159.72477722168,
+       -102.015380859375
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.3931674957275,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.990641593933105
+      },
+      "en": [
+       160.129592895508,
+       -101.245300292969
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.4981498718262,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.990545332431793
+      },
+      "en": [
+       160.534408569336,
+       -100.475219726562
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 3.536
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.3614311218262,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.978474617004395
+      },
+      "en": [
+       160.507186889648,
+       -102.426681518555
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.5140590667725,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.990988373756409
+      },
+      "en": [
+       160.912002563477,
+       -101.656600952148
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.6194868087769,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.990906357765198
+      },
+      "en": [
+       161.316818237305,
+       -100.886520385742
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 4.42
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.4656734466553,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.978675603866577
+      },
+      "en": [
+       161.289535522461,
+       -102.837959289551
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.6183919906616,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.978675603866577
+      },
+      "en": [
+       161.694396972656,
+       -102.067901611328
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.7367458343506,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.991801381111145
+      },
+      "en": [
+       162.099258422852,
+       -101.297843933105
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 5.304
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.5641222000122,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.979532122612
+      },
+      "en": [
+       162.07194519043,
+       -103.249359130859
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.7165203094482,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.979589641094208
+      },
+      "en": [
+       162.476806640625,
+       -102.479301452637
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.8466844558716,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.992844045162201
+      },
+      "en": [
+       162.88166809082,
+       -101.709243774414
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 6.187
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.6481218338013,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.979501783847809
+      },
+      "en": [
+       162.854385375977,
+       -103.660682678223
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.8074007034302,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.979501783847809
+      },
+      "en": [
+       163.259201049805,
+       -102.890602111816
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.9488019943237,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.993732094764709
+      },
+      "en": [
+       163.664016723633,
+       -102.12052154541
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 7.071
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.7134399414062,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.980317890644073
+      },
+      "en": [
+       163.636749267578,
+       -104.071968078613
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.8791809082031,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.98028826713562
+      },
+      "en": [
+       164.041595458984,
+       -103.301902770996
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.0320110321045,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.996428668498993
+      },
+      "en": [
+       164.446441650391,
+       -102.531837463379
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 7.955
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.7536544799805,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.981676876544952
+      },
+      "en": [
+       164.419021606445,
+       -104.483253479004
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.918342590332,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.981676876544952
+      },
+      "en": [
+       164.82389831543,
+       -103.713203430176
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 15.9866886138916,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.99848335981369
+      },
+      "en": [
+       165.228775024414,
+       -102.943153381348
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 8.839
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.7738952636719,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.981027722358704
+      },
+      "en": [
+       165.201431274414,
+       -104.894660949707
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.9448728561401,
+       "mesh": "COL_Jiefang25_JoinedFlags",
+       "normal_y": 0.981027722358704
+      },
+      "en": [
+       165.606292724609,
+       -104.124603271484
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.0264053344727,
+       "mesh": "COL_Jiefang25_RegisteredStoneSteps",
+       "normal_y": 0.999082863330841
+      },
+      "en": [
+       166.011154174805,
+       -103.354545593262
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 9.723
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.7079448699951,
+       "mesh": "COL_EastSeam_Walkway",
+       "normal_y": 0.959024131298065
+      },
+      "en": [
+       165.98388671875,
+       -105.305976867676
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.7824659347534,
+       "mesh": "COL_EastSeam_Walkway",
+       "normal_y": 0.869147777557373
+      },
+      "en": [
+       166.388702392578,
+       -104.53589630127
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.0235176086426,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.998736321926117
+      },
+      "en": [
+       166.793518066406,
+       -103.765815734863
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 10.607
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 15.9894113540649,
+       "mesh": "COL_Jiefang25_PublicFlags",
+       "normal_y": 0.99845826625824
+      },
+      "en": [
+       167.008575439453,
+       -105.801879882812
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.9329633712769,
+       "mesh": "COL_EastSeam_Walkway",
+       "normal_y": 0.885940909385681
+      },
+      "en": [
+       167.171096801758,
+       -104.947196960449
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.0220603942871,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.980845391750336
+      },
+      "en": [
+       167.333618164062,
+       -104.092514038086
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 11.491
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.067066192627,
+       "mesh": "COL_Jiefang25_PublicFlags",
+       "normal_y": 0.997336328029633
+      },
+      "en": [
+       168.317001342773,
+       -105.549629211426
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 15.9829969406128,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984428882598877
+      },
+      "en": [
+       167.852203369141,
+       -104.81420135498
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.030200958252,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.980845391750336
+      },
+      "en": [
+       167.387405395508,
+       -104.078773498535
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 12.375
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.1252117156982,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.986114859580994
+      },
+      "en": [
+       169.089019775391,
+       -104.721725463867
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 16.1396064758301,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984709322452545
+      },
+      "en": [
+       168.434204101562,
+       -104.148902893066
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.1347274780273,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.983516335487366
+      },
+      "en": [
+       167.779388427734,
+       -103.576080322266
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 13.259
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.2642688751221,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.982818603515625
+      },
+      "en": [
+       169.671020507812,
+       -104.056419372559
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 16.2772998809814,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.988990247249603
+      },
+      "en": [
+       169.016204833984,
+       -103.483596801758
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.2713470458984,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984390795230865
+      },
+      "en": [
+       168.361389160156,
+       -102.910774230957
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 14.143
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.400577545166,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.983555197715759
+      },
+      "en": [
+       170.253036499023,
+       -103.391090393066
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 16.4098606109619,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.988414645195007
+      },
+      "en": [
+       169.598205566406,
+       -102.818298339844
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.4061851501465,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984702587127686
+      },
+      "en": [
+       168.943374633789,
+       -102.245506286621
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 15.027
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.5393848419189,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984869241714478
+      },
+      "en": [
+       170.834930419922,
+       -102.725791931152
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 16.5451641082764,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.988638699054718
+      },
+      "en": [
+       170.180099487305,
+       -102.15299987793
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.5391693115234,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.985119998455048
+      },
+      "en": [
+       169.525268554688,
+       -101.580207824707
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 15.911
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.6780090332031,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.982876479625702
+      },
+      "en": [
+       171.416915893555,
+       -102.060523986816
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 16.6823310852051,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.988524496555328
+      },
+      "en": [
+       170.762100219727,
+       -101.487701416016
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.6711864471436,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984115481376648
+      },
+      "en": [
+       170.107284545898,
+       -100.914878845215
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 16.795
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.8114185333252,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984921932220459
+      },
+      "en": [
+       171.998916625977,
+       -101.395225524902
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 16.8166046142578,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.988802909851074
+      },
+      "en": [
+       171.344100952148,
+       -100.822402954102
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.8069896697998,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984150886535645
+      },
+      "en": [
+       170.68928527832,
+       -100.249580383301
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 17.679
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 16.9529361724854,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.985496163368225
+      },
+      "en": [
+       172.580917358398,
+       -100.729919433594
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 16.9497356414795,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.988802909851074
+      },
+      "en": [
+       171.92610168457,
+       -100.157096862793
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 16.9381637573242,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984605371952057
+      },
+      "en": [
+       171.271286010742,
+       -99.5842742919922
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 18.562
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 17.0952186584473,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.983892738819122
+      },
+      "en": [
+       173.16291809082,
+       -100.06462097168
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 17.0876197814941,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.987818121910095
+      },
+      "en": [
+       172.508102416992,
+       -99.4917984008789
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 17.0680084228516,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984820365905762
+      },
+      "en": [
+       171.853286743164,
+       -98.9189758300781
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 19.446
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 17.2312564849854,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.985666155815125
+      },
+      "en": [
+       173.744918823242,
+       -99.3993225097656
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 17.2266788482666,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.98775327205658
+      },
+      "en": [
+       173.090103149414,
+       -98.8264999389648
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 17.2068367004395,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.982528924942017
+      },
+      "en": [
+       172.435287475586,
+       -98.2536773681641
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 20.33
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 17.3646030426025,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.985605299472809
+      },
+      "en": [
+       174.326934814453,
+       -98.7339935302734
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 17.3607158660889,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.988672196865082
+      },
+      "en": [
+       173.672103881836,
+       -98.1612014770508
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 17.3385047912598,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.983304083347321
+      },
+      "en": [
+       173.017272949219,
+       -97.5884094238281
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 21.214
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 17.49192237854,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.985698699951172
+      },
+      "en": [
+       174.908828735352,
+       -98.0686950683594
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 17.4872970581055,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.991119742393494
+      },
+      "en": [
+       174.253997802734,
+       -97.4959030151367
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 17.4676551818848,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.984755396842957
+      },
+      "en": [
+       173.599166870117,
+       -96.9231109619141
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 22.098
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 17.6066303253174,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.989365696907043
+      },
+      "en": [
+       175.490814208984,
+       -97.4034194946289
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 17.6041851043701,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.992230534553528
+      },
+      "en": [
+       174.835998535156,
+       -96.8305969238281
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 17.5847148895264,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.986234724521637
+      },
+      "en": [
+       174.181182861328,
+       -96.2577743530273
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 22.982
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 17.7181568145752,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.989813327789307
+      },
+      "en": [
+       176.072814941406,
+       -96.7381210327148
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 17.7139587402344,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.992395162582397
+      },
+      "en": [
+       175.417999267578,
+       -96.1652984619141
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 17.6937980651855,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.987136662006378
+      },
+      "en": [
+       174.76318359375,
+       -95.5924758911133
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 23.866
+   },
+   {
+    "rays": [
+     {
+      "contact": {
+       "h": 17.8124694824219,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.994684338569641
+      },
+      "en": [
+       176.654815673828,
+       -96.0728225708008
+      ],
+      "offset_m": -0.87
+     },
+     {
+      "contact": {
+       "h": 17.8022994995117,
+       "mesh": "COL_GuocoLow_PublicReturnFlags",
+       "normal_y": 0.998439013957977
+      },
+      "en": [
+       176.0,
+       -95.5
+      ],
+      "offset_m": 0.0
+     },
+     {
+      "contact": {
+       "h": 17.783109664917,
+       "mesh": "COL_Outer500_Surface_08_03",
+       "normal_y": 0.987513899803162
+      },
+      "en": [
+       175.345184326172,
+       -94.9271774291992
+      ],
+      "offset_m": 0.87
+     }
+    ],
+    "station_m": 24.75
+   }
+  ],
+  "fine_missing": 0,
+  "fine_rays": 640,
+  "fine_step_limit_m": 0.04,
+  "max_new_mesh_join_rise_m": 0.182151794433594
+ },
+ "walks": [
+  {
+   "finish_enu": [
+    216.0888671875,
+    -94.0169372558594,
+    14.0257349014282
+   ],
+   "id": "frontage_lower_out",
+   "result": {
+    "distance_m": 83.5196572542191,
+    "end": "(216.0889, 14.02573, 94.01694)",
+    "end_support": {
+     "h": 14.0098333358765,
+     "mesh": "COL_Outer500_Surface_09_03",
+     "normal_y": 0.994387805461884
+    },
+    "floor_samples_by_mesh": {
+     "COL_EastSeam_BatteredShoulder": 15,
+     "COL_EastSeam_Walkway": 6,
+     "COL_GuocoLow_PublicReturnFlags": 24,
+     "COL_Jiefang24_PublicFlags": 7,
+     "COL_Jiefang25_JoinedFlags": 10,
+     "COL_Jiefang25_RegisteredStoneSteps": 9,
+     "COL_Outer500_Surface_08_03": 52,
+     "COL_Outer500_Surface_09_03": 31
+    },
+    "goals": 7,
+    "max_frame_displacement_m": 0.0885801240801811,
+    "max_unfloored_ticks": 0,
+    "name": "frontage_lower_out",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   },
+   "start_enu": [
+    138.0,
+    -99.4000015258789,
+    11.2992877960205
+   ],
+   "trace_enu": [
+    [
+     138.0,
+     -99.4000015258789,
+     11.2992877960205
+    ],
+    [
+     138.504486083984,
+     -99.4649963378906,
+     11.3954362869263
+    ],
+    [
+     139.315780639648,
+     -99.5272064208984,
+     11.5432252883911
+    ],
+    [
+     140.127334594727,
+     -99.5902481079102,
+     11.6901302337646
+    ],
+    [
+     140.938934326172,
+     -99.6540756225586,
+     11.8375253677368
+    ],
+    [
+     141.752288818359,
+     -99.7167816162109,
+     11.9789133071899
+    ],
+    [
+     142.588180541992,
+     -99.7648620605469,
+     12.0071220397949
+    ],
+    [
+     143.400115966797,
+     -99.867431640625,
+     12.1032123565674
+    ],
+    [
+     144.202590942383,
+     -99.9645538330078,
+     12.2638759613037
+    ],
+    [
+     145.010208129883,
+     -99.9994583129883,
+     12.4187908172607
+    ],
+    [
+     145.820251464844,
+     -99.9878311157227,
+     12.5709609985352
+    ],
+    [
+     146.624816894531,
+     -99.9654083251953,
+     12.7335891723633
+    ],
+    [
+     147.431503295898,
+     -99.9345855712891,
+     12.896183013916
+    ],
+    [
+     148.239059448242,
+     -99.89794921875,
+     13.05482006073
+    ],
+    [
+     149.049224853516,
+     -99.8603057861328,
+     13.2110538482666
+    ],
+    [
+     149.863220214844,
+     -99.8239212036133,
+     13.3583707809448
+    ],
+    [
+     150.675643920898,
+     -99.7903137207031,
+     13.5078716278076
+    ],
+    [
+     151.481994628906,
+     -99.7683715820312,
+     13.6714782714844
+    ],
+    [
+     152.287582397461,
+     -99.7478637695312,
+     13.8407258987427
+    ],
+    [
+     153.09342956543,
+     -99.7287902832031,
+     14.0088062286377
+    ],
+    [
+     153.89860534668,
+     -99.7073440551758,
+     14.1771717071533
+    ],
+    [
+     154.704986572266,
+     -99.6841583251953,
+     14.344066619873
+    ],
+    [
+     155.511444091797,
+     -99.6591949462891,
+     14.507664680481
+    ],
+    [
+     156.275650024414,
+     -99.6244125366211,
+     14.7603559494019
+    ],
+    [
+     157.058639526367,
+     -99.6968688964844,
+     14.8841857910156
+    ],
+    [
+     157.784896850586,
+     -100.076026916504,
+     15.0175180435181
+    ],
+    [
+     158.512451171875,
+     -100.455421447754,
+     15.1440696716309
+    ],
+    [
+     159.241470336914,
+     -100.834121704102,
+     15.2677927017212
+    ],
+    [
+     159.974502563477,
+     -101.206451416016,
+     15.3884887695312
+    ],
+    [
+     160.704650878906,
+     -101.59009552002,
+     15.5016050338745
+    ],
+    [
+     161.432266235352,
+     -101.986778259277,
+     15.5931024551392
+    ],
+    [
+     162.161026000977,
+     -102.38355255127,
+     15.6908512115479
+    ],
+    [
+     162.893905639648,
+     -102.775321960449,
+     15.778377532959
+    ],
+    [
+     163.630722045898,
+     -103.165046691895,
+     15.855788230896
+    ],
+    [
+     164.373504638672,
+     -103.55020904541,
+     15.9067125320435
+    ],
+    [
+     165.120620727539,
+     -103.931907653809,
+     15.9400491714478
+    ],
+    [
+     165.873916625977,
+     -104.312187194824,
+     15.9122819900513
+    ],
+    [
+     166.631683349609,
+     -104.675598144531,
+     15.8963890075684
+    ],
+    [
+     167.367248535156,
+     -105.029525756836,
+     16.0023555755615
+    ],
+    [
+     167.92497253418,
+     -104.848220825195,
+     16.0029830932617
+    ],
+    [
+     168.460479736328,
+     -104.233535766602,
+     16.1470718383789
+    ],
+    [
+     168.997177124023,
+     -103.613143920898,
+     16.2760353088379
+    ],
+    [
+     169.533569335938,
+     -102.991516113281,
+     16.400505065918
+    ],
+    [
+     169.937438964844,
+     -102.368789672852,
+     16.513126373291
+    ],
+    [
+     170.481216430664,
+     -101.75463104248,
+     16.6405277252197
+    ],
+    [
+     171.023666381836,
+     -101.138221740723,
+     16.7647819519043
+    ],
+    [
+     171.566329956055,
+     -100.521934509277,
+     16.888614654541
+    ],
+    [
+     172.109359741211,
+     -99.9048690795898,
+     17.0139846801758
+    ],
+    [
+     172.651229858398,
+     -99.2896575927734,
+     17.1425457000732
+    ],
+    [
+     173.193252563477,
+     -98.6757354736328,
+     17.2719173431396
+    ],
+    [
+     173.735748291016,
+     -98.0592498779297,
+     17.3958492279053
+    ],
+    [
+     174.281402587891,
+     -97.4407730102539,
+     17.5108795166016
+    ],
+    [
+     174.828460693359,
+     -96.8224792480469,
+     17.6195888519287
+    ],
+    [
+     175.376083374023,
+     -96.2023391723633,
+     17.7223854064941
+    ],
+    [
+     175.948348999023,
+     -95.6015319824219,
+     17.8095951080322
+    ],
+    [
+     176.780075073242,
+     -95.4936676025391,
+     17.8584747314453
+    ],
+    [
+     177.612716674805,
+     -95.4536895751953,
+     17.9301357269287
+    ],
+    [
+     178.445785522461,
+     -95.4128952026367,
+     17.999002456665
+    ],
+    [
+     179.279678344727,
+     -95.3713836669922,
+     18.0638790130615
+    ],
+    [
+     180.112579345703,
+     -95.3282775878906,
+     18.1348323822021
+    ],
+    [
+     180.946960449219,
+     -95.2845230102539,
+     18.1959438323975
+    ],
+    [
+     181.781127929688,
+     -95.2404022216797,
+     18.2591667175293
+    ],
+    [
+     182.616546630859,
+     -95.1949844360352,
+     18.3136310577393
+    ],
+    [
+     183.452423095703,
+     -95.1494827270508,
+     18.3635482788086
+    ],
+    [
+     184.289123535156,
+     -95.1036529541016,
+     18.4041786193848
+    ],
+    [
+     185.126831054688,
+     -95.0576934814453,
+     18.4326515197754
+    ],
+    [
+     185.964584350586,
+     -95.0122985839844,
+     18.4613170623779
+    ],
+    [
+     186.803802490234,
+     -94.9659652709961,
+     18.4455242156982
+    ],
+    [
+     187.642776489258,
+     -94.9196701049805,
+     18.4544906616211
+    ],
+    [
+     188.486724853516,
+     -94.9205627441406,
+     18.4193172454834
+    ],
+    [
+     189.331283569336,
+     -94.9255218505859,
+     18.3680477142334
+    ],
+    [
+     190.176254272461,
+     -94.9304809570312,
+     18.3153133392334
+    ],
+    [
+     191.027404785156,
+     -94.9354705810547,
+     18.2113094329834
+    ],
+    [
+     191.878845214844,
+     -94.9404602050781,
+     18.1117000579834
+    ],
+    [
+     192.732864379883,
+     -94.9454727172852,
+     17.9871883392334
+    ],
+    [
+     193.585952758789,
+     -94.9504699707031,
+     17.8480281829834
+    ],
+    [
+     194.441390991211,
+     -94.9554977416992,
+     17.7015438079834
+    ],
+    [
+     195.295043945312,
+     -94.9605331420898,
+     17.5238094329834
+    ],
+    [
+     196.148452758789,
+     -94.9655685424805,
+     17.3582820892334
+    ],
+    [
+     197.018142700195,
+     -94.9706954956055,
+     17.1917781829834
+    ],
+    [
+     197.883728027344,
+     -94.9758071899414,
+     16.9969539642334
+    ],
+    [
+     198.75390625,
+     -94.9809341430664,
+     16.8109188079834
+    ],
+    [
+     199.623794555664,
+     -94.9860610961914,
+     16.6219539642334
+    ],
+    [
+     200.494232177734,
+     -94.9911804199219,
+     16.4344539642334
+    ],
+    [
+     201.364532470703,
+     -94.9962921142578,
+     16.2469539642334
+    ],
+    [
+     202.229019165039,
+     -94.9632720947266,
+     16.0648250579834
+    ],
+    [
+     203.083786010742,
+     -94.9034881591797,
+     15.9095516204834
+    ],
+    [
+     203.935409545898,
+     -94.8439254760742,
+     15.7259578704834
+    ],
+    [
+     204.790115356445,
+     -94.7841415405273,
+     15.5765438079834
+    ],
+    [
+     205.641296386719,
+     -94.7246017456055,
+     15.4183406829834
+    ],
+    [
+     206.492553710938,
+     -94.6650466918945,
+     15.2645320892334
+    ],
+    [
+     207.343994140625,
+     -94.6054840087891,
+     15.1180477142334
+    ],
+    [
+     208.195922851562,
+     -94.5458831787109,
+     14.9759578704834
+    ],
+    [
+     209.047134399414,
+     -94.4863510131836,
+     14.8441219329834
+    ],
+    [
+     209.898406982422,
+     -94.4267883300781,
+     14.7166805267334
+    ],
+    [
+     210.748565673828,
+     -94.367317199707,
+     14.5994930267334
+    ],
+    [
+     211.598510742188,
+     -94.3078689575195,
+     14.4881649017334
+    ],
+    [
+     212.44889831543,
+     -94.248405456543,
+     14.3841609954834
+    ],
+    [
+     213.297882080078,
+     -94.1890182495117,
+     14.2904109954834
+    ],
+    [
+     214.146041870117,
+     -94.1296920776367,
+     14.1908016204834
+    ],
+    [
+     214.990798950195,
+     -94.0705947875977,
+     14.1141414642334
+    ],
+    [
+     215.828536987305,
+     -94.0163955688477,
+     14.0360164642334
+    ],
+    [
+     216.0888671875,
+     -94.0169372558594,
+     14.0257349014282
+    ],
+    [
+     216.0888671875,
+     -94.0169372558594,
+     14.0257349014282
+    ]
+   ]
+  },
+  {
+   "finish_enu": [
+    137.917709350586,
+    -99.4191589355469,
+    11.287748336792
+   ],
+   "id": "frontage_lower_back",
+   "result": {
+    "distance_m": 83.5847977520898,
+    "end": "(137.9177, 11.28775, 99.41916)",
+    "end_support": {
+     "h": 11.2685546875,
+     "mesh": "COL_Jiefang24_PublicFlags",
+     "normal_y": 0.982474565505981
+    },
+    "floor_samples_by_mesh": {
+     "COL_EastSeam_BatteredShoulder": 15,
+     "COL_EastSeam_Walkway": 5,
+     "COL_GuocoLow_PublicReturnFlags": 22,
+     "COL_Jiefang24_PublicFlags": 8,
+     "COL_Jiefang25_JoinedFlags": 12,
+     "COL_Jiefang25_PublicFlags": 1,
+     "COL_Jiefang25_RegisteredStoneSteps": 7,
+     "COL_Outer500_Surface_08_03": 52,
+     "COL_Outer500_Surface_09_03": 30
+    },
+    "goals": 7,
+    "max_frame_displacement_m": 0.104648314416409,
+    "max_unfloored_ticks": 0,
+    "name": "frontage_lower_back",
+    "pass": true,
+    "reached": 7,
+    "stall_contacts": []
+   },
+   "start_enu": [
+    216.0888671875,
+    -94.0169372558594,
+    14.0257349014282
+   ],
+   "trace_enu": [
+    [
+     216.0888671875,
+     -94.0169372558594,
+     14.0257349014282
+    ],
+    [
+     215.571472167969,
+     -94.0787658691406,
+     14.069712638855
+    ],
+    [
+     214.740844726562,
+     -94.1407928466797,
+     14.145528793335
+    ],
+    [
+     213.910873413086,
+     -94.2024993896484,
+     14.2233276367188
+    ],
+    [
+     213.083419799805,
+     -94.2652893066406,
+     14.314248085022
+    ],
+    [
+     212.255966186523,
+     -94.3272705078125,
+     14.4058895111084
+    ],
+    [
+     211.431182861328,
+     -94.3894729614258,
+     14.5074901580811
+    ],
+    [
+     210.607559204102,
+     -94.451789855957,
+     14.615553855896
+    ],
+    [
+     209.785659790039,
+     -94.5141448974609,
+     14.7281398773193
+    ],
+    [
+     208.966613769531,
+     -94.5771636962891,
+     14.8507604598999
+    ],
+    [
+     208.147888183594,
+     -94.6389007568359,
+     14.9753875732422
+    ],
+    [
+     207.333206176758,
+     -94.7004318237305,
+     15.1107883453369
+    ],
+    [
+     206.518798828125,
+     -94.7599487304688,
+     15.2493848800659
+    ],
+    [
+     205.707443237305,
+     -94.8188095092773,
+     15.3937940597534
+    ],
+    [
+     204.897521972656,
+     -94.8746566772461,
+     15.5441608428955
+    ],
+    [
+     204.089569091797,
+     -94.9272689819336,
+     15.6972131729126
+    ],
+    [
+     203.282669067383,
+     -94.971923828125,
+     15.8574876785278
+    ],
+    [
+     202.476776123047,
+     -94.9998474121094,
+     16.0217819213867
+    ],
+    [
+     201.673965454102,
+     -95.0128555297852,
+     16.1896419525146
+    ],
+    [
+     200.87077331543,
+     -95.0253372192383,
+     16.3608875274658
+    ],
+    [
+     200.067916870117,
+     -95.0392913818359,
+     16.5321063995361
+    ],
+    [
+     199.263107299805,
+     -95.0552444458008,
+     16.7024803161621
+    ],
+    [
+     198.459579467773,
+     -95.0755767822266,
+     16.8715801239014
+    ],
+    [
+     197.654525756836,
+     -95.0965728759766,
+     17.0379409790039
+    ],
+    [
+     196.848587036133,
+     -95.1150283813477,
+     17.2013530731201
+    ],
+    [
+     196.043838500977,
+     -95.1279144287109,
+     17.3672485351562
+    ],
+    [
+     195.233215332031,
+     -95.1314086914062,
+     17.5205612182617
+    ],
+    [
+     194.423065185547,
+     -95.1325454711914,
+     17.6752586364746
+    ],
+    [
+     193.610244750977,
+     -95.1261520385742,
+     17.8205070495605
+    ],
+    [
+     192.792785644531,
+     -95.1139678955078,
+     17.954906463623
+    ],
+    [
+     191.975708007812,
+     -95.0995330810547,
+     18.0888233184814
+    ],
+    [
+     191.148361206055,
+     -95.0693054199219,
+     18.1891269683838
+    ],
+    [
+     190.321258544922,
+     -95.0356597900391,
+     18.2891159057617
+    ],
+    [
+     189.488525390625,
+     -94.9900054931641,
+     18.3591403961182
+    ],
+    [
+     188.653411865234,
+     -94.941032409668,
+     18.4128017425537
+    ],
+    [
+     187.817047119141,
+     -94.9347686767578,
+     18.4500217437744
+    ],
+    [
+     186.978088378906,
+     -94.9749298095703,
+     18.455680847168
+    ],
+    [
+     186.139129638672,
+     -95.0150756835938,
+     18.4617576599121
+    ],
+    [
+     185.297241210938,
+     -95.0554809570312,
+     18.4343070983887
+    ],
+    [
+     184.455947875977,
+     -95.095703125,
+     18.4011039733887
+    ],
+    [
+     183.613693237305,
+     -95.1359710693359,
+     18.3693656921387
+    ],
+    [
+     182.770309448242,
+     -95.1763000488281,
+     18.3180961608887
+    ],
+    [
+     181.927154541016,
+     -95.2166213989258,
+     18.2682914733887
+    ],
+    [
+     181.081588745117,
+     -95.2570648193359,
+     18.2033500671387
+    ],
+    [
+     180.236267089844,
+     -95.2974548339844,
+     18.1428031921387
+    ],
+    [
+     179.390182495117,
+     -95.3379135131836,
+     18.0734672546387
+    ],
+    [
+     178.54460144043,
+     -95.3783416748047,
+     18.0070610046387
+    ],
+    [
+     177.69889831543,
+     -95.4187774658203,
+     17.9391899108887
+    ],
+    [
+     176.852966308594,
+     -95.4592208862305,
+     17.8654594421387
+    ],
+    [
+     176.075576782227,
+     -95.5674362182617,
+     17.8121471405029
+    ],
+    [
+     175.513092041016,
+     -96.1796188354492,
+     17.7335338592529
+    ],
+    [
+     174.94775390625,
+     -96.8171310424805,
+     17.6280651092529
+    ],
+    [
+     174.382461547852,
+     -97.4546279907227,
+     17.5167369842529
+    ],
+    [
+     173.817092895508,
+     -98.092170715332,
+     17.3995494842529
+    ],
+    [
+     173.251403808594,
+     -98.730094909668,
+     17.2706432342529
+    ],
+    [
+     172.685043334961,
+     -99.3687515258789,
+     17.1373424530029
+    ],
+    [
+     172.119369506836,
+     -100.006652832031,
+     17.0025768280029
+    ],
+    [
+     171.553558349609,
+     -100.644706726074,
+     16.8722057342529
+    ],
+    [
+     170.987579345703,
+     -101.28295135498,
+     16.7447643280029
+    ],
+    [
+     170.421447753906,
+     -101.921394348145,
+     16.6129283905029
+    ],
+    [
+     169.85498046875,
+     -102.560203552246,
+     16.4810924530029
+    ],
+    [
+     169.281921386719,
+     -103.140396118164,
+     16.3455104827881
+    ],
+    [
+     168.726638793945,
+     -103.787879943848,
+     16.2166042327881
+    ],
+    [
+     168.171859741211,
+     -104.43473815918,
+     16.0774440765381
+    ],
+    [
+     167.599151611328,
+     -105.036445617676,
+     15.9809598922729
+    ],
+    [
+     166.85676574707,
+     -104.970169067383,
+     15.9816780090332
+    ],
+    [
+     166.106399536133,
+     -104.559906005859,
+     15.8347902297974
+    ],
+    [
+     165.384078979492,
+     -104.212188720703,
+     15.9125061035156
+    ],
+    [
+     164.64567565918,
+     -103.809982299805,
+     15.8993883132935
+    ],
+    [
+     163.908554077148,
+     -103.404106140137,
+     15.8525133132935
+    ],
+    [
+     163.16731262207,
+     -102.995964050293,
+     15.7997789382935
+    ],
+    [
+     162.424697875977,
+     -102.587043762207,
+     15.7109117507935
+    ],
+    [
+     161.680908203125,
+     -102.177474975586,
+     15.6127672195435
+    ],
+    [
+     160.936584472656,
+     -101.767608642578,
+     15.5146226882935
+    ],
+    [
+     160.189956665039,
+     -101.356498718262,
+     15.4106187820435
+    ],
+    [
+     159.441772460938,
+     -100.944511413574,
+     15.2875719070435
+    ],
+    [
+     158.69367980957,
+     -100.532592773438,
+     15.1601305007935
+    ],
+    [
+     157.947143554688,
+     -100.121513366699,
+     15.0297594070435
+    ],
+    [
+     157.193130493164,
+     -99.7171478271484,
+     14.8920640945435
+    ],
+    [
+     156.340057373047,
+     -99.6938705444336,
+     14.7616930007935
+    ],
+    [
+     155.46484375,
+     -99.7175064086914,
+     14.4843492507935
+    ],
+    [
+     154.603485107422,
+     -99.7407684326172,
+     14.3085680007935
+    ],
+    [
+     153.739898681641,
+     -99.7640914916992,
+     14.1308336257935
+    ],
+    [
+     152.871475219727,
+     -99.7875366210938,
+     13.9491930007935
+    ],
+    [
+     152.005340576172,
+     -99.8109130859375,
+     13.7695055007935
+    ],
+    [
+     151.136047363281,
+     -99.8343734741211,
+     13.6015367507935
+    ],
+    [
+     150.282669067383,
+     -99.8574142456055,
+     13.4389390945435
+    ],
+    [
+     149.42985534668,
+     -99.8804397583008,
+     13.2851305007935
+    ],
+    [
+     148.576446533203,
+     -99.9034881591797,
+     13.1103258132935
+    ],
+    [
+     147.716461181641,
+     -99.9266967773438,
+     12.9379625320435
+    ],
+    [
+     146.856811523438,
+     -99.9498977661133,
+     12.7651109695435
+    ],
+    [
+     145.998413085938,
+     -99.9730606079102,
+     12.6000719070435
+    ],
+    [
+     145.133880615234,
+     -99.9813995361328,
+     12.4477281570435
+    ],
+    [
+     144.276138305664,
+     -99.911491394043,
+     12.2787828445435
+    ],
+    [
+     143.414184570312,
+     -99.8412475585938,
+     12.1039781570435
+    ],
+    [
+     142.559478759766,
+     -99.7645492553711,
+     12.0080223083496
+    ],
+    [
+     141.719818115234,
+     -99.6943511962891,
+     11.9545660018921
+    ],
+    [
+     140.868103027344,
+     -99.6269454956055,
+     11.8124761581421
+    ],
+    [
+     140.017395019531,
+     -99.5596313476562,
+     11.6572027206421
+    ],
+    [
+     139.167556762695,
+     -99.4923858642578,
+     11.5033941268921
+    ],
+    [
+     138.317428588867,
+     -99.4251174926758,
+     11.3481206893921
+    ],
+    [
+     137.917709350586,
+     -99.4191589355469,
+     11.287748336792
+    ],
+    [
+     137.917709350586,
+     -99.4191589355469,
+     11.287748336792
+    ]
+   ]
+  }
+ ]
+}

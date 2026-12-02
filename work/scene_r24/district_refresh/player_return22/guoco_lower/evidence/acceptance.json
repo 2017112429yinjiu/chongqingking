@@ -1,0 +1,686 @@
+{
+ "parent": "25412e3f42d96701806927cfe184dda039ff364d",
+ "engine": "4.6.3-stable (official)",
+ "scene": "res://first_shift.tscn",
+ "renderer": "gl_compatibility",
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "normal_spawn": true,
+ "one_actor": true,
+ "out": {
+  "distance_m": 83.5380465462804,
+  "end": "(216.0258, 14.03052, 94.0218)",
+  "end_support": {
+   "h": 14.0145959854126,
+   "mesh": "COL_Outer500_Surface_09_03",
+   "normal_y": 0.994387805461884
+  },
+  "floor_samples_by_mesh": {
+   "COL_EastSeam_BatteredShoulder": 15,
+   "COL_EastSeam_Walkway": 7,
+   "COL_GuocoLow_PublicReturnFlags": 23,
+   "COL_Jiefang24_PublicFlags": 7,
+   "COL_Jiefang25_JoinedFlags": 10,
+   "COL_Jiefang25_RegisteredStoneSteps": 9,
+   "COL_Outer500_Surface_08_03": 53,
+   "COL_Outer500_Surface_09_03": 30
+  },
+  "goals": 7,
+  "max_frame_displacement_m": 0.0885801240801811,
+  "max_unfloored_ticks": 0,
+  "name": "frontage_lower_out",
+  "pass": true,
+  "reached": 7,
+  "stall_contacts": []
+ },
+ "back": {
+  "distance_m": 83.422744567506,
+  "end": "(137.9593, 11.29593, 99.4223)",
+  "end_support": {
+   "h": 11.2763233184814,
+   "mesh": "COL_Jiefang24_PublicFlags",
+   "normal_y": 0.982474565505981
+  },
+  "floor_samples_by_mesh": {
+   "COL_EastSeam_BatteredShoulder": 15,
+   "COL_EastSeam_Walkway": 6,
+   "COL_GuocoLow_PublicReturnFlags": 22,
+   "COL_Jiefang24_PublicFlags": 8,
+   "COL_Jiefang25_JoinedFlags": 11,
+   "COL_Jiefang25_RegisteredStoneSteps": 8,
+   "COL_Outer500_Surface_08_03": 52,
+   "COL_Outer500_Surface_09_03": 30
+  },
+  "goals": 7,
+  "max_frame_displacement_m": 0.0999068394303322,
+  "max_unfloored_ticks": 0,
+  "name": "frontage_lower_back",
+  "pass": true,
+  "reached": 7,
+  "stall_contacts": []
+ },
+ "reverse_repositions": 0,
+ "closure_m": 0.046499740332365,
+ "cross_sections": 29,
+ "cross_rays": 87,
+ "fine_rays": 640,
+ "fine_missing": 0,
+ "transverse_missing": 0,
+ "max_new_paving_join_rise_m": 0.0191812515258789,
+ "max_lip_at_4mm_m": 0.00527477264404297,
+ "runtime_materials": 4,
+ "tree_clearance": {
+  "mesh": "Outer500_Plant_065",
+  "trunk_en": [
+   170.0,
+   -103.0
+  ],
+  "runtime_cylinder_radius_m": 0.1389546614239726,
+  "axis_to_stone_m": 0.38500351871416433,
+  "bark_clearance_to_stone_m": 0.24604885729019174,
+  "axis_to_first_soil_triangle_m": 0.19852010089782654,
+  "through_trunk_clear_paved_width_m": 1.307101587932708,
+  "centerline_offset_from_trunk_m": 0.4221029607428874,
+  "source_opening_m": [
+   1.12,
+   0.9
+  ]
+ },
+ "unchanged_historic_height_probes": [
+  {
+   "before_rise_m": 0.00331401824951172,
+   "candidate_rise_m": 0.0013275146484375,
+   "rays": [
+    {
+     "candidate": {
+      "h": 15.947265625,
+      "mesh": "COL_Jiefang25_JoinedFlags",
+      "normal_y": 0.981027722358704
+     },
+     "en": [
+      165.708343505859,
+      -104.178253173828
+     ],
+     "previous_h": 15.947265625,
+     "previous_mesh": "COL_Jiefang25_JoinedFlags"
+    },
+    {
+     "candidate": {
+      "h": 15.9485931396484,
+      "mesh": "COL_GuocoLow_PublicReturnFlags",
+      "normal_y": 0.889233887195587
+     },
+     "en": [
+      165.742370605469,
+      -104.196128845215
+     ],
+     "previous_h": 15.9505796432495,
+     "previous_mesh": "COL_GuocoLow_PublicReturnFlags"
+    }
+   ]
+  },
+  {
+   "before_rise_m": 0.0382452011108398,
+   "candidate_rise_m": 0.0191812515258789,
+   "rays": [
+    {
+     "candidate": {
+      "h": 15.8997173309326,
+      "mesh": "COL_GuocoLow_PublicReturnFlags",
+      "normal_y": 0.911936104297638
+     },
+     "en": [
+      165.844421386719,
+      -104.249778747559
+     ],
+     "previous_h": 15.9187812805176,
+     "previous_mesh": "COL_GuocoLow_PublicReturnFlags"
+    },
+    {
+     "candidate": {
+      "h": 15.8805360794067,
+      "mesh": "COL_EastSeam_Walkway",
+      "normal_y": 0.917115807533264
+     },
+     "en": [
+      165.878433227539,
+      -104.26766204834
+     ],
+     "previous_h": 15.8805360794067,
+     "previous_mesh": "COL_EastSeam_Walkway"
+    }
+   ]
+  },
+  {
+   "before_rise_m": 0.182151794433594,
+   "candidate_rise_m": 0.0309057235717773,
+   "rays": [
+    {
+     "candidate": {
+      "h": 15.7139377593994,
+      "mesh": "COL_EastSeam_Walkway",
+      "normal_y": 0.959024131298065
+     },
+     "en": [
+      166.286651611328,
+      -104.482246398926
+     ],
+     "previous_h": 15.7139377593994,
+     "previous_mesh": "COL_EastSeam_Walkway"
+    },
+    {
+     "candidate": {
+      "h": 15.7448434829712,
+      "mesh": "COL_EastSeam_Walkway",
+      "normal_y": 0.2458506077528
+     },
+     "en": [
+      166.320663452148,
+      -104.500129699707
+     ],
+     "previous_h": 15.896089553833,
+     "previous_mesh": "COL_GuocoLow_PublicReturnFlags"
+    }
+   ]
+  },
+  {
+   "before_rise_m": 0.120822906494141,
+   "candidate_rise_m": 0.0304231643676758,
+   "rays": [
+    {
+     "candidate": {
+      "h": 15.7448434829712,
+      "mesh": "COL_EastSeam_Walkway",
+      "normal_y": 0.2458506077528
+     },
+     "en": [
+      166.320663452148,
+      -104.500129699707
+     ],
+     "previous_h": 15.896089553833,
+     "previous_mesh": "COL_GuocoLow_PublicReturnFlags"
+    },
+    {
+     "candidate": {
+      "h": 15.7752666473389,
+      "mesh": "COL_EastSeam_Walkway",
+      "normal_y": 0.869147777557373
+     },
+     "en": [
+      166.354690551758,
+      -104.518013000488
+     ],
+     "previous_h": 15.7752666473389,
+     "previous_mesh": "COL_EastSeam_Walkway"
+    }
+   ]
+  },
+  {
+   "before_rise_m": 0.15507984161377,
+   "candidate_rise_m": 0.00286197662353516,
+   "rays": [
+    {
+     "candidate": {
+      "h": 15.8230466842651,
+      "mesh": "COL_EastSeam_Walkway",
+      "normal_y": 0.89421021938324
+     },
+     "en": [
+      167.776519775391,
+      -104.828979492188
+     ],
+     "previous_h": 15.8230466842651,
+     "previous_mesh": "COL_EastSeam_Walkway"
+    },
+    {
+     "candidate": {
+      "h": 15.8201847076416,
+      "mesh": "COL_GuocoLow_PublicReturnFlags",
+      "normal_y": 0.950966536998749
+     },
+     "en": [
+      167.814361572266,
+      -104.821586608887
+     ],
+     "previous_h": 15.9781265258789,
+     "previous_mesh": "COL_GuocoLow_PublicReturnFlags"
+    }
+   ]
+  }
+ ],
+ "native_actor_out_back_m": [
+  83.538,
+  83.423
+ ],
+ "public_parent": [
+  {
+   "name": "lower_frontage_out",
+   "goals": 4,
+   "reached": 4,
+   "pass": true,
+   "distance_m": 27.7230373667553,
+   "max_frame_displacement_m": 0.0739753246307373,
+   "stall_contacts": []
+  },
+  {
+   "name": "lower_frontage_back",
+   "goals": 4,
+   "reached": 4,
+   "pass": true,
+   "distance_m": 27.7182223703712,
+   "max_frame_displacement_m": 0.071136362850666,
+   "stall_contacts": []
+  },
+  {
+   "name": "uphill_wall_out",
+   "goals": 3,
+   "reached": 3,
+   "pass": true,
+   "distance_m": 22.7732532946393,
+   "max_frame_displacement_m": 0.0878922268748283,
+   "stall_contacts": []
+  },
+  {
+   "name": "uphill_wall_back",
+   "goals": 3,
+   "reached": 3,
+   "pass": true,
+   "distance_m": 22.8097379878163,
+   "max_frame_displacement_m": 0.0716254487633705,
+   "stall_contacts": []
+  },
+  {
+   "name": "west_to_both_grades_out",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 23.1744093289599,
+   "max_frame_displacement_m": 0.0735245123505592,
+   "stall_contacts": []
+  },
+  {
+   "name": "west_to_both_grades_back",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 23.2020902428776,
+   "max_frame_displacement_m": 0.0727880671620369,
+   "stall_contacts": []
+  },
+  {
+   "name": "frontage_lower_out",
+   "goals": 7,
+   "reached": 2,
+   "pass": false,
+   "distance_m": 26.9161918468308,
+   "max_frame_displacement_m": 0.155082657933235,
+   "stall_contacts": [
+    {
+     "mesh": "COL_Jiefang25_StoneWingsAndHead",
+     "normal": "(-0.398108, 0.0, 0.917338)",
+     "position": "(164.0404, 18.06603, 96.45879)"
+    }
+   ]
+  },
+  {
+   "name": "frontage_lower_back",
+   "goals": 7,
+   "reached": 4,
+   "pass": false,
+   "distance_m": 57.1471243146807,
+   "max_frame_displacement_m": 0.0749839842319489,
+   "stall_contacts": [
+    {
+     "mesh": "COL_Jiefang25_StoneWingsAndHead",
+     "normal": "(0.72447, 0.0, -0.689306)",
+     "position": "(159.1771, 17.23446, 94.1607)"
+    }
+   ]
+  },
+  {
+   "name": "between_towers_out",
+   "goals": 6,
+   "reached": 6,
+   "pass": true,
+   "distance_m": 47.7865693103522,
+   "max_frame_displacement_m": 0.0735128298401833,
+   "stall_contacts": []
+  },
+  {
+   "name": "between_towers_back",
+   "goals": 6,
+   "reached": 6,
+   "pass": true,
+   "distance_m": 47.823080082424,
+   "max_frame_displacement_m": 0.0755610764026642,
+   "stall_contacts": []
+  },
+  {
+   "name": "frontage_upper_out",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 43.5091542052105,
+   "max_frame_displacement_m": 0.0741003006696701,
+   "stall_contacts": []
+  },
+  {
+   "name": "frontage_upper_back",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 43.562554191798,
+   "max_frame_displacement_m": 0.0764051005244255,
+   "stall_contacts": []
+  }
+ ],
+ "public_now": [
+  {
+   "name": "lower_frontage_out",
+   "goals": 4,
+   "reached": 4,
+   "pass": true,
+   "distance_m": 27.7230373667553,
+   "max_frame_displacement_m": 0.0739753246307373,
+   "stall_contacts": []
+  },
+  {
+   "name": "lower_frontage_back",
+   "goals": 4,
+   "reached": 4,
+   "pass": true,
+   "distance_m": 27.7182223703712,
+   "max_frame_displacement_m": 0.071136362850666,
+   "stall_contacts": []
+  },
+  {
+   "name": "uphill_wall_out",
+   "goals": 3,
+   "reached": 3,
+   "pass": true,
+   "distance_m": 22.7699621198699,
+   "max_frame_displacement_m": 0.0878922268748283,
+   "stall_contacts": []
+  },
+  {
+   "name": "uphill_wall_back",
+   "goals": 3,
+   "reached": 3,
+   "pass": true,
+   "distance_m": 22.8063387610018,
+   "max_frame_displacement_m": 0.0716985240578651,
+   "stall_contacts": []
+  },
+  {
+   "name": "west_to_both_grades_out",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 23.1744093289599,
+   "max_frame_displacement_m": 0.0735245123505592,
+   "stall_contacts": []
+  },
+  {
+   "name": "west_to_both_grades_back",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 23.2020902428776,
+   "max_frame_displacement_m": 0.0727880671620369,
+   "stall_contacts": []
+  },
+  {
+   "name": "frontage_lower_out",
+   "goals": 7,
+   "reached": 7,
+   "pass": true,
+   "distance_m": 83.5412296992727,
+   "max_frame_displacement_m": 0.0867114886641502,
+   "stall_contacts": []
+  },
+  {
+   "name": "frontage_lower_back",
+   "goals": 7,
+   "reached": 7,
+   "pass": true,
+   "distance_m": 83.5118716610596,
+   "max_frame_displacement_m": 0.10612078756094,
+   "stall_contacts": []
+  },
+  {
+   "name": "between_towers_out",
+   "goals": 6,
+   "reached": 6,
+   "pass": true,
+   "distance_m": 47.7865693103522,
+   "max_frame_displacement_m": 0.0735128298401833,
+   "stall_contacts": []
+  },
+  {
+   "name": "between_towers_back",
+   "goals": 6,
+   "reached": 6,
+   "pass": true,
+   "distance_m": 47.823080082424,
+   "max_frame_displacement_m": 0.0755610764026642,
+   "stall_contacts": []
+  },
+  {
+   "name": "frontage_upper_out",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 43.5115453125909,
+   "max_frame_displacement_m": 0.0741017982363701,
+   "stall_contacts": []
+  },
+  {
+   "name": "frontage_upper_back",
+   "goals": 5,
+   "reached": 5,
+   "pass": true,
+   "distance_m": 43.5635336637497,
+   "max_frame_displacement_m": 0.0764021575450897,
+   "stall_contacts": []
+  }
+ ],
+ "original_line_on_candidate": [
+  {
+   "name": "original_straight_out",
+   "goals": 7,
+   "reached": 2,
+   "pass": false,
+   "distance_m": 26.9180201592389,
+   "max_frame_displacement_m": 0.15508621931076,
+   "stall_contacts": [
+    {
+     "mesh": "COL_Jiefang25_StoneWingsAndHead",
+     "normal": "(-0.398108, 0.0, 0.917338)",
+     "position": "(164.042, 18.06676, 96.45948)"
+    }
+   ]
+  },
+  {
+   "name": "original_straight_back",
+   "goals": 7,
+   "reached": 7,
+   "pass": true,
+   "distance_m": 83.5630510482006,
+   "max_frame_displacement_m": 0.407521784305573,
+   "stall_contacts": []
+  }
+ ],
+ "gate25": [
+  {
+   "name": "25_street_to_exterior_door",
+   "goals": 8,
+   "reached": 8,
+   "pass": true,
+   "distance_m": 6.5336637571454,
+   "max_frame_displacement_m": 0.072549968957901,
+   "stall_contacts": []
+  },
+  {
+   "name": "25_door_back_to_street",
+   "goals": 8,
+   "reached": 8,
+   "pass": true,
+   "distance_m": 6.52615727484226,
+   "max_frame_displacement_m": 0.0954617187380791,
+   "stall_contacts": []
+  }
+ ],
+ "factory_corner": [
+  {
+   "name": "corner10_out",
+   "goals": 6,
+   "reached": 6,
+   "pass": true,
+   "distance_m": 24.0880631450564,
+   "max_frame_displacement_m": 0.0744811594486237,
+   "stall_contacts": []
+  },
+  {
+   "name": "corner10_back",
+   "goals": 6,
+   "reached": 6,
+   "pass": true,
+   "distance_m": 24.0858535710722,
+   "max_frame_displacement_m": 0.0748705565929413,
+   "stall_contacts": []
+  }
+ ],
+ "same_cameras": {
+  "west-approach": {
+   "before_sha256": "f3762749d77d8b86bb4c94a3da7bb5ec77649aeaeb40a0600aa83de39c052299",
+   "after_sha256": "023de36a77bb80b32136b0a447443b2b2366a7ea40118ecef4ba9a30309d2e55",
+   "pixels": 504000,
+   "pixels_changed": 135,
+   "max_channel_change_over_12": 95,
+   "wanted_cells": [
+    9,
+    8,
+    14,
+    4,
+    13
+   ],
+   "matrices_equal": true
+  },
+  "east-return": {
+   "before_sha256": "b7e0165df5873cb6ccf1b8474d42281181cfdcb779b95d72defd3136b8894b0e",
+   "after_sha256": "e7831c0d0816a1c57a554668e3bb2590a7eeef2778f75d62fe04571efb326530",
+   "pixels": 504000,
+   "pixels_changed": 67235,
+   "max_channel_change_over_12": 66388,
+   "wanted_cells": [
+    9,
+    8,
+    14,
+    4,
+    3
+   ],
+   "matrices_equal": true
+  },
+  "stair-public-eye": {
+   "before_sha256": "67f8f275e95a77762efdf03229d85ffe34c1254874ef62dafaa22b04ba6774f5",
+   "after_sha256": "67f8f275e95a77762efdf03229d85ffe34c1254874ef62dafaa22b04ba6774f5",
+   "pixels": 504000,
+   "pixels_changed": 0,
+   "max_channel_change_over_12": 0,
+   "wanted_cells": [
+    9,
+    8,
+    4,
+    3,
+    14
+   ],
+   "matrices_equal": true
+  },
+  "tree-well": {
+   "before_sha256": "78b27aacdb9743ee6a27cb0d529f0691cd9ad01a23c62d1995f37fc6e6d220d9",
+   "after_sha256": "bb25e980b0fb1b7c90d3d2518f66035f5a722199bf0723871870596ec29f9099",
+   "pixels": 504000,
+   "pixels_changed": 144772,
+   "max_channel_change_over_12": 142505,
+   "wanted_cells": [
+    9,
+    8,
+    4,
+    3,
+    14
+   ],
+   "matrices_equal": true
+  }
+ },
+ "source_blender": "4.3.2",
+ "cell_verification": {
+  "all_resource_hashes_match": true,
+  "members": 893,
+  "changed_members": [
+   ".cq_district_cells/g841.res",
+   ".cq_district_cells/far9.res",
+   ".cq_district_cells/near9.res",
+   ".cq_district_cells/manifest.json"
+  ],
+  "manifest_sha256": "d560c67bde8f7abd03b40aad7cf0041cc7c49207e1f2ade3dd4e7d94d7ee625a",
+  "patch_sha256": "c8ff73155e3b26bb6ed27500c77fba696e0c593a53e4e3309cca41c8be609147"
+ },
+ "native_images": {
+  "east-return-after.png": {
+   "bytes": 690157,
+   "sha256": "e7831c0d0816a1c57a554668e3bb2590a7eeef2778f75d62fe04571efb326530"
+  },
+  "east-return-before-tree-well.png": {
+   "bytes": 690048,
+   "sha256": "b4965ef62656530f73554d90536c08e3a96b9aa3662688143ab792f9133eab16"
+  },
+  "east-return-before.png": {
+   "bytes": 666969,
+   "sha256": "b7e0165df5873cb6ccf1b8474d42281181cfdcb779b95d72defd3136b8894b0e"
+  },
+  "player-east-turn.png": {
+   "bytes": 751490,
+   "sha256": "36506b5d0990b6a37464db376637a44333356db1aa3fd2d8cb3faccc3d69d325"
+  },
+  "player-frontage_lower_back_on_paving.png": {
+   "bytes": 493272,
+   "sha256": "aaac962ce7db5ef7ecfe22e7ac414eedac25c1f0dd2b4a24e4e2af93bc573ee4"
+  },
+  "player-frontage_lower_out_on_paving.png": {
+   "bytes": 494656,
+   "sha256": "e5573a3282276958c0e4d2f03b4ebaa6ef7844aec6b0455cd12cb05caad502a4"
+  },
+  "player-street-returned.png": {
+   "bytes": 547765,
+   "sha256": "b42f53487a96f542a857d389468b2a654b569fa89e00799352f2bc47d4311c1f"
+  },
+  "player-street-start.png": {
+   "bytes": 516136,
+   "sha256": "81c8931976b5551fcd03c8a600417dcc3552ebadb65f0f7ee420918121d3ae21"
+  },
+  "stair-public-eye-after.png": {
+   "bytes": 383600,
+   "sha256": "67f8f275e95a77762efdf03229d85ffe34c1254874ef62dafaa22b04ba6774f5"
+  },
+  "stair-public-eye-before.png": {
+   "bytes": 383600,
+   "sha256": "67f8f275e95a77762efdf03229d85ffe34c1254874ef62dafaa22b04ba6774f5"
+  },
+  "tree-well-after.png": {
+   "bytes": 799474,
+   "sha256": "bb25e980b0fb1b7c90d3d2518f66035f5a722199bf0723871870596ec29f9099"
+  },
+  "tree-well-before.png": {
+   "bytes": 798060,
+   "sha256": "78b27aacdb9743ee6a27cb0d529f0691cd9ad01a23c62d1995f37fc6e6d220d9"
+  },
+  "west-approach-after.png": {
+   "bytes": 440992,
+   "sha256": "023de36a77bb80b32136b0a447443b2b2366a7ea40118ecef4ba9a30309d2e55"
+  },
+  "west-approach-before.png": {
+   "bytes": 440734,
+   "sha256": "f3762749d77d8b86bb4c94a3da7bb5ec77649aeaeb40a0600aa83de39c052299"
+  }
+ },
+ "raw_runs_sha256": "6e8e6f4cd18566047c266d0e9bcaa71b8243479ce6d3a3515110f82748c473d4"
+}

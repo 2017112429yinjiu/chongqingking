@@ -17,6 +17,8 @@ const CORNER10_BASE_MANIFEST := "16531bf566f466b7a6830f9911e703cc9226efbfe8ddf26
 const CORNER10_PATCH := "res://assets/district_500/corner10-cells.zip"
 const COURT_BASE_MANIFEST := "69f4c3ac72ca12db4204c2cb1dbf05136bdc9a0ad1eee08b1eea40b021d57e62"
 const COURT_PATCH := "res://assets/district_500/school-court-cells.zip"
+const GUOCO_LOW_BASE_MANIFEST := "c9772348a5b91343aea3838b6fbf309317a6c695a71a8f1914ef5fb3a0b6eb86"
+const GUOCO_LOW_PATCH := "res://assets/district_500/guoco-low-street-cells.zip"
 const HIGH_LIMIT := 5
 const RESIDENT_LIMIT := 8
 const LOAD_LIMIT := 2
@@ -84,6 +86,9 @@ func install(scene: Node3D) -> bool:
 			return false
 	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == COURT_BASE_MANIFEST:
 		if not ProjectSettings.load_resource_pack(COURT_PATCH,true):
+			return false
+	if archive == ARCHIVE and FileAccess.get_sha256(ROOT+"manifest.json") == GUOCO_LOW_BASE_MANIFEST:
+		if not ProjectSettings.load_resource_pack(GUOCO_LOW_PATCH,true):
 			return false
 	var guide: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"manifest.json"))
 	if guide.get("version",0)!=1 or guide.get("cells",[]).size()!=25:return false

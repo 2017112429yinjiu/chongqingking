@@ -460,6 +460,11 @@ if public_jiefang and os.environ.get("CQ_JIEFANG_GATE25_PARENT") != "1":
         gate_model.objects = gate25["new_meshes"] + gate25["replacement_meshes"]
     for item in gate_model.objects:
         collection.objects.link(item)
+    low_source = factory_dir.parent / "player_return22/guoco_lower/guoco-low-street.blend"
+    with bpy.data.libraries.load(str(low_source), link=True, relative=True) as (_, low_layer):
+        low_layer.objects = ["COL_GuocoLow_PublicReturnFlags"]
+    for item in low_layer.objects:
+        collection.objects.link(item)
 grade_source = factory_dir / "nanqu_rail_grade/nanqu-rail-grade.blend"
 if western_active and os.environ.get("CQ_ZHONGXING10_ARCADE_PARENT") != "1":
     arcade = json.loads((group_assets / "zhongxing-arcade10.json").read_bytes())

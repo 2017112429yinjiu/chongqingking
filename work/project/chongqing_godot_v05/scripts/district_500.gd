@@ -433,6 +433,11 @@ static func install(city: Node3D) -> Dictionary:
 		var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(asset + ".json"))
 		install_street_group(district, asset + ".glb", asset + ".json", "JiefangFactoryCorner")
 		player_points.merge(plan.player_points)
+	if district.has_node("GuocoFrontages") and district.has_node("Jiefang25StreetGate"):
+		var asset := "res://assets/district_500/guoco-low-street"
+		var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(asset + ".json"))
+		install_street_group(district, asset + ".glb", asset + ".json", "GuocoLowStreetReturn")
+		player_points.merge(plan.player_points)
 	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")

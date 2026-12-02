@@ -1,0 +1,580 @@
+{
+ "new_meshes": [
+  "COL_GuocoLow_PublicReturnFlags"
+ ],
+ "retired_objects": [],
+ "replacement_meshes": [],
+ "borrowed_materials": {},
+ "trees": [],
+ "pbr_maps": {
+  "Guoco-Low-Street review jointed grey street flags": [
+   "res://assets/district_500/jiefang_textures/factory-flags-nor.png",
+   "res://assets/district_500/jiefang_textures/factory-flags-rough.png",
+   false,
+   0.63,
+   0.5
+  ],
+  "Guoco-Low-Street review sawn grey edging": [
+   "res://assets/chongqing_district_stone_floor_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_stone_floor_rough_2k.png",
+   false,
+   0.56,
+   0.38
+  ],
+  "Guoco-Low-Street review exposed bedding stone": [
+   "res://assets/chongqing_district_concrete_wall_006_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_concrete_wall_006_rough_2k.png",
+   false,
+   0.52,
+   0.38
+  ],
+  "Guoco-Low-Street review permeable tree bed": [
+   "res://assets/chongqing_district_leaf_scattered_gravel_nor_gl_2k.jpg",
+   "res://assets/chongqing_district_leaf_scattered_gravel_rough_2k.png",
+   false,
+   0.68,
+   0.38
+  ]
+ },
+ "surface_tints": {
+  "Guoco-Low-Street review jointed grey street flags": [
+   0.92,
+   0.94,
+   0.93
+  ],
+  "Guoco-Low-Street review sawn grey edging": [
+   0.64,
+   0.69,
+   0.68
+  ],
+  "Guoco-Low-Street review exposed bedding stone": [
+   0.65,
+   0.66,
+   0.63
+  ],
+  "Guoco-Low-Street review permeable tree bed": [
+   0.62,
+   0.56,
+   0.43
+  ]
+ },
+ "surface_textures": {
+  "Guoco-Low-Street review jointed grey street flags": "res://assets/district_500/jiefang_textures/factory-flags-diff.png",
+  "Guoco-Low-Street review sawn grey edging": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+  "Guoco-Low-Street review exposed bedding stone": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+  "Guoco-Low-Street review permeable tree bed": "res://assets/chongqing_district_leaf_scattered_gravel_diff_2k.jpg"
+ },
+ "shaded_surface_fill": {
+  "Guoco-Low-Street review jointed grey street flags": [
+   0.11,
+   0.92,
+   0.94,
+   0.93
+  ],
+  "Guoco-Low-Street review sawn grey edging": [
+   0.12,
+   0.64,
+   0.69,
+   0.68
+  ],
+  "Guoco-Low-Street review exposed bedding stone": [
+   0.12,
+   0.65,
+   0.66,
+   0.63
+  ],
+  "Guoco-Low-Street review permeable tree bed": [
+   0.12,
+   0.62,
+   0.56,
+   0.43
+  ]
+ },
+ "player_points": {
+  "guoco-low": [
+   [
+    138,
+    -99.4,
+    11.283
+   ],
+   [
+    145,
+    -100,
+    12.9
+   ]
+  ],
+  "guoco-low-return": [
+   [
+    216,
+    -94,
+    14.018
+   ],
+   [
+    202,
+    -95,
+    15.7
+   ]
+  ]
+ },
+ "walk_route_en": [
+  [
+   138,
+   -99.4
+  ],
+  [
+   145,
+   -100
+  ],
+  [
+   157,
+   -99.6
+  ],
+  [
+   167.55792,
+   -105.15057
+  ],
+  [
+   176,
+   -95.5
+  ],
+  [
+   188,
+   -94.9
+  ],
+  [
+   202,
+   -95
+  ],
+  [
+   216,
+   -94
+  ]
+ ],
+ "public_width_m": 1.86,
+ "new_ground_m2": 25.2324,
+ "protected_ground_m2": 21.7533,
+ "retained_tree": {
+  "name": "Outer500_Plant_065",
+  "trunk_en": [
+   170.0,
+   -103.0
+  ],
+  "mesh_enu": [
+   170.0,
+   -103.0,
+   16.357093
+  ],
+  "existing_soil_height_m": 16.390381,
+  "trunk_radius_m": 0.1389546614239726,
+  "root_aperture_radius_m": 0.19895466142397258,
+  "soil_opening_m": [
+   1.12,
+   0.9
+  ],
+  "level_clear_path_width_m": 1.3071,
+  "soil_area_m2": 0.884,
+  "material_probes_en": [
+   [
+    170.31228645502773,
+    -102.74173236748246
+   ],
+   [
+    169.78555941153274,
+    -103.34386077708547
+   ]
+  ],
+  "stone_lip_probes_en": [
+   [
+    170.44396821590146,
+    -102.59120026508171
+   ],
+   [
+    169.653877650659,
+    -103.49439287948621
+   ]
+  ]
+ },
+ "surface_sections": [
+  {
+   "station_m": 0.0,
+   "en": [
+    157.0,
+    -99.6
+   ],
+   "terrain_h": 14.78968,
+   "designed_h": 14.85359,
+   "retained_top": [
+    [
+     "COL_Jiefang25_RegisteredStoneSteps",
+     14.85058829697342
+    ]
+   ]
+  },
+  {
+   "station_m": 0.884,
+   "en": [
+    157.7824,
+    -100.0113
+   ],
+   "terrain_h": 14.92538,
+   "designed_h": 14.99762,
+   "retained_top": [
+    [
+     "COL_Jiefang25_RegisteredStoneSteps",
+     14.994619023753554
+    ]
+   ]
+  },
+  {
+   "station_m": 1.768,
+   "en": [
+    158.5648,
+    -100.4226
+   ],
+   "terrain_h": 15.05411,
+   "designed_h": 15.13451,
+   "retained_top": [
+    [
+     "COL_Jiefang25_RegisteredStoneSteps",
+     15.131509812382314
+    ]
+   ]
+  },
+  {
+   "station_m": 2.652,
+   "en": [
+    159.3472,
+    -100.834
+   ],
+   "terrain_h": 15.17832,
+   "designed_h": 15.26752,
+   "retained_top": [
+    [
+     "COL_Jiefang25_RegisteredStoneSteps",
+     15.264524807851894
+    ]
+   ]
+  },
+  {
+   "station_m": 3.536,
+   "en": [
+    160.1296,
+    -101.2453
+   ],
+   "terrain_h": 15.29895,
+   "designed_h": 15.39617,
+   "retained_top": [
+    [
+     "COL_Jiefang25_RegisteredStoneSteps",
+     15.393166879501276
+    ]
+   ]
+  },
+  {
+   "station_m": 4.42,
+   "en": [
+    160.912,
+    -101.6566
+   ],
+   "terrain_h": 15.41178,
+   "designed_h": 15.5171,
+   "retained_top": [
+    [
+     "COL_Jiefang25_JoinedFlags",
+     15.512061376943027
+    ],
+    [
+     "COL_Jiefang25_RegisteredStoneSteps",
+     15.514100543313813
+    ]
+   ]
+  },
+  {
+   "station_m": 5.304,
+   "en": [
+    161.6944,
+    -102.0679
+   ],
+   "terrain_h": 15.52044,
+   "designed_h": 15.62137,
+   "retained_top": [
+    [
+     "COL_Jiefang25_JoinedFlags",
+     15.618366506495146
+    ]
+   ]
+  },
+  {
+   "station_m": 6.187,
+   "en": [
+    162.4768,
+    -102.4793
+   ],
+   "terrain_h": 15.71656,
+   "designed_h": 15.71956,
+   "retained_top": [
+    [
+     "COL_Jiefang25_JoinedFlags",
+     15.716556357878762
+    ]
+   ]
+  },
+  {
+   "station_m": 7.071,
+   "en": [
+    163.2592,
+    -102.8906
+   ],
+   "terrain_h": 15.80741,
+   "designed_h": 15.81041,
+   "retained_top": [
+    [
+     "COL_Jiefang25_JoinedFlags",
+     15.80741011858047
+    ]
+   ]
+  },
+  {
+   "station_m": 7.955,
+   "en": [
+    164.0416,
+    -103.3019
+   ],
+   "terrain_h": 15.8792,
+   "designed_h": 15.8822,
+   "retained_top": [
+    [
+     "COL_Jiefang25_JoinedFlags",
+     15.879202137813145
+    ]
+   ]
+  },
+  {
+   "station_m": 8.839,
+   "en": [
+    164.8239,
+    -103.7132
+   ],
+   "terrain_h": 15.91837,
+   "designed_h": 15.92137,
+   "retained_top": [
+    [
+     "COL_Jiefang25_JoinedFlags",
+     15.91836587918808
+    ]
+   ]
+  },
+  {
+   "station_m": 9.723,
+   "en": [
+    165.6063,
+    -104.1246
+   ],
+   "terrain_h": 15.94488,
+   "designed_h": 15.94788,
+   "retained_top": [
+    [
+     "COL_Jiefang25_JoinedFlags",
+     15.944874626846252
+    ]
+   ]
+  },
+  {
+   "station_m": 10.607,
+   "en": [
+    166.3887,
+    -104.5359
+   ],
+   "terrain_h": 15.78248,
+   "designed_h": 15.78548,
+   "retained_top": [
+    [
+     "COL_EastSeam_Walkway",
+     15.78248143162303
+    ]
+   ]
+  },
+  {
+   "station_m": 11.491,
+   "en": [
+    167.1711,
+    -104.9472
+   ],
+   "terrain_h": 15.93291,
+   "designed_h": 15.93591,
+   "retained_top": [
+    [
+     "COL_EastSeam_Walkway",
+     15.932910872438505
+    ]
+   ]
+  },
+  {
+   "station_m": 12.375,
+   "en": [
+    167.8522,
+    -104.8142
+   ],
+   "terrain_h": 15.82475,
+   "designed_h": 15.82775,
+   "retained_top": []
+  },
+  {
+   "station_m": 13.259,
+   "en": [
+    168.4342,
+    -104.1489
+   ],
+   "terrain_h": 16.1053,
+   "designed_h": 16.1373,
+   "retained_top": []
+  },
+  {
+   "station_m": 14.143,
+   "en": [
+    169.0162,
+    -103.4836
+   ],
+   "terrain_h": 16.23837,
+   "designed_h": 16.27037,
+   "retained_top": []
+  },
+  {
+   "station_m": 15.027,
+   "en": [
+    169.5982,
+    -102.8183
+   ],
+   "terrain_h": 16.37374,
+   "designed_h": 16.40574,
+   "retained_top": []
+  },
+  {
+   "station_m": 15.911,
+   "en": [
+    170.1801,
+    -102.153
+   ],
+   "terrain_h": 16.50809,
+   "designed_h": 16.54009,
+   "retained_top": []
+  },
+  {
+   "station_m": 16.795,
+   "en": [
+    170.7621,
+    -101.4877
+   ],
+   "terrain_h": 16.64474,
+   "designed_h": 16.67674,
+   "retained_top": []
+  },
+  {
+   "station_m": 17.679,
+   "en": [
+    171.3441,
+    -100.8224
+   ],
+   "terrain_h": 16.78119,
+   "designed_h": 16.81319,
+   "retained_top": []
+  },
+  {
+   "station_m": 18.562,
+   "en": [
+    171.9261,
+    -100.1571
+   ],
+   "terrain_h": 16.91117,
+   "designed_h": 16.94317,
+   "retained_top": []
+  },
+  {
+   "station_m": 19.446,
+   "en": [
+    172.5081,
+    -99.4918
+   ],
+   "terrain_h": 17.05047,
+   "designed_h": 17.08247,
+   "retained_top": []
+  },
+  {
+   "station_m": 20.33,
+   "en": [
+    173.0901,
+    -98.8265
+   ],
+   "terrain_h": 17.18923,
+   "designed_h": 17.22123,
+   "retained_top": []
+  },
+  {
+   "station_m": 21.214,
+   "en": [
+    173.6721,
+    -98.1612
+   ],
+   "terrain_h": 17.32374,
+   "designed_h": 17.35574,
+   "retained_top": []
+  },
+  {
+   "station_m": 22.098,
+   "en": [
+    174.254,
+    -97.4959
+   ],
+   "terrain_h": 17.44989,
+   "designed_h": 17.48189,
+   "retained_top": []
+  },
+  {
+   "station_m": 22.982,
+   "en": [
+    174.836,
+    -96.8306
+   ],
+   "terrain_h": 17.568,
+   "designed_h": 17.6,
+   "retained_top": []
+  },
+  {
+   "station_m": 23.866,
+   "en": [
+    175.418,
+    -96.1653
+   ],
+   "terrain_h": 17.67662,
+   "designed_h": 17.70862,
+   "retained_top": []
+  },
+  {
+   "station_m": 24.75,
+   "en": [
+    176.0,
+    -95.5
+   ],
+   "terrain_h": 17.78429,
+   "designed_h": 17.79829,
+   "retained_top": []
+  }
+ ],
+ "retained_meshes": {
+  "jiefang-gate25-finish.glb": [
+   "COL_Jiefang25_JoinedFlags",
+   "COL_Jiefang25_RegisteredStoneSteps"
+  ],
+  "jiefang-public-02-24-25-26.glb": [
+   "COL_Jiefang25_PublicFlags"
+  ],
+  "east-road-seam-09b.glb": [
+   "COL_EastSeam_Walkway",
+   "COL_EastSeam_Kerb",
+   "COL_EastSeam_Jiefang",
+   "COL_Outer500_Surface_08_02",
+   "COL_Outer500_Surface_08_03",
+   "COL_EastSeam_BatteredShoulder"
+  ]
+ }
+}

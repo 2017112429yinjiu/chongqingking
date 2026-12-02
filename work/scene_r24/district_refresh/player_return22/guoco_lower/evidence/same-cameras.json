@@ -1,0 +1,83 @@
+{
+  "setup": {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.6.3-stable (official)",
+    "renderer": "gl_compatibility",
+    "window_pixels": [
+      900,
+      560
+    ],
+    "sun_rotation_rad": [
+      -0.498543679714203,
+      1.08210408687592,
+      0.0
+    ],
+    "sun_energy": 0.819999992847443,
+    "sun_shadows": false,
+    "root_3d_scale": 1.0,
+    "normal_paging": true,
+    "scene": "res://first_shift.tscn"
+  },
+  "pairs": {
+    "west-approach": {
+      "before_sha256": "f3762749d77d8b86bb4c94a3da7bb5ec77649aeaeb40a0600aa83de39c052299",
+      "after_sha256": "023de36a77bb80b32136b0a447443b2b2366a7ea40118ecef4ba9a30309d2e55",
+      "pixels": 504000,
+      "pixels_changed": 135,
+      "max_channel_change_over_12": 95,
+      "wanted_cells": [
+        9,
+        8,
+        14,
+        4,
+        13
+      ],
+      "matrices_equal": true
+    },
+    "east-return": {
+      "before_sha256": "b7e0165df5873cb6ccf1b8474d42281181cfdcb779b95d72defd3136b8894b0e",
+      "after_sha256": "e7831c0d0816a1c57a554668e3bb2590a7eeef2778f75d62fe04571efb326530",
+      "pixels": 504000,
+      "pixels_changed": 67235,
+      "max_channel_change_over_12": 66388,
+      "wanted_cells": [
+        9,
+        8,
+        14,
+        4,
+        3
+      ],
+      "matrices_equal": true
+    },
+    "stair-public-eye": {
+      "before_sha256": "67f8f275e95a77762efdf03229d85ffe34c1254874ef62dafaa22b04ba6774f5",
+      "after_sha256": "67f8f275e95a77762efdf03229d85ffe34c1254874ef62dafaa22b04ba6774f5",
+      "pixels": 504000,
+      "pixels_changed": 0,
+      "max_channel_change_over_12": 0,
+      "wanted_cells": [
+        9,
+        8,
+        4,
+        3,
+        14
+      ],
+      "matrices_equal": true
+    },
+    "tree-well": {
+      "before_sha256": "78b27aacdb9743ee6a27cb0d529f0691cd9ad01a23c62d1995f37fc6e6d220d9",
+      "after_sha256": "bb25e980b0fb1b7c90d3d2518f66035f5a722199bf0723871870596ec29f9099",
+      "pixels": 504000,
+      "pixels_changed": 144772,
+      "max_channel_change_over_12": 142505,
+      "wanted_cells": [
+        9,
+        8,
+        4,
+        3,
+        14
+      ],
+      "matrices_equal": true
+    }
+  }
+}

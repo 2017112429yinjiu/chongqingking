@@ -19,7 +19,7 @@ from riverside import make_strip, material, terrain_faces
 PLOT_IDS = (74, 75, 76)
 FACTORY_OBJECTS = ('COL_Guoco_MatchFactory_704006706', 'Guoco_MatchFactory_BrickPiersAndCasements', 'Guoco_MatchFactory_HippedGableSmallTiles')
 WALKS = {
-    'frontage_lower': [[138,-99.4],[145,-100],[157,-99.6],[164,-95.6],[176,-95.5],[188,-94.9],[202,-95],[216,-94]],
+    'frontage_lower': [[138,-99.4],[145,-100],[157,-99.6],[167.55792,-105.15057],[176,-95.5],[188,-94.9],[202,-95],[216,-94]],
     'between_towers': [[192,-99],[192,-91],[192,-82],[192,-75],[192,-66],[192,-57],[191,-51]],
     'frontage_upper': [[177,-54],[184,-53],[193,-53],[201,-53],[206,-49],[219,-46]],
 }

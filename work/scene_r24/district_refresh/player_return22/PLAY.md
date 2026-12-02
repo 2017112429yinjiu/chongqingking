@@ -6,6 +6,8 @@
 
 用 `--explore-500 --refresh-plot=corner10` 从解放西路石铺步带出发，绕过火柴坊西端，登上另一层街面后可原路回到街边。[同机位返图和走测](corner10/evidence/README.md)
 
+国浩低街在火柴坊旁。Windows 可双击[试玩第10格国浩低街](../../../试玩第10格国浩低街.cmd)。用 `--explore-500 --refresh-plot=guoco-low` 从西端沿街向东走，经过 25 号石阶时沿公共铺面绕过门翼。东端反向入口为 `guoco-low-return`。[原阻挡、原生前后图和实走](guoco_lower/README.md)
+
 ## 格 09 南区路裙房
 
 从 72 号街肩向弧窗西端走，用 `--explore-500 --refresh-plot=podium09`。沿赭红石面前的步带可以折返。[固定图和实走](podium09/README.md)
