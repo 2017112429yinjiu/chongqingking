@@ -1,6 +1,7 @@
 extends Node3D
 ## One registered street, gate, courtyard and player. Crossing is measured at the masonry sill.
 const MODEL := preload("res://assets/school_court/school-court.glb")
+const STREET_SIDE := preload("res://assets/school_court/street-side-campus.glb")
 const SITE := "res://assets/district_500/dec03-school-site.json"
 const GATE_HALF_WIDTH := 1.52
 var actor
@@ -49,7 +50,24 @@ func setup(explorer) -> void:
 			var shape := CollisionShape3D.new()
 			shape.shape = surface
 			body.add_child(shape)
+	install_street_side()
 	process_physics_priority=10
+
+func install_street_side() -> void:
+	var frontage := STREET_SIDE.instantiate() as Node3D
+	frontage.name = "StreetSideCampus"
+	add_child(frontage)
+	for mesh: MeshInstance3D in frontage.find_children("*", "MeshInstance3D", true, false):
+		if str(mesh.name).begins_with("COL_") or mesh.name == "LowerYardBaskets":
+			var body := StaticBody3D.new()
+			body.name = "CampusSupport"
+			body.collision_mask = 0
+			var shape := CollisionShape3D.new()
+			var surface := mesh.mesh.create_trimesh_shape()
+			surface.backface_collision = true
+			shape.shape = surface
+			body.add_child(shape)
+			mesh.add_child(body)
 
 func to_gate(world: Vector3) -> Vector3:
 	return gate_pose.affine_inverse()*world
