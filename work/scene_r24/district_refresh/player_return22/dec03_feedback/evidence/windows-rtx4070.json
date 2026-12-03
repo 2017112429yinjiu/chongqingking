@@ -1,0 +1,344 @@
+{
+  "candidate": "99ce6fe25921b20fd2f4427b80f717dba4ab4cba",
+  "reference": "2467cc845f8d2658ef56fc56b7e85aa1339588cd",
+  "east_control_before_fix": "79afbc31c1a8878caf7d199ce6b6eec4615b6e8a",
+  "godot": "4.6.3-stable (official)",
+  "renderer": "forward_plus",
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "entry": "res://first_shift.tscn",
+  "campus": {
+    "fictional_design": true,
+    "gate_entries": 2,
+    "distance_m": {
+      "back": 93.5267041978659,
+      "out": 93.4409678280354
+    },
+    "return_error_m": 0.0991624966263771,
+    "world_translation": false,
+    "stages": 7,
+    "waypoints_reached": 60,
+    "airborne_frames_max": 0
+  },
+  "streets": {
+    "assertions_passed": 65,
+    "assertions_total": 65,
+    "first_contact_probes": 22,
+    "return_walks": [
+      {
+        "name": "03_residence42_original_stair",
+        "passed_directions": 2,
+        "return_error_m": 0.18
+      },
+      {
+        "name": "04_capped_street_edge",
+        "passed_directions": 2,
+        "return_error_m": 0.146
+      },
+      {
+        "name": "05_tree_rear_path",
+        "passed_directions": 2,
+        "return_error_m": 0.157
+      },
+      {
+        "name": "06_east_rear_lane",
+        "passed_directions": 2,
+        "return_error_m": 0.185
+      },
+      {
+        "name": "08_lower_gable",
+        "passed_directions": 2,
+        "return_error_m": 0.174
+      },
+      {
+        "name": "09_grounded_corner_stairs",
+        "passed_directions": 2,
+        "return_error_m": 0.185
+      },
+      {
+        "name": "10_plinth_downhill_edge",
+        "passed_directions": 2,
+        "return_error_m": 0.101
+      },
+      {
+        "name": "11_west30_original_lane",
+        "passed_directions": 2,
+        "return_error_m": 0.14
+      },
+      {
+        "name": "11_window_to_threshold",
+        "passed_directions": 2,
+        "return_error_m": 0.157
+      }
+    ]
+  },
+  "r066": {
+    "passed": true,
+    "materials": 16,
+    "surfaces": 79
+  },
+  "east_wall": {
+    "east-full": {
+      "eye_height_above_support_m": [
+        1.65,
+        1.65,
+        1.65
+      ],
+      "visible_and_solid_wall_hits": 15,
+      "ray_count_including_below_grade": 20
+    },
+    "east-paged": {
+      "eye_height_above_support_m": [
+        1.65,
+        1.65,
+        1.65
+      ],
+      "visible_and_solid_wall_hits": 15,
+      "ray_count_including_below_grade": 20
+    },
+    "before_cross_sections": [
+      {
+        "edge": 0,
+        "contact": null
+      },
+      {
+        "edge": 1,
+        "contact": null
+      },
+      {
+        "edge": 2,
+        "contact": null
+      },
+      {
+        "edge": 3,
+        "contact": null
+      },
+      {
+        "edge": 4,
+        "contact": null
+      },
+      {
+        "edge": 6,
+        "contact": null
+      },
+      {
+        "edge": 7,
+        "contact": null
+      }
+    ],
+    "after_cross_sections": [
+      {
+        "edge": 0,
+        "contact": "COL_Dec03_EastOchrePlinth"
+      },
+      {
+        "edge": 1,
+        "contact": "COL_Dec03_EastOchrePlinth"
+      },
+      {
+        "edge": 2,
+        "contact": "COL_Dec03_EastOchrePlinth"
+      },
+      {
+        "edge": 3,
+        "contact": "COL_Dec03_EastOchrePlinth"
+      },
+      {
+        "edge": 4,
+        "contact": "COL_Dec03_EastOchrePlinth"
+      },
+      {
+        "edge": 6,
+        "contact": "COL_Dec03_EastOchrePlinth"
+      },
+      {
+        "edge": 7,
+        "contact": "COL_Dec03_EastOchrePlinth"
+      }
+    ]
+  },
+  "registered_views": [
+    {
+      "id": "01-court",
+      "before": "eebdf0eec89c34f4e3fef77782c41fb5bc06b3d2fc259c14a4e8e2fcf883e117",
+      "after": "2d197e462e64d1b94c1d440f1e994057fb806afe7fd6ee702d73fd2615601fad"
+    },
+    {
+      "id": "02-street-side",
+      "before": "45f53114331f3bc139db050c9aec5e0380a0c5009c7a665f4d32dd6f0b0103a8",
+      "after": "8aa23de1b95348a725e752ed12e19926155f3cb8b8be3147c45127d6f8514bff"
+    },
+    {
+      "id": "02-rear",
+      "before": "de63713a2aa4b2ea2d5934102e3a46eab9adecdd062aaa8f452811e48a51be26",
+      "after": "2ce91d64bac10038ff2e87bf6b809e1f587f49a48ac41e2400128a89b149656f"
+    },
+    {
+      "id": "03-stair-return",
+      "before": "8ec9db46d1cb074b609689528bbee0bc746c9c7069c88592988e1f830b2071ed",
+      "after": "e7305c4ab9455881693562bbe3b615076b3815b4012a9df2a0a9b09901677e26"
+    },
+    {
+      "id": "04-wall-up",
+      "before": "b302218818fd74cdcd0fd145546d0d2516c0cb13f9e5a6d2d5dc623012f40c66",
+      "after": "ada7a4df9547d7932359126a97e83267545216bfed9f273dac58a24d8ff631f7"
+    },
+    {
+      "id": "04-thin-end",
+      "before": "0560429504ab8a7b22c5f2b2fcad39e66c56b2bdf1081e445e27cf21df854a47",
+      "after": "d6fcc74b10f82c95e0da0d362a894248befa709f9608e3e890d26fbe60f6572c"
+    },
+    {
+      "id": "05-tree-foot",
+      "before": "d18d4e628ea16e79149997560602043601bfaadce251226d74b352fdc1c0a0f0",
+      "after": "10ce1f5178e08b5aafd2d195b567d59f14e4855602fa85352a4a685312b57f7d"
+    },
+    {
+      "id": "06-east-rear",
+      "before": "17e9e953fa9f5ec9756a9a2505e7ddce4eb26c50fa54e40f71d5f4bca0454de0",
+      "after": "c39c0d744e26a40d51ea562d8c3a663bfd202b388c1426afbe808f6b2ad4da5e"
+    },
+    {
+      "id": "07-rail",
+      "before": "0974afe830b44572691d0932081a9bf9f424a12f15af02ce417c3ecde92a8d68",
+      "after": "393d0ea3085946f4a5289f0e50c8ba7409e85e43343a5522abaeeb0f95202d35"
+    },
+    {
+      "id": "08-south-shell",
+      "before": "07de2e0b0009213a083768a2e997518ed200c100e507dc0e4a9e9f6477251446",
+      "after": "11cafc086dbf697fb04c0db792c2018c37f96033fd82f297ca1f8d8d6d6fcc72"
+    },
+    {
+      "id": "09-turn",
+      "before": "9b690c463524822f5bfe9694d4435ac8bd49ff7d357e8009d358b4aa6c84f637",
+      "after": "1b9de88a529ad815abd000e9580d7c55066255cd1b8a14ba857a014815ad583a"
+    },
+    {
+      "id": "10-west-foot",
+      "before": "9474d0df0fdd2ba138c7ed6a311f426422813f124bd6a5d75e7cd46afba62cc1",
+      "after": "0f8645c61d5a6891aaa8fe758f9bf9f6a095400ab34ce26058faedd7ed095160"
+    },
+    {
+      "id": "10-east-foot",
+      "before": "2919b747f6a6e4d53bc913df89e0c456edb1ff1b0b491912eeca4d99be6ef64c",
+      "after": "c279a39433190a4a81d3b43502445f09c6ea24cf1399c71972e7f918ab23e9bf"
+    },
+    {
+      "id": "11-walled-lane",
+      "before": "695660e1f2dd446341e858d43ca1f44193f4fe76808a04b16f893132784473b4",
+      "after": "6d9bdb528cbe0ce6fad01900064e9f739403984ac08c59b0db972022f5bb4402"
+    },
+    {
+      "id": "far-district",
+      "before": "f98a0eb41ac50ea7504233ff2fce49edaec0a1b64cb663a53bfb28526591439c",
+      "after": "a4fab2fd5d0d892890147eada85dfeca450c81aebcccc6bea00d997fe2367a53"
+    },
+    {
+      "id": "05-root-low",
+      "before": "fc2ea2274a4865d4cdb396f3ea6478f4ddce1f8ee0750b836997e998fd0b9ee8",
+      "after": "2a6b8abfb49949233e11f124b732bfe187dbe2b3c91a7670fe38ec9db185f081"
+    },
+    {
+      "id": "07-rail-side",
+      "before": "2b5b3a2d034a7ec79d211ef631808a257a18ac4434a43fbf52aafa115321ab81",
+      "after": "efc283d5d2f94f098251d780987b302490214a773df4e32ee43438bc96dd394e"
+    },
+    {
+      "id": "09-landing-side",
+      "before": "d4b19c47a5bbb2b61cd8530d2d62987c3b05c0550bcdb107bdc5c9d538be539f",
+      "after": "9246bedd5992a7de077c8e33627f8feada8818d539168c0dfc070dcccc4db4de"
+    },
+    {
+      "id": "10-foot-low",
+      "before": "4ff4a99bd5f5a878e0be3a33360bd6a2b728a2ad20c53642eab7df98d010faf9",
+      "after": "a0a90aef6966b62b3effe0d1072112317865323265893cafe8bb9cce85a4f850"
+    },
+    {
+      "id": "11-lane-eye",
+      "before": "1b6926702317a15cca98c1c3fbfb20a02766b51539c40ca4767f350f47435879",
+      "after": "a42a742e7dee49350039bdc3f4b405529a9c1ea6c20ddc9f4950652a6c1147cb"
+    },
+    {
+      "id": "11-lane-back",
+      "before": "59c1359975e90ce10f149cb5abeadce15aac96f3d23e08c929b13c2b1f608a18",
+      "after": "55539f49eada1ee45f159c59459ec8a3e1e92d9703053ea9dba6e7a9333755c3"
+    },
+    {
+      "id": "02-outside-wing",
+      "before": "3285441f456205d7b3e5ef77448d5c3f780045e860b6f2a5df956d378e073e1c",
+      "after": "6a49abef50636ea8586937668e031c26fb0bf08adda0b9f01fa2900e076976e6"
+    },
+    {
+      "id": "01-exterior-long",
+      "before": "e7c8d7d8b2e4412fe3bfc8fd5dc8297232844c52d25fb146848f6d14753210cd",
+      "after": "40d4fb07de53612b910d87081e1fb194c207cf5feaba6b8196687dab4690d976"
+    }
+  ],
+  "r24": {
+    "command": "work/scene_r24/district_patrol/verify.ps1 -Run <fresh> -AllRoads -Timing",
+    "original_exit": 0,
+    "summary_sha256": "e721b026e4057a1b58ce16b8960636e339782e84b1e79d01f8d4ab3d1f6d2927",
+    "scope": "Original 200 m patrol and 25b junctions; separate from the named 500 m repair-site walks.",
+    "player_surface_routes_completed": {
+      "out": 26,
+      "back": 26
+    },
+    "mentor_legs": 28,
+    "walk_return_trips_at_six_junctions": 18,
+    "district_probes": {
+      "sections": 16004,
+      "grid": 10000
+    }
+  },
+  "published_suite": {
+    "source_commit": "c1f828872f728078869b8bd01a1def9c5faf7b3c",
+    "cases": [
+      {
+        "name": "contacts-walks-lod",
+        "exit_code": 0,
+        "png": 0
+      },
+      {
+        "name": "street-and-court",
+        "exit_code": 0,
+        "png": 10
+      },
+      {
+        "name": "fixed-world-cameras",
+        "exit_code": 0,
+        "png": 15
+      },
+      {
+        "name": "low-side-back",
+        "exit_code": 0,
+        "png": 8
+      },
+      {
+        "name": "school-street-registered",
+        "exit_code": 0,
+        "png": 2
+      },
+      {
+        "name": "original-wall-pixels",
+        "exit_code": 0,
+        "png": 0
+      },
+      {
+        "name": "east-foot-full",
+        "exit_code": 0,
+        "png": 3
+      },
+      {
+        "name": "east-foot-paged",
+        "exit_code": 0,
+        "png": 3
+      },
+      {
+        "name": "r066",
+        "exit_code": 0,
+        "png": 0
+      }
+    ],
+    "images": 41
+  },
+  "bounds": "Fixed before/after world cameras use the same matrices per pair. The player screenshots supplied no camera matrices. From the lower street, neighbouring houses occlude part of the fictional school. The enclosed court, classroom and connector are gameplay design."
+}
