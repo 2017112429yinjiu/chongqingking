@@ -1,0 +1,1658 @@
+{
+ "parent": "f5648f5d77a8191b6b46098b06725733fc147913",
+ "gameplay": "first_shift.tscn --explore-500 --player-return=school-street-side",
+ "model_sha256": {
+  "work/scene_r24/district_refresh/player_return22/one_campus/one-campus.blend": "d4d072067e521f3d7f4a45a278b610f69d12b2bac9ec005bc2430dfd89696b4a",
+  "work/scene_r24/district_refresh/player_return22/one_campus/one-campus-grade.blend": "11e0cc5f9bcb6dd3ef06e5a1fc6676922f1606261a95e6b8e8ae1fdb9912d4cb",
+  "work/project/chongqing_godot_v05/assets/school_court/one-campus.glb": "849e3c367778bd0cf692c007b0aac4aaeef3ba72603fdfb7dd227e308f235a8c",
+  "work/project/chongqing_godot_v05/assets/district_500/one-campus-grade.glb": "a5b27d5ff2565e139267c272905aa74d9f1784f78927c0691982ef6b67b8bd8b",
+  "work/project/chongqing_godot_v05/assets/district_500/one-campus-cells.zip": "6a8243b46f23b7479575340c89b517bbd93958569c47dbf144d73bc514fef3b1"
+ },
+ "renderer": "gl_compatibility",
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "former_earth_intrusions_method": "original eye; active visible masonry and first physical support within 0.15m",
+ "former_earth_intrusions": {
+  "street-house-foot": {
+   "cleared": 6,
+   "total": 6
+  },
+  "field-to-street": {
+   "cleared": 12,
+   "total": 12
+  }
+ },
+ "courtyard_materials": {
+  "Brick": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 314.102722167969,
+   "uv_corners": 48
+  },
+  "Cap": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 438.941040039062,
+   "uv_corners": 1320
+  },
+  "Court": {
+   "albedo_and_normal_bound": true,
+   "example": "CourtSurfaces",
+   "uv_area": 7799.751953125,
+   "uv_corners": 26
+  },
+  "Flags": {
+   "albedo_and_normal_bound": true,
+   "example": "CourtSurfaces",
+   "uv_area": 7890.09375,
+   "uv_corners": 24
+  },
+  "Glass": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 422.752166748047,
+   "uv_corners": 2592
+  },
+  "Iron": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 252.761093139648,
+   "uv_corners": 3858
+  },
+  "Paint": {
+   "albedo_and_normal_bound": true,
+   "example": "BasketballHoopsAndNets",
+   "uv_area": 80.2353210449219,
+   "uv_corners": 2932
+  },
+  "Rail": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 433.541442871094,
+   "uv_corners": 1740
+  },
+  "Recess": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 423.006591796875,
+   "uv_corners": 1224
+  },
+  "Render": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 432.454284667969,
+   "uv_corners": 528
+  },
+  "Rim": {
+   "albedo_and_normal_bound": true,
+   "example": "BasketballHoopsAndNets",
+   "uv_area": 71.9485092163086,
+   "uv_corners": 4214
+  },
+  "Runoff": {
+   "albedo_and_normal_bound": true,
+   "example": "CourtSurfaces",
+   "uv_area": 7839.04052734375,
+   "uv_corners": 24
+  },
+  "Sage": {
+   "albedo_and_normal_bound": true,
+   "example": "ClassroomWing",
+   "uv_area": 393.359710693359,
+   "uv_corners": 144
+  }
+ },
+ "public_street_materials": {
+  "COL_CampusRoadsideFlagstones": {
+   "slots": [
+    {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "material": "R066 light cut stone",
+     "pbr": true,
+     "uv_area": 5982.69873046875
+    },
+    {
+     "albedo": "res://assets/chongqing_district_stone_floor_diff_2k.jpg",
+     "material": "R066 grey flags",
+     "pbr": true,
+     "uv_area": 6095.37255859375
+    },
+    {
+     "albedo": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+     "material": "R066 damp ashlar",
+     "pbr": true,
+     "uv_area": 6110.06689453125
+    }
+   ],
+   "source_attached": true
+  },
+  "COL_CampusSideRetainingMasonry": {
+   "slots": [
+    {
+     "albedo": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+     "material": "R066 damp ashlar",
+     "pbr": true,
+     "uv_area": 9649.84765625
+    },
+    {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "material": "R066 light cut stone",
+     "pbr": true,
+     "uv_area": 9623.591796875
+    }
+   ],
+   "source_attached": true
+  },
+  "COL_CampusStreetStoneReturn": {
+   "slots": [
+    {
+     "albedo": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+     "material": "R066 damp ashlar",
+     "pbr": true,
+     "uv_area": 5011.0078125
+    },
+    {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "material": "R066 light cut stone",
+     "pbr": true,
+     "uv_area": 4992.34765625
+    }
+   ],
+   "source_attached": true
+  },
+  "COL_ResidentialCourtFacingFoundations": {
+   "slots": [
+    {
+     "albedo": "res://assets/chongqing_district_stone_wall_05_diff_2k.jpg",
+     "material": "R066 damp ashlar",
+     "pbr": true,
+     "uv_area": 7322.18603515625
+    },
+    {
+     "albedo": "res://assets/chongqing_district_concrete_wall_006_diff_2k.jpg",
+     "material": "R066 light cut stone",
+     "pbr": true,
+     "uv_area": 7162.158203125
+    }
+   ],
+   "source_attached": true
+  }
+ },
+ "original_gate_entry": {
+  "distance_m": {
+   "back": 59.4355530861067,
+   "out": 59.4231187431142
+  },
+  "return_gap_m": 0.0997526347637177,
+  "between_leg_placements": 0,
+  "gate_crossings": [
+   {
+    "body": 760930655336,
+    "direction": "in",
+    "threshold_local": [
+     9.1552734375e-05,
+     0.0141716003417969,
+     0.056549072265625
+    ],
+    "tick": 207
+   },
+   {
+    "body": 760930655336,
+    "direction": "out",
+    "threshold_local": [
+     -0.0102920532226562,
+     0.0138435363769531,
+     -0.0181427001953125
+    ],
+    "tick": 1660
+   }
+  ]
+ },
+ "gate_crossings": [
+  "in",
+  "out"
+ ],
+ "out_and_back": {
+  "back": 92.6302437803242,
+  "out": 92.6718603388872
+ },
+ "closure": 0.138775169849396,
+ "main_stages": [
+  {
+   "goals": 7,
+   "leg": "out",
+   "max_local_step_m": 0.0706131160259247,
+   "max_unfloored_ticks": 0,
+   "metres": 33.5725151756778,
+   "reached": 7,
+   "stage": "street_shoulder_to_forecourt",
+   "stage_end_local": [
+    -5.56356811523438,
+    -0.506538391113281,
+    6.3594970703125
+   ],
+   "stall_hits": [],
+   "ticks": 501
+  },
+  {
+   "goals": 7,
+   "leg": "out",
+   "max_local_step_m": 0.160822227597237,
+   "max_unfloored_ticks": 0,
+   "metres": 9.72912957007065,
+   "reached": 7,
+   "stage": "three_steps_and_left_turn",
+   "stage_end_local": [
+    0.02618408203125,
+    0.00949478149414062,
+    1.02645874023438
+   ],
+   "stall_hits": [],
+   "ticks": 155
+  },
+  {
+   "goals": 11,
+   "leg": "out",
+   "max_local_step_m": 0.0833347588777542,
+   "max_unfloored_ticks": 0,
+   "metres": 18.8746774452738,
+   "reached": 11,
+   "stage": "same_gate_to_inside_landing",
+   "stage_end_local": [
+    9.5059814453125,
+    -5.65985870361328,
+    -14.2281188964844
+   ],
+   "stall_hits": [],
+   "ticks": 272
+  },
+  {
+   "goals": 2,
+   "leg": "out",
+   "max_local_step_m": 0.0726601108908653,
+   "max_unfloored_ticks": 0,
+   "metres": 12.6995650663739,
+   "reached": 2,
+   "stage": "onto_the_registered_main_field",
+   "stage_end_local": [
+    19.8133850097656,
+    -5.65563201904297,
+    -9.18798828125
+   ],
+   "stall_hits": [],
+   "ticks": 194
+  },
+  {
+   "goals": 3,
+   "leg": "out",
+   "max_local_step_m": 0.105649352073669,
+   "max_unfloored_ticks": 0,
+   "metres": 17.795973081491,
+   "reached": 3,
+   "stage": "court_to_teaching_gallery",
+   "stage_end_local": [
+    29.7871932983398,
+    -5.50949859619141,
+    -0.267547607421875
+   ],
+   "stall_hits": [],
+   "ticks": 267
+  },
+  {
+   "goals": 4,
+   "leg": "back",
+   "max_local_step_m": 0.105832628905773,
+   "max_unfloored_ticks": 0,
+   "metres": 24.9610622155014,
+   "reached": 4,
+   "stage": "gallery_back_across_same_court",
+   "stage_end_local": [
+    12.6316452026367,
+    -5.66366195678711,
+    -9.71994018554688
+   ],
+   "stall_hits": [],
+   "ticks": 371
+  },
+  {
+   "goals": 11,
+   "leg": "back",
+   "max_local_step_m": 0.0726738125085831,
+   "max_unfloored_ticks": 0,
+   "metres": 22.7451581074856,
+   "reached": 11,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "stage_end_local": [
+    -0.011566162109375,
+    0.0135345458984375,
+    -0.553558349609375
+   ],
+   "stall_hits": [],
+   "ticks": 371
+  },
+  {
+   "goals": 8,
+   "leg": "back",
+   "max_local_step_m": 0.116580747067928,
+   "max_unfloored_ticks": 0,
+   "metres": 11.4919747919776,
+   "reached": 8,
+   "stage": "leave_gate_and_descend_forecourt",
+   "stage_end_local": [
+    -5.78690338134766,
+    -0.563262939453125,
+    6.22113037109375
+   ],
+   "stall_hits": [],
+   "ticks": 175
+  },
+  {
+   "goals": 7,
+   "leg": "back",
+   "max_local_step_m": 0.0759919285774231,
+   "max_unfloored_ticks": 0,
+   "metres": 33.4320486653596,
+   "reached": 7,
+   "stage": "same_street_shoulder",
+   "stage_end_local": [
+    -7.61863708496094,
+    -4.64164733886719,
+    -24.267578125
+   ],
+   "stall_hits": [],
+   "ticks": 481
+  }
+ ],
+ "between_leg_placements": 0,
+ "outside_ticks": 0,
+ "field_contact": {
+  "enu": [
+   64.4778518676758,
+   197.314727783203,
+   37.7799987792969
+  ],
+  "owner": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces"
+ },
+ "gallery_contact": {
+  "enu": [
+   65.1975860595703,
+   210.676361083984,
+   37.9334983825684
+  ],
+  "owner": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing"
+ },
+ "residences_and_carriageway": [
+  {
+   "back": true,
+   "body": 745344620918,
+   "id": "unbridged_public_carriageway",
+   "out": true,
+   "return_error_m": 0.234872281551361
+  },
+  {
+   "back": true,
+   "body": 745344620918,
+   "id": "residence_41",
+   "out": true,
+   "return_error_m": 0.0785705298185349
+  },
+  {
+   "back": true,
+   "body": 745344620918,
+   "id": "residence_42",
+   "out": true,
+   "return_error_m": 0.143298104405403
+  }
+ ],
+ "residence_and_carriageway_legs": {
+  "unbridged_public_carriageway_out": {
+   "metres": 11.5765719830524,
+   "goals": 4,
+   "reached": 4,
+   "max_unfloored_ticks": 0
+  },
+  "unbridged_public_carriageway_back": {
+   "metres": 11.7792115691118,
+   "goals": 4,
+   "reached": 4,
+   "max_unfloored_ticks": 0
+  },
+  "residence_41_out": {
+   "metres": 2.6014960212633,
+   "goals": 2,
+   "reached": 2,
+   "max_unfloored_ticks": 0
+  },
+  "residence_41_back": {
+   "metres": 2.6605267082341,
+   "goals": 2,
+   "reached": 2,
+   "max_unfloored_ticks": 0
+  },
+  "residence_42_out": {
+   "metres": 2.66982864961028,
+   "goals": 2,
+   "reached": 2,
+   "max_unfloored_ticks": 0
+  },
+  "residence_42_back": {
+   "metres": 2.80120517406613,
+   "goals": 2,
+   "reached": 2,
+   "max_unfloored_ticks": 0
+  }
+ },
+ "occlusion": {
+  "02-street-side": {
+   "section_fractions_seen": {
+    "0.14": [
+     0.1,
+     0.2,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "0.5": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ],
+    "0.86": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ]
+   },
+   "field_and_paint_pixels": 5510,
+   "wing_pixels": 14595,
+   "basket_pixels": 1391,
+   "windows_pixels": 4765,
+   "court_node": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces",
+   "building_node": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing"
+  },
+  "standing-shoulder": {
+   "section_fractions_seen": {
+    "0.14": [
+     0.1,
+     0.2,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "0.5": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ],
+    "0.86": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ]
+   },
+   "field_and_paint_pixels": 4552,
+   "wing_pixels": 14377,
+   "basket_pixels": 1356,
+   "windows_pixels": 4697,
+   "court_node": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces",
+   "building_node": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing"
+  },
+  "one-step-west": {
+   "section_fractions_seen": {
+    "0.14": [
+     0.1,
+     0.3,
+     0.4,
+     0.5
+    ],
+    "0.5": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ],
+    "0.86": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ]
+   },
+   "field_and_paint_pixels": 5006,
+   "wing_pixels": 14703,
+   "basket_pixels": 1396,
+   "windows_pixels": 4860,
+   "court_node": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces",
+   "building_node": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing"
+  }
+ },
+ "old_street_side_visibility_benchmark": {
+  "engine": "4.6.3-stable (official)",
+  "renderer": "gl_compatibility",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+   800,
+   500
+  ],
+  "method": "Difference between two depth-tested draws; labels and signs excluded.",
+  "stations": {
+   "02-street-side": {
+    "materials": {
+     "field": {
+      "pixels": 5177,
+      "fraction": 0.0129425,
+      "largest_component": 4393,
+      "bounds_xyxy": [
+       245,
+       280,
+       439,
+       407
+      ]
+     },
+     "paint": {
+      "pixels": 333,
+      "fraction": 0.0008325,
+      "largest_component": 27,
+      "bounds_xyxy": [
+       260,
+       266,
+       454,
+       404
+      ]
+     },
+     "basket": {
+      "pixels": 1391,
+      "fraction": 0.0034775,
+      "largest_component": 927,
+      "bounds_xyxy": [
+       320,
+       273,
+       454,
+       401
+      ]
+     },
+     "wing": {
+      "pixels": 9657,
+      "fraction": 0.0241425,
+      "largest_component": 8793,
+      "bounds_xyxy": [
+       260,
+       249,
+       455,
+       405
+      ]
+     },
+     "windows": {
+      "pixels": 4765,
+      "fraction": 0.0119125,
+      "largest_component": 459,
+      "bounds_xyxy": [
+       318,
+       266,
+       455,
+       356
+      ]
+     },
+     "arcade": {
+      "pixels": 173,
+      "fraction": 0.0004325,
+      "largest_component": 74,
+      "bounds_xyxy": [
+       296,
+       280,
+       447,
+       401
+      ]
+     }
+    },
+    "court_with_lines": {
+     "pixels": 5510,
+     "fraction": 0.013775,
+     "largest_component": 4515,
+     "bounds_xyxy": [
+      245,
+      266,
+      454,
+      407
+     ]
+    },
+    "teaching_wing": {
+     "pixels": 14595,
+     "fraction": 0.0364875,
+     "largest_component": 14395,
+     "bounds_xyxy": [
+      260,
+      249,
+      455,
+      405
+     ]
+    },
+    "checks": {
+     "continuous_playing_surface": false,
+     "visible_lines_and_basket": true,
+     "massed_teaching_building": true,
+     "glazing_and_gallery": true
+    }
+   },
+   "standing-shoulder": {
+    "materials": {
+     "field": {
+      "pixels": 4262,
+      "fraction": 0.010655,
+      "largest_component": 3339,
+      "bounds_xyxy": [
+       245,
+       275,
+       434,
+       396
+      ]
+     },
+     "paint": {
+      "pixels": 290,
+      "fraction": 0.000725,
+      "largest_component": 20,
+      "bounds_xyxy": [
+       262,
+       262,
+       454,
+       392
+      ]
+     },
+     "basket": {
+      "pixels": 1356,
+      "fraction": 0.00339,
+      "largest_component": 925,
+      "bounds_xyxy": [
+       321,
+       269,
+       454,
+       390
+      ]
+     },
+     "wing": {
+      "pixels": 9488,
+      "fraction": 0.02372,
+      "largest_component": 8642,
+      "bounds_xyxy": [
+       261,
+       244,
+       455,
+       392
+      ]
+     },
+     "windows": {
+      "pixels": 4697,
+      "fraction": 0.0117425,
+      "largest_component": 464,
+      "bounds_xyxy": [
+       319,
+       262,
+       455,
+       362
+      ]
+     },
+     "arcade": {
+      "pixels": 192,
+      "fraction": 0.00048,
+      "largest_component": 40,
+      "bounds_xyxy": [
+       296,
+       275,
+       448,
+       387
+      ]
+     }
+    },
+    "court_with_lines": {
+     "pixels": 4552,
+     "fraction": 0.01138,
+     "largest_component": 3753,
+     "bounds_xyxy": [
+      245,
+      262,
+      454,
+      396
+     ]
+    },
+    "teaching_wing": {
+     "pixels": 14377,
+     "fraction": 0.0359425,
+     "largest_component": 14236,
+     "bounds_xyxy": [
+      261,
+      244,
+      455,
+      392
+     ]
+    },
+    "checks": {
+     "continuous_playing_surface": false,
+     "visible_lines_and_basket": true,
+     "massed_teaching_building": true,
+     "glazing_and_gallery": true
+    }
+   },
+   "one-step-west": {
+    "materials": {
+     "field": {
+      "pixels": 4620,
+      "fraction": 0.01155,
+      "largest_component": 4038,
+      "bounds_xyxy": [
+       257,
+       275,
+       447,
+       398
+      ]
+     },
+     "paint": {
+      "pixels": 386,
+      "fraction": 0.000965,
+      "largest_component": 33,
+      "bounds_xyxy": [
+       273,
+       262,
+       463,
+       395
+      ]
+     },
+     "basket": {
+      "pixels": 1396,
+      "fraction": 0.00349,
+      "largest_component": 912,
+      "bounds_xyxy": [
+       326,
+       269,
+       463,
+       392
+      ]
+     },
+     "wing": {
+      "pixels": 9603,
+      "fraction": 0.0240075,
+      "largest_component": 9067,
+      "bounds_xyxy": [
+       275,
+       244,
+       464,
+       395
+      ]
+     },
+     "windows": {
+      "pixels": 4860,
+      "fraction": 0.01215,
+      "largest_component": 429,
+      "bounds_xyxy": [
+       324,
+       262,
+       464,
+       352
+      ]
+     },
+     "arcade": {
+      "pixels": 240,
+      "fraction": 0.0006,
+      "largest_component": 96,
+      "bounds_xyxy": [
+       301,
+       275,
+       459,
+       389
+      ]
+     }
+    },
+    "court_with_lines": {
+     "pixels": 5006,
+     "fraction": 0.012515,
+     "largest_component": 4140,
+     "bounds_xyxy": [
+      257,
+      262,
+      463,
+      398
+     ]
+    },
+    "teaching_wing": {
+     "pixels": 14703,
+     "fraction": 0.0367575,
+     "largest_component": 14524,
+     "bounds_xyxy": [
+      275,
+      244,
+      464,
+      395
+     ]
+    },
+    "checks": {
+     "continuous_playing_surface": false,
+     "visible_lines_and_basket": true,
+     "massed_teaching_building": true,
+     "glazing_and_gallery": true
+    }
+   }
+  },
+  "readable": false
+ },
+ "game_parcel_footprints": {
+  "description": "Fictional game model; horizontal ENU geometry from parent full first_shift meshes and the new editable plan.",
+  "yard_valid": true,
+  "yard_m2": 771.7115909519226,
+  "court_area_m2": 270.9821695499999,
+  "court_size_m": [
+   12.70349999999999,
+   21.3313
+  ],
+  "court_outside_yard_m2": 0.0,
+  "court_floor_up_m": 37.78,
+  "gate_link_outside_yard_m": 0.0,
+  "gate_link_length_horizontal_m": 17.69116539081215,
+  "homes": {
+   "41": {
+    "original_frame_area_m2": 186.72523819893763,
+    "court_overlap_m2": 0.0,
+    "min_clearance_m": 0.9453228648251717,
+    "yard_overlap_m2": 0.0
+   },
+   "42": {
+    "original_frame_area_m2": 163.51271336621787,
+    "court_overlap_m2": 0.0,
+    "min_clearance_m": 0.8663317661390547,
+    "yard_overlap_m2": 0.0
+   }
+  }
+ },
+ "bake": {
+  "all_resource_hashes_match": true,
+  "members": 909,
+  "changed_members": [
+   ".cq_district_cells/g229.res",
+   ".cq_district_cells/g230.res",
+   ".cq_district_cells/g551.res",
+   ".cq_district_cells/g552.res",
+   ".cq_district_cells/g563.res",
+   ".cq_district_cells/g564.res",
+   ".cq_district_cells/g565.res",
+   ".cq_district_cells/g566.res",
+   ".cq_district_cells/g567.res",
+   ".cq_district_cells/g568.res",
+   ".cq_district_cells/g696.res",
+   ".cq_district_cells/g763.res",
+   ".cq_district_cells/g764.res",
+   ".cq_district_cells/g777.res",
+   ".cq_district_cells/g778.res",
+   ".cq_district_cells/g854.res",
+   ".cq_district_cells/g855.res",
+   ".cq_district_cells/g856.res",
+   ".cq_district_cells/g857.res",
+   ".cq_district_cells/near22.res",
+   ".cq_district_cells/far23.res",
+   ".cq_district_cells/near23.res",
+   ".cq_district_cells/manifest.json"
+  ],
+  "manifest_sha256": "01fb5a9a65037b5f4c8ea43e6aad2e3bcce1be58b89921c77a0a9b414b352af4",
+  "patch_sha256": "6a8243b46f23b7479575340c89b517bbd93958569c47dbf144d73bc514fef3b1"
+ },
+ "source_reopens": [
+  {
+   "blender": "4.3.2",
+   "reopened": "one-campus.blend",
+   "meshes": {
+    "CourtSurfaces": {
+     "low": [
+      53.419925689697266,
+      181.9658966064453,
+      37.29999923706055
+     ],
+     "high": [
+      75.30194091796875,
+      209.91429138183594,
+      37.78799819946289
+     ],
+     "faces": 458,
+     "uv": 1
+    },
+    "COL_TeachingCourtFlags": {
+     "low": [
+      53.04999923706055,
+      202.0204315185547,
+      37.2599983215332
+     ],
+     "high": [
+      80.0999984741211,
+      221.60000610351562,
+      37.742000579833984
+     ],
+     "faces": 20,
+     "uv": 1
+    },
+    "BasketballHoopsAndNets": {
+     "low": [
+      59.38765335083008,
+      185.53237915039062,
+      37.779998779296875
+     ],
+     "high": [
+      68.38794708251953,
+      208.5134735107422,
+      41.68000030517578
+     ],
+     "faces": 2680,
+     "uv": 1
+    },
+    "ClassroomWing": {
+     "low": [
+      53.68000030517578,
+      209.64920043945312,
+      37.52399826049805
+     ],
+     "high": [
+      79.5999984741211,
+      219.5312042236328,
+      51.15599822998047
+     ],
+     "faces": 5372,
+     "uv": 1
+    },
+    "AcademicRoofAndRainwater": {
+     "low": [
+      53.972476959228516,
+      212.91000366210938,
+      37.959999084472656
+     ],
+     "high": [
+      79.25,
+      219.4709930419922,
+      51.150001525878906
+     ],
+     "faces": 132,
+     "uv": 1
+    },
+    "COL_InsideGateWalk": {
+     "low": [
+      66.58419799804688,
+      184.72401428222656,
+      37.34000015258789
+     ],
+     "high": [
+      84.57901763916016,
+      188.27613830566406,
+      43.45686721801758
+     ],
+     "faces": 360,
+     "uv": 1
+    },
+    "InsideGateRails": {
+     "low": [
+      69.63914489746094,
+      184.88320922851562,
+      39.08606719970703
+     ],
+     "high": [
+      81.78104400634766,
+      186.2848358154297,
+      44.284210205078125
+     ],
+     "faces": 648,
+     "uv": 1
+    },
+    "COL_SchoolForecourtFill": {
+     "low": [
+      70.69999694824219,
+      184.89999389648438,
+      36.779998779296875
+     ],
+     "high": [
+      84.99800109863281,
+      189.55999755859375,
+      43.430870056152344
+     ],
+     "faces": 204,
+     "uv": 1
+    },
+    "COL_CourtyardEnclosure": {
+     "low": [
+      52.79999923706055,
+      181.55003356933594,
+      37.04999923706055
+     ],
+     "high": [
+      85.09609985351562,
+      221.80999755859375,
+      43.626869201660156
+     ],
+     "faces": 2400,
+     "uv": 1
+    },
+    "COL_CourtyardOpenFence": {
+     "low": [
+      52.92499923706055,
+      181.66539001464844,
+      37.91999816894531
+     ],
+     "high": [
+      85.03300476074219,
+      221.68499755859375,
+      44.58686828613281
+     ],
+     "faces": 16800,
+     "uv": 1
+    },
+    "CourtGardenAndBenches": {
+     "low": [
+      53.68000030517578,
+      209.5275115966797,
+      37.7599983215332
+     ],
+     "high": [
+      79.5999984741211,
+      211.13999938964844,
+      38.532203674316406
+     ],
+     "faces": 3416,
+     "uv": 1
+    }
+   }
+  },
+  {
+   "blender": "4.3.2",
+   "reopened": "one-campus-grade.blend",
+   "meshes": {
+    "COL_Outer500_Surface_06_08": {
+     "low": [
+      50.0,
+      150.0,
+      35.533287048339844
+     ],
+     "high": [
+      100.0,
+      200.0,
+      46.190025329589844
+     ],
+     "faces": 29753,
+     "uv": 1
+    },
+    "COL_Outer500_Surface_06_09": {
+     "low": [
+      50.0,
+      200.0,
+      37.5099983215332
+     ],
+     "high": [
+      100.0,
+      250.0,
+      53.93977737426758
+     ],
+     "faces": 6248,
+     "uv": 1
+    },
+    "COL_Player04_ContinuousPublicFootway": {
+     "low": [
+      78.44000244140625,
+      187.9983367919922,
+      41.681236267089844
+     ],
+     "high": [
+      94.2829360961914,
+      195.69265747070312,
+      44.62974548339844
+     ],
+     "faces": 300,
+     "uv": 1
+    },
+    "Player04_MasonryReturnsAndJoints": {
+     "low": [
+      78.44000244140625,
+      187.9983367919922,
+      41.681236267089844
+     ],
+     "high": [
+      94.2829360961914,
+      192.19888305664062,
+      44.19974136352539
+     ],
+     "faces": 42,
+     "uv": 1
+    },
+    "COL_Player03_BackfilledRetainingTerrace": {
+     "low": [
+      55.54646301269531,
+      172.68800354003906,
+      39.75600051879883
+     ],
+     "high": [
+      60.86000061035156,
+      177.6332550048828,
+      42.73899841308594
+     ],
+     "faces": 78,
+     "uv": 1
+    },
+    "Player03_ReturnsDripAndCap": {
+     "low": [
+      55.49794387817383,
+      172.65269470214844,
+      40.417999267578125
+     ],
+     "high": [
+      57.01480484008789,
+      177.1353759765625,
+      42.71900177001953
+     ],
+     "faces": 5,
+     "uv": 1
+    },
+    "COL_North41_PublicRetaining": {
+     "low": [
+      56.954872131347656,
+      172.4963836669922,
+      39.64353561401367
+     ],
+     "high": [
+      60.86000061035156,
+      173.29188537597656,
+      42.953617095947266
+     ],
+     "faces": 31,
+     "uv": 1
+    },
+    "North41_CoursesAndWeathering": {
+     "low": [
+      57.076934814453125,
+      172.4286346435547,
+      39.85989761352539
+     ],
+     "high": [
+      60.86000061035156,
+      172.95567321777344,
+      42.6325569152832
+     ],
+     "faces": 204,
+     "uv": 1
+    },
+    "North41_WallCoping": {
+     "low": [
+      56.93156433105469,
+      172.46109008789062,
+      42.858741760253906
+     ],
+     "high": [
+      60.86000061035156,
+      173.3636016845703,
+      43.572021484375
+     ],
+     "faces": 139,
+     "uv": 1
+    },
+    "North41_HistoricDisplayWall": {
+     "low": [
+      58.09800338745117,
+      172.63844299316406,
+      40.40087890625
+     ],
+     "high": [
+      60.47829055786133,
+      173.3633270263672,
+      41.75341033935547
+     ],
+     "faces": 162,
+     "uv": 1
+    },
+    "COL_North41_Street": {
+     "low": [
+      50.22233581542969,
+      163.2965545654297,
+      37.89712142944336
+     ],
+     "high": [
+      75.50856018066406,
+      176.3122100830078,
+      39.504722595214844
+     ],
+     "faces": 421,
+     "uv": 1
+    },
+    "COL_North41_Footway": {
+     "low": [
+      49.48439025878906,
+      165.39413452148438,
+      37.896934509277344
+     ],
+     "high": [
+      73.0990982055664,
+      176.82064819335938,
+      39.6600456237793
+     ],
+     "faces": 366,
+     "uv": 1
+    },
+    "North41_StoneJointsAndKerb": {
+     "low": [
+      50.22233963012695,
+      165.42567443847656,
+      37.901302337646484
+     ],
+     "high": [
+      73.0628662109375,
+      176.31222534179688,
+      39.56259536743164
+     ],
+     "faces": 300,
+     "uv": 1
+    },
+    "North41_StoneFlagJoint": {
+     "low": [
+      50.04295349121094,
+      165.83737182617188,
+      37.89987564086914
+     ],
+     "high": [
+      72.81327819824219,
+      176.38917541503906,
+      39.65330505371094
+     ],
+     "faces": 98,
+     "uv": 1
+    },
+    "Review41_CopingAndGroundedWallDetails": {
+     "low": [
+      57.53391647338867,
+      172.63442993164062,
+      39.87693405151367
+     ],
+     "high": [
+      60.86000061035156,
+      172.8418426513672,
+      43.32247543334961
+     ],
+     "faces": 74,
+     "uv": 1
+    },
+    "COL_CampusStreetStoneReturn": {
+     "low": [
+      60.709999084472656,
+      171.79824829101562,
+      37.831260681152344
+     ],
+     "high": [
+      71.33221435546875,
+      177.22999572753906,
+      42.952999114990234
+     ],
+     "faces": 480,
+     "uv": 1
+    },
+    "COL_CampusRoadsideFlagstones": {
+     "low": [
+      55.02730941772461,
+      177.22430419921875,
+      37.572784423828125
+     ],
+     "high": [
+      89.54459381103516,
+      187.26913452148438,
+      43.022315979003906
+     ],
+     "faces": 1548,
+     "uv": 1
+    },
+    "COL_ResidentialCourtFacingFoundations": {
+     "low": [
+      54.77305221557617,
+      179.7512969970703,
+      37.25
+     ],
+     "high": [
+      89.85029602050781,
+      200.29104614257812,
+      43.833412170410156
+     ],
+     "faces": 1056,
+     "uv": 1
+    },
+    "COL_CampusSideRetainingMasonry": {
+     "low": [
+      52.59499740600586,
+      181.57554626464844,
+      37.36000061035156
+     ],
+     "high": [
+      80.54499816894531,
+      222.01498413085938,
+      43.188846588134766
+     ],
+     "faces": 3408,
+     "uv": 1
+    }
+   }
+  },
+  {
+   "blender": "4.3.2",
+   "source": "district-review.blend",
+   "linked_groups": {
+    "Street gate": {
+     "position": [
+      84.04096221923828,
+      187.60525512695312,
+      43.45686721801758
+     ],
+     "members": 3
+    },
+    "One complete fictional campus": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "members": 11
+    },
+    "Campus cut and street grading": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "members": 19
+    },
+    "Terrace, footway and retaining repair": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "members": 1
+    },
+    "Mati, lower housing and west lane": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "members": 16
+    },
+    "Existing school forecourt": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "members": 5
+    },
+    "Existing houses 41 and 42": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "members": 4
+    }
+   },
+   "libraries": {
+    "dec03-campus.blend": {
+     "relative": "//dec03-campus.blend",
+     "loaded": true
+    },
+    "dec03-streets.blend": {
+     "relative": "//dec03-streets.blend",
+     "loaded": true
+    },
+    "one-campus-grade.blend": {
+     "relative": "//../one_campus/one-campus-grade.blend",
+     "loaded": true
+    },
+    "one-campus.blend": {
+     "relative": "//../one_campus/one-campus.blend",
+     "loaded": true
+    },
+    "outer_district.blend": {
+     "relative": "//../../../district_500/outer_district.blend",
+     "loaded": true
+    },
+    "school-court.blend": {
+     "relative": "//../school_court/school-court.blend",
+     "loaded": true
+    },
+    "school-sidewalk.blend": {
+     "relative": "//../school_sidewalk/school-sidewalk.blend",
+     "loaded": true
+    }
+   }
+  }
+ ],
+ "R066_report": "r066-walk.json",
+ "R066_run": "final-r066",
+ "R066_roundtrips": {
+  "main": {
+   "out_m": 47.10082414746285,
+   "back_m": 47.207966174930334,
+   "return_gap_m": 0.030889544732965925,
+   "reached_points": 20
+  },
+  "lower_osm_join": {
+   "out_m": 12.8045433722436,
+   "back_m": 12.8241981426254,
+   "return_gap_m": 0.113352835178375,
+   "reached_points": 8
+  },
+  "east_footway": {
+   "out_m": 53.7092066160403,
+   "back_m": 55.0657589978073,
+   "return_gap_m": 0.0858384743332863,
+   "reached_points": 22
+  },
+  "old_34_join": {
+   "out_m": 49.0734817758203,
+   "back_m": 49.2241428839043,
+   "return_gap_m": 0.0779596939682961,
+   "reached_points": 30
+  },
+  "old_35_join": {
+   "out_m": 28.6512859510258,
+   "back_m": 28.3875367678702,
+   "return_gap_m": 0.0474468767642975,
+   "reached_points": 18
+  }
+ },
+ "native_frames": [
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "01-street-player.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    70.0,
+    40.4633026123047,
+    -166.600006103516
+   ],
+   "tick": 32,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.0844907090067863,
+    0.228126004338264,
+    -0.9699587225914
+   ],
+   "width": 800
+  },
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "02-left-at-original-gate.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    84.7168426513672,
+    45.1163635253906,
+    -188.17936706543
+   ],
+   "tick": 689,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.772747755050659,
+    -0.0787116661667824,
+    0.629813730716705
+   ],
+   "width": 800
+  },
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "03-inside-the-gate.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    66.962028503418,
+    39.4470100402832,
+    -186.256637573242
+   ],
+   "tick": 962,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.228169053792953,
+    0.0469445809721947,
+    -0.97248911857605
+   ],
+   "width": 800
+  },
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "04-main-court-facing-school.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    64.5004196166992,
+    39.4512367248535,
+    -197.452896118164
+   ],
+   "tick": 1157,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    0.159481391310692,
+    0.146016389131546,
+    -0.976342618465424
+   ],
+   "width": 800
+  },
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "05-same-field-looking-back-to-street.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    64.5023651123047,
+    39.4512367248535,
+    -197.176895141602
+   ],
+   "tick": 1159,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    0.175003796815872,
+    0.0321342684328556,
+    0.98404324054718
+   ],
+   "width": 800
+  },
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "06-gallery-toward-court-and-street.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    65.2102127075195,
+    39.5973701477051,
+    -210.536926269531
+   ],
+   "tick": 1427,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    0.090129055082798,
+    -0.0326368249952793,
+    0.995395183563232
+   ],
+   "width": 800
+  },
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "07-look-back-from-forecourt.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    92.375129699707,
+    44.5436058044434,
+    -186.994400024414
+   ],
+   "tick": 2345,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.996188580989838,
+    0.0189962461590767,
+    -0.0851319879293442
+   ],
+   "width": 800
+  },
+  {
+   "body": 745344620918,
+   "camera": 745394952569,
+   "eye_height_m": 1.65000152587891,
+   "frame": "08-shoulder-return.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    69.8632659912109,
+    40.4652214050293,
+    -166.619476318359
+   ],
+   "tick": 2827,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.079712949693203,
+    0.236209541559219,
+    -0.968427062034607
+   ],
+   "width": 800
+  }
+ ]
+}

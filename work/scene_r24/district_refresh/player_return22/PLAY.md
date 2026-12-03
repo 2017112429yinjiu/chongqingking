@@ -14,7 +14,7 @@
 
 ## 格 24 校前人行道
 
-从玩家反馈的街边视角看校园，Windows 可双击[试玩校前街边操场](../../../试玩校前街边操场.cmd)。探索参数为 `--explore-500 --player-return=school-street-side`。站在街边可看低位练习场和教学楼窗廊，沿街肩也可步行入场。[布局与校址依据](school_street_side/README.md)
+从玩家反馈的街边视角看校园，Windows 可双击[试玩校前街边操场](../../../试玩校前街边操场.cmd)。探索参数为 `--explore-500 --player-return=school-street-side`。站在街边可见校内主球场和教学楼。沿街肩登三级石阶，在前坪左转穿门，沿院内坡道走到同一球场和首层连廊，可原路返回。[试玩路线、校址依据与制作源](one_campus/README.md)
 
 [12 月 3 日实体校园、坡侧墙和马蹄街复测](dec03_feedback/README.md)
 

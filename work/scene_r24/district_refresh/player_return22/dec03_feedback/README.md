@@ -10,7 +10,7 @@ bash work/scene_r24/district_500/play.sh --software -- --explore-500 --player-re
 
 [同机位前后图、角色实走和全部复核结果](evidence/README.md)
 
-玩家复核指出，本页初版的 02-street-side 从原地仍看不清球场和教学楼。该机位的后续布局、街边试玩入口和复测脚本在[街边看校园](../school_street_side/README.md)。
+玩家复核指出，本页初版的 02-street-side 从原地仍看不清球场和教学楼。该机位的后续布局、街边试玩入口和复测脚本在[同一院内主球场和教学楼](../one_campus/README.md)。
 
 ## 玩家图与本轮修改
 

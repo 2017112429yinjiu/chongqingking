@@ -27,9 +27,9 @@ axis=Vector((2.12,1.70)).normalized()
 normal=Vector((-axis.y,axis.x))
 xy=Vector((89.55,188.28))-4.72*axis+2.92*normal
 placed("Street gate",court,lambda n:n in ("Gateway","GateMasonry","OpenedDoubleGate"),(*xy,43.456869),math.atan2(normal.y,normal.x))
-placed("Original school on public-side terrace",court,lambda n:n in ("Campus","CourtSurfaces","BasketballHoopsAndNets","ClassroomWing","CourtyardEnclosure"),site["court_origin_enu"])
-placed("Lower school court, teaching frontage and pedestrian bridge",HERE.parent/"school_street_side/street-side-campus.blend",lambda n:True)
-placed("Terrace, footway and retaining repair",HERE/"dec03-campus.blend",lambda n:n.startswith(("COL_Dec03","Dec03")))
+placed("One complete fictional campus",HERE.parent/"one_campus/one-campus.blend",lambda n:True)
+placed("Campus cut and street grading",HERE.parent/"one_campus/one-campus-grade.blend",lambda n:True)
+placed("Terrace, footway and retaining repair",HERE/"dec03-campus.blend",lambda n:n=="COL_Dec03_NorthFootwayStoneEdge")
 placed("Mati, lower housing and west lane",HERE/"dec03-streets.blend",lambda n:n.startswith(("COL_Dec03","Dec03")))
 placed("Existing school forecourt",HERE.parent/"school_sidewalk/school-sidewalk.blend",lambda n:n.startswith(("Review42","COL_Player24")))
 # Reference blocks retain the existing public housing doors and stair frame, without importing the entire district.

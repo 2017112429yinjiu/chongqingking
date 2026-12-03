@@ -444,6 +444,11 @@ static func install(city: Node3D) -> Dictionary:
 	install_street_group(district, school_site+".glb",school_site+".json","Dec03SchoolTerrain")
 	var school_plan: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(school_site+".json"))
 	verge_trees.merge(school_plan.verge_trees,true)
+	var grade := "res://assets/district_500/one-campus-grade"
+	install_street_group(district,grade+".glb",grade+".json","SchoolCourtEarthwork")
+	var grading: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(grade+".json"))
+	var school_tree: Dictionary = grading.relocated_tree
+	verge_trees[school_tree.name] = {"mesh_enu":school_tree.mesh_enu,"soil_up":school_tree.mesh_enu[2]}
 	district.set_meta("acceptance_player_points", player_points)
 	var ground := ShaderMaterial.new()
 	ground.shader = preload("res://shaders/district_500_ground.gdshader")

@@ -101,11 +101,22 @@ func verify() -> void:
 		camera.global_position=st.eye
 		camera.look_at(st.eye+direction)
 		camera.fov=fixed.fov_deg
+		camera.force_update_transform()
+		camera.reset_physics_interpolation()
 		if cache:
 			cache.request_focus(camera)
 			for tick in 900:
 				await process_frame
 				if tick>22 and cache.pending.is_empty() and cache.preparing.is_empty():break
+		else:
+			# With streaming disabled there is no cell-loading frame to flush a new camera transform.
+			await process_frame
+			await process_frame
+		var view := camera.get_camera_transform()
+		var live_camera := root.get_camera_3d() == camera and view.origin.is_equal_approx(st.eye) and (-view.basis.z).is_equal_approx(direction.normalized())
+		if not check(str(st.id)+"_active_camera",live_camera,{"origin_enu":enu(view.origin),"camera":str(camera.get_path())}):
+			quit(2)
+			return
 		apply_ids("native")
 		capture_image(st.id)
 		apply_ids("off")
