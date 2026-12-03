@@ -1,0 +1,156 @@
+{
+  "scene_commit": "2fdcdae3edb30e5f86624326065c78238357d96d",
+  "scene": "res://first_shift.tscn",
+  "engine": "4.6.3-stable (official)",
+  "renderer": "Forward+ (Vulkan, Windows)",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "matched_source_png_sha256": "a8b8dd57e5ea93bb772e6b66c3848fe78050518a3d977ab6e2f69b7edc3159f2",
+  "runtime_tracked_files_verified": 1546,
+  "street_visibility": {
+    "method": "Nonzero native image difference for each isolated surface group, with the normal scene occluders retained. Counts are at 800 by 500. The additional physics rays independently identify the owner of the visible floor.",
+    "size": [
+      800,
+      500
+    ],
+    "sites": {
+      "origin": {
+        "before": {
+          "classroom": 317,
+          "playing_surface": 0,
+          "hoops": 0
+        },
+        "after": {
+          "classroom": 15104,
+          "playing_surface": 5402,
+          "hoops": 1124
+        },
+        "ray_first_contacts": {
+          "SchoolCourt/OriginalGameCourtyard/Campus/COL_CourtyardOpenFence/CourtyardCollision": 4,
+          "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces/CourtyardCollision": 32
+        },
+        "after_clean_png_sha256": "849a9bf81f3e80224f2d5f0fc929b8d94c2bc08d09883d3aedb486ba557639fe"
+      },
+      "on_foot": {
+        "before": {
+          "classroom": 245,
+          "playing_surface": 0,
+          "hoops": 0
+        },
+        "after": {
+          "classroom": 14907,
+          "playing_surface": 4260,
+          "hoops": 1105
+        },
+        "ray_first_contacts": {
+          "SchoolCourt/OriginalGameCourtyard/Campus/COL_CourtyardOpenFence/CourtyardCollision": 5,
+          "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces/CourtyardCollision": 30
+        },
+        "after_clean_png_sha256": "9ffcd18f36892015a3163ad735f3c451140272c8e22240a749d908934d4fd1c7"
+      },
+      "left": {
+        "before": {
+          "classroom": 0,
+          "playing_surface": 0,
+          "hoops": 0
+        },
+        "after": {
+          "classroom": 15297,
+          "playing_surface": 4458,
+          "hoops": 1089
+        },
+        "ray_first_contacts": {
+          "SchoolCourt/OriginalGameCourtyard/Campus/COL_CourtyardOpenFence/CourtyardCollision": 7,
+          "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces/CourtyardCollision": 25
+        },
+        "after_clean_png_sha256": "bdcc8d7322586883913e57c90c9e60cf2c0f3c639f22008a9ecd0042c3643cef"
+      },
+      "right": {
+        "before": {
+          "classroom": 1466,
+          "playing_surface": 0,
+          "hoops": 0
+        },
+        "after": {
+          "classroom": 14519,
+          "playing_surface": 4130,
+          "hoops": 1065
+        },
+        "ray_first_contacts": {
+          "SchoolCourt/OriginalGameCourtyard/Campus/COL_CourtyardOpenFence/CourtyardCollision": 5,
+          "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces/CourtyardCollision": 25
+        },
+        "after_clean_png_sha256": "3ab034db7e770b73f7f81338b91c478a3a8f7197be17aec1575513134642f7e5"
+      }
+    }
+  },
+  "normal_start": {
+    "eye": [
+      70.0,
+      40.4633026123047,
+      -166.600006103516
+    ],
+    "fov": 68.0,
+    "look_dot": 1.0,
+    "native": true,
+    "offset_xz_m": 0.0,
+    "same_street": true
+  },
+  "normal_walk": {
+    "field_contact": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces",
+    "teaching_gallery_contact": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing",
+    "gate_crossings": 2,
+    "distance_m": {
+      "back": 92.6302437803242,
+      "out": 92.6718603388872
+    },
+    "between_leg_placements": 0,
+    "outside_ticks_after_entering": 0,
+    "distance_from_start_after_return_m": 0.138775169849396
+  },
+  "campus_checks": [
+    {
+      "name": "street-paged",
+      "exit_code": 0
+    },
+    {
+      "name": "street-full",
+      "exit_code": 0
+    },
+    {
+      "name": "same-field-from-street",
+      "exit_code": 0
+    },
+    {
+      "name": "earth-edges",
+      "exit_code": 0
+    },
+    {
+      "name": "original-gate-return",
+      "exit_code": 0
+    }
+  ],
+  "visibility_cross_check": {
+    "same_court_proof_passed": [
+      "street-full",
+      "street-paged"
+    ],
+    "older_area_threshold_readable": {
+      "street-full": false,
+      "street-paged": false
+    },
+    "interpretation": "The legacy close-up area thresholds are not met at this distance. Native frames and same-court.json show the field, hoops and teaching wing across the measured court sections."
+  },
+  "district_patrol": {
+    "run": "win500_2fdcdae3_1203_171426",
+    "flags": [
+      "-AllRoads",
+      "-Timing"
+    ],
+    "exit_code": 0,
+    "mentor_routes": 14,
+    "player_surface_routes_completed": {
+      "out": 26,
+      "back": 26
+    }
+  }
+}
