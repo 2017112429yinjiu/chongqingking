@@ -1,0 +1,2878 @@
+{
+  "between_leg_placements": 0,
+  "camera": 760947432553,
+  "device": "",
+  "distance_m": {
+    "back": 76.5083269380266,
+    "out": 76.4314482144546
+  },
+  "end_body": 760897100902,
+  "engine": "4.6.3-stable (official)",
+  "gate_crossings": [
+    {
+      "body": 760897100902,
+      "direction": "in",
+      "threshold_local": [
+        0.000091552734375,
+        0.0141716003417969,
+        0.056549072265625
+      ],
+      "tick": 207
+    },
+    {
+      "body": 760897100902,
+      "direction": "out",
+      "threshold_local": [
+        -0.0163116455078125,
+        0.0137901306152344,
+        -0.022857666015625
+      ],
+      "tick": 2133
+    }
+  ],
+  "keyframes": [],
+  "live_finishes": {
+    "Brick": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtGardenAndBenches",
+      "normal_bound": true,
+      "uv_corners": 48
+    },
+    "Building": {
+      "albedo_pixels": "(768.0, 192.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": false,
+      "uv_corners": 4
+    },
+    "Cap": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtGardenAndBenches",
+      "normal_bound": true,
+      "uv_corners": 48
+    },
+    "Court": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 28
+    },
+    "Flags": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "COL_SchoolForecourtFill",
+      "normal_bound": true,
+      "uv_corners": 152
+    },
+    "Gate": {
+      "albedo_pixels": "(768.0, 192.0)",
+      "example_mesh": "GateMasonry",
+      "normal_bound": false,
+      "uv_corners": 4
+    },
+    "Glass": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": true,
+      "uv_corners": 1418
+    },
+    "Iron": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtGardenAndBenches",
+      "normal_bound": true,
+      "uv_corners": 96
+    },
+    "Leaves": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtGardenAndBenches",
+      "normal_bound": true,
+      "uv_corners": 2784
+    },
+    "Paint": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "BasketballHoopsAndNets",
+      "normal_bound": true,
+      "uv_corners": 2934
+    },
+    "Rail": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "InsideGateRails",
+      "normal_bound": true,
+      "uv_corners": 526
+    },
+    "Recess": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": true,
+      "uv_corners": 466
+    },
+    "Render": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": true,
+      "uv_corners": 1364
+    },
+    "Rim": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "BasketballHoopsAndNets",
+      "normal_bound": true,
+      "uv_corners": 4236
+    },
+    "Runoff": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtSurfaces",
+      "normal_bound": true,
+      "uv_corners": 134
+    },
+    "Sage": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": true,
+      "uv_corners": 228
+    },
+    "Stone": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "COL_CourtyardEnclosure",
+      "normal_bound": true,
+      "uv_corners": 2508
+    },
+    "Timber": {
+      "albedo_pixels": "(384.0, 384.0)",
+      "example_mesh": "CourtGardenAndBenches",
+      "normal_bound": true,
+      "uv_corners": 7042
+    },
+    "Yard": {
+      "albedo_pixels": "(768.0, 192.0)",
+      "example_mesh": "ClassroomWing",
+      "normal_bound": false,
+      "uv_corners": 4
+    }
+  },
+  "renderer": "forward_plus",
+  "return_gap_m": 0.100991688668728,
+  "samples": [
+    {
+      "inside": false,
+      "local_xyz": [
+        -5.82720947265625,
+        -0.561672210693359,
+        6.27349853515625
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 36
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -5.16154479980469,
+        -0.469924926757812,
+        6.23318481445312
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 48
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -4.32490539550781,
+        -0.446662902832031,
+        6.23382568359375
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 60
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -3.62568664550781,
+        -0.446231842041016,
+        6.23880004882812
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 70
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -2.78572082519531,
+        -0.347606658935547,
+        6.23974609375
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 82
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -2.66937255859375,
+        -0.298255920410156,
+        6.23982238769531
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 84
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -2.22953796386719,
+        -0.0714454650878906,
+        6.23995971679688
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 91
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -1.57105255126953,
+        0.0138359069824219,
+        6.23025512695312
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 101
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.996917724609375,
+        0.0138359069824219,
+        5.64642333984375
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 113
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.860321044921875,
+        0.0138359069824219,
+        5.40203857421875
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 117
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.484222412109375,
+        0.0933456420898438,
+        4.684814453125
+      ],
+      "on_floor": true,
+      "stage": "street_to_left_turn",
+      "tick": 129
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        0.0314483642578125,
+        0.326087951660156,
+        3.82577514648438
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 151
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        0.0036773681640625,
+        0.0912246704101562,
+        3.1064453125
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 163
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        0.00215911865234375,
+        0.0126075744628906,
+        2.25337219238281
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 175
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        0.0006103515625,
+        0.0126075744628906,
+        1.41342163085938
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 187
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        0.0002288818359375,
+        0.0126075744628906,
+        1.13340759277344
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 191
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        0.000152587890625,
+        0.0126075744628906,
+        0.29345703125
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 203
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        0.00002288818359375,
+        0.0141716003417969,
+        -0.546539306640625
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 215
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        -0.0000762939453125,
+        0.00767135620117188,
+        -1.38772583007812
+      ],
+      "on_floor": true,
+      "stage": "through_open_leaves",
+      "tick": 227
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        0.036529541015625,
+        0.0027313232421875,
+        -1.6806640625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 239
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        0.430908203125,
+        -0.0318641662597656,
+        -2.1165771484375
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 251
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        0.57269287109375,
+        -0.0470008850097656,
+        -2.27357482910156
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 254
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        1.18344879150391,
+        -0.309696197509766,
+        -2.90386962890625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 266
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        1.80233764648438,
+        -0.627567291259766,
+        -3.54257202148438
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 278
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        2.21380615234375,
+        -0.840946197509766,
+        -3.96842956542969
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 286
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        2.82718658447266,
+        -1.18664932250977,
+        -4.61534118652344
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 298
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        3.44105529785156,
+        -1.53528213500977,
+        -5.26271057128906
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 310
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        3.89556121826172,
+        -1.79162979125977,
+        -5.75144958496094
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 319
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        4.45566558837891,
+        -2.14758682250977,
+        -6.44754028320312
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 331
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        5.01490783691406,
+        -2.48450088500977,
+        -7.14260864257812
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 343
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        5.239990234375,
+        -2.61731338500977,
+        -7.43408203125
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 348
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        5.62718963623047,
+        -2.94104385375977,
+        -8.23356628417969
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 360
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.01437377929688,
+        -3.28967666625977,
+        -9.0377197265625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 372
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.10520172119141,
+        -3.38049697875977,
+        -9.24154663085938
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 375
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.42530822753906,
+        -3.74231338500977,
+        -10.0755157470703
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 387
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.75228881835938,
+        -4.09680557250977,
+        -10.9059295654297
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 399
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        7.1683349609375,
+        -4.44543838500977,
+        -11.696044921875
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 411
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        7.5565185546875,
+        -4.79358291625977,
+        -12.4170379638672
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 422
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        8.06326293945312,
+        -5.20080947875977,
+        -13.1547698974609
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 434
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        8.52366638183594,
+        -5.46838760375977,
+        -13.8130340576172
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 445
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        9.27891540527344,
+        -5.61682510375977,
+        -14.1429748535156
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 457
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        9.41709899902344,
+        -5.64709854125977,
+        -14.1794281005859
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 459
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        10.2257308959961,
+        -5.70335006713867,
+        -13.9361724853516
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 471
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        11.0114135742188,
+        -5.70335006713867,
+        -13.6392517089844
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 483
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        11.4057235717773,
+        -5.70335006713867,
+        -13.4951171875
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 489
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        12.2049407958984,
+        -5.68917465209961,
+        -13.2520294189453
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 501
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        13.0065536499023,
+        -5.67248153686523,
+        -13.0069885253906
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 513
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        13.8108215332031,
+        -5.67248153686523,
+        -12.7604370117188
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 525
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        14.6139450073242,
+        -5.67248153686523,
+        -12.5142517089844
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 537
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        15.4170837402344,
+        -5.659912109375,
+        -12.26806640625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 549
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        16.2202072143555,
+        -5.659912109375,
+        -12.0218658447266
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 561
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        17.0229721069336,
+        -5.66425704956055,
+        -11.77587890625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 573
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        17.8261260986328,
+        -5.66425704956055,
+        -11.5297088623047
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 585
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        18.6305389404297,
+        -5.67245101928711,
+        -11.2831420898438
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 597
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        18.696418762207,
+        -5.67245101928711,
+        -11.2545928955078
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 598
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        19.4233093261719,
+        -5.67245101928711,
+        -10.8331146240234
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 610
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        20.1491622924805,
+        -5.67245101928711,
+        -10.4103698730469
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 622
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        20.8750457763672,
+        -5.67245101928711,
+        -9.98764038085938
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 634
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        21.6009063720703,
+        -5.67245101928711,
+        -9.56491088867188
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 646
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        22.3267974853516,
+        -5.67245101928711,
+        -9.14218139648438
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 658
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.0526580810547,
+        -5.67245101928711,
+        -8.71943664550781
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 670
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.7698059082031,
+        -5.66342926025391,
+        -8.29508972167969
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 682
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.1686248779297,
+        -5.67508316040039,
+        -7.58493041992188
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 694
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.5240325927734,
+        -5.6640739440918,
+        -6.82379150390625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 706
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.8795013427734,
+        -5.66353225708008,
+        -6.0621337890625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 718
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.2350463867188,
+        -5.66353225708008,
+        -5.30108642578125
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 730
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.5905914306641,
+        -5.66353225708008,
+        -4.5400390625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 742
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.8817443847656,
+        -5.66353225708008,
+        -3.9036865234375
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 752
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.1794738769531,
+        -5.66353225708008,
+        -3.11822509765625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 764
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.4772186279297,
+        -5.66353225708008,
+        -2.33282470703125
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 776
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.6659393310547,
+        -5.66353225708008,
+        -1.80812072753906
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 784
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.6080322265625,
+        -5.66353225708008,
+        -0.974319458007812
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 796
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.5571441650391,
+        -5.66353225708008,
+        -0.485000610351562
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 803
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.1348266601562,
+        -5.67194747924805,
+        0.247268676757812
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 815
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.7259216308594,
+        -5.67194747924805,
+        0.89971923828125
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 826
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.2707977294922,
+        -5.67194747924805,
+        1.605712890625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 838
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.8310699462891,
+        -5.68487548828125,
+        2.31973266601562
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 850
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.7640762329102,
+        -5.67122268676758,
+        2.44192504882812
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 852
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.3307418823242,
+        -5.68463897705078,
+        3.15968322753906
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 864
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.2671508789062,
+        -5.67131805419922,
+        3.28469848632812
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 866
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.8462677001953,
+        -5.70159149169922,
+        4.01496887207031
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 878
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.7480163574219,
+        -5.70408248901367,
+        4.19850158691406
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 881
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.5124053955078,
+        -5.70149993896484,
+        4.85298156738281
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 891
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.5498123168945,
+        -5.67180633544922,
+        5.39739990234375
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 899
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.8497467041016,
+        -5.67180633544922,
+        5.78057861328125
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 906
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.2378387451172,
+        -5.67180633544922,
+        5.90188598632812
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 912
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.6648635864258,
+        -5.67180633544922,
+        5.71966552734375
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 919
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.0195922851562,
+        -5.67180633544922,
+        5.2877197265625
+      ],
+      "on_floor": true,
+      "stage": "walk_onto_ball_court",
+      "tick": 927
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.43017578125,
+        -5.67180633544922,
+        4.67796325683594
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 944
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.7959899902344,
+        -5.67180633544922,
+        4.221435546875
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 956
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.3213195800781,
+        -5.67180633544922,
+        3.56597900390625
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 968
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.8466033935547,
+        -5.67180633544922,
+        2.91049194335938
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 980
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        27.3718872070312,
+        -5.67180633544922,
+        2.2550048828125
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 992
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        27.5934143066406,
+        -5.67180633544922,
+        1.98411560058594
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 997
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        28.1495971679688,
+        -5.67180633544922,
+        1.35458374023438
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1009
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        28.7055358886719,
+        -5.66901016235352,
+        0.725479125976562
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1021
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        29.2616882324219,
+        -5.66901016235352,
+        0.0959014892578125
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1033
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        29.8173522949219,
+        -5.67466735839844,
+        -0.533706665039062
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1045
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        30.0066070556641,
+        -5.67183685302734,
+        -0.73638916015625
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1049
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        30.6843109130859,
+        -5.67183685302734,
+        -1.23234558105469
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1061
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        31.3627777099609,
+        -5.66012573242188,
+        -1.72808837890625
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1073
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        32.0412368774414,
+        -5.66012573242188,
+        -2.22335815429688
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1085
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        32.3263092041016,
+        -5.66012573242188,
+        -2.42161560058594
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1090
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        33.0852813720703,
+        -5.66932678222656,
+        -2.783935546875
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1102
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        33.8432998657227,
+        -5.66932678222656,
+        -3.14590454101562
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1114
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        34.2195129394531,
+        -5.66932678222656,
+        -3.33213806152344
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1120
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        34.9482421875,
+        -5.67203521728516,
+        -3.75369262695312
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1132
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        35.6440887451172,
+        -5.59511947631836,
+        -4.14883422851562
+      ],
+      "on_floor": true,
+      "stage": "reach_teaching_wing_arcade",
+      "tick": 1144
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        36.0728302001953,
+        -5.59511947631836,
+        -4.48977661132812
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1159
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        35.5225524902344,
+        -5.59511947631836,
+        -4.19667053222656
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1171
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        34.8189849853516,
+        -5.65452575683594,
+        -3.72291564941406
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1183
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        34.2944183349609,
+        -5.65414810180664,
+        -3.37782287597656
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1192
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        33.5354614257812,
+        -5.6641731262207,
+        -3.01788330078125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1204
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        32.7765045166016,
+        -5.6641731262207,
+        -2.657958984375
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1216
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        32.4629974365234,
+        -5.65473175048828,
+        -2.50033569335938
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1221
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        31.7758178710938,
+        -5.67133331298828,
+        -2.01437377929688
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1233
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        31.0899658203125,
+        -5.67133331298828,
+        -1.52934265136719
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1245
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        30.4042587280273,
+        -5.66029357910156,
+        -1.04469299316406
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1257
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        30.1223907470703,
+        -5.66029357910156,
+        -0.8360595703125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1262
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        29.5599365234375,
+        -5.65414810180664,
+        -0.210601806640625
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1274
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        28.99658203125,
+        -5.67514419555664,
+        0.41448974609375
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1286
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        28.4342422485352,
+        -5.67514419555664,
+        1.03849792480469
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1298
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        27.872428894043,
+        -5.67181015014648,
+        1.66180419921875
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1310
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        27.6879119873047,
+        -5.67181015014648,
+        1.87229919433594
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1314
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        27.1594085693359,
+        -5.67181015014648,
+        2.52522277832031
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1326
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.6309051513672,
+        -5.67181015014648,
+        3.17813110351562
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1338
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.102424621582,
+        -5.67181015014648,
+        3.8310546875
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1350
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.5739898681641,
+        -5.67181015014648,
+        4.48402404785156
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1362
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.3598937988281,
+        -5.67181015014648,
+        4.7596435546875
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1367
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.1049194335938,
+        -5.67181015014648,
+        5.17799377441406
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1374
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.7652282714844,
+        -5.67181015014648,
+        5.61785888671875
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1382
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.3641357421875,
+        -5.67181015014648,
+        5.88618469238281
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1389
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.9776153564453,
+        -5.67181015014648,
+        5.85264587402344
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1395
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.6179275512695,
+        -5.67181015014648,
+        5.53472900390625
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1402
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.4894714355469,
+        -5.68987655639648,
+        5.01449584960938
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1410
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.6921844482422,
+        -5.70500564575195,
+        4.33940124511719
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1420
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.0858459472656,
+        -5.679443359375,
+        3.60183715820312
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1432
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.2608184814453,
+        -5.60849761962891,
+        3.21427917480469
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1436
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.6692886352539,
+        -5.63448715209961,
+        2.56150817871094
+      ],
+      "on_floor": false,
+      "stage": "court_back_to_gateway",
+      "tick": 1447
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.1292190551758,
+        -5.67983627319336,
+        1.85720825195312
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1459
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.5741729736328,
+        -5.67983627319336,
+        1.14466857910156
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1471
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.6491088867188,
+        -5.67983627319336,
+        1.02642822265625
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1473
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.1026763916016,
+        -5.67983627319336,
+        0.319412231445312
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1485
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.5093536376953,
+        -5.67250061035156,
+        -0.329193115234375
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1496
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.6311569213867,
+        -5.67250061035156,
+        -1.14753723144531
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1508
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.6802978515625,
+        -5.67250061035156,
+        -1.63291931152344
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1515
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.41552734375,
+        -5.67250061035156,
+        -2.42674255371094
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1527
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        26.13623046875,
+        -5.67250061035156,
+        -3.21902465820312
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1539
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.9436950683594,
+        -5.67250061035156,
+        -3.74456787109375
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1547
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.5903015136719,
+        -5.67250061035156,
+        -4.50653076171875
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1559
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        25.2368927001953,
+        -5.67250061035156,
+        -5.26849365234375
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1571
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.8834991455078,
+        -5.67250061035156,
+        -6.03045654296875
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1583
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.5303192138672,
+        -5.67024612426758,
+        -6.7940673828125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1595
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        24.1763916015625,
+        -5.66360473632812,
+        -7.555908203125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1607
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.8720092773438,
+        -5.67625427246094,
+        -8.18946838378906
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1617
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        23.1878967285156,
+        -5.66889572143555,
+        -8.66452026367188
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1629
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        22.4612655639648,
+        -5.66889572143555,
+        -9.08694458007812
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1641
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        21.7351531982422,
+        -5.66889572143555,
+        -9.50907897949219
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1653
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        21.0090179443359,
+        -5.66889572143555,
+        -9.93121337890625
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1665
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        20.2828903198242,
+        -5.66889572143555,
+        -10.3533477783203
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1677
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        19.556770324707,
+        -5.66889572143555,
+        -10.7754821777344
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1689
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        18.8295822143555,
+        -5.66889572143555,
+        -11.1895599365234
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1701
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        18.0279541015625,
+        -5.65370559692383,
+        -11.4385833740234
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1713
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        17.2237548828125,
+        -5.67323684692383,
+        -11.6869201660156
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1725
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        16.4223327636719,
+        -5.66049194335938,
+        -11.9340209960938
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1737
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        15.619499206543,
+        -5.6605110168457,
+        -12.1820373535156
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1749
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        14.8168334960938,
+        -5.6605110168457,
+        -12.4299926757812
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1761
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        14.0141754150391,
+        -5.6605110168457,
+        -12.6779479980469
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1773
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        13.2115249633789,
+        -5.6605110168457,
+        -12.9258880615234
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1785
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        12.4069213867188,
+        -5.68593978881836,
+        -13.1744689941406
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1797
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        11.6002044677734,
+        -5.71532440185547,
+        -13.4274597167969
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1809
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        10.8107604980469,
+        -5.71532440185547,
+        -13.7144317626953
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1821
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        10.0213165283203,
+        -5.71532440185547,
+        -14.0014038085938
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1833
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        9.50741577148438,
+        -5.6522331237793,
+        -14.1744537353516
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1841
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        8.73408508300781,
+        -5.52272796630859,
+        -13.9489135742188
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1853
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        8.67003631591797,
+        -5.5132942199707,
+        -13.9176788330078
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1854
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        8.19244384765625,
+        -5.27553939819336,
+        -13.3262481689453
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1866
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        7.77679443359375,
+        -4.96305847167969,
+        -12.7558288574219
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1878
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        7.64698791503906,
+        -4.85588836669922,
+        -12.5654449462891
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1882
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        7.31085205078125,
+        -4.54935455322266,
+        -11.9424438476562
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1894
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.95426940917969,
+        -4.26094436645508,
+        -11.3086700439453
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1906
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.81496429443359,
+        -4.15330123901367,
+        -11.0398101806641
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1911
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.55750274658203,
+        -3.85539245605469,
+        -10.35986328125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1923
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.29634094238281,
+        -3.56385040283203,
+        -9.68496704101562
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1935
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        6.18193054199219,
+        -3.44059753417969,
+        -9.40676879882812
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1940
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        5.87641906738281,
+        -3.14742279052734,
+        -8.75334167480469
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1952
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        5.57329559326172,
+        -2.87986373901367,
+        -8.0772705078125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1964
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        5.33081817626953,
+        -2.67844390869141,
+        -7.5782470703125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1973
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        4.86964416503906,
+        -2.39854049682617,
+        -6.99656677246094
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1985
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        4.42691040039062,
+        -2.11816024780273,
+        -6.41574096679688
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 1997
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        4.01844787597656,
+        -1.86173629760742,
+        -5.89303588867188
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2008
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        3.51568603515625,
+        -1.56961822509766,
+        -5.36050415039062
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2020
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        3.01533508300781,
+        -1.28610992431641,
+        -4.82766723632812
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2032
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        2.52212524414062,
+        -0.998710632324219,
+        -4.29458618164062
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2044
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        2.35787963867188,
+        -0.90203857421875,
+        -4.12049865722656
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2048
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        1.83435821533203,
+        -0.644229888916016,
+        -3.58364868164062
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2060
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        1.31740570068359,
+        -0.368656158447266,
+        -3.05372619628906
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2072
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        0.792877197265625,
+        -0.116744995117188,
+        -2.51641845703125
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2084
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        0.711807250976562,
+        -0.0678062438964844,
+        -2.42568969726562
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2086
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        0.170173645019531,
+        -0.00553131103515625,
+        -1.79057312011719
+      ],
+      "on_floor": true,
+      "stage": "court_back_to_gateway",
+      "tick": 2098
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        -0.118423461914062,
+        0.007232666015625,
+        -1.42626953125
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2111
+    },
+    {
+      "inside": true,
+      "local_xyz": [
+        -0.02825927734375,
+        0.0137901306152344,
+        -0.7470703125
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2123
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.015228271484375,
+        0.0137901306152344,
+        0.092864990234375
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2135
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.00228118896484375,
+        0.0137901306152344,
+        0.93280029296875
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2147
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.00251007080078125,
+        0.0137901306152344,
+        1.0028076171875
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2148
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.00463104248046875,
+        0.0137901306152344,
+        1.84283447265625
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2160
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.00677490234375,
+        0.0137901306152344,
+        2.68289184570312
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2172
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.056793212890625,
+        0.186347961425781,
+        3.46815490722656
+      ],
+      "on_floor": true,
+      "stage": "return_through_same_leaves",
+      "tick": 2184
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.0129241943359375,
+        0.362434387207031,
+        3.98216247558594
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2200
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.307785034179688,
+        0.256450653076172,
+        4.51095581054688
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2212
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.768959045410156,
+        0.00156784057617188,
+        5.24665832519531
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2224
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -0.811798095703125,
+        0.00156784057617188,
+        5.30203247070312
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2225
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -1.31822204589844,
+        0.0136337280273438,
+        5.97262573242188
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2237
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -1.48795318603516,
+        0.0136337280273438,
+        6.18637084960938
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2241
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -2.06211853027344,
+        0.00916290283203125,
+        6.25820922851562
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2251
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -2.51115417480469,
+        -0.220329284667969,
+        6.24435424804688
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2257
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -3.38046264648438,
+        -0.455192565917969,
+        6.24066162109375
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2269
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -3.45099639892578,
+        -0.455192565917969,
+        6.24172973632812
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2270
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -4.29212188720703,
+        -0.442089080810547,
+        6.25361633300781
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2282
+    },
+    {
+      "inside": false,
+      "local_xyz": [
+        -5.13492584228516,
+        -0.465866088867188,
+        6.26510620117188
+      ],
+      "on_floor": true,
+      "stage": "descend_to_original_street",
+      "tick": 2294
+    }
+  ],
+  "scene": "res://first_shift.tscn",
+  "school_space": "original fictional game court",
+  "stages": [
+    {
+      "goals": 6,
+      "leg": "out",
+      "max_local_step_m": 0.146119773387909,
+      "max_unfloored_ticks": 0,
+      "metres": 7.2403839782346,
+      "reached": 6,
+      "stage": "street_to_left_turn",
+      "stage_end_local": [
+        0.03253173828125,
+        0.344154357910156,
+        3.83558654785156
+      ],
+      "stall_hits": [],
+      "ticks": 115
+    },
+    {
+      "goals": 3,
+      "leg": "out",
+      "max_local_step_m": 0.0780526399612427,
+      "max_unfloored_ticks": 0,
+      "metres": 5.52084951754659,
+      "reached": 3,
+      "stage": "through_open_leaves",
+      "stage_end_local": [
+        0.0267486572265625,
+        0.0027313232421875,
+        -1.67959594726562
+      ],
+      "stall_hits": [],
+      "ticks": 88
+    },
+    {
+      "goals": 26,
+      "leg": "out",
+      "max_local_step_m": 0.0829838067293167,
+      "max_unfloored_ticks": 0,
+      "metres": 49.3976958994754,
+      "reached": 26,
+      "stage": "walk_onto_ball_court",
+      "stage_end_local": [
+        25.4254989624023,
+        -5.67180633544922,
+        4.68310546875
+      ],
+      "stall_hits": [],
+      "ticks": 705
+    },
+    {
+      "goals": 5,
+      "leg": "out",
+      "max_local_step_m": 0.0730944573879242,
+      "max_unfloored_ticks": 0,
+      "metres": 14.272518819198,
+      "reached": 5,
+      "stage": "reach_teaching_wing_arcade",
+      "stage_end_local": [
+        36.0825805664062,
+        -5.59511947631836,
+        -4.4908447265625
+      ],
+      "stall_hits": [],
+      "ticks": 215
+    },
+    {
+      "goals": 31,
+      "leg": "back",
+      "max_local_step_m": 0.228170931339264,
+      "max_unfloored_ticks": 4,
+      "metres": 63.939588145935,
+      "reached": 31,
+      "stage": "court_back_to_gateway",
+      "stage_end_local": [
+        -0.119171142578125,
+        0.007232666015625,
+        -1.43643188476562
+      ],
+      "stall_hits": [],
+      "ticks": 952
+    },
+    {
+      "goals": 3,
+      "leg": "back",
+      "max_local_step_m": 0.0704924091696739,
+      "max_unfloored_ticks": 0,
+      "metres": 5.42565659713,
+      "reached": 3,
+      "stage": "return_through_same_leaves",
+      "stage_end_local": [
+        -0.011810302734375,
+        0.360565185546875,
+        3.9739990234375
+      ],
+      "stall_hits": [],
+      "ticks": 89
+    },
+    {
+      "goals": 6,
+      "leg": "back",
+      "max_local_step_m": 0.114536106586456,
+      "max_unfloored_ticks": 0,
+      "metres": 7.14308219496161,
+      "reached": 6,
+      "stage": "descend_to_original_street",
+      "stage_end_local": [
+        -5.93328094482422,
+        -0.581588745117188,
+        6.25263977050781
+      ],
+      "stall_hits": [],
+      "ticks": 113
+    }
+  ],
+  "start_body": 760897100902,
+  "start_placements_by_test": 0,
+  "tests": [
+    {
+      "detail": "",
+      "name": "first_shift_ready",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "single_physical_campus",
+      "pass": true
+    },
+    {
+      "detail": 0.138191595673561,
+      "name": "normal_street_spawn",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "production_district_cells",
+      "pass": true
+    },
+    {
+      "detail": {
+        "goals": 6,
+        "leg": "out",
+        "max_local_step_m": 0.146119773387909,
+        "max_unfloored_ticks": 0,
+        "metres": 7.2403839782346,
+        "reached": 6,
+        "stage": "street_to_left_turn",
+        "stage_end_local": [
+          0.03253173828125,
+          0.344154357910156,
+          3.83558654785156
+        ],
+        "stall_hits": [],
+        "ticks": 115
+      },
+      "name": "street_to_left_turn",
+      "pass": true
+    },
+    {
+      "detail": {
+        "goals": 3,
+        "leg": "out",
+        "max_local_step_m": 0.0780526399612427,
+        "max_unfloored_ticks": 0,
+        "metres": 5.52084951754659,
+        "reached": 3,
+        "stage": "through_open_leaves",
+        "stage_end_local": [
+          0.0267486572265625,
+          0.0027313232421875,
+          -1.67959594726562
+        ],
+        "stall_hits": [],
+        "ticks": 88
+      },
+      "name": "through_open_leaves",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "entered_original_yard",
+      "pass": true
+    },
+    {
+      "detail": {
+        "goals": 26,
+        "leg": "out",
+        "max_local_step_m": 0.0829838067293167,
+        "max_unfloored_ticks": 0,
+        "metres": 49.3976958994754,
+        "reached": 26,
+        "stage": "walk_onto_ball_court",
+        "stage_end_local": [
+          25.4254989624023,
+          -5.67180633544922,
+          4.68310546875
+        ],
+        "stall_hits": [],
+        "ticks": 705
+      },
+      "name": "walk_onto_ball_court",
+      "pass": true
+    },
+    {
+      "detail": {
+        "goals": 5,
+        "leg": "out",
+        "max_local_step_m": 0.0730944573879242,
+        "max_unfloored_ticks": 0,
+        "metres": 14.272518819198,
+        "reached": 5,
+        "stage": "reach_teaching_wing_arcade",
+        "stage_end_local": [
+          36.0825805664062,
+          -5.59511947631836,
+          -4.4908447265625
+        ],
+        "stall_hits": [],
+        "ticks": 215
+      },
+      "name": "reach_teaching_wing_arcade",
+      "pass": true
+    },
+    {
+      "detail": {
+        "goals": 31,
+        "leg": "back",
+        "max_local_step_m": 0.228170931339264,
+        "max_unfloored_ticks": 4,
+        "metres": 63.939588145935,
+        "reached": 31,
+        "stage": "court_back_to_gateway",
+        "stage_end_local": [
+          -0.119171142578125,
+          0.007232666015625,
+          -1.43643188476562
+        ],
+        "stall_hits": [],
+        "ticks": 952
+      },
+      "name": "court_back_to_gateway",
+      "pass": true
+    },
+    {
+      "detail": {
+        "goals": 3,
+        "leg": "back",
+        "max_local_step_m": 0.0704924091696739,
+        "max_unfloored_ticks": 0,
+        "metres": 5.42565659713,
+        "reached": 3,
+        "stage": "return_through_same_leaves",
+        "stage_end_local": [
+          -0.011810302734375,
+          0.360565185546875,
+          3.9739990234375
+        ],
+        "stall_hits": [],
+        "ticks": 89
+      },
+      "name": "return_through_same_leaves",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "returned_to_forecourt",
+      "pass": true
+    },
+    {
+      "detail": {
+        "goals": 6,
+        "leg": "back",
+        "max_local_step_m": 0.114536106586456,
+        "max_unfloored_ticks": 0,
+        "metres": 7.14308219496161,
+        "reached": 6,
+        "stage": "descend_to_original_street",
+        "stage_end_local": [
+          -5.93328094482422,
+          -0.581588745117188,
+          6.25263977050781
+        ],
+        "stall_hits": [],
+        "ticks": 113
+      },
+      "name": "descend_to_original_street",
+      "pass": true
+    },
+    {
+      "detail": 0.100991688668728,
+      "name": "same_street_character_and_camera",
+      "pass": true
+    },
+    {
+      "detail": {
+        "finishes": 19,
+        "problems": []
+      },
+      "name": "game_yard_live_materials",
+      "pass": true
+    }
+  ],
+  "world_translation_applied": false
+}

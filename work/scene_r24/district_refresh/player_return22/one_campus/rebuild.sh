@@ -8,8 +8,14 @@ mkdir -p "$out"
 out="$(cd "$out" && pwd)"
 blender="${BLENDER_BIN:-blender}"
 godot="${GODOT_BIN:-godot}"
-"$blender" -b -t 2 --factory-startup --python-exit-code 1 -P "$here/build.py" -- "$out" > "$out/build.log" 2>&1
-for pair in 'one-campus:school_court' 'one-campus-grade:district_500'; do
+parts=('one-campus:school_court' 'one-campus-grade:district_500')
+flags=()
+if [[ "${2:-}" == --campus-only ]]; then
+  parts=('one-campus:school_court')
+  flags=(--campus-only)
+fi
+"$blender" -b -t 2 --factory-startup --python-exit-code 1 -P "$here/build.py" -- "${flags[@]}" "$out" > "$out/build.log" 2>&1
+for pair in "${parts[@]}"; do
   name="${pair%:*}"; folder="${pair#*:}"
   "$blender" -b -t 1 "$out/$name.blend" --python-exit-code 1 -P "$here/reopen.py" -- "$out/reopen-$name.json"
   cp "$out/$name.blend" "$here/.$name.blend.new"

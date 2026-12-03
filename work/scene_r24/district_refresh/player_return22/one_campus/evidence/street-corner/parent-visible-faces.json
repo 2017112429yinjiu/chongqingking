@@ -1,0 +1,80 @@
+{
+  "new_wing": false,
+  "backend": "gl_compatibility",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "pixels_at_800x500": {
+    "fixed-street": {
+      "pixels": {
+        "gable": 0,
+        "gallery": 15234,
+        "other_elevation": 0,
+        "playing_surface": 5466,
+        "top": 0,
+        "hoops": 1133
+      },
+      "gable_fraction_of_gable_and_gallery": 0.0,
+      "heading_deg": -4.97835597547567,
+      "view_origin_enu": [
+        70.0,
+        166.600006103516,
+        41.0
+      ],
+      "angle_from_gallery_normal_deg": 4.44532242921846
+    },
+    "street-player": {
+      "pixels": {
+        "gable": 0,
+        "gallery": 15076,
+        "other_elevation": 0,
+        "playing_surface": 4428,
+        "top": 0,
+        "hoops": 1112
+      },
+      "gable_fraction_of_gable_and_gallery": 0.0,
+      "heading_deg": -4.97835597547567,
+      "view_origin_enu": [
+        70.0,
+        166.600006103516,
+        40.4633026123047
+      ],
+      "angle_from_gallery_normal_deg": 4.44532242921846
+    },
+    "inside-facing": {
+      "pixels": {
+        "gable": 0,
+        "gallery": 194080,
+        "other_elevation": 0,
+        "playing_surface": 89691,
+        "top": 0,
+        "hoops": 5582
+      },
+      "gable_fraction_of_gable_and_gallery": 0.0,
+      "heading_deg": 9.27708966243418,
+      "view_origin_enu": [
+        64.5004196166992,
+        197.452896118164,
+        39.4512367248535
+      ],
+      "angle_from_gallery_normal_deg": 9.81532031790894
+    }
+  },
+  "street_to_court_heading_change_deg": 14.255445637909844,
+  "eye_above_feet_m": 1.65000152587891,
+  "walk_m": {
+    "back": 92.6302437803242,
+    "out": 92.6718603388872
+  },
+  "closure_m": 0.138775169849396,
+  "turn_frames": 0,
+  "checks": {
+    "frozen_street_matrix": true,
+    "street_view_from_actual_player_height": true,
+    "three_live_cameras": true,
+    "court_and_hoop_visible_at_both_street_eyes": true,
+    "readable_end_and_receding_front_at_both_street_eyes": false,
+    "court_faces_gallery": true,
+    "distinct_absolute_views": false,
+    "passed_gate_and_grounded_return": true,
+    "continuous_turn": false
+  }
+}

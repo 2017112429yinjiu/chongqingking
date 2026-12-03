@@ -66,8 +66,8 @@ func verify() -> void:
 	for q:Array in cfg.street_approach_en.slice(1):street.append(Vector3(q[0],0.,-q[1]))
 	var public_apron:Array=[plaza(1.52,-.62),plaza(1.52,.34),plaza(1.52,.80),plaza(1.52,1.40),plaza(.64,2.08),plaza(-.76,2.91),venue.local_goal(0,-1.08)]
 	var into_gate:Array=[venue.local_goal(0,.64)]+venue.link.slice(1)
-	var to_court:Array=[venue.court_goal(1.84,6.30),venue.court_goal(.48,12.9)]
-	var to_wing:Array=[venue.court_goal(-2.1,18.66),venue.court_goal(-1.57,22.66),venue.court_goal(-1.44,24.52)]
+	var to_court:Array=venue.field_approach.duplicate()
+	var to_wing:Array=venue.gallery_walk.duplicate()
 	var field_mesh=venue.yard.get_node("Campus/CourtSurfaces")
 	var wing_mesh=venue.yard.get_node("Campus/ClassroomWing")
 	check("one_main_court_and_wing",scene.find_children("CourtSurfaces","MeshInstance3D",true,false).size()==1 and scene.find_children("ClassroomWing","MeshInstance3D",true,false).size()==1)
@@ -97,13 +97,13 @@ func verify() -> void:
 	if ok:
 		support=physical_floor(actor.body.global_position)
 		ok=check("feet_on_visible_field_mesh",support.get("owner","")==str(scene.get_path_to(field_mesh)),support)
-		await photo("04-main-court-facing-school",venue.court_goal(.3,27.,4.0))
+		await photo("04-main-court-facing-school",venue.gallery_focus)
 		await photo("05-same-field-looking-back-to-street",start+Vector3.UP*1.65)
 	if ok:ok=await stage("out","court_to_teaching_gallery",to_wing)
 	if ok:
 		gallery=physical_floor(actor.body.global_position)
 		ok=check("feet_on_visible_teaching_wing",gallery.get("owner","")==str(scene.get_path_to(wing_mesh)),gallery)
-		await photo("06-gallery-toward-court-and-street",venue.court_goal(.4,5.,1.12))
+		await photo("06-gallery-toward-court-and-street",venue.court_goal(1.3,14.,1.12))
 	if ok:
 		ok=await stage("back","gallery_back_across_same_court",reversed_path(to_wing).slice(1)+reversed_path(to_court))
 	if ok:ok=await stage("back","enclosed_walk_back_to_original_gate",reversed_path(into_gate))

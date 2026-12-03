@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$Godot="godot", [string]$OutputDirectory="", [switch]$Compatibility)
+param([string]$Godot="godot", [string]$OutputDirectory="", [switch]$Compatibility, [switch]$CornerOnly)
 $ErrorActionPreference="Stop"
 $Repo=(Resolve-Path (Join-Path $PSScriptRoot "../../../../..")).Path
 $Game=Join-Path $Repo "work/project/chongqing_godot_v05"
@@ -28,6 +28,11 @@ function Invoke-Run([string]$Name,[string]$Script,[bool]$Draw,[string[]]$Flags) 
 try {
     & $Godot --headless --editor --path $Game --import --log-file (Join-Path $Root "import.log")
     if ($LASTEXITCODE -ne 0) { throw "Editor import failed" }
+    Invoke-Run "street-corner-and-playing-court" "corner_walk.gd" $true @("--player-return=school-street-side")
+    & python (Join-Path $PSScriptRoot "measure_corner.py") (Join-Path $Root "street-corner-and-playing-court")
+    if ($LASTEXITCODE -ne 0) { throw "School gable, gallery, actual player height or continuous walk check failed" }
+    if ($CornerOnly) { Write-Output $Root; return }
+
     Invoke-Run "street-paged" "views.gd" $true @("--player-return=school-street-side")
     Invoke-Run "street-full" "views.gd" $true @("--player-return=school-street-side","--qa-full-detail")
     foreach ($Name in @("street-paged","street-full")) {

@@ -22,6 +22,8 @@
 
 从坡下街边起步，用 `--explore-500 --refresh-plot=school-sidewalk`。在精一民族小学的低石牌旁看三级灰石踏步、铺花前坪与左边退进的门面，沿双色砖墙上坡后原路回街。2019年旧图中这里挂杏林中学校牌。[两组同机位前后图与实走回望](school_sidewalk/evidence/README.md)
 
+用 `--explore-500 --player-return=school-street-side` 从两栋住宅间的街角起步，可以看见教学楼山墙和球场。走过前坪左门，顺坡到场上，再向西转进长廊。Windows 可双击[试玩校前街边操场](../../../试玩校前街边操场.cmd)。[改前、改后三个视角及连续转角原帧](one_campus/evidence/street-corner/README.md)
+
 ## 格 24 凉亭子生活超市
 
 从店前街边进入，用 `--explore-500 --refresh-plot=liangting-shop`。从绿色字牌下的三级台阶回到街上，再沿灰砖墙向东经过树池，就能从两跑楼梯到达楼上回廊和原 43 号后门。玩家原返图编号为 22。[四组原生前后图与实际去回](liangting_shop/README.md)

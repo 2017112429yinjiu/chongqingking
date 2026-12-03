@@ -2,13 +2,13 @@
 import json, math, sys
 from pathlib import Path
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent/'school_court')]
-from site_plan import BOUNDARY,CANONICAL,court_point,AXIS,LONG,GROUND,LINK,WIDTH,PLAYER,GATE,RETIRED,boundary_base,grade,plan,slope_height
+from site_plan import BOUNDARY,GROUND,LINK,WIDTH,PLAYER,RETIRED,boundary_base,plan
 from mesh import Batch,MATERIALS
-from earth import build as earthwork,donor
+from earth import build as earthwork
 
 def save_json(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=1)+'\n')
@@ -34,64 +34,10 @@ def plan_strip(batch,a,b,width,lower,upper,mat):
     prism(batch,r,[a[2]+lower,b[2]+lower,b[2]+lower,a[2]+lower],[a[2]+upper,b[2]+upper,b[2]+upper,a[2]+upper],mat)
 
 def courtyard():
-    # A one-piece runout with a stone toe and a single registered playing surface.
-    b=Batch('CourtSurfaces',None);z=GROUND
-    b.box(61.38,72.02,185.88,209.68,z-.48,z-.025,'Flags')
-    b.box(61.56,71.86,188.23,209.47,z-.026,z-.009,'Runoff')
-    (x0,y0),_,(x1,y1),_=CANONICAL
-    b.box(x0,x1,y0,y1,z-.012,z,'Court')
-    def line(a,c,w=.096):
-        dx=c[0]-a[0];dy=c[1]-a[1];l=math.hypot(dx,dy);u=-dy*w/(2*l);v=dx*w/(2*l)
-        b.face([(a[0]-u,a[1]-v,z+.008),(c[0]-u,c[1]-v,z+.008),
-                (c[0]+u,c[1]+v,z+.008),(a[0]+u,a[1]+v,z+.008)],'Paint')
-    def arc(x,y,r,start,end,n):
-        for k in range(n):
-            aa=start+(end-start)*k/n;bb=start+(end-start)*(k+1)/n
-            line((x+r*math.cos(aa),y+r*math.sin(aa)),(x+r*math.cos(bb),y+r*math.sin(bb)))
-    cx=(x0+x1)/2;cy=(y0+y1)/2
-    for y in (y0+.13,cy,y1-.13):line((x0+.13,y),(x1-.13,y))
-    for x in (x0+.13,x1-.13):line((x,y0+.13),(x,y1-.13))
-    arc(cx,cy,1.38,0,2*math.pi,56)
-    for y,k in [(y0+.13,1),(y1-.13,-1)]:
-        f=y+k*3.8
-        for x in (cx-1.46,cx+1.46):line((x,y),(x,f))
-        line((cx-1.46,f),(cx+1.46,f))
-        arc(cx,f,1.46,0 if k>0 else math.pi, math.pi if k>0 else 2*math.pi,32)
-        arc(cx,y,4.1,0 if k>0 else math.pi,math.pi if k>0 else 2*math.pi,40)
-    for i,p in enumerate(b.verts):
-        x,y=court_point(p.x,p.y)
-        b.verts[i]=Vector((x,y,p.z))
-    b.build()
-    paving=Batch('COL_TeachingCourtFlags',None)
-    prism(paving,[court_point(61.38,206.6),court_point(72.02,206.6),(80.1,209.48),
-                  (80.1,221.6),(53.05,221.6),(53.05,209.34)],z-.52,z-.038,'Flags')
-    paving.build()
-    baskets=donor(PLAYER/'school_court/school-court.blend','BasketballHoopsAndNets')
-    # Two opposed regulation-height rims. Rigid rotation preserves rim and net proportions.
-    for v in baskets.data.vertices:
-        x,y,h=v.co
-        end=1 if x>0 else -1
-        pole=court_point(cx,cy-end*10.60*1.085)
-        u=y-13.1;vlong=-(x-end*10.60)
-        v.co=(pole[0]+AXIS[0]*u+LONG[0]*vlong,pole[1]+AXIS[1]*u+LONG[1]*vlong,z+h)
-    baskets.parent=None;baskets.matrix_world=Matrix.Identity(4)
-    wing=donor(PLAYER/'school_court/school-court.blend','ClassroomWing')
-    for v in wing.data.vertices:
-        x,y,h=v.co;v.co=(66.64+x,209.82+(y-23.76)*1.22,z+h*1.28)
-    wing.parent=None;wing.matrix_world=Matrix.Identity(4)
-    for obj in (baskets,wing):
-        for slot in obj.material_slots:
-            slot.material=MATERIALS[slot.material.name.split('.')[0]]
-    # Brick and coping of the rear roof add depth from the pitched street without masking the galleries.
-    b=Batch('AcademicRoofAndRainwater',None)
-    for a,c in [(54.0,79.25)]:
-        b.box(a,c,212.91,219.36,z+12.80,z+13.01,'Cap')
-        for y in (212.94,219.12):
-            b.box(a,c,y,y+.21,z+12.95,z+13.34,'Sage')
-    for x in (54.04,79.02):
-        b.box(x,x+.20,213.1,219.28,z+12.91,z+13.37,'Sage')
-        b.tube((x,219.4,z+.18),(x,219.4,z+12.8),.071,'Rail')
-    b.build()
+    from cross_court import build as playing_field
+    from teaching_wing import build as teaching_wing
+    playing_field(prism)
+    teaching_wing(GROUND)
 
 def approach():
     b=Batch('COL_InsideGateWalk',None);rail=Batch('InsideGateRails',None)
@@ -128,7 +74,7 @@ def enclosure():
                 rail.tube((x,y,h+.14),(x,y,h+(1.13 if j==0 else 1.04)),.035 if j==0 else .013,'Iron',8)
     base.build();rail.build()
     b=Batch('CourtGardenAndBenches',None)
-    for x,y in ((54.40,210.15),(78.88,210.16)):
+    for x,y in ((57.55,198.60),(72.75,213.40)):
         b.box(x-.56,x+.56,y-.38,y+.38,GROUND-.02,GROUND+.37,'Brick')
         b.box(x-.59,x+.59,y-.42,y+.42,GROUND+.37,GROUND+.42,'Cap')
         # Dense low planting, broad inclined leaves around woody stems.
@@ -183,4 +129,6 @@ def earth(out):
 
 if __name__=='__main__':
     out=Path(sys.argv[-1]).resolve()
-    school(out);earth(out)
+    school(out)
+    if "--campus-only" not in sys.argv:
+        earth(out)

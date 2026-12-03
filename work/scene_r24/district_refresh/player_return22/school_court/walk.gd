@@ -165,8 +165,8 @@ func verify() -> void:
 	scene.hud.hide()
 	var apron:=[plaza(1.52,-.62),plaza(1.52,.34),plaza(1.52,.80),plaza(1.52,1.40),plaza(.64,2.08),plaza(-.76,2.91)]
 	var through:=[venue.local_goal(0,-1.08),venue.local_goal(0,.64),venue.link[1]]
-	var on_court: Array=venue.link.slice(2)+[venue.court_goal(1.84,6.30),venue.court_goal(.48,12.9)]
-	var to_wing:=[venue.court_goal(-2.1,18.66),venue.court_goal(-1.57,22.66),venue.court_goal(-1.44,24.52)]
+	var on_court: Array=venue.link.slice(2)+venue.field_approach
+	var to_wing: Array=venue.gallery_walk.duplicate()
 	if good:good=await walk_section("out","street_to_left_turn",apron)
 	if good:
 		await photo("02-left-facing-open-gates",venue.local_goal(0,5.6,1.44))
@@ -176,13 +176,15 @@ func verify() -> void:
 		await photo("03-just-inside",venue.link[4]+Vector3.UP*1.40)
 	if good:good=await walk_section("out","walk_onto_ball_court",on_court)
 	if good:
-		await photo("04-court-and-hoop",venue.court_goal(8.15,15.41,2.31))
+		await photo("04-court-and-hoop",venue.gallery_focus)
 		good=await walk_section("out","reach_teaching_wing_arcade",to_wing)
 	if good:
 		await photo("05-arcade-look-back",venue.court_goal(.4,3.4,1.28))
 		var reverse_court: Array=on_court.slice(0,-1)
 		reverse_court.reverse()
-		var way_back: Array=[to_wing[1],to_wing[0],on_court[-1]]+reverse_court+[through[2]]
+		var gallery_back: Array=to_wing.slice(0,-1)
+		gallery_back.reverse()
+		var way_back: Array=gallery_back+[on_court[-1]]+reverse_court+[through[2]]
 		good=await walk_section("back","court_back_to_gateway",way_back)
 	if good:
 		await photo("06-return-to-street-gate",venue.local_goal(0,-3.4,1.48))

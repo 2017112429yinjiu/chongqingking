@@ -28,13 +28,30 @@ LINK = [GATE,(82.80,186.61,43.45),(81.80,186.63,43.40),(79.46,186.86,42.56),
         (71.27,186.03,39.32),(69.55,185.71,38.60),(67.84,185.60,37.94),(67.04,186.10,37.792)]
 WIDTH = 1.72
 # The numbered homes retain their original complete footprints, door landings and elevations.
-FINISH = (*court_point(66.645,198.925),GROUND)
-GALLERY = (66.50,212.92,GROUND)
-CANONICAL = [(61.94,188.57),(71.35,188.57),(71.35,209.28),(61.94,209.28)]
-COURT = [court_point(*p) for p in CANONICAL]
 STREET = [(70,166.6),(74.1,167.05),(78.9,169.20),(83.15,171.37),
           (87.85,175.17),(90.85,179.64),(92.63,183.56),(92.48,187.068)]
 RETIRED = ['COL_Dec03_SchoolLinkFlags','COL_Dec03_SchoolTerraceMasonry','Dec03_SchoolWalkRailsAndWeeps']
+
+# The old grading frame stays registered to both residential foundations.
+FIELD_CENTER=(63.97,201.30)
+FIELD_ANGLE=radians(-3.72)
+FIELD_LONG=(sin(FIELD_ANGLE),cos(FIELD_ANGLE))
+FIELD_ACROSS=(FIELD_LONG[1],-FIELD_LONG[0])
+FIELD_WIDTH,FIELD_LENGTH=7.90,24.00
+
+def field_point(across,along):
+    return (FIELD_CENTER[0]+across*FIELD_ACROSS[0]+along*FIELD_LONG[0],
+            FIELD_CENTER[1]+across*FIELD_ACROSS[1]+along*FIELD_LONG[1])
+
+COURT=[field_point(x,y) for x,y in [(-3.95,-12.),(3.95,-12.),(3.95,12.),(-3.95,12.)]]
+FINISH=(*FIELD_CENTER,GROUND)
+COURT_WALK=[(66.35,188.16),(63.54,195.19),(62.68,201.05),(64.83,205.42),(65.98,207.35),
+            (67.12,208.08),(68.74,208.25),(70.50,208.43),(71.48,208.56),(72.51,208.76),
+            (73.22,209.01),(73.58,209.40),(73.64,209.90),(73.45,210.29),(73.03,210.45),
+            (72.42,210.44),(71.98,210.36)]
+GALLERY_WALK=[(68.24,210.37),(64.63,210.55),(61.86,211.32),(60.00,212.24),(58.12,212.96)]
+GALLERY=(58.12,212.96,GROUND+.068)
+GALLERY_LOOK=(58.77,212.13,GROUND+4.25)
 
 def smooth(x):
     t = max(0., min(1., x))
@@ -128,5 +145,8 @@ def boundary_base(x,y):
 def plan():
     return dict(description='One original game campus behind the left-hand gateway. Fictional site and building.',
                 gate_enu=GATE,boundary_enu=BOUNDARY,link_enu=LINK,inside_clear_width_m=WIDTH,
-                court_origin_enu=FINISH,goal_frame_enu=[66.64,186.0,GROUND],pitch_tip_en=TIP,transverse_axis_en=AXIS,court_en=COURT,teaching_gallery_enu=GALLERY,
+                court_origin_enu=FINISH,goal_frame_enu=FINISH,pitch_tip_en=field_point(0,-FIELD_LENGTH/2),transverse_axis_en=FIELD_ACROSS,court_en=COURT,teaching_gallery_enu=GALLERY,
+                field_centre_en=FIELD_CENTER,field_across_en=FIELD_ACROSS,field_long_en=FIELD_LONG,field_width_m=FIELD_WIDTH,field_length_m=FIELD_LENGTH,route_to_field_en=COURT_WALK,route_to_gallery_en=GALLERY_WALK,
+                turn_marks_en=[COURT_WALK[i] for i in (7,8,9,10,11,12,13,14,15)],
+                gallery_look_enu=GALLERY_LOOK,wing_near_en=[59.16,205.77],wing_heading_deg=-2.4,wing_depth_m=5.35,wing_length_m=15.10,
                 street_approach_en=STREET,retained_residences=[41,42],playing_floor_m=GROUND)

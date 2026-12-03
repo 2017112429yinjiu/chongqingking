@@ -11,6 +11,13 @@ var court_pose: Transform3D
 var pitch_tip: Vector2
 var transverse: Vector2
 var link: Array = []
+var field_approach: Array = []
+var gallery_walk: Array = []
+var gallery_focus: Vector3
+var field_centre: Vector2
+var field_across: Vector2
+var field_long: Vector2
+var field_length: float
 var crossings: Array[Dictionary] = []
 var inside := false
 var last_position := Vector3.ZERO
@@ -27,6 +34,15 @@ func setup(explorer) -> void:
 	court_pose = Transform3D(Basis.IDENTITY,Vector3(centre[0],centre[2],-centre[1]))
 	pitch_tip=Vector2(site.pitch_tip_en[0],site.pitch_tip_en[1])
 	transverse=Vector2(site.transverse_axis_en[0],site.transverse_axis_en[1])
+	field_centre = Vector2(site.field_centre_en[0],site.field_centre_en[1])
+	field_across = Vector2(site.field_across_en[0],site.field_across_en[1])
+	field_long = Vector2(site.field_long_en[0],site.field_long_en[1])
+	field_length = site.field_length_m
+	gallery_focus = Vector3(site.gallery_look_enu[0],site.gallery_look_enu[2],-site.gallery_look_enu[1])
+	for q: Array in site.route_to_field_en:
+		field_approach.append(Vector3(q[0],site.playing_floor_m,-q[1]))
+	for q: Array in site.route_to_gallery_en:
+		gallery_walk.append(Vector3(q[0],site.playing_floor_m,-q[1]))
 	for point: Array in site.link_enu:
 		link.append(Vector3(point[0],point[2],-point[1]))
 	yard = Node3D.new()
@@ -62,10 +78,9 @@ func local_goal(across: float, depth: float, height: float=0.0) -> Vector3:
 	return gate_pose*Vector3(across,height,-depth)
 
 func court_goal(across: float, depth: float, height: float=0.0) -> Vector3:
-	var gallery := court_pose*Vector3(across,height,-depth)
-	var along := Vector2(-transverse.y,transverse.x)
-	var field := pitch_tip + transverse*((gallery.x-66.645)*1.35) + along*((-gallery.z-188.57)*1.03+1.65)
-	return Vector3(field.x,gallery.y,-field.y).lerp(gallery,smoothstep(18.30,24.0,depth))
+	# Metres across the field and along its centre line from its streetward baseline.
+	var en := field_centre + across*field_across + (depth-field_length/2.)*field_long
+	return Vector3(en.x,court_pose.origin.y+height,-en.y)
 
 func _physics_process(_delta: float) -> void:
 	if not actor.walking or not is_instance_valid(actor.body):

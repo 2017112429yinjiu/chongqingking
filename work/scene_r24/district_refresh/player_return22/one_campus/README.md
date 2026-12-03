@@ -1,8 +1,10 @@
 # 从街边走进同一个校园
 
-在 Windows 双击 `work/试玩校前街边操场.cmd` 可从固定街景附近以正常身高起步。沿街走到石门墩，登三级石阶，在前坪向左转，穿过灰石门柱间打开的双扇门。沿院内下坡铺地走到球场，场地尽头是教学楼的首层连廊。从连廊回头可以沿同一路线回街。Linux 使用以下入口。
+在 Windows 双击 `work/试玩校前街边操场.cmd` 可从固定街景附近以正常身高起步。沿街走到石门墩，登三级石阶，在前坪向左转，穿过灰石门柱间打开的双扇门。沿院内下坡铺地踏上球场，在场上向西转进教学楼的首层连廊。从连廊回头可以沿同一路线回街。Linux 使用以下入口。
 
-[街边原生返图](evidence/02-street-side.png) · [前坪左转](evidence/left-through-original-gate.png) · [球场朝教学楼](evidence/court-to-teaching-wing.png) · [场内回望街边](evidence/inside-look-back.png) · [五组马蹄街往返与校园走测](evidence/first-walk.json)
+[同一街角的山墙、球场上的长廊与连续往返](evidence/street-corner/README.md)
+
+[父版街边原帧](evidence/02-street-side.png) · [前坪左转](evidence/left-through-original-gate.png) · [球场朝教学楼](evidence/court-to-teaching-wing.png) · [场内回望街边](evidence/inside-look-back.png) · [五组马蹄街往返与校园走测](evidence/first-walk.json)
 
 ```sh
 bash work/scene_r24/district_500/play.sh --software -- --explore-500 --player-return=school-street-side

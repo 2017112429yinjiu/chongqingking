@@ -1,0 +1,5169 @@
+{
+ "between_leg_placements": 0,
+ "checks": [
+  {
+   "detail": "",
+   "name": "normal_first_shift",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "one_main_court_and_wing",
+   "pass": true
+  },
+  {
+   "detail": [],
+   "name": "superseded_court_classroom_bridge_and_terrace_removed",
+   "pass": true
+  },
+  {
+   "detail": [
+    70.0121459960938,
+    166.460540771484,
+    38.8133010864258
+   ],
+   "name": "normal_street_body",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "production_cell_paging",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "fixed-street_current",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "fixed-street",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "fixed-street-off",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "fixed-street-ids",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "street-player_current",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "street-player",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "street-player-off",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "street-player-ids",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "01-street-player_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 7,
+    "leg": "out",
+    "max_local_step_m": 0.0706131160259247,
+    "max_unfloored_ticks": 0,
+    "metres": 33.5725151756778,
+    "reached": 7,
+    "stage": "street_shoulder_to_forecourt",
+    "stage_end_local": [
+     -5.56356811523438,
+     -0.506538391113281,
+     6.3594970703125
+    ],
+    "stall_hits": [],
+    "ticks": 501
+   },
+   "name": "street_shoulder_to_forecourt",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 7,
+    "leg": "out",
+    "max_local_step_m": 0.160822227597237,
+    "max_unfloored_ticks": 0,
+    "metres": 9.72912957007065,
+    "reached": 7,
+    "stage": "three_steps_and_left_turn",
+    "stage_end_local": [
+     0.02618408203125,
+     0.00949478149414062,
+     1.02645874023438
+    ],
+    "stall_hits": [],
+    "ticks": 155
+   },
+   "name": "three_steps_and_left_turn",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "02-left-at-original-gate_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 11,
+    "leg": "out",
+    "max_local_step_m": 0.0833347588777542,
+    "max_unfloored_ticks": 0,
+    "metres": 18.8746774452738,
+    "reached": 11,
+    "stage": "same_gate_to_inside_landing",
+    "stage_end_local": [
+     9.5059814453125,
+     -5.65985870361328,
+     -14.2281188964844
+    ],
+    "stall_hits": [],
+    "ticks": 272
+   },
+   "name": "same_gate_to_inside_landing",
+   "pass": true
+  },
+  {
+   "detail": [
+    {
+     "body": 745562724727,
+     "direction": "in",
+     "threshold_local": [
+      -0.0000762939453125,
+      0.00949478149414062,
+      0.013946533203125
+     ],
+     "tick": 711
+    },
+    {
+     "body": 745562724727,
+     "direction": "out",
+     "threshold_local": [
+      0.0106735229492188,
+      0.0135345458984375,
+      -0.06646728515625
+     ],
+     "tick": 2186
+    }
+   ],
+   "name": "crossed_original_sill_inward",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "03-inside-the-gate_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 2,
+    "leg": "out",
+    "max_local_step_m": 0.0726601108908653,
+    "max_unfloored_ticks": 0,
+    "metres": 12.6995650663739,
+    "reached": 2,
+    "stage": "onto_the_registered_main_field",
+    "stage_end_local": [
+     19.8133850097656,
+     -5.65563201904297,
+     -9.18798828125
+    ],
+    "stall_hits": [],
+    "ticks": 194
+   },
+   "name": "onto_the_registered_main_field",
+   "pass": true
+  },
+  {
+   "detail": {
+    "enu": [
+     64.4778518676758,
+     197.314727783203,
+     37.7799987792969
+    ],
+    "owner": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces"
+   },
+   "name": "feet_on_visible_field_mesh",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "04-main-court-facing-school_saved",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "inside-facing_current",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "inside-facing",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "inside-facing-off",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "inside-facing-ids",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "05-same-field-looking-back-to-street_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 3,
+    "leg": "out",
+    "max_local_step_m": 0.105649352073669,
+    "max_unfloored_ticks": 0,
+    "metres": 17.795973081491,
+    "reached": 3,
+    "stage": "court_to_teaching_gallery",
+    "stage_end_local": [
+     29.7871932983398,
+     -5.50949859619141,
+     -0.267547607421875
+    ],
+    "stall_hits": [],
+    "ticks": 267
+   },
+   "name": "court_to_teaching_gallery",
+   "pass": true
+  },
+  {
+   "detail": {
+    "enu": [
+     65.1975860595703,
+     210.676361083984,
+     37.9334983825684
+    ],
+    "owner": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing"
+   },
+   "name": "feet_on_visible_teaching_wing",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "06-gallery-toward-court-and-street_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 4,
+    "leg": "back",
+    "max_local_step_m": 0.105832628905773,
+    "max_unfloored_ticks": 0,
+    "metres": 24.9610622155014,
+    "reached": 4,
+    "stage": "gallery_back_across_same_court",
+    "stage_end_local": [
+     12.6316452026367,
+     -5.66366195678711,
+     -9.71994018554688
+    ],
+    "stall_hits": [],
+    "ticks": 371
+   },
+   "name": "gallery_back_across_same_court",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 11,
+    "leg": "back",
+    "max_local_step_m": 0.0726738125085831,
+    "max_unfloored_ticks": 0,
+    "metres": 22.7451581074856,
+    "reached": 11,
+    "stage": "enclosed_walk_back_to_original_gate",
+    "stage_end_local": [
+     -0.011566162109375,
+     0.0135345458984375,
+     -0.553558349609375
+    ],
+    "stall_hits": [],
+    "ticks": 371
+   },
+   "name": "enclosed_walk_back_to_original_gate",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 8,
+    "leg": "back",
+    "max_local_step_m": 0.116580747067928,
+    "max_unfloored_ticks": 0,
+    "metres": 11.4919747919776,
+    "reached": 8,
+    "stage": "leave_gate_and_descend_forecourt",
+    "stage_end_local": [
+     -5.78690338134766,
+     -0.563262939453125,
+     6.22113037109375
+    ],
+    "stall_hits": [],
+    "ticks": 175
+   },
+   "name": "leave_gate_and_descend_forecourt",
+   "pass": true
+  },
+  {
+   "detail": [
+    {
+     "body": 745562724727,
+     "direction": "in",
+     "threshold_local": [
+      -0.0000762939453125,
+      0.00949478149414062,
+      0.013946533203125
+     ],
+     "tick": 711
+    },
+    {
+     "body": 745562724727,
+     "direction": "out",
+     "threshold_local": [
+      0.0106735229492188,
+      0.0135345458984375,
+      -0.06646728515625
+     ],
+     "tick": 2186
+    }
+   ],
+   "name": "crossed_original_sill_outward",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "07-look-back-from-forecourt_saved",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 7,
+    "leg": "back",
+    "max_local_step_m": 0.0759919285774231,
+    "max_unfloored_ticks": 0,
+    "metres": 33.4320486653596,
+    "reached": 7,
+    "stage": "same_street_shoulder",
+    "stage_end_local": [
+     -7.61863708496094,
+     -4.64164733886719,
+     -24.267578125
+    ],
+    "stall_hits": [],
+    "ticks": 481
+   },
+   "name": "same_street_shoulder",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "name": "08-shoulder-return_saved",
+   "pass": true
+  },
+  {
+   "detail": 0.138775169849396,
+   "name": "same_body_same_camera_return",
+   "pass": true
+  },
+  {
+   "detail": {
+    "max_outside_m": 0.0,
+    "outside_ticks": 0
+   },
+   "name": "all_footsteps_after_gate_on_enclosed_land",
+   "pass": true
+  },
+  {
+   "detail": {
+
+   },
+   "name": "road_open_above_[76.3, 180.1]",
+   "pass": true
+  },
+  {
+   "detail": {
+
+   },
+   "name": "road_open_above_[78.8, 180.9]",
+   "pass": true
+  },
+  {
+   "detail": {
+
+   },
+   "name": "road_open_above_[81.5, 181.8]",
+   "pass": true
+  },
+  {
+   "detail": {
+
+   },
+   "name": "road_open_above_[84.5, 182.9]",
+   "pass": true
+  },
+  {
+   "detail": {
+
+   },
+   "name": "road_open_above_[87.1, 183.8]",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 4,
+    "leg": "out",
+    "max_local_step_m": 0.0708823055028915,
+    "max_unfloored_ticks": 0,
+    "metres": 11.5765719830524,
+    "reached": 4,
+    "stage": "unbridged_public_carriageway_out",
+    "stage_end_local": [
+     -4.99101257324219,
+     -1.43466186523438,
+     0.108673095703125
+    ],
+    "stall_hits": [],
+    "ticks": 190
+   },
+   "name": "unbridged_public_carriageway_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 4,
+    "leg": "back",
+    "max_local_step_m": 0.0836528539657593,
+    "max_unfloored_ticks": 0,
+    "metres": 11.7792115691118,
+    "reached": 4,
+    "stage": "unbridged_public_carriageway_back",
+    "stage_end_local": [
+     -0.868301391601562,
+     -4.44686889648438,
+     -10.8999633789062
+    ],
+    "stall_hits": [],
+    "ticks": 172
+   },
+   "name": "unbridged_public_carriageway_back",
+   "pass": true
+  },
+  {
+   "detail": 0.234872281551361,
+   "name": "unbridged_public_carriageway_both",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 2,
+    "leg": "out",
+    "max_local_step_m": 0.0703790038824081,
+    "max_unfloored_ticks": 0,
+    "metres": 2.6014960212633,
+    "reached": 2,
+    "stage": "residence_41_out",
+    "stage_end_local": [
+     14.7678909301758,
+     -0.704334259033203,
+     -31.0880432128906
+    ],
+    "stall_hits": [],
+    "ticks": 47
+   },
+   "name": "residence_41_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 2,
+    "leg": "back",
+    "max_local_step_m": 0.073518380522728,
+    "max_unfloored_ticks": 0,
+    "metres": 2.6605267082341,
+    "reached": 2,
+    "stage": "residence_41_back",
+    "stage_end_local": [
+     12.1586151123047,
+     -0.713939666748047,
+     -31.5162506103516
+    ],
+    "stall_hits": [],
+    "ticks": 48
+   },
+   "name": "residence_41_back",
+   "pass": true
+  },
+  {
+   "detail": 0.0785705298185349,
+   "name": "residence_41_both",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 2,
+    "leg": "out",
+    "max_local_step_m": 0.0705909430980682,
+    "max_unfloored_ticks": 0,
+    "metres": 2.66982864961028,
+    "reached": 2,
+    "stage": "residence_42_out",
+    "stage_end_local": [
+     7.18518829345703,
+     2.17355346679688,
+     -0.162948608398438
+    ],
+    "stall_hits": [],
+    "ticks": 48
+   },
+   "name": "residence_42_out",
+   "pass": true
+  },
+  {
+   "detail": {
+    "goals": 2,
+    "leg": "back",
+    "max_local_step_m": 0.0739731267094612,
+    "max_unfloored_ticks": 0,
+    "metres": 2.80120517406613,
+    "reached": 2,
+    "stage": "residence_42_back",
+    "stage_end_local": [
+     4.76206970214844,
+     2.16315078735352,
+     -1.5499267578125
+    ],
+    "stall_hits": [],
+    "ticks": 50
+   },
+   "name": "residence_42_back",
+   "pass": true
+  },
+  {
+   "detail": 0.143298104405403,
+   "name": "residence_42_both",
+   "pass": true
+  }
+ ],
+ "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+ "engine": "4.6.3-stable (official)",
+ "field_contact": {
+  "enu": [
+   64.4778518676758,
+   197.314727783203,
+   37.7799987792969
+  ],
+  "owner": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces"
+ },
+ "field_node": "SchoolCourt/OriginalGameCourtyard/Campus/CourtSurfaces",
+ "gallery_contact": {
+  "enu": [
+   65.1975860595703,
+   210.676361083984,
+   37.9334983825684
+  ],
+  "owner": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing"
+ },
+ "gate_crossings": [
+  {
+   "body": 745562724727,
+   "direction": "in",
+   "threshold_local": [
+    -0.0000762939453125,
+    0.00949478149414062,
+    0.013946533203125
+   ],
+   "tick": 711
+  },
+  {
+   "body": 745562724727,
+   "direction": "out",
+   "threshold_local": [
+    0.0106735229492188,
+    0.0135345458984375,
+    -0.06646728515625
+   ],
+   "tick": 2186
+  }
+ ],
+ "main_body_id": 745562724727,
+ "main_distance_m": {
+  "back": 92.6302437803242,
+  "out": 92.6718603388872
+ },
+ "main_stages": [
+  {
+   "goals": 7,
+   "leg": "out",
+   "max_local_step_m": 0.0706131160259247,
+   "max_unfloored_ticks": 0,
+   "metres": 33.5725151756778,
+   "reached": 7,
+   "stage": "street_shoulder_to_forecourt",
+   "stage_end_local": [
+    -5.56356811523438,
+    -0.506538391113281,
+    6.3594970703125
+   ],
+   "stall_hits": [],
+   "ticks": 501
+  },
+  {
+   "goals": 7,
+   "leg": "out",
+   "max_local_step_m": 0.160822227597237,
+   "max_unfloored_ticks": 0,
+   "metres": 9.72912957007065,
+   "reached": 7,
+   "stage": "three_steps_and_left_turn",
+   "stage_end_local": [
+    0.02618408203125,
+    0.00949478149414062,
+    1.02645874023438
+   ],
+   "stall_hits": [],
+   "ticks": 155
+  },
+  {
+   "goals": 11,
+   "leg": "out",
+   "max_local_step_m": 0.0833347588777542,
+   "max_unfloored_ticks": 0,
+   "metres": 18.8746774452738,
+   "reached": 11,
+   "stage": "same_gate_to_inside_landing",
+   "stage_end_local": [
+    9.5059814453125,
+    -5.65985870361328,
+    -14.2281188964844
+   ],
+   "stall_hits": [],
+   "ticks": 272
+  },
+  {
+   "goals": 2,
+   "leg": "out",
+   "max_local_step_m": 0.0726601108908653,
+   "max_unfloored_ticks": 0,
+   "metres": 12.6995650663739,
+   "reached": 2,
+   "stage": "onto_the_registered_main_field",
+   "stage_end_local": [
+    19.8133850097656,
+    -5.65563201904297,
+    -9.18798828125
+   ],
+   "stall_hits": [],
+   "ticks": 194
+  },
+  {
+   "goals": 3,
+   "leg": "out",
+   "max_local_step_m": 0.105649352073669,
+   "max_unfloored_ticks": 0,
+   "metres": 17.795973081491,
+   "reached": 3,
+   "stage": "court_to_teaching_gallery",
+   "stage_end_local": [
+    29.7871932983398,
+    -5.50949859619141,
+    -0.267547607421875
+   ],
+   "stall_hits": [],
+   "ticks": 267
+  },
+  {
+   "goals": 4,
+   "leg": "back",
+   "max_local_step_m": 0.105832628905773,
+   "max_unfloored_ticks": 0,
+   "metres": 24.9610622155014,
+   "reached": 4,
+   "stage": "gallery_back_across_same_court",
+   "stage_end_local": [
+    12.6316452026367,
+    -5.66366195678711,
+    -9.71994018554688
+   ],
+   "stall_hits": [],
+   "ticks": 371
+  },
+  {
+   "goals": 11,
+   "leg": "back",
+   "max_local_step_m": 0.0726738125085831,
+   "max_unfloored_ticks": 0,
+   "metres": 22.7451581074856,
+   "reached": 11,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "stage_end_local": [
+    -0.011566162109375,
+    0.0135345458984375,
+    -0.553558349609375
+   ],
+   "stall_hits": [],
+   "ticks": 371
+  },
+  {
+   "goals": 8,
+   "leg": "back",
+   "max_local_step_m": 0.116580747067928,
+   "max_unfloored_ticks": 0,
+   "metres": 11.4919747919776,
+   "reached": 8,
+   "stage": "leave_gate_and_descend_forecourt",
+   "stage_end_local": [
+    -5.78690338134766,
+    -0.563262939453125,
+    6.22113037109375
+   ],
+   "stall_hits": [],
+   "ticks": 175
+  },
+  {
+   "goals": 7,
+   "leg": "back",
+   "max_local_step_m": 0.0759919285774231,
+   "max_unfloored_ticks": 0,
+   "metres": 33.4320486653596,
+   "reached": 7,
+   "stage": "same_street_shoulder",
+   "stage_end_local": [
+    -7.61863708496094,
+    -4.64164733886719,
+    -24.267578125
+   ],
+   "stall_hits": [],
+   "ticks": 481
+  }
+ ],
+ "native_frames": [
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "01-street-player.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    70.0,
+    40.4633026123047,
+    -166.600006103516
+   ],
+   "tick": 36,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.084491178393364,
+    0.228126212954521,
+    -0.969958603382111
+   ],
+   "width": 800
+  },
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "02-left-at-original-gate.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    84.7168426513672,
+    45.1163635253906,
+    -188.17936706543
+   ],
+   "tick": 693,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.772747755050659,
+    -0.0787116661667824,
+    0.629813730716705
+   ],
+   "width": 800
+  },
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "03-inside-the-gate.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    66.962028503418,
+    39.4470100402832,
+    -186.256637573242
+   ],
+   "tick": 966,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.228169053792953,
+    0.0469445809721947,
+    -0.97248911857605
+   ],
+   "width": 800
+  },
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "04-main-court-facing-school.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    64.5004196166992,
+    39.4512367248535,
+    -197.452896118164
+   ],
+   "tick": 1161,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    0.159481391310692,
+    0.146016389131546,
+    -0.976342618465424
+   ],
+   "width": 800
+  },
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "05-same-field-looking-back-to-street.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    64.5023651123047,
+    39.4512367248535,
+    -197.176895141602
+   ],
+   "tick": 1165,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    0.175003796815872,
+    0.0321342684328556,
+    0.98404324054718
+   ],
+   "width": 800
+  },
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "06-gallery-toward-court-and-street.png",
+   "height": 500,
+   "in_game_yard": true,
+   "player_eye_world_xyz": [
+    65.2102127075195,
+    39.5973701477051,
+    -210.536926269531
+   ],
+   "tick": 1433,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    0.090129055082798,
+    -0.0326368249952793,
+    0.995395183563232
+   ],
+   "width": 800
+  },
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "07-look-back-from-forecourt.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    92.375129699707,
+    44.5436058044434,
+    -186.994400024414
+   ],
+   "tick": 2351,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.996188580989838,
+    0.0189962461590767,
+    -0.0851319879293442
+   ],
+   "width": 800
+  },
+  {
+   "body": 745562724727,
+   "camera": 745613056378,
+   "eye_height_m": 1.65000152587891,
+   "frame": "08-shoulder-return.png",
+   "height": 500,
+   "in_game_yard": false,
+   "player_eye_world_xyz": [
+    69.8632659912109,
+    40.4652214050293,
+    -166.619476318359
+   ],
+   "tick": 2833,
+   "vertical_fov": 68.0,
+   "view_forward": [
+    -0.079712949693203,
+    0.236209541559219,
+    -0.968427062034607
+   ],
+   "width": 800
+  }
+ ],
+ "other_routes": [
+  {
+   "back": true,
+   "body": 745562724727,
+   "id": "unbridged_public_carriageway",
+   "out": true,
+   "return_error_m": 0.234872281551361
+  },
+  {
+   "back": true,
+   "body": 745562724727,
+   "id": "residence_41",
+   "out": true,
+   "return_error_m": 0.0785705298185349
+  },
+  {
+   "back": true,
+   "body": 745562724727,
+   "id": "residence_42",
+   "out": true,
+   "return_error_m": 0.143298104405403
+  }
+ ],
+ "outside_ticks": 0,
+ "return_error_m": 0.138775169849396,
+ "samples": [
+  {
+   "floor": true,
+   "foot_enu": [
+    70.053825378418,
+    166.486465454102,
+    38.8181800842285
+   ],
+   "outside_distance_m": 17.0996437072754,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 40
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    70.4631042480469,
+    166.559524536133,
+    38.8348350524902
+   ],
+   "outside_distance_m": 17.1709785461426,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 48
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.0175170898438,
+    166.631088256836,
+    38.8593940734863
+   ],
+   "outside_distance_m": 17.2933502197266,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 56
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.5717849731445,
+    166.703857421875,
+    38.8803024291992
+   ],
+   "outside_distance_m": 17.4145355224609,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 64
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.125732421875,
+    166.77685546875,
+    38.9060134887695
+   ],
+   "outside_distance_m": 17.5354099273682,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 72
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.6795959472656,
+    166.850921630859,
+    38.9303131103516
+   ],
+   "outside_distance_m": 17.6552295684814,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 80
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.2331848144531,
+    166.926162719727,
+    38.9562911987305
+   ],
+   "outside_distance_m": 17.773868560791,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 88
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.7866668701172,
+    167.003372192383,
+    38.9824180603027
+   ],
+   "outside_distance_m": 17.8869457244873,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 96
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    74.3082885742188,
+    167.174850463867,
+    39.0174980163574
+   ],
+   "outside_distance_m": 17.8306446075439,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 104
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    74.8194122314453,
+    167.396713256836,
+    39.0559234619141
+   ],
+   "outside_distance_m": 17.722864151001,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 112
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    75.3306274414062,
+    167.618911743164,
+    39.095329284668
+   ],
+   "outside_distance_m": 17.6147880554199,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 120
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    75.8416595458984,
+    167.841751098633,
+    39.1330833435059
+   ],
+   "outside_distance_m": 17.5060405731201,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 128
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.3527603149414,
+    168.065643310547,
+    39.1664695739746
+   ],
+   "outside_distance_m": 17.3240947723389,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 136
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.8639068603516,
+    168.29069519043,
+    39.1972503662109
+   ],
+   "outside_distance_m": 17.0315132141113,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 144
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.3748779296875,
+    168.516738891602,
+    39.2229232788086
+   ],
+   "outside_distance_m": 16.7379741668701,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 152
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.8853302001953,
+    168.743316650391,
+    39.2508277893066
+   ],
+   "outside_distance_m": 16.4439735412598,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 160
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    78.3957824707031,
+    168.971649169922,
+    39.2714729309082
+   ],
+   "outside_distance_m": 16.1482334136963,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 168
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    78.9028244018555,
+    169.207702636719,
+    39.2905235290527
+   ],
+   "outside_distance_m": 15.8453140258789,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 176
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.4016189575195,
+    169.460784912109,
+    39.3092231750488
+   ],
+   "outside_distance_m": 15.5323429107666,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 184
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.9003753662109,
+    169.713577270508,
+    39.3296279907227
+   ],
+   "outside_distance_m": 15.2337236404419,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 192
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.3990631103516,
+    169.966156005859,
+    39.349178314209
+   ],
+   "outside_distance_m": 14.9502782821655,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 200
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.8973541259766,
+    170.218795776367,
+    39.3735504150391
+   ],
+   "outside_distance_m": 14.682596206665,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 208
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    81.3956680297852,
+    170.471435546875,
+    39.4023399353027
+   ],
+   "outside_distance_m": 14.4315824508667,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 216
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    81.8936614990234,
+    170.724014282227,
+    39.432056427002
+   ],
+   "outside_distance_m": 14.1890106201172,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 224
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.3915557861328,
+    170.978088378906,
+    39.4549942016602
+   ],
+   "outside_distance_m": 13.9449586868286,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 232
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.8887939453125,
+    171.233489990234,
+    39.4803924560547
+   ],
+   "outside_distance_m": 13.6995477676392,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 240
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.3415832519531,
+    171.553619384766,
+    39.507740020752
+   ],
+   "outside_distance_m": 13.388542175293,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 248
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.778678894043,
+    171.900802612305,
+    39.5383262634277
+   ],
+   "outside_distance_m": 13.0568504333496,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 256
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.2163696289062,
+    172.244995117188,
+    39.5826721191406
+   ],
+   "outside_distance_m": 12.7439985275269,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 264
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.6531219482422,
+    172.588943481445,
+    39.6295166015625
+   ],
+   "outside_distance_m": 12.4483270645142,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 272
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.08935546875,
+    172.934417724609,
+    39.6715126037598
+   ],
+   "outside_distance_m": 12.1692895889282,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 280
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.526123046875,
+    173.277755737305,
+    39.7243232727051
+   ],
+   "outside_distance_m": 11.9119300842285,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 288
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.9614410400391,
+    173.624496459961,
+    39.7709083557129
+   ],
+   "outside_distance_m": 11.6716976165771,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 296
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.3950042724609,
+    173.971176147461,
+    39.8201217651367
+   ],
+   "outside_distance_m": 11.4530439376831,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 304
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.8275527954102,
+    174.314147949219,
+    39.8877182006836
+   ],
+   "outside_distance_m": 11.260703086853,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 312
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.256477355957,
+    174.66096496582,
+    39.9554405212402
+   ],
+   "outside_distance_m": 11.0876026153564,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 320
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.6791152954102,
+    175.014526367188,
+    40.0258293151855
+   ],
+   "outside_distance_m": 10.9308452606201,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 328
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.0123901367188,
+    175.444198608398,
+    40.1152763366699
+   ],
+   "outside_distance_m": 10.6912059783936,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 336
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.3274841308594,
+    175.887344360352,
+    40.207462310791
+   ],
+   "outside_distance_m": 10.453574180603,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 344
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.6406555175781,
+    176.326766967773,
+    40.311092376709
+   ],
+   "outside_distance_m": 10.2414216995239,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 352
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.9516525268555,
+    176.766510009766,
+    40.4175758361816
+   ],
+   "outside_distance_m": 10.0522556304932,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 360
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.2609939575195,
+    177.20735168457,
+    40.5255889892578
+   ],
+   "outside_distance_m": 9.88613986968994,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 368
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.5666046142578,
+    177.649490356445,
+    40.6351852416992
+   ],
+   "outside_distance_m": 9.72422218322754,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 376
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.8690872192383,
+    178.093551635742,
+    40.7439231872559
+   ],
+   "outside_distance_m": 9.55886745452881,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 384
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.1654968261719,
+    178.541748046875,
+    40.8538284301758
+   ],
+   "outside_distance_m": 9.38652038574219,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 392
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.4600830078125,
+    178.992340087891,
+    40.9610900878906
+   ],
+   "outside_distance_m": 9.21116161346436,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 400
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.7436676025391,
+    179.448669433594,
+    41.0717239379883
+   ],
+   "outside_distance_m": 9.02853870391846,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 408
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.9783248901367,
+    179.925415039062,
+    41.1911277770996
+   ],
+   "outside_distance_m": 8.82343196868896,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 416
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.2058486938477,
+    180.408782958984,
+    41.3098754882812
+   ],
+   "outside_distance_m": 8.63643074035645,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 424
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.4286727905273,
+    180.893478393555,
+    41.4288940429688
+   ],
+   "outside_distance_m": 8.47458553314209,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 432
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.6499328613281,
+    181.378936767578,
+    41.5482864379883
+   ],
+   "outside_distance_m": 8.3420581817627,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 440
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.872314453125,
+    181.863021850586,
+    41.6676330566406
+   ],
+   "outside_distance_m": 8.24369049072266,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 448
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.0994033813477,
+    182.34423828125,
+    41.7879219055176
+   ],
+   "outside_distance_m": 8.18441772460938,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 456
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.3220520019531,
+    182.825790405273,
+    41.9091873168945
+   ],
+   "outside_distance_m": 8.15535068511963,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 464
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5335540771484,
+    183.312759399414,
+    42.0309600830078
+   ],
+   "outside_distance_m": 8.14837455749512,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 472
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.6122283935547,
+    183.833831787109,
+    42.156608581543
+   ],
+   "outside_distance_m": 8.03918743133545,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 480
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.593864440918,
+    184.361343383789,
+    42.2827262878418
+   ],
+   "outside_distance_m": 7.8680624961853,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 488
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5722351074219,
+    184.890075683594,
+    42.408561706543
+   ],
+   "outside_distance_m": 7.72582054138184,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 496
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5461883544922,
+    185.418701171875,
+    42.532299041748
+   ],
+   "outside_distance_m": 7.61339282989502,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 504
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5208587646484,
+    185.947799682617,
+    42.6551361083984
+   ],
+   "outside_distance_m": 7.53722715377808,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 512
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5005645751953,
+    186.477493286133,
+    42.7753105163574
+   ],
+   "outside_distance_m": 7.50284099578857,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 520
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.4829483032227,
+    187.001739501953,
+    42.8954658508301
+   ],
+   "outside_distance_m": 7.50806617736816,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 528
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.4828491210938,
+    187.242828369141,
+    42.9501037597656
+   ],
+   "outside_distance_m": 7.53070878982544,
+   "stage": "street_shoulder_to_forecourt",
+   "through_gate": false,
+   "tick": 536
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.2895965576172,
+    187.434265136719,
+    42.9845275878906
+   ],
+   "outside_distance_m": 7.36276865005493,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 544
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.9169692993164,
+    187.84619140625,
+    43.0267715454102
+   ],
+   "outside_distance_m": 7.06584548950195,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 552
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.5459899902344,
+    188.267349243164,
+    43.0113334655762
+   ],
+   "outside_distance_m": 6.80549716949463,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 560
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.178955078125,
+    188.689178466797,
+    43.0102195739746
+   ],
+   "outside_distance_m": 6.58674478530884,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 568
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.8257369995117,
+    189.12370300293,
+    43.0137939453125
+   ],
+   "outside_distance_m": 6.42732048034668,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 576
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.5718231201172,
+    189.4365234375,
+    43.1633071899414
+   ],
+   "outside_distance_m": 6.34107398986816,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 584
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.2920989990234,
+    189.748336791992,
+    43.3763160705566
+   ],
+   "outside_distance_m": 6.25715446472168,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 592
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.9850845336914,
+    190.156860351562,
+    43.4667625427246
+   ],
+   "outside_distance_m": 6.23598670959473,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 600
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.4961395263672,
+    190.409729003906,
+    43.4706344604492
+   ],
+   "outside_distance_m": 6.00966548919678,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 608
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.9433441162109,
+    190.335220336914,
+    43.4706344604492
+   ],
+   "outside_distance_m": 5.53189754486084,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 616
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.3892211914062,
+    190.254409790039,
+    43.4706344604492
+   ],
+   "outside_distance_m": 5.04915857315063,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 624
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.8648147583008,
+    190.151702880859,
+    43.6278762817383
+   ],
+   "outside_distance_m": 4.57587909698486,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 632
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.3644027709961,
+    190.054824829102,
+    43.7689170837402
+   ],
+   "outside_distance_m": 4.12496566772461,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 640
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.9010009765625,
+    189.900497436523,
+    43.7280807495117
+   ],
+   "outside_distance_m": 3.66696834564209,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 648
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.4426422119141,
+    189.532516479492,
+    43.5381393432617
+   ],
+   "outside_distance_m": 3.07916760444641,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 656
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.9956512451172,
+    189.173675537109,
+    43.4663619995117
+   ],
+   "outside_distance_m": 2.5059597492218,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 664
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.5589447021484,
+    188.823089599609,
+    43.4663619995117
+   ],
+   "outside_distance_m": 1.94593906402588,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 672
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.1222381591797,
+    188.472503662109,
+    43.4663619995117
+   ],
+   "outside_distance_m": 1.38591861724854,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 680
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.8313446044922,
+    188.267822265625,
+    43.4663619995117
+   ],
+   "outside_distance_m": 1.03093373775482,
+   "stage": "three_steps_and_left_turn",
+   "through_gate": false,
+   "tick": 688
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.8045349121094,
+    188.246994018555,
+    43.4663619995117
+   ],
+   "outside_distance_m": 0.996992230415344,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": false,
+   "tick": 696
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.4670639038086,
+    187.946746826172,
+    43.4663619995117
+   ],
+   "outside_distance_m": 0.54587721824646,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": false,
+   "tick": 704
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.0301132202148,
+    187.596466064453,
+    43.4663619995117
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 712
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.5931930541992,
+    187.246170043945,
+    43.4709205627441
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 720
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.1563110351562,
+    186.895812988281,
+    43.464469909668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 728
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.6664123535156,
+    186.614517211914,
+    43.449333190918
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 736
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.1052093505859,
+    186.618789672852,
+    43.432731628418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 744
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    81.5352630615234,
+    186.664581298828,
+    43.324821472168
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 752
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.9462585449219,
+    186.720062255859,
+    43.115837097168
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 760
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.3561935424805,
+    186.775619506836,
+    42.903923034668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 768
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.7665786743164,
+    186.831146240234,
+    42.690544128418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 776
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.1747970581055,
+    186.881881713867,
+    42.469841003418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 784
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    78.5818557739258,
+    186.931106567383,
+    42.234489440918
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 792
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.9887924194336,
+    186.980377197266,
+    42.000602722168
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 800
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.3970336914062,
+    187.029525756836,
+    41.774040222168
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 808
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.802604675293,
+    187.047943115234,
+    41.543083190918
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 816
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.207763671875,
+    187.048553466797,
+    41.301872253418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 824
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    75.6122894287109,
+    187.049179077148,
+    41.073844909668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 832
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    75.0200424194336,
+    187.049865722656,
+    40.860466003418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 840
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    74.442268371582,
+    186.927001953125,
+    40.645622253418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 848
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.8660888671875,
+    186.792755126953,
+    40.430778503418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 856
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.286262512207,
+    186.657653808594,
+    40.192497253418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 864
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.7137832641602,
+    186.492752075195,
+    39.949821472168
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 872
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.1468276977539,
+    186.311019897461,
+    39.708610534668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 880
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.5801773071289,
+    186.129409790039,
+    39.471794128418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 888
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.0003356933594,
+    185.996475219727,
+    39.237907409668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 896
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    70.4171600341797,
+    185.881301879883,
+    39.005485534668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 904
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    69.8324661254883,
+    185.765808105469,
+    38.754020690918
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 912
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    69.2393341064453,
+    185.702575683594,
+    38.489372253418
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 920
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.6455459594727,
+    185.659057617188,
+    38.224723815918
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 928
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.1961059570312,
+    185.532150268555,
+    38.0833587646484
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 936
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.7597045898438,
+    185.500061035156,
+    37.9403762817383
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 944
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.3349227905273,
+    185.836715698242,
+    37.8707389831543
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 952
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.01025390625,
+    186.114822387695,
+    37.7970085144043
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "same_gate_to_inside_landing",
+   "through_gate": true,
+   "tick": 960
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.0001068115234,
+    186.127807617188,
+    37.8025550842285
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 968
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.1476135253906,
+    186.434906005859,
+    37.789436340332
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 976
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.2986526489258,
+    186.974670410156,
+    37.8001174926758
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 984
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.4494476318359,
+    187.514999389648,
+    37.7854804992676
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 992
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.5999603271484,
+    188.054428100586,
+    37.7854804992676
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1000
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.7504730224609,
+    188.593856811523,
+    37.7854804992676
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1008
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.9009704589844,
+    189.133285522461,
+    37.7854804992676
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1016
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.0514526367188,
+    189.672714233398,
+    37.7854804992676
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1024
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.2019424438477,
+    190.212142944336,
+    37.7854804992676
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1032
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.351936340332,
+    190.751281738281,
+    37.8019599914551
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1040
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.5029296875,
+    191.291397094727,
+    37.7838935852051
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1048
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.4030685424805,
+    191.753601074219,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1056
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.077507019043,
+    192.209289550781,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1064
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.7519454956055,
+    192.664978027344,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1072
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.4263916015625,
+    193.120666503906,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1080
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.1008377075195,
+    193.576354980469,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1088
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    66.7752914428711,
+    194.032043457031,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1096
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    66.4497451782227,
+    194.487731933594,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1104
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    66.1241989135742,
+    194.943420410156,
+    37.7808990478516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1112
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.79833984375,
+    195.398712158203,
+    37.7929191589355
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1120
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.4729080200195,
+    195.854400634766,
+    37.7929191589355
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1128
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.1476364135742,
+    196.309906005859,
+    37.7820320129395
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1136
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.8211517333984,
+    196.767105102539,
+    37.7820320129395
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1144
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.5168762207031,
+    197.201187133789,
+    37.800968170166
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1152
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.4778518676758,
+    197.314727783203,
+    37.8012351989746
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "onto_the_registered_main_field",
+   "through_gate": true,
+   "tick": 1160
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.4563751220703,
+    197.336196899414,
+    37.7860984802246
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1168
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.1197967529297,
+    197.639785766602,
+    37.7931938171387
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1176
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.6872406005859,
+    197.99543762207,
+    37.7931938171387
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1184
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.2548217773438,
+    198.350967407227,
+    37.8020248413086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1192
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.8213882446289,
+    198.707336425781,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1200
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.3888320922852,
+    199.06298828125,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1208
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.9562759399414,
+    199.41862487793,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1216
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.5237197875977,
+    199.774276733398,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1224
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.0911636352539,
+    200.129913330078,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1232
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.6586074829102,
+    200.485565185547,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1240
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.2260513305664,
+    200.841217041016,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1248
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.7934951782227,
+    201.196853637695,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1256
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.3609390258789,
+    201.552505493164,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1264
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.1784019470215,
+    201.994064331055,
+    37.7824935913086
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1272
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.4214324951172,
+    202.428009033203,
+    37.796989440918
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1280
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.7737083435059,
+    202.862533569336,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1288
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.1275405883789,
+    203.298446655273,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1296
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.4804763793945,
+    203.733261108398,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1304
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.8334121704102,
+    204.168075561523,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1312
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.1863479614258,
+    204.602890014648,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1320
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.5392837524414,
+    205.037704467773,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1328
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.892219543457,
+    205.472518920898,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1336
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.2451553344727,
+    205.907333374023,
+    37.7867889404297
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1344
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.5973243713379,
+    206.341781616211,
+    37.8013191223145
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1352
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.9513359069824,
+    206.777694702148,
+    37.7832527160645
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1360
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.3043632507324,
+    207.212387084961,
+    37.7832527160645
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1368
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.6573638916016,
+    207.647079467773,
+    37.7832527160645
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1376
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.0103607177734,
+    208.081771850586,
+    37.7832527160645
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1384
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.2735824584961,
+    208.574783325195,
+    37.7852821350098
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1392
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.5153427124023,
+    209.082443237305,
+    37.7657508850098
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1400
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.7561721801758,
+    209.588150024414,
+    37.8335151672363
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1408
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.9806594848633,
+    210.03076171875,
+    37.9473686218262
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1416
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.1889190673828,
+    210.520919799805,
+    37.9473686218262
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1424
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.1975860595703,
+    210.676361083984,
+    37.9473686218262
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "court_to_teaching_gallery",
+   "through_gate": true,
+   "tick": 1432
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.0751190185547,
+    210.530532836914,
+    37.9473686218262
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1440
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.8657836914062,
+    210.039154052734,
+    37.9473686218262
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1448
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.6482467651367,
+    209.498168945312,
+    37.7442436218262
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1456
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.438835144043,
+    208.980285644531,
+    37.7690734863281
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1464
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.2306823730469,
+    208.461959838867,
+    37.793586730957
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1472
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.9240036010742,
+    207.999114990234,
+    37.7926445007324
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1480
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.5928268432617,
+    207.547576904297,
+    37.7926445007324
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1488
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.2616767883301,
+    207.096038818359,
+    37.7926445007324
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1496
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.9305305480957,
+    206.644500732422,
+    37.7926445007324
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1504
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.5995407104492,
+    206.193008422852,
+    37.8020782470703
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1512
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.2674827575684,
+    205.740264892578,
+    37.7931137084961
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1520
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.9363288879395,
+    205.288726806641,
+    37.7931137084961
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1528
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.6051826477051,
+    204.837188720703,
+    37.7931137084961
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1536
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.2740364074707,
+    204.385650634766,
+    37.7931137084961
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1544
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.9428901672363,
+    203.934112548828,
+    37.7931137084961
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1552
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.611743927002,
+    203.482543945312,
+    37.7931137084961
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1560
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.2805976867676,
+    203.030960083008,
+    37.7931137084961
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1568
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.9493255615234,
+    202.579849243164,
+    37.8012580871582
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1576
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.6183166503906,
+    202.128143310547,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1584
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.2942962646484,
+    201.683364868164,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1592
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.2689476013184,
+    201.328308105469,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1600
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    59.6441764831543,
+    200.984375,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1608
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.0866508483887,
+    200.64111328125,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1616
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.529125213623,
+    200.2978515625,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1624
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    60.9715995788574,
+    199.95458984375,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1632
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.4140739440918,
+    199.611328125,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1640
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    61.8565483093262,
+    199.26806640625,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1648
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.2990226745605,
+    198.9248046875,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1656
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    62.7414970397949,
+    198.58154296875,
+    37.7925415039062
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1664
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.1838340759277,
+    198.238388061523,
+    37.8017654418945
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1672
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    63.6271858215332,
+    197.894454956055,
+    37.7866287231445
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1680
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.0696716308594,
+    197.551193237305,
+    37.7866287231445
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1688
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.4913024902344,
+    197.187286376953,
+    37.8019104003906
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1696
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    64.8149795532227,
+    196.730270385742,
+    37.7925872802734
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1704
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.1386489868164,
+    196.273239135742,
+    37.7925872802734
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1712
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.4630279541016,
+    195.815231323242,
+    37.7825698852539
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1720
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    65.786865234375,
+    195.358413696289,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1728
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    66.1105346679688,
+    194.901382446289,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1736
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    66.4342041015625,
+    194.444351196289,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1744
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    66.7578735351562,
+    193.987319946289,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1752
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.08154296875,
+    193.530349731445,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1760
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.4052124023438,
+    193.07341003418,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1768
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.7288818359375,
+    192.616470336914,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1776
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.0525512695312,
+    192.159545898438,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1784
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.3762283325195,
+    191.702590942383,
+    37.7931480407715
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1792
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.5556793212891,
+    191.389205932617,
+    37.7862167358398
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "gallery_back_across_same_court",
+   "through_gate": true,
+   "tick": 1800
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.4967269897461,
+    191.309692382812,
+    37.7932052612305
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1808
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.3477630615234,
+    190.864105224609,
+    37.7932052612305
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1816
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.1997833251953,
+    190.323608398438,
+    37.7819938659668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1824
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.0514907836914,
+    189.783569335938,
+    37.7819938659668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1832
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.9031982421875,
+    189.243530273438,
+    37.7819938659668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1840
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.7549057006836,
+    188.703491210938,
+    37.7819938659668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1848
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.6066131591797,
+    188.163452148438,
+    37.7819938659668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1856
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.4583206176758,
+    187.623413085938,
+    37.7819938659668
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1864
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.3096923828125,
+    187.084381103516,
+    37.8019332885742
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1872
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.1613693237305,
+    186.542984008789,
+    37.7853317260742
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1880
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.0723342895508,
+    186.04345703125,
+    37.8240928649902
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1888
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.3711624145508,
+    185.79541015625,
+    37.8935317993164
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1896
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    67.7294692993164,
+    185.525451660156,
+    37.9542121887207
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1904
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.2195663452148,
+    185.50227355957,
+    38.0952377319336
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1912
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    68.7196578979492,
+    185.597534179688,
+    38.2554550170898
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1920
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    69.1798553466797,
+    185.662246704102,
+    38.4716300964355
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1928
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    69.6419830322266,
+    185.736587524414,
+    38.6820983886719
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1936
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    70.1047592163086,
+    185.823806762695,
+    38.8869018554688
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1944
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    70.5846557617188,
+    185.905410766602,
+    39.0708465576172
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1952
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.0632171630859,
+    185.990219116211,
+    39.2603912353516
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1960
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.5214080810547,
+    186.130142211914,
+    39.4622650146484
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1968
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.9813003540039,
+    186.278564453125,
+    39.6549034118652
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1976
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.4418411254883,
+    186.425643920898,
+    39.8487510681152
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1984
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.9098281860352,
+    186.562194824219,
+    40.0331802368164
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 1992
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.3718185424805,
+    186.674072265625,
+    40.2405586242676
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2000
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.8445281982422,
+    186.792449951172,
+    40.4233551025391
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2008
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    74.3206405639648,
+    186.917999267578,
+    40.6134796142578
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2016
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    74.8056716918945,
+    187.025253295898,
+    40.7834434509277
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2024
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    75.3003005981445,
+    187.02702331543,
+    40.9731369018555
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2032
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    75.7986831665039,
+    187.032913208008,
+    41.1403503417969
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2040
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.2778015136719,
+    187.04606628418,
+    41.3433570861816
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2048
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.7592391967773,
+    187.057327270508,
+    41.5377082824707
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2056
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.2484893798828,
+    187.028686523438,
+    41.7166481018066
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2064
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.7350082397461,
+    186.989334106445,
+    41.9039878845215
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2072
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    78.2168807983398,
+    186.950790405273,
+    42.1035499572754
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2080
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    78.7008972167969,
+    186.915466308594,
+    42.2947998046875
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2088
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.1838455200195,
+    186.880966186523,
+    42.4863739013672
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2096
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.6766128540039,
+    186.835678100586,
+    42.6599464416504
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2104
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.1697540283203,
+    186.787628173828,
+    42.8387794494629
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2112
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.6632537841797,
+    186.740264892578,
+    43.0148506164551
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2120
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    81.157829284668,
+    186.690551757812,
+    43.1928062438965
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2128
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    81.6486740112305,
+    186.643203735352,
+    43.3783798217773
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2136
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.1999816894531,
+    186.627731323242,
+    43.4384231567383
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2144
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.7518005371094,
+    186.618270874023,
+    43.4624977111816
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2152
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.1806411743164,
+    186.886581420898,
+    43.4642753601074
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2160
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.5590515136719,
+    187.215225219727,
+    43.470401763916
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "enclosed_walk_back_to_original_gate",
+   "through_gate": true,
+   "tick": 2168
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.6232757568359,
+    187.256866455078,
+    43.470401763916
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": true,
+   "tick": 2176
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.9209289550781,
+    187.525512695312,
+    43.470401763916
+   ],
+   "outside_distance_m": 0.0,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": true,
+   "tick": 2184
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.3614730834961,
+    187.871215820312,
+    43.470401763916
+   ],
+   "outside_distance_m": 0.416251361370087,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2192
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.8017120361328,
+    188.217315673828,
+    43.470401763916
+   ],
+   "outside_distance_m": 0.976217031478882,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2200
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.2399444580078,
+    188.565948486328,
+    43.470401763916
+   ],
+   "outside_distance_m": 1.53621006011963,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2208
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.6781768798828,
+    188.914581298828,
+    43.470401763916
+   ],
+   "outside_distance_m": 2.09619355201721,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2216
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.1164093017578,
+    189.263214111328,
+    43.470401763916
+   ],
+   "outside_distance_m": 2.65618062019348,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2224
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.5544738769531,
+    189.569763183594,
+    43.5593757629395
+   ],
+   "outside_distance_m": 3.18970060348511,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2232
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.9611434936523,
+    189.875198364258,
+    43.715030670166
+   ],
+   "outside_distance_m": 3.69803333282471,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2240
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.4391784667969,
+    190.118637084961,
+    43.7830123901367
+   ],
+   "outside_distance_m": 4.22322368621826,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2248
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.0196151733398,
+    190.200424194336,
+    43.5491256713867
+   ],
+   "outside_distance_m": 4.72710466384888,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2256
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.5837707519531,
+    190.279922485352,
+    43.4703330993652
+   ],
+   "outside_distance_m": 5.21685075759888,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2264
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.1434783935547,
+    190.299194335938,
+    43.4703330993652
+   ],
+   "outside_distance_m": 5.66544151306152,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2272
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.7031707763672,
+    190.31787109375,
+    43.4703330993652
+   ],
+   "outside_distance_m": 6.11363697052002,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2280
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.0807037353516,
+    190.085357666016,
+    43.4551963806152
+   ],
+   "outside_distance_m": 6.27057552337646,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2288
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.4292068481445,
+    189.618072509766,
+    43.2856407165527
+   ],
+   "outside_distance_m": 6.30638742446899,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2296
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.8025741577148,
+    189.15007019043,
+    43.0034141540527
+   ],
+   "outside_distance_m": 6.4175271987915,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2304
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.1541900634766,
+    188.7109375,
+    43.0114593505859
+   ],
+   "outside_distance_m": 6.57108879089355,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2312
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.5065307617188,
+    188.27424621582,
+    43.0080032348633
+   ],
+   "outside_distance_m": 6.76943254470825,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2320
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.8572158813477,
+    187.838623046875,
+    43.0107917785645
+   ],
+   "outside_distance_m": 7.00580072402954,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2328
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.2126922607422,
+    187.39875793457,
+    42.9702644348145
+   ],
+   "outside_distance_m": 7.2817234992981,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2336
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5022964477539,
+    187.022979736328,
+    42.8936042785645
+   ],
+   "outside_distance_m": 7.52904605865479,
+   "stage": "leave_gate_and_descend_forecourt",
+   "through_gate": false,
+   "tick": 2344
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5146179199219,
+    186.982482910156,
+    42.8936042785645
+   ],
+   "outside_distance_m": 7.53815937042236,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2352
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5358352661133,
+    186.720687866211,
+    42.8198738098145
+   ],
+   "outside_distance_m": 7.54411172866821,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2360
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5532760620117,
+    186.142227172852,
+    42.6885261535645
+   ],
+   "outside_distance_m": 7.56012535095215,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2368
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5706634521484,
+    185.557205200195,
+    42.5542488098145
+   ],
+   "outside_distance_m": 7.62086534500122,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2376
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.5880279541016,
+    184.972412109375,
+    42.4170417785645
+   ],
+   "outside_distance_m": 7.72552824020386,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2384
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.6053924560547,
+    184.38818359375,
+    42.2783699035645
+   ],
+   "outside_distance_m": 7.87224626541138,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2392
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.6227645874023,
+    183.80354309082,
+    42.1396980285645
+   ],
+   "outside_distance_m": 8.05892372131348,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2400
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.4720230102539,
+    183.264465332031,
+    42.0068855285645
+   ],
+   "outside_distance_m": 8.11013221740723,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2408
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    92.2343139648438,
+    182.733291625977,
+    41.8740730285645
+   ],
+   "outside_distance_m": 8.11815452575684,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2416
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.9955978393555,
+    182.199859619141,
+    41.7397956848145
+   ],
+   "outside_distance_m": 8.16803932189941,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2424
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.7574920654297,
+    181.66780090332,
+    41.6084480285645
+   ],
+   "outside_distance_m": 8.25878810882568,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2432
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.5202026367188,
+    181.137542724609,
+    41.4785652160645
+   ],
+   "outside_distance_m": 8.38865375518799,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2440
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.2828521728516,
+    180.607177734375,
+    41.3472175598145
+   ],
+   "outside_distance_m": 8.55610084533691,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2448
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    91.0451049804688,
+    180.075958251953,
+    41.2158699035645
+   ],
+   "outside_distance_m": 8.75930881500244,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2456
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.7791290283203,
+    179.562713623047,
+    41.0889167785645
+   ],
+   "outside_distance_m": 8.9636926651001,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2464
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.460334777832,
+    179.084625244141,
+    40.9717292785645
+   ],
+   "outside_distance_m": 9.13840675354004,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2472
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    90.1426773071289,
+    178.608245849609,
+    40.8564949035645
+   ],
+   "outside_distance_m": 9.31998634338379,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2480
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.8251571655273,
+    178.132080078125,
+    40.7412605285645
+   ],
+   "outside_distance_m": 9.50149059295654,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2488
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.5073928833008,
+    177.655517578125,
+    40.6260261535645
+   ],
+   "outside_distance_m": 9.6831579208374,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2496
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    89.1876068115234,
+    177.175933837891,
+    40.5068855285645
+   ],
+   "outside_distance_m": 9.8659725189209,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2504
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.867805480957,
+    176.696334838867,
+    40.4028816223145
+   ],
+   "outside_distance_m": 10.0610952377319,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2512
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.5519256591797,
+    176.222595214844,
+    40.2744636535645
+   ],
+   "outside_distance_m": 10.2818622589111,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2520
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    88.2347259521484,
+    175.74690246582,
+    40.1772956848145
+   ],
+   "outside_distance_m": 10.5298862457275,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2528
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.9191513061523,
+    175.273696899414,
+    40.0786628723145
+   ],
+   "outside_distance_m": 10.80100440979,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2536
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.4894638061523,
+    174.908020019531,
+    40.0020027160645
+   ],
+   "outside_distance_m": 10.9502544403076,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2544
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    87.0490112304688,
+    174.548934936523,
+    39.9312019348145
+   ],
+   "outside_distance_m": 11.1161584854126,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2552
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.6090545654297,
+    174.190231323242,
+    39.8604011535645
+   ],
+   "outside_distance_m": 11.3080081939697,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2560
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    86.1701278686523,
+    173.832366943359,
+    39.7881355285645
+   ],
+   "outside_distance_m": 11.5241165161133,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2568
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.7324600219727,
+    173.475540161133,
+    39.7505378723145
+   ],
+   "outside_distance_m": 11.7628126144409,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2576
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    85.2944641113281,
+    173.118438720703,
+    39.6963386535645
+   ],
+   "outside_distance_m": 12.0235204696655,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2584
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.8567123413086,
+    172.761535644531,
+    39.6406745910645
+   ],
+   "outside_distance_m": 12.3045148849487,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2592
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    84.4190139770508,
+    172.404663085938,
+    39.6045417785645
+   ],
+   "outside_distance_m": 12.6045446395874,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2600
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.9815368652344,
+    172.047973632812,
+    39.5488777160645
+   ],
+   "outside_distance_m": 12.9221334457397,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2608
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.5445709228516,
+    171.691696166992,
+    39.5142097473145
+   ],
+   "outside_distance_m": 13.2557640075684,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2616
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    83.0853576660156,
+    171.367095947266,
+    39.4839363098145
+   ],
+   "outside_distance_m": 13.5698986053467,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2624
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.5860977172852,
+    171.108551025391,
+    39.4687995910645
+   ],
+   "outside_distance_m": 13.8184070587158,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2632
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    82.086799621582,
+    170.850051879883,
+    39.4355964660645
+   ],
+   "outside_distance_m": 14.0668697357178,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2640
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    81.5880584716797,
+    170.591842651367,
+    39.4038581848145
+   ],
+   "outside_distance_m": 14.3150587081909,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2648
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    81.0889739990234,
+    170.333419799805,
+    39.3735847473145
+   ],
+   "outside_distance_m": 14.566577911377,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2656
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.5892562866211,
+    170.074676513672,
+    39.3584480285645
+   ],
+   "outside_distance_m": 14.8341131210327,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2664
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    80.0898742675781,
+    169.816116333008,
+    39.3252449035645
+   ],
+   "outside_distance_m": 15.1176624298096,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2672
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.5914916992188,
+    169.558059692383,
+    39.3101081848145
+   ],
+   "outside_distance_m": 15.4159183502197,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2680
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    79.0923309326172,
+    169.299591064453,
+    39.2935066223145
+   ],
+   "outside_distance_m": 15.7290592193604,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2688
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    78.5815277099609,
+    169.065719604492,
+    39.2783699035645
+   ],
+   "outside_distance_m": 16.0297431945801,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2696
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    78.0693588256836,
+    168.835327148438,
+    39.2480964660645
+   ],
+   "outside_distance_m": 16.3277473449707,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2704
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.5567245483398,
+    168.604766845703,
+    39.2314949035645
+   ],
+   "outside_distance_m": 16.6259994506836,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2712
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    77.04345703125,
+    168.373901367188,
+    39.1997566223145
+   ],
+   "outside_distance_m": 16.9246196746826,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2720
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.5305480957031,
+    168.143203735352,
+    39.1680183410645
+   ],
+   "outside_distance_m": 17.2230396270752,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2728
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    76.0171890258789,
+    167.912322998047,
+    39.1362800598145
+   ],
+   "outside_distance_m": 17.4745235443115,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2736
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    75.5032501220703,
+    167.681167602539,
+    39.1030769348145
+   ],
+   "outside_distance_m": 17.5907688140869,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2744
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    74.9897842407227,
+    167.450225830078,
+    39.0654792785645
+   ],
+   "outside_distance_m": 17.7069187164307,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2752
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    74.4746932983398,
+    167.218536376953,
+    39.0186042785645
+   ],
+   "outside_distance_m": 17.8234443664551,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2760
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.9396743774414,
+    167.045471191406,
+    38.9868659973145
+   ],
+   "outside_distance_m": 17.8784503936768,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2768
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    73.3829574584961,
+    166.96257019043,
+    38.9565925598145
+   ],
+   "outside_distance_m": 17.7908840179443,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2776
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.827033996582,
+    166.879760742188,
+    38.9399909973145
+   ],
+   "outside_distance_m": 17.6785659790039,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2784
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    72.2700347900391,
+    166.796813964844,
+    38.9067878723145
+   ],
+   "outside_distance_m": 17.5660018920898,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2792
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.7149810791016,
+    166.714157104492,
+    38.8735847473145
+   ],
+   "outside_distance_m": 17.4538288116455,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2800
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    71.1582107543945,
+    166.631225585938,
+    38.8584480285645
+   ],
+   "outside_distance_m": 17.3413314819336,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2808
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    70.6027297973633,
+    166.548492431641,
+    38.8267097473145
+   ],
+   "outside_distance_m": 17.2290935516357,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2816
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    70.0679550170898,
+    166.48193359375,
+    38.8172073364258
+   ],
+   "outside_distance_m": 17.1087379455566,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2824
+  },
+  {
+   "floor": true,
+   "foot_enu": [
+    69.8747482299805,
+    166.479949951172,
+    38.8152198791504
+   ],
+   "outside_distance_m": 17.0445175170898,
+   "stage": "same_street_shoulder",
+   "through_gate": false,
+   "tick": 2832
+  }
+ ],
+ "scene": "res://first_shift.tscn",
+ "start_enu": [
+  70.0121459960938,
+  166.460540771484,
+  38.8133010864258
+ ],
+ "teaching_wing_node": "SchoolCourt/OriginalGameCourtyard/Campus/ClassroomWing"
+}
