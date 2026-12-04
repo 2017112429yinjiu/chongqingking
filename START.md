@@ -1,6 +1,8 @@
-# 重庆外卖王 · 本地开发
+# 重庆外卖王 · 封存入口
 
-## 当前入口 · R24 构建 25b
+2026 年 12 月 5 日停止开发，最后游戏基线为 R24 构建 25b（`ce1841b`）。下一项目的[讨论稿](docs/next-project/SPEC.md)、[旧项目复盘](docs/closeout/POSTMORTEM.md)和[资产目录](docs/closeout/ASSETS.md)已入库。以下入口供回看原工程与历次证据。
+
+## 封存版本 · R24 构建 25b
 
 街口双柱旁的两段楼梯现在接进院坝坡面。中央梯坎、上院窄巷、西侧住区上下两弯和东照相巷使用同样的接坡做法。北侧横街人行道也重新接进院坝。[两处原机位前后实景](work/project/chongqing_godot_v05/verification_r24/district_patrol/final25b/street_comparison.jpg)
 

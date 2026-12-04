@@ -1,6 +1,8 @@
 # 重庆外卖王 · Chongqing King
 
-200 × 200 米重庆街区外卖游戏，当前为 **R24 构建 24 内部开发版**。包含第一天师傅带教、骑行与入户送餐、午市拼送，以及通过两栋楼的楼梯和高连廊完成的穿楼托送。
+**项目已于 2026 年 12 月 5 日停止开发，最后的游戏版本为 R24 构建 25b（`ce1841b`）。** 200 × 200 米街区保留第一天师傅带教、骑行与入户送餐、午市拼送及两条到 301 的路线。
+
+12 月 6 日讨论请先看[新项目《打烊以后》玩法规格](docs/next-project/SPEC.md)。旧工程的[停开发复盘](docs/closeout/POSTMORTEM.md)和[资产目录](docs/closeout/ASSETS.md)说明了哪些物件、做法和证据可以接着用。
 
 ## 打开项目
 
@@ -14,7 +16,7 @@ git lfs pull
 git lfs fsck
 ```
 
-在 Godot 4.6.3 中导入 `work/project/chongqing_godot_v05/project.godot`，等待首次资源导入完成，按 F5。默认入口为 `first_shift.tscn`。Blender 4.3.2 的当前完整可编辑场景为 `work/scene_r24/vertical_run/city_and_crossing.blend`。
+在 Godot 4.6.3 中导入 `work/project/chongqing_godot_v05/project.godot`，等待首次资源导入完成，按 F5。默认入口为 `first_shift.tscn`。Blender 4.3.2 的封存版完整可编辑场景为 `work/scene_r24/district_patrol/city_and_patrol.blend`。
 
 Blender 源沿用原机器的外部库和部分贴图路径；换目录或机器后，按[路径说明](docs/VERSION_CONTROL.md#blender-外部库路径)重新定位到仓库内的相应文件。
 

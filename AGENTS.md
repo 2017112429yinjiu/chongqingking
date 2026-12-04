@@ -1,5 +1,7 @@
 # Chongqing district continuation
 
+- Project owner's decision, 2026-12-05: development of Chongqing King has stopped. R24 build 25b at `ce1841b` is the frozen game baseline. Earlier continuation, engine-run and patrol instructions below are historical guidance for inspecting that build. For the closeout and next-project discussion, use `docs/closeout/ASSETS.md`, `docs/closeout/POSTMORTEM.md` and `docs/next-project/SPEC.md`. Keep sources, local archives and evidence in place. The new building hide-and-seek game is at the proposal stage.
+
 - Current district is R24 build 25b. Use the build 25 Blender and Godot entries below. For the six repaired courtyard and stair junctions, preserve the registered player view, intermediate failures, edge profiles, walking and riding evidence. Run `work/scene_r24/district_patrol/verify.ps1 -Run <fresh_name> -AllRoads -Timing`; see the build 25b section of the district report.
 
 - Current district is R24 build 25. Open `work/scene_r24/district_patrol/city_and_patrol.blend` with Blender 4.3.2 and the normal `first_shift.tscn` with Godot 4.6.3. Read START.md, the latest handoff, the game's docs/DISTRICT_PATROL_R24.md and docs/FIRST_SHIFT.md. Keep the ten original defect images, failed build and native movement trials, both approaches to 301, 14 bidirectional mentor rides, post-ride site close-ups and support measurements. Run `work/scene_r24/district_patrol/verify.ps1 -Run <fresh_name>` for a new independent survey.
