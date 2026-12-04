@@ -1,0 +1,23 @@
+# Regenerable engine/editor caches. Keep Godot .import settings and .uid files.
+.godot/
+.import/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.blend[0-9]
+*.tmp
+*.temp
+.env
+.env.*
+!.env.example
+export_credentials.cfg
+*.pfx
+*.p12
+*.pem
+*.key
+
+/work/tools/
+/.cloud-dev/
