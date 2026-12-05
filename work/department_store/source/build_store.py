@@ -189,7 +189,7 @@ rail((10,4.2,2),(10,4.2,11.83))
 item("Column grid and gallery beams")
 for x in (-16,-8,0,8):
     for z in (1.78,-9.7):
-        box(x,0,z,.50,8.28,.50,"plaster",True)
+        box(x,0,z,.50,8.4,.50,"plaster",True)
         box(x,0,z,.515,1.05,.515,"dado")
         box(x,4.2,z,.515,1.05,.515,"dado")
 for x in range(-28,32,8):
@@ -274,15 +274,28 @@ for x in (-32,32):
 
 section("04 Day goods and duty window")
 item("Duty booth walls and observation window")
-box(-28.2,0,5.1,6.8,3.7,.18,"plaster",True)
-for z in (6.55,10.0):
-    box(-24.8,0,z,.18,.98,2.55,"dado",True)
-    box(-24.8,.98,z,.055,1.72,2.55,"glass",True)
-    for y in (.97,2.68):
-        box(-24.8,y,z,.13,.07,2.6,"frame")
-    for off in (-1.23,1.23):
-        box(-24.8,.99,z+off,.1,1.7,.067,"frame")
-box(-24.8,2.77,8.35,.18,.85,6.5,"plaster",True)
+# Both facade centre lines are shared endpoints. The passage between the
+# window runs stays 0.90 m wide; fixed jambs close the ends at the walls.
+booth_x = -24.8
+return_x = booth_x + .09
+return_face = 5.1 + .09
+street_wall = 12.0
+head = 2.7
+soffit = 4.2 - .26
+box((-32 + return_x)/2,0,5.1,return_x+32,soffit,.18,"plaster",True)
+for za,zb in ((return_face,5.37),(11.73,street_wall)):
+    box(booth_x,0,(za+zb)/2,.18,.98,zb-za,"dado",True)
+    box(booth_x,.98,(za+zb)/2,.18,head-.98,zb-za,"plaster",True)
+for za,zb in ((5.37,7.825),(8.725,11.73)):
+    z = (za + zb)/2
+    span = zb - za
+    box(booth_x,0,z,.18,.98,span,"dado",True)
+    box(booth_x,.98,z,.055,head-.98,span,"glass",True)
+    for y in (.96,head-.065):
+        box(booth_x,y,z,.13,.065,span,"frame")
+    for jamb in (za+.035,zb-.035):
+        box(booth_x,.98,jamb,.13,head-.98,.07,"frame")
+box(booth_x,head,(return_face+street_wall)/2,.18,soffit-head,street_wall-return_face,"plaster",True)
 item("Duty desk and key board")
 box(-28,0,6.35,2.45,.79,1.04,"wood",True)
 box(-28,1.05,5.24,1.45,.88,.09,"wood")
@@ -345,8 +358,8 @@ for x in (-14,-5,4):
 
 section("05 Receiving room and passage")
 item("Receiving partitions with interior openings")
-cut_wall_x(13,[(-11.85,-3.0),(.65,5.5),(8.9,11.85)])
-cut_wall_x(22,[(.65,4.15),(8.2,11.85)])
+cut_wall_x(13,[(-12,-3.0),(.65,5.5),(8.9,12)])
+cut_wall_x(22,[(.65,4.15),(8.2,12)])
 item("Weighing bench and dial scale")
 table(17.4,0,9.8,3.0,1.02,.88)
 box(17.6,.88,9.8,.8,.12,.6,"frame")
@@ -368,9 +381,9 @@ rod((19.62,1.1,2.96),(20.38,1.1,2.96),.034,"frame")
 
 section("06 Tea room and hot water")
 item("Tea room and wash room partitions")
-cut_wall_x(13,[(3.8,7.0),(9.5,11.84)],4.2)
-box(17.7,4.2,3.8,9.6,3.94,.18,"plaster",True)
-cut_wall_x(22.4,[(3.8,11.85)],4.2)
+cut_wall_x(13,[(3.8,7.0),(9.5,12)],4.2,4.2)
+box(17.7,4.2,3.8,9.6,4.2,.18,"plaster",True)
+cut_wall_x(22.4,[(3.8,12)],4.2,4.2)
 item("Tea room glazed screen along gallery")
 for xa,xb in ((-18.5,-6.45),(-1.75,4.85),(8.0,10.1)):
     w=xb-xa

@@ -10,5 +10,7 @@ $views = (New-Item -ItemType Directory -Path "$runPath/views").FullName
 if ($LASTEXITCODE) { throw 'Godot import failed' }
 & $engine --headless --fixed-fps 60 --path $game --log-file "$walk/engine.log" --script "$PSScriptRoot/verify_walk.gd" -- $walk
 if ($LASTEXITCODE) { throw "Inspect $walk" }
+& $engine --headless --fixed-fps 60 --path $game --script "$PSScriptRoot/wall_joints.gd" -- $walk
+if ($LASTEXITCODE) { throw "Inspect $walk/wall_joints.json" }
 & $engine --resolution 1280x720 --disable-vsync --path $game --log-file "$views/engine.log" --script "$PSScriptRoot/views.gd" -- $views
 if ($LASTEXITCODE) { throw "Inspect $views" }
