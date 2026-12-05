@@ -20,6 +20,7 @@ bpy.context.preferences.filepaths.save_version = 0
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 parts, materials, collisions = {}, {}, []
+layout_pools = {}
 group = label = ""
 
 
@@ -84,6 +85,10 @@ for name,rgb,rough,metal in (
         ("biscuit",(.47,.12,.046),.34,.27), ("tea_tin",(.05,.19,.09),.35,.26)):
     finish(name,rgb,rough,metal,relief={"floor":.19,"wood":.24,"plaster":.29,"dado":.62,"ivory_tile":.62}.get(name,.46))
 finish("glass", (.79,.88,.85),rough=.11,alpha=.075)
+for name in ("worn_tile","rubbed_edge","soap","match","cake"):
+    finish(name,(.54,.37,.21),rough=.43 if name=="rubbed_edge" else .70,relief=.62)
+finish("leaf",(.12,.23,.105),rough=.68)
+finish("terracotta",(.34,.115,.051),rough=.77)
 
 
 def section(name):
@@ -96,6 +101,13 @@ def section(name):
 def item(name):
     global label
     label = name
+
+
+def movable(pool, x, y, z, alt_slots=(), half_turn=False):
+    group_data = layout_pools.setdefault(pool,{"members":[],"slots":[],"half_turn":half_turn})
+    group_data["members"].append({"name":label,"home":[x,y,z]})
+    group_data["slots"].append([x,y,z])
+    group_data["slots"].extend(alt_slots)
 
 
 def mesh(points, faces, mat, uvs=None):
@@ -124,16 +136,17 @@ def box(x, y, z, w, h, d, mat="plaster", solid=False):
         hit(x, y+h/2, z, w, h, d)
 
 
-def turned(x, y, z, rings, mat, segments=20):
+def turned(x, y, z, rings, mat, segments=20, caps=True):
     pts = [(x+r*math.cos(i*math.tau/segments), y+h, z+r*math.sin(i*math.tau/segments))
            for h, r in rings for i in range(segments)]
-    faces = [tuple(range(segments))]
+    faces = [tuple(range(segments))] if caps else []
     for j in range(len(rings)-1):
         for i in range(segments):
             a = j*segments+i
             b = j*segments+(i+1)%segments
             faces.append((b, a, a+segments, b+segments))
-    faces.append(tuple(reversed(range(len(pts)-segments, len(pts)))))
+    if caps:
+        faces.append(tuple(reversed(range(len(pts)-segments, len(pts)))))
     wrapper = None
     if mat in ("biscuit","tea_tin"):
         heights=[p[0] for p in rings]
@@ -142,7 +155,7 @@ def turned(x, y, z, rings, mat, segments=20):
         for lo,hi in zip(heights,heights[1:]):
             v0,v1=(lo-min(heights))/height,(hi-min(heights))/height
             for i in range(segments):
-                u0,u1=i/segments,(i+1)/segments
+                u0,u1=1-i/segments,1-(i+1)/segments
                 wrapper.append([(u1,v0),(u0,v0),(u0,v1),(u1,v1)])
         wrapper.append([(0,.98)]*segments)
     mesh(pts, faces, mat, wrapper)
@@ -181,8 +194,10 @@ def slab(x0,x1,z0,z1,top,thick,mat):
 
 def cut_wall_x(x, spans, y=0, top=3.94):
     for za,zb in spans:
-        box(x,y,(za+zb)/2,.22,top,(zb-za),"plaster",True)
-        box(x,y,(za+zb)/2,.232,1.06,zb-za,"dado")
+        z=(za+zb)/2
+        box(x,y+1.06,z,.22,top-1.06,zb-za,"plaster")
+        box(x,y,z,.232,1.06,zb-za,"worn_tile")
+        hit(x,y+top/2,z,.22,top,zb-za)
 
 
 def stairs(cx, name):
@@ -259,8 +274,8 @@ def facade_bay(x,z,h,axis,door=None,blind=False):
     piece(-1.89,0,.22,3.55,.31,"plaster")
     piece(1.89,0,.22,3.55,.31,"plaster")
     if blind:
-        piece(0,0,3.58,3.55,.22,"plaster")
-        piece(0,0,3.58,1.05,.24,"dado")
+        piece(0,1.05,3.58,2.50,.22,"plaster")
+        piece(0,0,3.58,1.05,.24,"worn_tile")
     elif door=="shutter":
         piece(0,0,3.59,3.55,.12,"roof")
         for i in range(17):
@@ -378,7 +393,7 @@ def basket(x,y,z):
 
 def enamel_basin(x,y,z):
     turned(x,y,z,[(0,.19),(.045,.20),(.17,.32),(.193,.33),(.188,.306),(.045,.164)],"wares",32)
-    turned(x,y+.181,z,[(0,.323),(.009,.335),(.016,.332),(.014,.307)],"ink_blue",32)
+    turned(x,y+.181,z,[(0,.323),(.009,.335),(.016,.332),(.014,.307)],"ink_blue",32,caps=False)
 
 
 def canister(x,y,z,kind):
@@ -387,25 +402,75 @@ def canister(x,y,z,kind):
     turned(x,y+.265,z,[(0,.223),(.024,.225),(.034,.214)],"brass",32)
 
 
+def printed_pack(x,y,z,w,h,d,kind):
+    points=[(x+i*w/2,y+j*h,z+k*d/2) for j in (0,1)
+            for i,k in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    for i,face in enumerate(CUBE):
+        printed=i in (1,2,4)
+        mapping=[(1,0),(1,1),(0,1),(0,0)] if i!=1 else [(0,1),(0,0),(1,0),(1,1)]
+        mesh([points[v] for v in face],[(0,1,2,3)],kind if printed else "tape",
+             [mapping] if printed else None)
+
+
+def enamel_mug(x,y,z):
+    turned(x,y,z,[(0,.084),(.022,.091),(.175,.099),(.186,.101),(.185,.087),(.035,.069)],"wares",20)
+    turned(x,y+.177,z,[(0,.10),(.009,.103),(.012,.091)],"ink_blue",20,caps=False)
+    path=[(x+.088,y+.14,z),(x+.147,y+.143,z),(x+.158,y+.105,z),
+          (x+.145,y+.059,z),(x+.088,y+.061,z)]
+    for a,b in zip(path,path[1:]):
+        rod(a,b,.012,"wares",10)
+
+
+def cabinet_lot(x,z,kind):
+    y=.325
+    if kind in (0,4,6):
+        for dx in (-.32,0,.32):
+            for dz in (-.22,.20):
+                for level in range(2+int(dx==0 or kind==6)):
+                    printed_pack(x+dx,y+level*.135,z+dz,.294,.135,.32,
+                                 {0:"soap",4:"cake",6:"match"}[kind])
+    elif kind in (1,5):
+        for dx in (-.28,.28):
+            for dz in (-.23,.23):
+                canister(x+dx,y,z+dz,"biscuit" if kind==1 else "tea_tin")
+    elif kind==2:
+        for dx in (-.31,.02,.33):
+            for dz in (-.23,.09,.34):
+                enamel_mug(x+dx,y,z+dz)
+    else:
+        for dx in (-.29,.29):
+            for level in range(5):
+                turned(x+dx,y+.037*level,z,[(0,.12),(.035,.17),(.075,.245),(.084,.24),
+                       (.08,.225),(.032,.112)],"wares",24)
+                turned(x+dx,y+.037*level+.075,z,[(0,.245),(.007,.246),(.009,.229)],"ink_blue",24,caps=False)
+            # A small five-petal underglaze motif in the well of the top dish.
+            for petal in range(5):
+                angle=math.tau*petal/5
+                turned(x+dx+.032*math.cos(angle),y+.181,z+.032*math.sin(angle),
+                       [(0,.014),(.0015,.017)],"flask_red",12)
+
+
 def counter(x,z,index):
     item("Display counter %02d" % index)
     box(x,0,z,4.05,.23,1.15,"wood",True)
-    box(x,.23,z,4.00,.64,1.10,"glass")
+    corners=[(x+dx*2,h,z+dz*.55) for h in (.23,.94)
+             for dx,dz in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    mesh(corners,CUBE[1:],"glass")
     hit(x,.55,z,4,.65,1.1)
     for dx in (-1.94,0,1.94):
         for dz in (-.53,.53):
             box(x+dx,.22,z+dz,.065,.67,.065,"wood")
-    box(x,.90,z,4.04,.04,1.13,"glass")
     for dz in (-.54,.54):
-        box(x,.86,z+dz,4.04,.08,.065,"wood")
+        box(x,.86,z+dz,4.04,.08,.065,"rubbed_edge")
     for dx in (-1.98,1.98):
-        box(x+dx,.86,z,.07,.08,1.05,"wood")
+        box(x+dx,.86,z,.07,.08,1.05,"rubbed_edge")
         for dz in (-.54,.54):
             box(x+dx,.865,z+dz,.083,.07,.074,"brass")
     box(x,.28,z,3.9,.045,1.03,"wood")
     for n in range(3):
         item("Display %02d stock %02d" % (index,n))
         xx=x-1.25+n*1.2
+        movable("counter_tops",xx,.94,z,half_turn=True)
         if index%3==0:
             basket(xx,.94,z)
             if n==1:
@@ -414,10 +479,9 @@ def counter(x,z,index):
             enamel_basin(xx,.94,z)
         else:
             canister(xx,.94,z,"biscuit" if n!=1 else "tea_tin")
-        if (n+index)%2:
-            canister(xx,.325,z+ .12,"tea_tin" if n==0 else "biscuit")
-        else:
-            enamel_basin(xx,.325,z+.04)
+        item("Cabinet tray %02d %02d" % (index,n))
+        movable("inside_counters",xx,.325,z,half_turn=True)
+        cabinet_lot(xx,z,(index*3+n)%7)
 
 
 for i,(x,z) in enumerate([(x,z) for z in (4.4,8.5) for x in (-15,-8,-1,6)]):
@@ -450,8 +514,9 @@ for i in range(15):
     angle=(i-7)*.20
     rod((17.6+.215*math.sin(angle),1.57+.215*math.cos(angle),9.71),
         (17.6+.255*math.sin(angle),1.57+.255*math.cos(angle),9.71),.008,"ink_blue")
-for i,(x,z) in enumerate(((15,2.7),(16,2.75),(15,3.63),(18.7,10.4),(19.7,10.4))):
+for i,(x,z) in enumerate(((15,2.7),(16,2.75),(15,3.63),(18.65,11.15),(19.7,10.4))):
     item("Receiving carton stack %02d" % i)
+    movable("receiving_cartons",x,0,z,[(14.1,0,4.6),(20.8,0,9.35)] if i==0 else [],True)
     for layer in range(1+i%3):
         box(x,layer*.56,z,.89,.555,.72,"carton",True)
         box(x,layer*.56+.551,z,.11,.008,.72,"tape")
@@ -460,12 +525,14 @@ for i,(x,z) in enumerate(((15,2.7),(16,2.75),(15,3.63),(18.7,10.4),(19.7,10.4)))
         for tick in range(7):
             box(x+.158+tick*.021,layer*.56+.19,z-.367,.007,.057,.005,"ink_blue")
 item("Receiving platform trolley")
+movable("trolley",20,0,2.35,[(15.1,0,9.65),(19.8,0,4.7)],True)
 box(20,.18,2.35,1,.15,1.55,"wood",True)
 for dx in (-.38,.38):
     for dz in (-.56,.56):
         rod((20+dx-.065,.14,2.35+dz),(20+dx+.065,.14,2.35+dz),.14,"frame")
     rod((20+dx,.30,2.96),(20+dx,1.1,2.96),.034,"frame")
 rod((19.62,1.1,2.96),(20.38,1.1,2.96),.034,"frame")
+hit(20,.64,2.96,.84,.96,.10)
 
 section("06 Tea room and hot water")
 item("Tea room and wash room partitions")
@@ -484,12 +551,17 @@ for xa,xb in ((-18.5,-6.45),(-1.75,4.85),(8.0,10.1)):
     for j in range(count+1):
         box(xa+j*w/count,5.13,-2.40,.065,1.48,.13,"frame")
 for i,(x,z) in enumerate([(x,z) for x in (-15,-7,1,8) for z in (-9,-4.8)]):
+    if x==8 and z==-9:
+        z=-8.66
     item("Tea table %02d" % i)
     table(x,4.2,z,1.65,1.14,.77)
     for side in (-1,1):
         item("Tea stool %02d %s" % (i,"A" if side<0 else "B"))
+        spare_z=z+.97 if x==8 and z==-8.66 else z-.97
+        movable("tea_stools",x+side*1.16,4.2,z,[(x,4.2,spare_z)] if side==-1 else [],True)
         table(x+side*1.16,4.2,z,.53,.51,.45)
     item("Tea tableware %02d" % i)
+    movable("tea_tableware",x,4.97,z,half_turn=True)
     if i%2:
         turned(x,4.97,z,[(0,.113),(.035,.132),(.32,.132),(.37,.108)],"flask_red",28)
         turned(x,5.34,z,[(0,.108),(.052,.073),(.115,.073)],"tinplate",28)
@@ -516,6 +588,32 @@ for y in (5.12,5.56,6.03):
     for dx in (-1.2,-.7,-.2,.3,.8,1.3):
         turned(-11+dx,y+.055,-11.4,[(0,.065),(.13,.083)],"wares",12)
 table(4,4.2,.04,2.7,.48,.48)
+item("Gallery enamel notice stand")
+movable("gallery_wall",3.30,4.2,-1.97,[(8.95,4.2,-1.97)],True)
+for dx in (-.23,.23):
+    for d in (-1,1):
+        rod((3.30+dx,4.2,-1.97+d*.22),(3.30+dx,5.15,-1.97),.022,"wood")
+box(3.30,4.45,-1.97,.53,.65,.06,"frame")
+for h,w in ((4.93,.32),(4.85,.24),(4.76,.29)):
+    box(3.30,h,-1.97,w,.014,.067,"wares")
+hit(3.30,4.68,-1.97,.54,.96,.46)
+item("Gallery potted aspidistra")
+movable("gallery_wall",-9,4.2,-1.97,half_turn=True)
+turned(-9,4.2,-1.97,[(0,.16),(.04,.19),(.34,.23),(.37,.25),(.40,.23)],"terracotta",24)
+turned(-9,4.58,-1.97,[(0,.217),(.014,.215)],"bank")
+for i in range(15):
+    a=i*2.4
+    dx,dz=math.cos(a),math.sin(a)
+    r=.19+.13*(i%3)/2
+    h=.38+.22*((i*3)%7)/6
+    root=(-9+.04*dx,4.59,-1.97+.04*dz)
+    knee=(-9+r*.62*dx,4.59+h*.75,-1.97+r*.62*dz)
+    tip=(-9+r*dx,4.59+h,-1.97+r*dz)
+    mid=(knee[0],knee[1]+.045,knee[2])
+    points=[root,(knee[0]-.058*dz,knee[1],knee[2]+.058*dx),tip,
+            (knee[0]+.058*dz,knee[1],knee[2]-.058*dx),mid]
+    mesh(points,[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],"leaf")
+hit(-9,4.42,-1.97,.47,.44,.47)
 item("Wash trough, taps, tea urn and drain rack")
 box(18.05,4.2,11.91,4.85,1.55,.13,"ivory_tile",True)
 table(18,4.2,10.68,4.15,.97,.78,"stone")
@@ -617,9 +715,15 @@ mesh(ground,faces,"bank")
 
 
 def write_meshes():
+    small_stock={entry["name"] for pool in ("counter_tops","tea_tableware")
+                 for entry in layout_pools[pool]["members"]}
     for (collection,name),(verts,faces,slots,face_uvs) in parts.items():
         bounds = list(zip(*verts))
         origin = Vector([(max(axis)+min(axis))/2 for axis in bounds])
+        if name in small_stock:
+            width,depth,height=(max(axis)-min(axis) for axis in bounds)
+            collisions.append([name,*[round(v,5) for v in
+                               (origin.x,origin.z,-origin.y,width,height,depth,0)]])
         data=bpy.data.meshes.new(name)
         data.from_pydata([Vector(v)-origin for v in verts],[],faces)
         data.update()
@@ -653,7 +757,13 @@ def write_meshes():
                     u,v=-x if ny>0 else x,h
                 if rotate_grain:
                     u,v=v,-u
-                uv.data[loop].uv=(u/repeat,v/repeat)
+                if mat=="worn_tile" and abs(nz)<.5:
+                    storey=4.2 if min(verts[j][2] for j in poly.vertices)>=4.19 else 0
+                    uv.data[loop].uv=(u/1.8,(h-storey)/1.06)
+                elif mat=="rubbed_edge" and abs(nz)<.5:
+                    uv.data[loop].uv=(u/1.3,(h-.86)/.08)
+                else:
+                    uv.data[loop].uv=(u/repeat,v/repeat)
         obj=bpy.data.objects.new(name,data)
         obj.location=origin
         bpy.data.collections[collection].objects.link(obj)
@@ -703,4 +813,5 @@ bpy.ops.export_scene.gltf(filepath=str(GAME/"store.glb"),export_format="GLB",exp
                           export_yup=True,export_cameras=False,export_lights=False)
 (GAME/"collision.json").write_text(json.dumps(collisions,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 (GAME/"fixtures.json").write_text(json.dumps(fixtures,separators=(",",":")),encoding="utf-8")
+(GAME/"layout_slots.json").write_text(json.dumps(layout_pools,indent=2)+"\n",encoding="utf-8")
 print("Wrote %s editable fixtures and %s collision boxes" % (len(parts),len(collisions)))

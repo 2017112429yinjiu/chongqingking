@@ -79,21 +79,25 @@ func run() -> void:
 	current_scene.add_child(camera)
 	camera.current = true
 	camera.fov = 66
-	camera.position = Vector3(4.9,6.75,-5.75)
-	camera.look_at(Vector3(2.25,4.45,-8.50))
-	var stool := current_scene.find_child("Tea stool 04 B", true, false) as MeshInstance3D
+	var anchor := Vector3(2.16,4.425,-9)
+	var stool: MeshInstance3D
+	for candidate in current_scene.find_children("Tea stool *","MeshInstance3D",true,false):
+		if not stool or candidate.global_position.distance_to(anchor) < stool.global_position.distance_to(anchor):
+			stool = candidate
 	if not stool:
-		push_error("Tea stool 04 B is missing")
+		push_error("Tea stools are missing")
 		quit(1)
 		return
-	var original := stool.position
+	var original := stool.global_position
+	camera.position = Vector3(4.9,6.75,-5.75) + original - anchor
+	camera.look_at(Vector3(2.25,4.45,-8.50) + original - anchor)
 	var offset := Vector3(.9,0,1.4)
 	await save_view("stool_A")
-	stool.position = original + offset
+	stool.global_position = original + offset
 	await save_view("stool_B")
 	stool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	var second := await save_view("shadow_B")
-	stool.position = original
+	stool.global_position = original
 	var first := await save_view("shadow_A")
 	stool.hide()
 	var empty := await save_view("floor_without_stool")

@@ -113,8 +113,97 @@ func audit_shell() -> void:
 	var floor_b := ray(right,right+Vector3.DOWN*2.0)
 	check("indoor span for 50 m rule", not floor_a.is_empty() and not floor_b.is_empty()
 			and absf(floor_a.position.y)<.05 and absf(floor_b.position.y)<.05, left.distance_to(right))
-	check("gallery sightline to goods counter", ray(Vector3(6.65,5.83,1.22),Vector3(-1,1.3,8.5)).is_empty(),
-			"upper gallery to the low counter over the atrium")
+	var counter_hit := ray(Vector3(6.65,5.83,1.22),Vector3(-1,1.3,8.5))
+	var sees_counter := counter_hit.is_empty()
+	if not sees_counter:
+		# A taller stack of goods can be the first visible surface of this counter.
+		var body: StaticBody3D = counter_hit.collider
+		var p: Vector3 = counter_hit.position
+		sees_counter = body.get_parent()==current_scene.layout and absf(p.x+1)<2 and absf(p.z-8.5)<.58
+	check("gallery sightline to goods counter",sees_counter,
+		"unobstructed" if counter_hit.is_empty() else str(counter_hit.position))
+
+
+func traverse(label: String, points: Array) -> void:
+	for p: Vector3 in points:
+		if not await walk_to(p):
+			check(label,false,{"wanted":str(p),"stopped":str(player.position)})
+			return
+	check(label,true,points.size())
+
+
+func verify_placement() -> void:
+	var layout = current_scene.layout
+	var supports := StaticBody3D.new()
+	supports.collision_layer = 1024
+	supports.collision_mask = 0
+	current_scene.add_child(supports)
+	for node in current_scene.get_node("Whitebox").find_children("*","MeshInstance3D",true,false):
+		if str(node.name).begins_with("Display counter") or str(node.name).begins_with("Tea table ") or node.name in ["Ground floor","Upper slab with atrium and stair wells"]:
+			var shape := CollisionShape3D.new()
+			shape.shape = node.mesh.create_trimesh_shape()
+			supports.add_child(shape)
+			shape.global_transform = node.global_transform
+	await physics_frame
+	await physics_frame
+	var unsupported := []
+	var collisions := []
+	var checked := 0
+	var space := player.get_world_3d().direct_space_state
+	for entry in layout.placements:
+		var body: StaticBody3D = layout.poses[entry.object]
+		var p := body.global_position
+		# Probe the GLB shelf, glass counter top, table top or floor directly.
+		var support_query := PhysicsRayQueryParameters3D.create(p+Vector3.UP*.013,p-Vector3.UP*.013,1024)
+		if space.intersect_ray(support_query).is_empty():
+			unsupported.append(entry.object)
+		for collider in body.get_children():
+			if not collider is CollisionShape3D:
+				continue
+			var query := PhysicsShapeQueryParameters3D.new()
+			var smaller := BoxShape3D.new()
+			smaller.size = collider.shape.size-Vector3.ONE*.014
+			query.shape = smaller
+			query.transform = collider.global_transform
+			query.exclude = [body.get_rid(),player.get_rid()]
+			query.collision_mask = 1
+			var hits := space.intersect_shape(query)
+			if not hits.is_empty():
+				collisions.append([entry.object, str(hits[0].collider.get_path()),hits[0].shape])
+			checked += 1
+	check("movable objects on physical render surfaces",unsupported.is_empty(),{"count":layout.placements.size(),"missing":unsupported})
+	check("movable boxes clear other solids",collisions.is_empty(),{"boxes":checked,"intersections":collisions})
+	check("repeat seed reproduces full manifest",layout.placements==layout.deal(layout.round_seed),layout.round_seed)
+	var manifest := FileAccess.open(output.path_join("layout.json"),FileAccess.WRITE)
+	manifest.store_string(JSON.stringify(layout.manifest(),"  "))
+	manifest.close()
+	supports.queue_free()
+
+
+func preview_keys() -> void:
+	var layout = current_scene.layout
+	player.position = Vector3(-11.5,0,6.55)
+	for scenario in [[KEY_1,false],[KEY_2,false],[KEY_N,false],[KEY_1,true]]:
+		var key: Key = scenario[0]
+		var before: Array = layout.placements
+		var occupied: bool = scenario[1]
+		if occupied:
+			# The A trolley occupies this point. Switching must recover safely.
+			player.position = Vector3(20,0,2.35)
+		var previous := player.position
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		event.pressed = true
+		Input.parse_input_event(event)
+		await process_frame
+		await physics_frame
+		event = event.duplicate()
+		event.pressed = false
+		Input.parse_input_event(event)
+		var valid: bool = layout.changed_pools(before)>=2 if key==KEY_N else layout.round_seed==(layout.PREVIEW_A if key==KEY_1 else layout.PREVIEW_B)
+		check("preview key "+OS.get_keycode_string(key),valid,layout.round_seed)
+		var expected := Vector3(-22,0,10.1) if key==KEY_N or occupied else previous
+		check("preview eye position "+OS.get_keycode_string(key),player.position.distance_to(expected)<.09,str(player.position))
 
 
 func run() -> void:
@@ -124,6 +213,7 @@ func run() -> void:
 	await scene_changed
 	player = current_scene.get_node("Walker")
 	var take_photos := "--walk-photos" in OS.get_cmdline_user_args()
+	var layout_checks := "--layout-checks" in OS.get_cmdline_user_args()
 	if take_photos:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		current_scene.get_node("HUD").hide()
@@ -151,10 +241,20 @@ func run() -> void:
 				break
 			if take_photos and side == "forward" and WALK_VIEWS.has(reached):
 				await photograph(reached)
+			if layout_checks and side=="forward" and reached==17:
+				await traverse("tea tables cross aisle", [Vector3(-15,4.2,-6.65),Vector3(8.9,4.2,-6.65),target])
 			reached += 1
 		if reached == route.size():
 			check(side + " continuous route", true, reached)
 		route.reverse()
+	if layout_checks:
+		var aisles := [Vector3(-11.5,0,10.1),Vector3(-11.5,0,6.55),Vector3(-4.5,0,6.55),
+			Vector3(-4.5,0,2.9),Vector3(2.5,0,2.9),Vector3(2.5,0,6.55),Vector3(11,0,6.55),
+			Vector3(11,0,-1.5),Vector3(17.2,0,-1.5),Vector3(17.2,0,6.0),Vector3(25.3,0,6.0)]
+		await traverse("counter ends and delivery bays forward",aisles)
+		aisles.reverse()
+		await traverse("counter ends and delivery bays reverse",aisles)
+		await verify_placement()
 	check("vertical movement continuous", max_step < .21, max_step)
 	await push_boundary("low shutter", Vector3(-22,.02,10.0), Vector3.BACK,12)
 	await push_boundary("high street glazed door", Vector3(-26,4.22,-10.25), Vector3.FORWARD,12)
@@ -164,6 +264,8 @@ func run() -> void:
 	await push_boundary("upper end window", Vector3(30,4.22,5), Vector3.RIGHT,32)
 	await push_boundary("atrium guard", Vector3(-4,4.22,.45), Vector3.BACK,2)
 	audit_shell()
+	if layout_checks:
+		await preview_keys()
 	var file := FileAccess.open(output.path_join("walk.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify({"physics_frames_on_route":samples,"checks":checks}, "  "))
 	file.close()
