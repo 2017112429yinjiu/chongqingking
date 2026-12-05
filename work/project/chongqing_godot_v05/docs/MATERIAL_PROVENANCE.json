@@ -1,0 +1,233 @@
+{
+  "version": "v04",
+  "assets": {
+    "timber": {
+      "maps": {
+        "diff": "v05_scans/wood_table_worn/wood_table_worn_diff_2k.jpg",
+        "rough": "v05_scans/wood_table_worn/wood_table_worn_rough_2k.jpg",
+        "nor_gl": "v05_scans/wood_table_worn/wood_table_worn_nor_gl_2k.jpg"
+      },
+      "meters": 1.2,
+      "source_url": "https://polyhaven.com/a/wood_table_worn",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+      ],
+      "origin": "Original Poly Haven photographic scan maps, downloaded unchanged; scene repetition scale is an authored selection.",
+      "normal_strength": 0.48,
+      "roughness": 0.87
+    },
+    "plaster": {
+      "asset": "plastered_wall_04",
+      "resolution": "1k",
+      "meters": 3.2,
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "source_url": "https://polyhaven.com/a/plastered_wall_04",
+      "origin": "Poly Haven scan, reused unchanged",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "maps": {
+        "diff": "plaster/plastered_wall_04_diff_1k.jpg",
+        "rough": "plaster/plastered_wall_04_rough_1k.jpg",
+        "nor_gl": "plaster/plastered_wall_04_nor_gl_1k.jpg"
+      },
+      "normal_strength": 0.55
+    },
+    "concrete": {
+      "asset": "concrete_wall_006",
+      "resolution": "2k",
+      "meters": 2.0,
+      "authors": [
+        "Charlotte Baglioni",
+        "Dario Barresi"
+      ],
+      "source_url": "https://polyhaven.com/a/concrete_wall_006",
+      "origin": "Poly Haven scan, reused unchanged",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "maps": {
+        "diff": "concrete/concrete_wall_006_diff_2k.jpg",
+        "rough": "concrete/concrete_wall_006_rough_2k.jpg",
+        "nor_gl": "concrete/concrete_wall_006_nor_gl_2k.jpg"
+      },
+      "normal_strength": 0.62
+    },
+    "asphalt": {
+      "asset": "asphalt_02",
+      "resolution": "1k",
+      "meters": 3.0,
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "source_url": "https://polyhaven.com/a/asphalt_02",
+      "origin": "Poly Haven scan, reused unchanged",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "maps": {
+        "diff": "asphalt/asphalt_02_diff_1k.jpg",
+        "rough": "asphalt/asphalt_02_rough_1k.jpg",
+        "nor_gl": "asphalt/asphalt_02_nor_gl_1k.jpg"
+      },
+      "normal_strength": 0.85
+    },
+    "ground_dirt": {
+      "maps": {
+        "diff": "v05_scans/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+        "rough": "v05_scans/brown_mud_leaves_01/brown_mud_leaves_01_rough_2k.jpg",
+        "nor_gl": "v05_scans/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg"
+      },
+      "meters": 1.6,
+      "source_url": "https://polyhaven.com/a/brown_mud_leaves_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "origin": "Original Poly Haven photographic scan maps, downloaded unchanged; scene repetition scale is an authored selection.",
+      "normal_strength": 0.85,
+      "roughness": 0.87
+    }
+  },
+  "files": [
+    {
+      "local_path": "concrete/concrete_wall_006_diff_2k.jpg",
+      "role": "diff",
+      "referenced_by": [
+        "concrete"
+      ],
+      "bytes": 3109558,
+      "sha256": "daee26f5b5dae37e3fb2947c64f4045fd4e6d3b89884eb0d878ba6414746e8e8"
+    },
+    {
+      "local_path": "concrete/concrete_wall_006_rough_2k.jpg",
+      "role": "rough",
+      "referenced_by": [
+        "concrete"
+      ],
+      "bytes": 1102752,
+      "sha256": "4c463e871c50def9252c38a81e06624ff2fcd8c9ffcdd54534524efacba286ed"
+    },
+    {
+      "local_path": "concrete/concrete_wall_006_nor_gl_2k.jpg",
+      "role": "nor_gl",
+      "referenced_by": [
+        "concrete"
+      ],
+      "bytes": 4939794,
+      "sha256": "22bd9c17a6dfe3441f671cba1b40e2329767c79b6472004d1633aeac368d5210"
+    },
+    {
+      "local_path": "asphalt/asphalt_02_diff_1k.jpg",
+      "role": "diff",
+      "referenced_by": [
+        "asphalt"
+      ],
+      "bytes": 731707,
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+    },
+    {
+      "local_path": "asphalt/asphalt_02_rough_1k.jpg",
+      "role": "rough",
+      "referenced_by": [
+        "asphalt"
+      ],
+      "bytes": 544032,
+      "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712"
+    },
+    {
+      "local_path": "asphalt/asphalt_02_nor_gl_1k.jpg",
+      "role": "nor_gl",
+      "referenced_by": [
+        "asphalt"
+      ],
+      "bytes": 1240122,
+      "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+    },
+    {
+      "local_path": "plaster/plastered_wall_04_diff_1k.jpg",
+      "role": "diff",
+      "referenced_by": [
+        "plaster"
+      ],
+      "bytes": 299230,
+      "sha256": "52d789111bbe93d311c22e49d28b56256593c8f84c75742642403da857a36503"
+    },
+    {
+      "local_path": "plaster/plastered_wall_04_rough_1k.jpg",
+      "role": "rough",
+      "referenced_by": [
+        "plaster"
+      ],
+      "bytes": 243061,
+      "sha256": "76587f1a3cf6bc009caaf3d1d7651ee52359e43ce91bf52e8a3ed07cff9db623"
+    },
+    {
+      "local_path": "plaster/plastered_wall_04_nor_gl_1k.jpg",
+      "role": "nor_gl",
+      "referenced_by": [
+        "plaster"
+      ],
+      "bytes": 427268,
+      "sha256": "c0a41dc06e33072ec1156d89f3bd4b481a479616791d4e9df6c5ee7b3283db82"
+    },
+    {
+      "local_path": "v05_scans/wood_table_worn/wood_table_worn_diff_2k.jpg",
+      "role": "diff",
+      "referenced_by": [
+        "timber"
+      ],
+      "bytes": 3108339,
+      "sha256": "165cdba449d56ea8e9675116622b95d7af372b7d7c47b8a98a03fcc630f1d51c"
+    },
+    {
+      "local_path": "v05_scans/wood_table_worn/wood_table_worn_rough_2k.jpg",
+      "role": "rough",
+      "referenced_by": [
+        "timber"
+      ],
+      "bytes": 2890891,
+      "sha256": "4263780c4b7737b8714eefcbda1b43c28f8e1e0ee2b797c125521cbe6e3889dd"
+    },
+    {
+      "local_path": "v05_scans/wood_table_worn/wood_table_worn_nor_gl_2k.jpg",
+      "role": "nor_gl",
+      "referenced_by": [
+        "timber"
+      ],
+      "bytes": 3142587,
+      "sha256": "a90aaa321194fb41d6e44776c6ee88134e4be416051357a3c9e323cc447c4cf0"
+    },
+    {
+      "local_path": "v05_scans/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+      "role": "diff",
+      "referenced_by": [
+        "ground_dirt",
+        "soil_dark"
+      ],
+      "bytes": 4539452,
+      "sha256": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda"
+    },
+    {
+      "local_path": "v05_scans/brown_mud_leaves_01/brown_mud_leaves_01_rough_2k.jpg",
+      "role": "rough",
+      "referenced_by": [
+        "ground_dirt",
+        "soil_dark"
+      ],
+      "bytes": 2421908,
+      "sha256": "9556215f5fef905c37cdf19c77aef7822f124890f8fb7dcce65d57c5eafc0ca5"
+    },
+    {
+      "local_path": "v05_scans/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg",
+      "role": "nor_gl",
+      "referenced_by": [
+        "ground_dirt",
+        "soil_dark"
+      ],
+      "bytes": 5688696,
+      "sha256": "b6ec386e00d9d2a1c3a1da6a98a67066b0dfaa88ddb779341df29700cf081bdf"
+    }
+  ]
+}
