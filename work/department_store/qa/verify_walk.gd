@@ -243,6 +243,21 @@ func run() -> void:
 				await photograph(reached)
 			if layout_checks and side=="forward" and reached==17:
 				await traverse("tea tables cross aisle", [Vector3(-15,4.2,-6.65),Vector3(8.9,4.2,-6.65),target])
+			if layout_checks and side=="forward" and reached==14:
+				await traverse("tea bar and west booth loop", [Vector3(-21.15,4.2,1.1),
+					Vector3(-21.6,4.2,5.6),Vector3(-29.2,4.2,5.6),Vector3(-29.2,4.2,10.65),
+					Vector3(-22.35,4.2,10.65),Vector3(-21.6,4.2,5.6),Vector3(-21.15,4.2,1.1),target])
+			if layout_checks and side=="forward" and reached==19:
+				await traverse("window booth loop and service stair approach", [Vector3(11.5,4.2,-6.6),
+					Vector3(16.0,4.2,-6.6),Vector3(16.0,4.2,-10.94),Vector3(20.49,4.2,-10.94),
+					Vector3(20.49,4.2,-6.6),Vector3(20.49,4.2,-1.3),target])
+			if layout_checks and side=="forward" and reached==4:
+				await traverse("both sides of new sales islands", [Vector3(-18.72,0,-1.5),
+					Vector3(9.18,0,-1.50),Vector3(9.62,0,2.74),Vector3(-18.72,0,2.74),
+					Vector3(-18.72,0,-1.50),target])
+			if layout_checks and side=="forward" and reached==27:
+				await traverse("both sides of the reserve rack", [Vector3(21.04,0,-1.56),
+					Vector3(21.04,0,-7.13),Vector3(14.20,0,-7.13),Vector3(14.20,0,-1.56),target])
 			reached += 1
 		if reached == route.size():
 			check(side + " continuous route", true, reached)

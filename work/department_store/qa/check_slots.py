@@ -17,8 +17,8 @@ def overlaps(a,b):
 
 
 def audit():
-    pools=json.loads((GAME/"layout_slots.json").read_text())
-    solids=json.loads((GAME/"collision.json").read_text())
+    pools=json.loads((GAME/"layout_slots.json").read_text(encoding="utf-8"))
+    solids=json.loads((GAME/"collision.json").read_text(encoding="utf-8"))
     movable={m["name"] for pool in pools.values() for m in pool["members"]}
     fixed=[]
     shapes=defaultdict(list)
@@ -34,10 +34,16 @@ def audit():
     lanes=[(-21.85,6.55,25.3,6.55,0),(-11.5,2.9,-11.5,10.1,0),
            (-4.5,2.9,-4.5,6.55,0),(2.5,2.9,2.5,6.55,0),
            (17.2,-1.5,17.2,6.0,0),(-15,-6.65,8.9,-6.65,4.2),
-           (-18,.7,10,.7,4.2),(-4,-1.3,25.125,-1.3,4.2)]
+           (-18,.7,10,.7,4.2),(-4,-1.3,25.125,-1.3,4.2),(21.04,-1.56,21.04,-7.13,0)]
     reserved=[(f"aisle {i}",bounds(((a+c)/2,f+.86,(b+d)/2),
                (abs(c-a)+.64,1.72,abs(d-b)+.64))) for i,(a,b,c,d,f) in enumerate(lanes)]
     failures=[]
+    fittings={name for name,_,_,_,_,_,_,_ in solids if name.startswith("Store fitting - ")}
+    for name,shape in fixed:
+        if name in fittings:
+            for other,volume in fixed+reserved:
+                if name!=other and overlaps(shape,volume):
+                    failures.append([name,other])
     candidates=defaultdict(set)
     poses=0
     for key,pool in pools.items():
@@ -62,7 +68,7 @@ def audit():
                 continue
             if overlaps(box,box2) and len(candidates[pool,slot,box] | candidates[pool2,slot2,box2])>1:
                 failures.append([pool,slot,pool2,slot2])
-    return {"members":len(movable),"candidate_poses":poses,"unique_solid_boxes":len(entries),
+    return {"members":len(movable),"large_fittings":len(fittings),"candidate_poses":poses,"unique_solid_boxes":len(entries),
             "protected_aisles":len(lanes),"positive_overlap_tolerance_m":.004,"conflicts":failures}
 
 

@@ -1,6 +1,20 @@
 # 山城百货 · 局域网躲猫猫
 
-三人即可开房，房主也算一名玩家。房主按「开始对局」后，系统从三人中抽一人抓、两人躲。每轮重新抽身份和本阵营职业，抽中同一身份或职业可以连任。当前可变周转筐、木矮凳和方保温箱，三件都复用商场里实际摆放的模型。[Windows x64 试玩 02](../../../outputs/山城百货-局域网试玩-02.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+三人即可开房，房主也算一名玩家。房主按「开始对局」后，系统从三人中抽一人抓、两人躲。每轮重新抽身份和本阵营职业，抽中同一身份或职业可以连任。当前可变周转筐、木矮凳和方保温箱，三件都复用商场里实际摆放的模型。[Windows x64 试玩 03](../../../outputs/山城百货-局域网试玩-03.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 03 · 大件柜组进店
+
+从低街门进去，沿街橱窗里摆着两台脚踏缝纫机。柜台上方有「针织百货」和「搪瓷日用」木顶架，往厅内走是挂有整幅布样的双面布匹柜、试衣人台和三台显像管电视。门厅寄存柜有三排柜门。后勤梯旁的两座三层高架用来存整托货，两辆铁笼车每轮从三个停车位里抽位置。
+
+二楼西挑廊摆了五米多长的茶庄柜台，东窗和西挑廊共设三组面对面卡座。茶室里用落地木格隔扇分桌，后墙是带抽屉和拱形柜楣的茶叶柜。开水间加了一台落地开水炉，后场收起的折叠桌竖放在运输架上。两层共新增 21 组大型陈设，其中两辆笼车随房主分配，全图共 94 组可变陈设。
+
+![试玩 02 和 03 在相同机位、相同陈设种子下的店内实景](large-fittings.jpg)
+
+新作的货柜、设备和布纹使用本项目的建模和绘制脚本。Blender 里的「11 Sales furniture and service bays」集合收纳本次家具和柜面招牌。[可编辑场景](../../../work/department_store/source/store.blend) · [家具建模源](../../../work/department_store/source/large_fixtures.py) · [试玩 02 原包](../../../outputs/山城百货-局域网试玩-02.zip)
+
+首摆时缝纫机地台压进了柜端通道，向窗边移了 18 厘米。实走又发现后勤梯侧的笼车卡住转角，已移开停车位并将储架向室内收进 62 厘米。种子 1205 和 1210 最终各通过 32 项走查，包含柜岛前后、卡座之间、茶柜旁以及绕货架回楼梯的路线。固定大件与 94 组随机陈设按 3,472 个候选姿态检查，9 段预留通道均无碰撞冲突。[首次通道测量](../../../work/department_store/qa/large_fitting_clearance_trial/slot_clearance.json) · [受阻的试走](../../../work/department_store/qa/large_final_1205/walk/walk.json) · [1205 复走](../../../work/department_store/qa/large_release_1205/walk/walk.json) · [1210 复走](../../../work/department_store/qa/large_release_1210/walk/walk.json) · [货位检查](../../../work/department_store/qa/large_release_1205/slot_clearance.json)
+
+Windows 包解压后已进入单人漫游。包内与工程使用同一种子复拍 33 个机位，24 张图逐字节一致，另外 9 张的逐通道平均绝对差均小于 0.33 个灰阶。另在本机用三个游戏进程完成了抓捕、结算和第二轮重抽，两轮的陈设坐标及朝向均逐端一致。包大小为 126,601,755 字节，SHA-256 为 `1d9971edb6615286db7e3f0f97bec45ff1471de5c3959b6d45e239bcbb7cb9a5`。[打包渲染对照](../../../work/department_store/qa/large_release_package_views/pixel_comparison.json) · [三端核对记录](../../../work/department_store/qa/large_release_room/comparison.json)
 
 ## 试玩 02 · 打烊前的店面
 
