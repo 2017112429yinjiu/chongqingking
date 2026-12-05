@@ -1,0 +1,41 @@
+extends SceneTree
+
+
+func _initialize() -> void:
+	call_deferred("capture")
+
+
+func capture() -> void:
+	var output := OS.get_cmdline_user_args()[0]
+	DirAccess.make_dir_recursive_absolute(output)
+	change_scene_to_file("res://walk.tscn")
+	await scene_changed
+	current_scene.get_node("HUD").hide()
+	var camera := Camera3D.new()
+	current_scene.add_child(camera)
+	camera.current = true
+	camera.fov = 72
+	var views := [
+		["01_duty",Vector3(-21.25,1.63,10.85),Vector3(-26,1.45,7.4)],
+		["02_goods",Vector3(-19.1,1.63,10.1),Vector3(-1.0,2.4,2.8)],
+		["03_receiving",Vector3(19.9,1.63,6.15),Vector3(17.9,1.2,10.2)],
+		["04_service",Vector3(27.9,1.63,-2.05),Vector3(24.1,1.55,-6.7)],
+		["05_high_door",Vector3(-29.65,5.83,-7.55),Vector3(-25.5,5.48,-10.45)],
+		["06_tea",Vector3(4.6,5.83,-4.00),Vector3(-3.6,5.26,-8.25)],
+		["07_water",Vector3(16.05,5.83,8.1),Vector3(18.65,5.19,10.65)],
+		["08_gallery",Vector3(6.65,5.83,1.22),Vector3(-3.6,2.99,7.7)],
+		["09_low_exterior",Vector3(-36,10.6,38),Vector3(-4,3.9,4.8)],
+		["10_high_exterior",Vector3(-41,13,-32),Vector3(-11,4.9,-7)],
+	]
+	for view: Array in views:
+		camera.fov = 52 if "exterior" in str(view[0]) else 66
+		camera.position = view[1]
+		camera.look_at(view[2])
+		for i in range(5):
+			await RenderingServer.frame_post_draw
+		var path := output.path_join(str(view[0])+".jpg")
+		if root.get_texture().get_image().save_jpg(path,.92) != OK:
+			quit(1)
+			return
+	print("Saved ",views.size()," engine views in ",output)
+	quit()
