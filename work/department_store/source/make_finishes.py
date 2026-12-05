@@ -187,10 +187,28 @@ def split_bamboo():
     save("weave",.73-.21*crown,"rough")
 
 
+def cloth_bolts():
+    y,x=np.mgrid[:256,:256]
+    thread=np.sin(x*np.pi/2)*.017+np.cos(y*np.pi/2)*.019
+    palettes=[
+        ("bolt_indigo",[.17,.29,.38],[.78,.77,.62],False),
+        ("bolt_madder",[.55,.21,.17],[.85,.70,.47],True),
+        ("bolt_jade",[.25,.40,.32],[.75,.80,.61],True),
+        ("bolt_ochre",[.71,.53,.31],[.36,.30,.25],False)]
+    for name,base,line,checked in palettes:
+        bands=(((x%64)<18)*.40+((x%64)<4)*.36+(((x+24)%64)<2)*.66)
+        if checked:
+            bands+=(((y+6)%64)<16)*.38+(((y+6)%64)<3)*.24
+        weight=np.clip(bands,0,.86)[:,:,None]
+        colour=np.asarray(base)*(1-weight)+np.asarray(line)*weight+thread[:,:,None]
+        save(name,colour,"color")
+
+
 if __name__ == "__main__":
     materials()
     wall_tiles()
     print_labels()
     shop_finishes()
     split_bamboo()
+    cloth_bolts()
     (OUT/"sources.json").write_text(json.dumps(SOURCES,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
