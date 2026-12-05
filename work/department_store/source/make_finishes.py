@@ -1,0 +1,148 @@
+"""Author the department store's tiling PBR maps and printed stock labels.
+
+Run with Python, NumPy and Pillow. Inputs are the original, licensed local
+scans. All generated maps are also packed in the editable Blender scene.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+
+HERE = Path(__file__).resolve().parent
+WORK = HERE.parents[1]
+OUT = HERE / "finishes"
+OUT.mkdir(exist_ok=True)
+LIBRARY = WORK / "project/chongqing_blender_v05/materials"
+CREDITS = json.loads((WORK / "project/chongqing_godot_v05/docs/MATERIAL_PROVENANCE.json").read_text(encoding="utf-8-sig"))
+SOURCES = {}
+FONT = WORK / "assets_incoming/r20_noto/NotoSansCJKsc-Bold.otf"
+
+
+def scan(source, size):
+    paths = {k: LIBRARY / v for k, v in source["maps"].items()}
+    SOURCES[source["source_url"]] = {
+        "authors": source["authors"], "license": source["license"],
+        "inputs": {p.relative_to(WORK).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in paths.values()},
+    }
+    return {k: np.array(Image.open(p).convert("RGB").resize((size,size), Image.Resampling.LANCZOS),
+                        dtype=np.float32) / 255 for k,p in paths.items()}
+
+
+def save(name, array, suffix):
+    im = Image.fromarray(np.uint8(np.clip(array,0,1)*255+.5))
+    im.save(OUT / f"{name}_{suffix}.jpg", quality=94, subsampling=0)
+
+
+def luminance(rgb):
+    return rgb @ np.array([.2126,.7152,.0722], dtype=np.float32)
+
+
+def tint(rgb, base, strength):
+    luma = luminance(rgb)
+    delta = (luma - luma.mean()) * strength
+    return np.asarray(base)[None,None,:] + delta[:,:,None]
+
+
+def surface(name, maps, color, rough):
+    save(name,color,"color")
+    save(name,maps["nor_gl"],"normal")
+    save(name,rough,"rough")
+
+
+def materials():
+    records = CREDITS["assets"]
+    wood = scan(records["timber"],1024)
+    floor_dir = WORK / "assets_incoming/r24_noodle/old_mosaic_floor"
+    meta = json.loads((floor_dir/"PROVENANCE.json").read_text(encoding="utf-8-sig"))
+    floor_maps = {}
+    for channel,entry in zip(("diff","nor_gl","rough"),meta["files"]):
+        path = floor_dir / entry["file"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"]
+        floor_maps[channel] = path
+    mosaic = scan({"source_url":meta["source"],"license":meta["license"],"authors":[meta["author"]],
+                   "maps":floor_maps},1024)
+    # Preserve the coloured chips in the scan, lift the binder towards the
+    # grey-beige of polished terrazzo and soften the original recessed joints.
+    floor_color = tint(mosaic["diff"],(.61,.585,.535),.78) + .26*(mosaic["diff"]-luminance(mosaic["diff"])[:,:,None])
+    surface("floor",mosaic,floor_color,.22+.26*mosaic["rough"][:,:,0])
+    surface("wood",wood,wood["diff"] * (.94,.83,.76) + (.055,.045,.036),.23+.26*wood["rough"][:,:,0])
+    plaster = scan(records["plaster"],768)
+    surface("plaster",plaster,tint(plaster["diff"],(.805,.763,.659),.63),.72+.23*plaster["rough"][:,:,0])
+    concrete = scan(records["concrete"],768)
+    surface("stone",concrete,tint(concrete["diff"],(.56,.55,.505),.70),.52+.38*concrete["rough"][:,:,0])
+    road = scan(records["asphalt"],512)
+    surface("street",road,tint(road["diff"],(.36,.365,.35),.83),.52+.43*road["rough"][:,:,0])
+    soil = scan(records["ground_dirt"],512)
+    surface("bank",soil,tint(soil["diff"],(.37,.385,.30),.65),.73+.25*soil["rough"][:,:,0])
+
+
+def wall_tiles():
+    n = 768
+    y,x = np.mgrid[:n,:n]
+    cell = 128
+    a,b = (x+.5)%cell,(y+.5)%cell
+    edge = np.minimum.reduce([a,b,cell-a,cell-b])
+    glaze = np.clip((edge-.85)/2.2,0,1)
+    rng = np.random.default_rng(529)
+    shade = rng.normal(0,.015,(6,6))[y//cell,x//cell]
+    shade += .008*np.sin(2*np.pi*a/cell)*np.sin(2*np.pi*b/cell)
+    grain = rng.normal(0,.0045,(n,n))
+    for name,base in [("dado",(.445,.537,.456)),("ivory_tile",(.806,.788,.690))]:
+        enamel = np.array(base) + (shade+grain)[:,:,None]
+        mortar = np.array((.525,.525,.475)) + grain[:,:,None]
+        save(name,mortar*(1-glaze[:,:,None])+enamel*glaze[:,:,None],"color")
+    relief = np.clip((edge-1)/3.7,0,1)
+    dx = (np.roll(relief,1,1)-np.roll(relief,-1,1))*.34
+    dy = (np.roll(relief,-1,0)-np.roll(relief,1,0))*.34
+    vec = np.stack([dx,dy,np.ones_like(dx)],axis=2)
+    save("dado",.5+.5*vec/np.linalg.norm(vec,axis=2)[:,:,None],"normal")
+    save("dado",.72*(1-glaze)+(.25+shade+grain)*glaze,"rough")
+
+
+def print_labels():
+    # Cylindrical wrappers repeat twice around each tin. These are fictional
+    # house brands and the raster lettering uses the project's OFL font.
+    for key,title,field,ink in [
+            ("biscuit","山城饼干","#9b3727","#fff0c1"),
+            ("tea_tin","沱 茶","#2c594b","#f6db99")]:
+        im = Image.new("RGB",(768,224),field)
+        draw = ImageDraw.Draw(im)
+        for y in (9,15,203,210):
+            draw.line((0,y,768,y),fill="#ddb36d",width=3)
+        for centre in (192,576):
+            draw.rounded_rectangle((centre-131,36,centre+131,161),24,outline="#d7ae6c",width=3)
+            draw.text((centre,93),title,font=ImageFont.truetype(str(FONT),49),fill=ink,anchor="mm")
+            draw.text((centre,181),"山 城 百 货",font=ImageFont.truetype(str(FONT),15),fill=ink,anchor="mm")
+            for side in (-1,1):
+                px=centre+side*163
+                draw.polygon([(px,73),(px+12,98),(px,123),(px-12,98)],outline=ink,width=3)
+        im.save(OUT/f"{key}_color.jpg",quality=96,subsampling=0)
+
+
+def split_bamboo():
+    y,x = np.mgrid[:384,:384]
+    step=24
+    warp=(x//step+y//step)%2==0
+    across=np.where(warp,x%step,y%step)
+    along=np.where(warp,y,x)
+    crown=np.sin(np.pi*(across+.5)/step)**.55
+    grain=.028*np.cos(across*2.4+.14*np.sin(along*np.pi/48))
+    color=np.array([.62,.46,.27])+(.19*crown+grain-.06*warp)[:,:,None]
+    save("weave",color,"color")
+    dx=(np.roll(crown,1,1)-np.roll(crown,-1,1))*.45
+    dy=(np.roll(crown,-1,0)-np.roll(crown,1,0))*.45
+    normal=np.stack((dx,dy,np.ones_like(dx)),axis=2)
+    save("weave",.5+.5*normal/np.linalg.norm(normal,axis=2)[:,:,None],"normal")
+    save("weave",.73-.21*crown,"rough")
+
+
+if __name__ == "__main__":
+    materials()
+    wall_tiles()
+    print_labels()
+    split_bamboo()
+    (OUT/"sources.json").write_text(json.dumps(SOURCES,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

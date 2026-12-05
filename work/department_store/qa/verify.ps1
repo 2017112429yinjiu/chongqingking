@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Run)
+param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Run, [switch]$Art)
 $ErrorActionPreference = 'Stop'
 $engine = (Resolve-Path "$PSScriptRoot/../../tools/godot-4.6.3/Godot_v4.6.3-stable_win64_console.exe").Path
 $game = (Resolve-Path "$PSScriptRoot/../game").Path
@@ -14,3 +14,9 @@ if ($LASTEXITCODE) { throw "Inspect $walk" }
 if ($LASTEXITCODE) { throw "Inspect $walk/wall_joints.json" }
 & $engine --resolution 1280x720 --disable-vsync --path $game --log-file "$views/engine.log" --script "$PSScriptRoot/views.gd" -- $views
 if ($LASTEXITCODE) { throw "Inspect $views" }
+if ($Art) {
+    & $engine --resolution 1280x720 --fixed-fps 60 --disable-render-loop --path $game --script "$PSScriptRoot/verify_walk.gd" -- "$runPath/walk_views" --walk-photos
+    if ($LASTEXITCODE) { throw "Inspect $runPath/walk_views" }
+    & $engine --resolution 1280x720 --disable-vsync --path $game --script "$PSScriptRoot/finish_review.gd" -- "$runPath/art"
+    if ($LASTEXITCODE) { throw "Inspect $runPath/art" }
+}

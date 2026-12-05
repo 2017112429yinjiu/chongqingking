@@ -28,27 +28,62 @@ def vector(point):
     return (x, -z, height)
 
 
-def finish(name, color, alpha=1.0):
+TEXTURES = ROOT / "source/finishes"
+# Metres per repeat. World-aligned face UVs keep the finish continuous
+# where separately editable floor slabs and window bays meet.
+REPEAT = {"floor":.83, "plaster":2.8, "stone":1.65, "street":2.8,
+          "wood":1.25, "dado":.9, "ivory_tile":.9, "bank":3.1, "weave":.135}
+
+
+def finish(name, color, rough=.65, metal=0, alpha=1.0, relief=.4):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     mat.diffuse_color = (*color, alpha)
     shader = mat.node_tree.nodes.get("Principled BSDF")
     shader.inputs["Base Color"].default_value = (*color, 1)
-    shader.inputs["Roughness"].default_value = .76
+    shader.inputs["Roughness"].default_value = rough
+    shader.inputs["Metallic"].default_value = metal
     shader.inputs["Alpha"].default_value = alpha
+    for channel, socket in (("color","Base Color"),("rough","Roughness"),("normal","Normal")):
+        prefix = "dado" if name=="ivory_tile" and channel!="color" else name
+        path = TEXTURES / f"{prefix}_{channel}.jpg"
+        if not path.is_file():
+            if name in REPEAT or (name in ("biscuit","tea_tin") and channel=="color"):
+                raise FileNotFoundError(path)
+            continue
+        image = bpy.data.images.load(str(path),check_existing=True)
+        image.colorspace_settings.name = "sRGB" if channel=="color" else "Non-Color"
+        tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+        tex.image = image
+        tex.location = (-570,{"color":290,"rough":0,"normal":-280}[channel])
+        output = tex.outputs["Color"]
+        if channel=="normal":
+            normal = mat.node_tree.nodes.new("ShaderNodeNormalMap")
+            normal.inputs["Strength"].default_value = relief
+            normal.location = (-275,-235)
+            mat.node_tree.links.new(output,normal.inputs["Color"])
+            output = normal.outputs["Normal"]
+        mat.node_tree.links.new(output,shader.inputs[socket])
+    if name=="light":
+        shader.inputs["Emission Color"].default_value=(.92,.975,1,1)
+        shader.inputs["Emission Strength"].default_value=3.4
     materials[name] = mat
 
 
-for name, rgb in {
-    "plaster": (.81, .79, .72), "stone": (.58, .58, .54),
-    "floor": (.43, .45, .44), "dado": (.34, .44, .39),
-    "frame": (.115, .16, .145), "wood": (.33, .27, .21),
-    "wares": (.77, .76, .69), "crate": (.39, .49, .51),
-    "carton": (.57, .51, .43), "roof": (.40, .42, .41),
-    "street": (.41, .43, .43), "light": (.98, .98, .91),
-}.items():
-    finish(name, rgb)
-finish("glass", (.67, .77, .75), .13)
+for name,rgb,rough,metal in (
+        ("plaster",(.63,.55,.40),.84,0), ("stone",(.34,.32,.27),.71,0),
+        ("floor",(.38,.34,.28),.36,0), ("dado",(.17,.25,.17),.26,0),
+        ("ivory_tile",(.63,.60,.48),.26,0), ("wood",(.18,.067,.025),.34,0),
+        ("frame",(.052,.106,.077),.36,.28), ("wares",(.83,.78,.65),.23,.09),
+        ("crate",(.031,.128,.34),.42,0), ("carton",(.38,.245,.135),.86,0),
+        ("roof",(.19,.21,.20),.88,0), ("street",(.21,.21,.21),.83,0),
+        ("bank",(.14,.15,.10),.92,0), ("weave",(.44,.26,.12),.60,0),
+        ("light",(.94,.96,1),.22,.05), ("tinplate",(.57,.61,.59),.24,.85),
+        ("flask_red",(.43,.039,.025),.24,.32), ("ink_blue",(.019,.075,.15),.28,.22),
+        ("tape",(.46,.32,.16),.44,0), ("brass",(.48,.28,.075),.32,.71),
+        ("biscuit",(.47,.12,.046),.34,.27), ("tea_tin",(.05,.19,.09),.35,.26)):
+    finish(name,rgb,rough,metal,relief={"floor":.19,"wood":.24,"plaster":.29,"dado":.62,"ivory_tile":.62}.get(name,.46))
+finish("glass", (.79,.88,.85),rough=.11,alpha=.075)
 
 
 def section(name):
@@ -63,12 +98,13 @@ def item(name):
     label = name
 
 
-def mesh(points, faces, mat):
-    chunk = parts.setdefault((group, label), ([], [], []))
+def mesh(points, faces, mat, uvs=None):
+    chunk = parts.setdefault((group, label), ([], [], [], []))
     offset = len(chunk[0])
     chunk[0].extend(vector(p) for p in points)
     chunk[1].extend(tuple(i + offset for i in face) for face in faces)
     chunk[2].extend([mat] * len(faces))
+    chunk[3].extend(uvs if uvs else [None]*len(faces))
 
 
 CUBE = [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1),
@@ -98,7 +134,18 @@ def turned(x, y, z, rings, mat, segments=20):
             b = j*segments+(i+1)%segments
             faces.append((b, a, a+segments, b+segments))
     faces.append(tuple(reversed(range(len(pts)-segments, len(pts)))))
-    mesh(pts, faces, mat)
+    wrapper = None
+    if mat in ("biscuit","tea_tin"):
+        heights=[p[0] for p in rings]
+        height=max(heights)-min(heights)
+        wrapper=[[(0,.02)]*segments]
+        for lo,hi in zip(heights,heights[1:]):
+            v0,v1=(lo-min(heights))/height,(hi-min(heights))/height
+            for i in range(segments):
+                u0,u1=i/segments,(i+1)/segments
+                wrapper.append([(u1,v0),(u0,v0),(u0,v1),(u1,v1)])
+        wrapper.append([(0,.98)]*segments)
+    mesh(pts, faces, mat, wrapper)
 
 
 def rod(a, b, radius, mat, segments=8):
@@ -184,8 +231,8 @@ stairs(-25,"Main return stair")
 stairs(24,"Service return stair")
 item("Gallery balustrade")
 rail((-20,4.2,2),(10,4.2,2))
-rail((-20,4.2,2),(-20,4.2,11.83))
-rail((10,4.2,2),(10,4.2,11.83))
+rail((-20,4.2,2),(-20,4.2,11.96))
+rail((10,4.2,2),(10,4.2,11.96))
 item("Column grid and gallery beams")
 for x in (-16,-8,0,8):
     for z in (1.78,-9.7):
@@ -215,7 +262,7 @@ def facade_bay(x,z,h,axis,door=None,blind=False):
         piece(0,0,3.58,3.55,.22,"plaster")
         piece(0,0,3.58,1.05,.24,"dado")
     elif door=="shutter":
-        piece(0,0,3.59,3.55,.12,"stone")
+        piece(0,0,3.59,3.55,.12,"roof")
         for i in range(17):
             piece(0,.12+i*.2,3.58,.032,.17,"frame")
         piece(0,.07,3.57,.12,.2,"frame")
@@ -247,11 +294,17 @@ for level in (0,4.2):
         item(("West" if x<0 else "East")+" end "+str(level))
         for z in range(-10,12,4):
             facade_bay(x,z,level,"z",blind=(x==32 and z in (-6,2)))
+item("Low street upper")
+# The east gallery terminates mid-pane. Seat its rail in a full height
+# mullion between the concrete sill and lintel.
+box(10,5.12,12,.10,2.63,.18,"frame")
 item("Low street canopy and entrance letters")
 box(-22,3.46,13.12,9,.22,2.55,"stone")
 for x in (-25.6,-18.4):
     rod((x,3.61,14.27),(x,4.49,12.05),.045,"frame")
-box(-17,6.74,12.23,18,1.45,.23,"stone")
+box(-17,6.74,12.23,18,1.45,.23,"frame")
+for y in (6.80,8.09):
+    box(-17,y,12.353,17.88,.028,.023,"brass")
 for end in (-26.1,-7.9):
     box(end,6.66,12.26,.26,1.6,.37,"frame")
 item("High street porch and loading lintel")
@@ -301,7 +354,7 @@ box(-28,0,6.35,2.45,.79,1.04,"wood",True)
 box(-28,1.05,5.24,1.45,.88,.09,"wood")
 for x in (-28.50,-28.25,-28,-27.75,-27.5):
     for y in (1.27,1.57):
-        rod((x,y,5.31),(x,y+.11,5.31),.025,"wares")
+        rod((x,y,5.31),(x,y+.11,5.31),.025,"brass")
 
 
 def table(x,y,z,w,d,h,mat="wood"):
@@ -323,6 +376,17 @@ def basket(x,y,z):
         box(x+off,y+.05,z,.045,.27,.42,"crate")
 
 
+def enamel_basin(x,y,z):
+    turned(x,y,z,[(0,.19),(.045,.20),(.17,.32),(.193,.33),(.188,.306),(.045,.164)],"wares",32)
+    turned(x,y+.181,z,[(0,.323),(.009,.335),(.016,.332),(.014,.307)],"ink_blue",32)
+
+
+def canister(x,y,z,kind):
+    turned(x,y,z,[(0,.215),(.022,.22)],"tinplate",32)
+    turned(x,y+.02,z,[(0,.216),(.248,.216)],kind,32)
+    turned(x,y+.265,z,[(0,.223),(.024,.225),(.034,.214)],"brass",32)
+
+
 def counter(x,z,index):
     item("Display counter %02d" % index)
     box(x,0,z,4.05,.23,1.15,"wood",True)
@@ -331,16 +395,29 @@ def counter(x,z,index):
     for dx in (-1.94,0,1.94):
         for dz in (-.53,.53):
             box(x+dx,.22,z+dz,.065,.67,.065,"wood")
-    box(x,.86,z,4.04,.08,1.13,"wood")
+    box(x,.90,z,4.04,.04,1.13,"glass")
+    for dz in (-.54,.54):
+        box(x,.86,z+dz,4.04,.08,.065,"wood")
+    for dx in (-1.98,1.98):
+        box(x+dx,.86,z,.07,.08,1.05,"wood")
+        for dz in (-.54,.54):
+            box(x+dx,.865,z+dz,.083,.07,.074,"brass")
+    box(x,.28,z,3.9,.045,1.03,"wood")
     for n in range(3):
         item("Display %02d stock %02d" % (index,n))
         xx=x-1.25+n*1.2
         if index%3==0:
             basket(xx,.94,z)
+            if n==1:
+                basket(xx,1.275,z)
         elif index%3==1:
-            turned(xx,.94,z,[(0,.20),(.18,.32),(.20,.33),(.18,.29),(.05,.18)],"wares")
+            enamel_basin(xx,.94,z)
         else:
-            turned(xx,.94,z,[(0,.22),(.26,.22),(.27,.23),(.30,.23)],"carton")
+            canister(xx,.94,z,"biscuit" if n!=1 else "tea_tin")
+        if (n+index)%2:
+            canister(xx,.325,z+ .12,"tea_tin" if n==0 else "biscuit")
+        else:
+            enamel_basin(xx,.325,z+.04)
 
 
 for i,(x,z) in enumerate([(x,z) for z in (4.4,8.5) for x in (-15,-8,-1,6)]):
@@ -354,7 +431,10 @@ for x in (-14,-5,4):
     hit(x,1.14,-10.95,5.8,2.28,.72)
     for dx in (-2,-1,0,1,2):
         for h in (.28,.93,1.57):
-            box(x+dx,h,-10.94,.44,.35,.46,"wares" if dx%2 else "carton")
+            if dx%2:
+                canister(x+dx,h,-10.94,"tea_tin" if h==.93 else "biscuit")
+            else:
+                box(x+dx,h,-10.94,.44,.35,.46,"carton")
 
 section("05 Receiving room and passage")
 item("Receiving partitions with interior openings")
@@ -366,11 +446,19 @@ box(17.6,.88,9.8,.8,.12,.6,"frame")
 box(17.6,1,9.8,.16,.5,.18,"frame")
 rod((17.6,1.57,9.72),(17.6,1.57,9.87),.30,"wares",32)
 rod((17.6,1.56,9.70),(17.47,1.71,9.70),.018,"frame")
+for i in range(15):
+    angle=(i-7)*.20
+    rod((17.6+.215*math.sin(angle),1.57+.215*math.cos(angle),9.71),
+        (17.6+.255*math.sin(angle),1.57+.255*math.cos(angle),9.71),.008,"ink_blue")
 for i,(x,z) in enumerate(((15,2.7),(16,2.75),(15,3.63),(18.7,10.4),(19.7,10.4))):
     item("Receiving carton stack %02d" % i)
     for layer in range(1+i%3):
         box(x,layer*.56,z,.89,.555,.72,"carton",True)
-        box(x,layer*.56+.551,z,.11,.008,.72,"wares")
+        box(x,layer*.56+.551,z,.11,.008,.72,"tape")
+        box(x,layer*.56+.40,z-.363,.11,.15,.007,"tape")
+        box(x+.23,layer*.56+.17,z-.363,.19,.10,.006,"wares")
+        for tick in range(7):
+            box(x+.158+tick*.021,layer*.56+.19,z-.367,.007,.057,.005,"ink_blue")
 item("Receiving platform trolley")
 box(20,.18,2.35,1,.15,1.55,"wood",True)
 for dx in (-.38,.38):
@@ -403,9 +491,24 @@ for i,(x,z) in enumerate([(x,z) for x in (-15,-7,1,8) for z in (-9,-4.8)]):
         table(x+side*1.16,4.2,z,.53,.51,.45)
     item("Tea tableware %02d" % i)
     if i%2:
-        turned(x,4.97,z,[(0,.12),(.32,.14),(.42,.085),(.48,.085)],"wares")
+        turned(x,4.97,z,[(0,.113),(.035,.132),(.32,.132),(.37,.108)],"flask_red",28)
+        turned(x,5.34,z,[(0,.108),(.052,.073),(.115,.073)],"tinplate",28)
+        for h in (5.014,5.246):
+            turned(x,h,z,[(0,.134),(.009,.134)],"brass",28)
+        # Small printed plum blossoms on the face of the enamel flask.
+        for px,py in ((-.035,5.16),(.024,5.19),(.057,5.145)):
+            for k in range(5):
+                dx=.012*math.sin(k*math.tau/5)
+                dy=.012*math.cos(k*math.tau/5)
+                zz=z+math.sqrt(.132**2-(px+dx)**2)
+                rod((x+px+dx,py+dy,zz-.002),(x+px+dx,py+dy,zz+.001),.0085,"wares",10)
+        for h in (5.07,5.25):
+            rod((x+.115,h,z),(x+.185,h,z),.015,"tinplate")
+        rod((x+.185,5.07,z),(x+.185,5.25,z),.017,"frame")
     else:
-        turned(x,4.97,z,[(0,.19),(.18,.22),(.20,.23),(.24,.16)],"carton")
+        turned(x,4.97,z,[(0,.19),(.18,.22),(.20,.23),(.24,.16)],"weave",32)
+        turned(x,5.145,z,[(0,.222),(.014,.229),(.022,.221)],"wood",32)
+    turned(x+.49,4.97,z-.18,[(0,.074),(.102,.082),(.108,.085),(.108,.073),(.018,.065)],"wares")
 item("Tea cabinet and window bench")
 box(-11,4.2,-11.36,3.25,.86,.67,"wood",True)
 for y in (5.12,5.56,6.03):
@@ -414,18 +517,26 @@ for y in (5.12,5.56,6.03):
         turned(-11+dx,y+.055,-11.4,[(0,.065),(.13,.083)],"wares",12)
 table(4,4.2,.04,2.7,.48,.48)
 item("Wash trough, taps, tea urn and drain rack")
+box(18.05,4.2,11.91,4.85,1.55,.13,"ivory_tile",True)
 table(18,4.2,10.68,4.15,.97,.78,"stone")
 for xx in (16.8,18):
     for dz in (-.27,.27):
         box(xx,4.98,10.68+dz,.94,.18,.065,"wares")
     for dx in (-.44,.44):
         box(xx+dx,4.98,10.68,.07,.18,.55,"wares")
-    rod((xx,5.45,11.62),(xx,5.45,10.86),.035,"frame")
-turned(19.5,4.98,10.7,[(0,.29),(.06,.35),(.82,.35),(.88,.28)],"frame")
+    rod((xx,5.45,11.94),(xx,5.45,10.86),.035,"tinplate")
+    rod((xx,5.45,10.86),(xx,5.37,10.86),.035,"tinplate")
+    rod((xx-.086,5.51,11.18),(xx+.086,5.51,11.18),.025,"frame")
+turned(19.5,4.98,10.7,[(0,.29),(.06,.35),(.82,.35),(.88,.28)],"tinplate",36)
+turned(19.5,5.86,10.7,[(0,.30),(.018,.36),(.046,.32),(.056,.12)],"tinplate",36)
+rod((19.5,5.16,10.38),(19.5,5.16,10.22),.035,"brass")
 for h in (4.45,5.18,5.9):
-    box(21.23,h,8.1,1.55,.06,.65,"frame")
+    box(21.23,h,8.1,1.55,.04,.65,"tinplate")
+    for xx in (20.68,20.96,21.24,21.52,21.8):
+        turned(xx,h+.04,8.09,[(0,.075),(.13,.085),(.138,.084),(.138,.077),(.025,.067)],"wares")
 for xx in (20.5,21.96):
-    box(xx,4.2,8.1,.06,1.9,.65,"frame")
+    for zz in (7.81,8.39):
+        rod((xx,4.2,zz),(xx,6.03,zz),.024,"tinplate")
 hit(21.23,5.15,8.1,1.55,1.9,.65)
 
 section("07 Clock and light fixtures")
@@ -438,15 +549,21 @@ for i in range(12):
         (-5+.60*math.sin(a),6.4+.60*math.cos(a),11.64),.018,"frame")
 for dx,dy in ((-.31,.22),(.43,.12)):
     rod((-5,6.4,11.62),(-5+dx,6.4+dy,11.62),.027,"frame")
+fixtures = []
 for level in (0,4.2):
     item("Strip lights "+str(level))
     for x in range(-28,32,8):
-        for z in (-.65,6.0):
+        for z in (-7.8,-.65,6.0):
             if not level and -20<x<10 and z>2:
                 continue
             y=level+3.63
-            box(x,y,z,1.85,.09,.24,"frame")
-            box(x,y-.028,z,1.69,.034,.17,"light")
+            soffit = 3.94 if not level else 8.4
+            for dx in (-.69,.69):
+                rod((x+dx,y+.08,z),(x+dx,soffit,z),.012,"tinplate")
+            box(x,y,z,1.85,.09,.26,"wares")
+            for dz in (-.065,.065):
+                rod((x-.84,y-.025,z+dz),(x+.84,y-.025,z+dz),.029,"light",12)
+            fixtures.append([x,round(y-.095,3),z])
 
 section("08 Street backdrop - visual only")
 item("Low street loading apron and curb")
@@ -477,22 +594,74 @@ for xx in range(-33,34,3):
 for h in (.81,1.32):
     rod((-33,h,21.8),(33,h,21.8),.039,"frame")
 
+# Carry the roadside grade into a subdued bank below the near street.
+# This mesh is part of the visual-only street collection.
+item("Hillside beneath street retaining walls")
+rows=[(-140,-7),(-65,3),(-33,6.5),(-20.6,5.1),(-20.0,3.7),(-12,3.72),
+      (12,-.48),(22,-.7),(32,-5.7),(58,-16),(105,-35),(165,-60)]
+xs=[-175,-110,-70,-43,-32,-16,0,16,32,43,70,110,175]
+ground=[]
+for z,h in rows:
+    for x in xs:
+        distance=max(0,abs(x)-45,abs(z)-35)
+        relief=min(distance/40,1)*2.1*(math.sin(x*.068+z*.037)+.55*math.cos(z*.065))
+        ground.append((x,h+relief,z))
+faces=[]
+for row in range(len(rows)-1):
+    for col in range(len(xs)-1):
+        if -32 <= xs[col] and xs[col+1] <= 32 and -12 <= rows[row][0] and rows[row+1][0] <= 12:
+            continue
+        a=row*len(xs)+col
+        faces.extend([(a,a+len(xs),a+len(xs)+1),(a,a+len(xs)+1,a+1)])
+mesh(ground,faces,"bank")
+
 
 def write_meshes():
-    for (collection,name),(verts,faces,slots) in parts.items():
+    for (collection,name),(verts,faces,slots,face_uvs) in parts.items():
         bounds = list(zip(*verts))
         origin = Vector([(max(axis)+min(axis))/2 for axis in bounds])
         data=bpy.data.meshes.new(name)
         data.from_pydata([Vector(v)-origin for v in verts],[],faces)
+        data.update()
+        if name.startswith(("Upper slab","Flat roof")):
+            for poly in data.polygons:
+                if poly.normal.z < -.5:
+                    slots[poly.index]="plaster"
         palette=list(dict.fromkeys(slots))
         for mat in palette:
             data.materials.append(materials[mat])
-        for poly,mat in zip(data.polygons,slots):
+        uv = data.uv_layers.new(name="MetreUV")
+        for poly,mat,explicit in zip(data.polygons,slots,face_uvs):
             poly.material_index=palette.index(mat)
-        data.update()
+            nx,ny,nz=poly.normal
+            repeat=REPEAT.get(mat,1.0)
+            rotate_grain=False
+            if mat=="wood":
+                coords=[verts[v] for v in poly.vertices]
+                spans=[max(axis)-min(axis) for axis in zip(*coords)]
+                rotate_grain=spans[1]>spans[0] if abs(nz)>.7 else spans[2]>max(spans[:2])
+            for k,loop in enumerate(poly.loop_indices):
+                if explicit is not None:
+                    uv.data[loop].uv=explicit[k]
+                    continue
+                x,y,h=verts[data.loops[loop].vertex_index]
+                if abs(nz) >= max(abs(nx),abs(ny)):
+                    u,v=x,y if nz>0 else -y
+                elif abs(nx) >= abs(ny):
+                    u,v=y if nx>0 else -y,h
+                else:
+                    u,v=-x if ny>0 else x,h
+                if rotate_grain:
+                    u,v=v,-u
+                uv.data[loop].uv=(u/repeat,v/repeat)
         obj=bpy.data.objects.new(name,data)
         obj.location=origin
         bpy.data.collections[collection].objects.link(obj)
+        if name.startswith(("Tea table ", "Tea stool ", "Display counter", "Weighing bench")):
+            bevel=obj.modifiers.new("Rounded furniture edges","BEVEL")
+            bevel.width=.009
+            bevel.segments=2
+            bevel.harden_normals=True
 
 
 write_meshes()
@@ -505,19 +674,22 @@ for name,at,size,facing in [
     curve.body=name
     curve.font=font
     curve.size=size
+    if name=="山城百货":
+        curve.space_character=2.3
     curve.align_x="CENTER"
     curve.extrude=.012
     obj=bpy.data.objects.new(name,curve)
     bpy.data.collections["02 Facades and closed street doors"].objects.link(obj)
     obj.location=vector(at)
     obj.rotation_euler=(math.pi/2,0,facing)
-    curve.materials.append(materials["frame"])
+    curve.materials.append(materials["wares" if name=="山城百货" else "frame"])
     bpy.context.view_layer.objects.active=obj
     obj.select_set(True)
     bpy.ops.object.convert(target="MESH")
     obj.select_set(False)
 
 bpy.data.orphans_purge(do_recursive=True)
+bpy.ops.file.pack_all()
 for area in bpy.context.screen.areas:
     if area.type=="VIEW_3D":
         space=area.spaces.active
@@ -527,7 +699,8 @@ for area in bpy.context.screen.areas:
         space.region_3d.view_rotation=Vector((41,65,-30)).to_track_quat("-Z","Y")
 GAME.mkdir(exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"source/store.blend"),compress=True)
-bpy.ops.export_scene.gltf(filepath=str(GAME/"store.glb"),export_format="GLB",
+bpy.ops.export_scene.gltf(filepath=str(GAME/"store.glb"),export_format="GLB",export_apply=True,
                           export_yup=True,export_cameras=False,export_lights=False)
 (GAME/"collision.json").write_text(json.dumps(collisions,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+(GAME/"fixtures.json").write_text(json.dumps(fixtures,separators=(",",":")),encoding="utf-8")
 print("Wrote %s editable fixtures and %s collision boxes" % (len(parts),len(collisions)))

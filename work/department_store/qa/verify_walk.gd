@@ -7,6 +7,18 @@ var samples := 0
 var max_step := 0.0
 var output: String
 
+# Record the existing walking camera only after the controller reaches the
+# waypoint. Positions below are look targets in the normal scene.
+const WALK_VIEWS := {
+	2:["01_duty",Vector3(-24.84,1.17,11.77)],
+	7:["02_main_stair",Vector3(-23.875,4.3,-1.6)],
+	16:["03_atrium",Vector3(-1,1.2,8.5)],
+	17:["04_tea",Vector3(.8,4.94,-9)],
+	21:["05_water",Vector3(18.65,5.19,10.65)],
+	26:["06_service_stair",Vector3(22.875,.85,-1.6)],
+	31:["07_receiving",Vector3(17.9,1.2,10.2)],
+}
+
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -42,6 +54,21 @@ func walk_to(target: Vector3) -> bool:
 	Input.action_release("walk_forward")
 	await physics_frame
 	return player.position.distance_to(target) < 0.23 and inside(player.position)
+
+
+func photograph(index: int) -> void:
+	var eye: Camera3D = player.get_node("Eye")
+	var saved := eye.transform
+	eye.look_at(WALK_VIEWS[index][1])
+	# The evidence run disables the automatic render loop between stops.
+	await process_frame
+	eye.force_update_transform()
+	for frame in range(5):
+		RenderingServer.force_draw()
+	var image := root.get_texture().get_image()
+	if image.save_jpg(output.path_join(WALK_VIEWS[index][0]+".jpg"), .92) != OK:
+		failed = true
+	eye.transform = saved
 
 
 func push_boundary(label: String, start: Vector3, direction: Vector3, plane: float) -> void:
@@ -96,6 +123,10 @@ func run() -> void:
 	change_scene_to_file("res://walk.tscn")
 	await scene_changed
 	player = current_scene.get_node("Walker")
+	var take_photos := "--walk-photos" in OS.get_cmdline_user_args()
+	if take_photos:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		current_scene.get_node("HUD").hide()
 	for i in range(8):
 		await physics_frame
 	check("spawn indoors on ground", inside(player.position) and player.is_on_floor(), str(player.position))
@@ -118,6 +149,8 @@ func run() -> void:
 			if not await walk_to(target):
 				check(side + " continuous route", false, [reached, str(target), str(player.position)])
 				break
+			if take_photos and side == "forward" and WALK_VIEWS.has(reached):
+				await photograph(reached)
 			reached += 1
 		if reached == route.size():
 			check(side + " continuous route", true, reached)
