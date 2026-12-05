@@ -123,6 +123,53 @@ def print_labels():
         im.save(OUT/f"{key}_color.jpg",quality=96,subsampling=0)
 
 
+def shop_finishes():
+    rng = np.random.default_rng(1912)
+    # One seven-course section, with deposits and trolley rubs concentrated
+    # in the bottom two courses. The normal still follows the tile joints.
+    for channel in ("color","rough","normal"):
+        tile = np.asarray(Image.open(OUT/f"dado_{channel}.jpg").convert("RGB"))
+        pixels = np.tile(tile,(2,2,1))[:896].astype(float)
+        if channel == "color":
+            yy,xx=np.mgrid[:896,:1536]
+            dust=np.exp(-(895-yy)/42)*(.19+.067*np.sin(2*np.pi*xx/1536))
+            pixels*=1-dust[:,:,None]
+        surface_image=Image.fromarray(pixels.clip(0,255).astype("uint8"))
+        if channel=="color":
+            brush=ImageDraw.Draw(surface_image,"RGBA")
+            for _ in range(105):
+                x=int(rng.integers(5,1510))
+                y=int(893-rng.gamma(1.9,48))%896
+                length=int(rng.integers(4,47))
+                brush.line((x,y,x+length*.5,y-1,x+length,y-2),fill=(55,52,43,92),width=2)
+            for _ in range(17):
+                x=int(rng.integers(8,1500)); y=int(rng.integers(690,894))
+                brush.polygon([(x,y),(x+9,y-2),(x+5,y+2),(x+1,y+3)],fill=(177,157,124,150))
+        surface_image.save(OUT/f"worn_tile_{channel}.jpg",quality=94,subsampling=0)
+    with Image.open(OUT/"wood_color.jpg") as source:
+        edge=source.crop((0,80,1024,174)).resize((1024,96))
+    brush=ImageDraw.Draw(edge,"RGBA")
+    for _ in range(270):
+        x=int(rng.integers(-20,1024))
+        y=int(abs(rng.normal(4,4))) if rng.random()<.8 else int(rng.integers(15,96))
+        brush.line((x,y,x+int(rng.integers(3,46)),y+int(rng.integers(-1,2))),
+                   fill=(185,145,93,int(rng.integers(45,165))),width=int(rng.integers(1,4)))
+    edge.save(OUT/"rubbed_edge_color.jpg",quality=95,subsampling=0)
+    for key,title,sub,base,ink in (
+            ("soap","桂花香皂","山 城 日 化", "#e7d59c","#7e3a29"),
+            ("match","山城火柴","安 全 火 柴", "#d8b075","#244b4e"),
+            ("cake","桃酥","传 统 糕 点", "#b94330","#f7e2ab")):
+        im=Image.new("RGB",(384,192),base)
+        d=ImageDraw.Draw(im)
+        d.rectangle((7,7,376,184),outline=ink,width=3)
+        d.rectangle((15,15,368,176),outline=ink,width=1)
+        for x in (39,345):
+            d.polygon([(x-11,98),(x,78),(x+11,98),(x,116)],fill=ink)
+        d.text((192,83),title,font=ImageFont.truetype(str(FONT),52),fill=ink,anchor="mm")
+        d.text((192,146),sub,font=ImageFont.truetype(str(FONT),18),fill=ink,anchor="mm")
+        im.save(OUT/f"{key}_color.jpg",quality=95,subsampling=0)
+
+
 def split_bamboo():
     y,x = np.mgrid[:384,:384]
     step=24
@@ -144,5 +191,6 @@ if __name__ == "__main__":
     materials()
     wall_tiles()
     print_labels()
+    shop_finishes()
     split_bamboo()
     (OUT/"sources.json").write_text(json.dumps(SOURCES,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

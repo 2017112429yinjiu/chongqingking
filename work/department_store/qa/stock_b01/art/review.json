@@ -1,0 +1,60 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "renderer": "forward_plus",
+  "shadow_displacement": {
+    "new_center_px": [
+      574.098205566406,
+      556.813781738281
+    ],
+    "new_only_samples": 6434,
+    "old_center_px": [
+      639.782897949219,
+      374.932830810547
+    ],
+    "old_only_samples": 1861,
+    "pass": true,
+    "stride_px": 2
+  },
+  "stool_offset_m": [
+    0.899999976158142,
+    0.0,
+    1.39999997615814
+  ],
+  "timings": {
+    "gallery": {
+      "frame_interval_ms": {
+        "p50": 4.111,
+        "p95": 4.704
+      },
+      "frames": 120,
+      "gpu_ms": {
+        "p50": 4.05200004577637,
+        "p95": 4.63199996948242
+      }
+    },
+    "goods": {
+      "frame_interval_ms": {
+        "p50": 4.298,
+        "p95": 5.054
+      },
+      "frames": 120,
+      "gpu_ms": {
+        "p50": 4.24700021743774,
+        "p95": 5.03399991989136
+      }
+    },
+    "tea": {
+      "frame_interval_ms": {
+        "p50": 3.596,
+        "p95": 4.437
+      },
+      "frames": 120,
+      "gpu_ms": {
+        "p50": 3.55900001525879,
+        "p95": 4.4229998588562
+      }
+    }
+  },
+  "viewport_px": "(1280.0, 720.0)",
+  "vsync": 0
+}

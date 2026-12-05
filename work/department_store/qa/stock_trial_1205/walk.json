@@ -1,0 +1,129 @@
+{
+  "checks": [
+    {
+      "check": "spawn indoors on ground",
+      "details": "(-22.0, 0.00013, 10.1)",
+      "ok": true
+    },
+    {
+      "check": "tea tables cross aisle",
+      "details": 3,
+      "ok": true
+    },
+    {
+      "check": "forward continuous route",
+      "details": 35,
+      "ok": true
+    },
+    {
+      "check": "reverse continuous route",
+      "details": 35,
+      "ok": true
+    },
+    {
+      "check": "counter ends and delivery bays forward",
+      "details": 11,
+      "ok": true
+    },
+    {
+      "check": "counter ends and delivery bays reverse",
+      "details": 11,
+      "ok": true
+    },
+    {
+      "check": "movable objects on physical render surfaces",
+      "details": {
+        "count": 80,
+        "missing": []
+      },
+      "ok": true
+    },
+    {
+      "check": "movable boxes clear other solids",
+      "details": {
+        "boxes": 61,
+        "intersections": []
+      },
+      "ok": true
+    },
+    {
+      "check": "repeat seed reproduces full manifest",
+      "details": 1205,
+      "ok": true
+    },
+    {
+      "check": "vertical movement continuous",
+      "details": 0.0306570529937744,
+      "ok": true
+    },
+    {
+      "check": "low shutter",
+      "details": "(-22.0, 0.000859, 11.55998)",
+      "ok": true
+    },
+    {
+      "check": "high street glazed door",
+      "details": "(-26.0, 4.199844, -11.54816)",
+      "ok": true
+    },
+    {
+      "check": "loading double door",
+      "details": "(26.0, 0.000859, 11.55998)",
+      "ok": true
+    },
+    {
+      "check": "ground shop window",
+      "details": "(-4.0, 0.000859, 11.55998)",
+      "ok": true
+    },
+    {
+      "check": "upper tea window",
+      "details": "(4.0, 4.199434, -11.55981)",
+      "ok": true
+    },
+    {
+      "check": "upper end window",
+      "details": "(31.55956, 4.200859, 5.0)",
+      "ok": true
+    },
+    {
+      "check": "atrium guard",
+      "details": "(-4.0, 4.200859, 1.611502)",
+      "ok": true
+    },
+    {
+      "check": "facade enclosure at six heights",
+      "details": {
+        "missing": [],
+        "rays": 2088
+      },
+      "ok": true
+    },
+    {
+      "check": "indoor span for 50 m rule",
+      "details": 56.0,
+      "ok": true
+    },
+    {
+      "check": "gallery sightline to goods counter",
+      "details": "upper gallery to the low counter over the atrium",
+      "ok": false
+    },
+    {
+      "check": "preview key 1",
+      "details": 1205,
+      "ok": true
+    },
+    {
+      "check": "preview key 2",
+      "details": 1206,
+      "ok": true
+    },
+    {
+      "check": "preview key N",
+      "details": 888803977,
+      "ok": true
+    }
+  ],
+  "physics_frames_on_route": 9950
+}
