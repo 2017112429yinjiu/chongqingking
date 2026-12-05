@@ -1,0 +1,635 @@
+extends Node3D
+
+const Actor = preload("res://shop_actor.gd")
+const PORT := 24735
+const VERSION := "department_store_lan_01"
+const FORMS := ["crate","stool","cooler"]
+const HIDING := 35.0
+const SEARCH := 150.0
+const FRENZY := 30.0
+const REVEAL := 10.0
+const SAFE_SPOTS := [Vector3(-29,.03,-1.4),Vector3(29,.03,-1.4),Vector3(-29,4.23,-1.5),Vector3(29,4.23,-1.5),
+	Vector3(-28,.03,8.28),Vector3(27,4.23,6.0)]
+
+@onready var store = $Store
+@onready var ui = $Interface
+@onready var view = $View
+var hosted := false
+var online := false
+var room_port := PORT
+var phase := "offline"
+var remaining := 0.0
+var serial := 0
+var round_no := 0
+var names := {}
+var totals := {}
+var actors := {}
+var library := {}
+var waiting := {}
+var job := ""
+var own_hunter := false
+var own_form := ""
+var sync_clock := 0.0
+var sense_clock := 0.0
+var result_data := {}
+var hint_text := ""
+var hint_time := 0.0
+var room_message := ""
+var last_summary := {}
+var ink_cache := {}
+var last_sighting := {}
+
+
+func _ready() -> void:
+	store.set_process_unhandled_key_input(false)
+	store.get_node("Walker").process_mode = Node.PROCESS_MODE_DISABLED
+	store.get_node("Walker/BodyShape").disabled = true
+	store.get_node("HUD").hide()
+	library = {"crate":store.find_child("Display 00 stock 00",true,false),
+		"stool":store.find_child("Tea stool 00 A",true,false),
+		"cooler":store.find_child("Receiving cooler 00",true,false)}
+	view.attach(self)
+	ui.host_pressed.connect(create_room)
+	ui.join_pressed.connect(join_room)
+	ui.start_pressed.connect(start_match)
+	ui.leave_pressed.connect(func(): leave_room("已离开房间"))
+	ui.solo_pressed.connect(func(): get_tree().change_scene_to_file("res://walk.tscn"))
+	multiplayer.peer_disconnected.connect(peer_left)
+	multiplayer.connected_to_server.connect(func(): register.rpc_id(1,ui.name_field.text,version_key()))
+	multiplayer.connection_failed.connect(func(): leave_room("连接失败，请核对房主地址与端口"))
+	multiplayer.server_disconnected.connect(func(): leave_room("房主已关闭房间"))
+	refresh_menu()
+
+
+func create_room() -> void:
+	if online: return
+	var peer := ENetMultiplayerPeer.new()
+	if peer.create_server(room_port,15)!=OK:
+		ui.status.text = "开房失败，端口 %d 已被占用" % room_port
+		return
+	multiplayer.multiplayer_peer = peer
+	hosted = true
+	online = true
+	phase = "lobby"
+	names[1] = nickname(ui.name_field.text,1)
+	refresh_menu()
+
+
+func join_room() -> void:
+	if online: return
+	var peer := ENetMultiplayerPeer.new()
+	var address: String = ui.address.text.strip_edges()
+	if address.is_empty() or peer.create_client(address,room_port)!=OK:
+		ui.status.text = "请输入有效的房主地址"
+		return
+	multiplayer.multiplayer_peer = peer
+	online = true
+	phase = "lobby"
+	room_message = "正在连接房主…"
+	refresh_menu()
+
+
+func nickname(raw: String, id: int) -> String:
+	var clean := raw.strip_escapes().strip_edges().left(16)
+	return clean if not clean.is_empty() else "店员 %04d" % (id%10000)
+
+
+func version_key() -> String:
+	return VERSION+"/"+str(preload("res://map_id.json").data.sha256)
+
+
+@rpc("any_peer","reliable")
+func register(raw: String, version: String) -> void:
+	if not hosted: return
+	var id := multiplayer.get_remote_sender_id()
+	if names.has(id): return
+	if version!=version_key() or names.size()>=16:
+		registration_denied.rpc_id(id,"地图或程序版本不同，请使用房主同一份试玩包" if version!=version_key() else "房间已满")
+		return
+	names[id] = nickname(raw,id)
+	publish_roster()
+	if phase!="lobby":
+		send_setup(id)
+		for a: Actor in actors.values():
+			if not a.strokes.is_empty(): ink_update.rpc_id(id,serial,a.peer_id,a.strokes)
+		if phase=="result": receive_result.rpc_id(id,serial,result_data)
+
+
+@rpc("authority","reliable")
+func registration_denied(message: String) -> void:
+	leave_room(message)
+
+
+func publish_roster() -> void:
+	roster_update.rpc(names)
+	refresh_menu()
+
+
+@rpc("authority","reliable")
+func roster_update(roster: Dictionary) -> void:
+	names = roster
+	room_message = ""
+	refresh_menu()
+
+
+func refresh_menu() -> void:
+	if phase not in ["offline","lobby"]: return
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var message := room_message
+	if hosted:
+		var addresses := PackedStringArray()
+		for ip in IP.get_local_addresses():
+			if ip.contains(".") and not ip.begins_with("127.") and not ip.begins_with("169.254."):
+				addresses.append(ip)
+		message += "\n房主地址  %s    UDP %d" % [" / ".join(addresses) if not addresses.is_empty() else "127.0.0.1",room_port]
+	if online: message += "\n满 3 人后由房主开局。"
+	else: message += "\n朋友在同一局域网内加入，3–16 人开局。"
+	ui.roster.text = "在房间内  %d / 16\n%s" % [names.size(),"  ·  ".join(names.values())]
+	ui.show_lobby(online,hosted,names.size(),message.strip_edges())
+	view.lobby_camera()
+
+
+func clear_actors() -> void:
+	for actor in actors.values():
+		$Players.remove_child(actor)
+		actor.queue_free()
+	actors.clear()
+
+
+func leave_room(message: String) -> void:
+	view.clear_reveal()
+	hosted = false
+	online = false
+	var peer := multiplayer.multiplayer_peer
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	if peer: peer.close()
+	names.clear()
+	totals.clear()
+	waiting.clear()
+	clear_actors()
+	phase = "offline"
+	serial = 0
+	room_message = message
+	refresh_menu()
+
+
+func peer_left(id: int) -> void:
+	if not hosted: return
+	names.erase(id)
+	waiting.erase(id)
+	if actors.has(id):
+		$Players.remove_child(actors[id])
+		actors[id].queue_free()
+		actors.erase(id)
+	publish_roster()
+	if phase not in ["lobby","result"]:
+		if actors.size()<3: lobby_all("人数不足，本轮作废")
+		elif phase=="sync" and waiting.is_empty(): set_phase("hide",HIDING)
+		else: check_victory()
+
+
+func lobby_all(message: String) -> void:
+	return_lobby.rpc(message)
+	return_lobby(message)
+
+
+@rpc("authority","reliable")
+func return_lobby(message: String) -> void:
+	view.clear_reveal()
+	clear_actors()
+	waiting.clear()
+	phase = "lobby"
+	job = ""
+	room_message = message
+	refresh_menu()
+
+
+func start_match() -> void:
+	if not hosted or phase!="lobby" or names.size()<3: return
+	round_no = 0
+	totals.clear()
+	begin_round()
+
+
+func spawn_actor(id: int) -> Actor:
+	var actor := Actor.new()
+	actor.name = str(id)
+	$Players.add_child(actor)
+	actor.setup(id,library)
+	actors[id] = actor
+	return actor
+
+
+func begin_round() -> void:
+	clear_actors()
+	round_no += 1
+	serial += 1
+	store.layout.next_round()
+	var ids := names.keys()
+	ids.shuffle()
+	var hunters := maxi(1,floori(ids.size()/4.0))
+	for i in ids.size():
+		var id: int = ids[i]
+		var actor := spawn_actor(id)
+		actor.hunter = i<hunters
+		actor.job = "杀意感知" if actor.hunter else ["伪装师","逃生专家"].pick_random()
+		actor.hp = 100 if actor.hunter else 60
+		actor.dress("hunter" if actor.hunter else FORMS.pick_random(),Color("#55796b"))
+		if actor.hunter:
+			actor.position = Vector3(-25.65-(i%2)*1.1,.025,8.28+(i/2)*.8)
+		else:
+			var n := i-hunters
+			actor.position = Vector3(-21.6+(n%4)*1.12,.025,7.45+(n/4)*.8)
+		actor.yaw = -PI/2
+		totals[id] = totals.get(id,0.0)
+	phase = "sync"
+	remaining = 15
+	sense_clock = 0
+	result_data = {}
+	last_sighting = {}
+	waiting.clear()
+	for id: int in ids:
+		if id!=1: waiting[id]=true
+	for id: int in ids: send_setup(id)
+
+
+func send_setup(id: int) -> void:
+	var actor: Actor = actors.get(id)
+	var data := {"serial":serial,"round":round_no,"layout":store.layout.manifest(),
+		"phase":phase,"time":remaining,"job":actor.job if actor else "观战",
+		"hunter":actor.hunter if actor else false,"form":actor.form if actor else "",
+		"yaw":actor.yaw if actor else 0.0}
+	if id==1: receive_setup(data)
+	else: receive_setup.rpc_id(id,data)
+
+
+@rpc("authority","reliable")
+func receive_setup(data: Dictionary) -> void:
+	ink_cache.clear()
+	if not hosted:
+		clear_actors()
+		store.layout.apply_placements(data.layout.seed,data.layout.items)
+	serial = data.serial
+	round_no = data.round
+	phase = data.phase
+	remaining = data.time
+	job = data.job
+	own_hunter = data.hunter
+	own_form = data.form
+	hint_text = ""
+	view.reset_round(data.yaw)
+	if not hosted: loaded.rpc_id(1,serial)
+
+
+@rpc("any_peer","reliable")
+func loaded(epoch: int) -> void:
+	if not hosted or epoch!=serial or phase!="sync": return
+	waiting.erase(multiplayer.get_remote_sender_id())
+	if waiting.is_empty(): set_phase("hide",HIDING)
+
+
+func set_phase(stage: String, seconds: float) -> void:
+	change_phase.rpc(serial,stage,seconds)
+	change_phase(serial,stage,seconds)
+
+
+@rpc("authority","reliable")
+func change_phase(epoch: int, stage: String, seconds: float) -> void:
+	if epoch!=serial: return
+	phase = stage
+	remaining = seconds
+	if phase=="seek": flash("值班室开门，开始搜捕")
+
+
+func _physics_process(delta: float) -> void:
+	if phase in ["lobby","offline"]: return
+	if not hosted: return
+	if phase=="result":
+		remaining -= delta
+		if remaining<=0:
+			if round_no>=4 or names.size()<3: lobby_all("本场结束。可再次开局。")
+			else: begin_round()
+		return
+	if phase=="sync":
+		remaining -= delta
+		if remaining<=0: lobby_all("场景同步超时，本轮作废")
+		return
+	remaining = maxf(0,remaining-delta)
+	if remaining<=.0001:
+		match phase:
+			"hide": set_phase("seek",SEARCH)
+			"seek":
+				set_phase("frenzy",FRENZY)
+				var living := actors.values().filter(func(a): return not a.hunter and a.hp>0)
+				if not living.is_empty():
+					broadcast_note("火力全开！一名躲藏者在%s" % ("二楼" if living.pick_random().position.y>=4 else "一楼"))
+			"frenzy":
+				finish_round(false,"时间到")
+				return
+	for actor: Actor in actors.values():
+		if actor.hp<=0: continue
+		actor.simulate(delta,phase!="hide" or not actor.hunter)
+		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
+		if phase=="frenzy" and actor.hunter and actor.held: shoot(actor)
+		if phase=="result": return
+	if phase in ["seek","frenzy"]:
+		sense_clock += delta
+		if sense_clock>=10.0:
+			sense_clock -= 10.0
+			for actor: Actor in actors.values():
+				if actor.hunter and actor.hp>0: sense(actor)
+	sync_clock += delta
+	if sync_clock>=.05:
+		sync_clock = 0
+		for id: int in names:
+			if id!=1:
+				var frame := []
+				var recipient: Actor = actors.get(id)
+				for a: Actor in actors.values():
+					if phase=="hide" and (not recipient or recipient.hunter) and not a.hunter: continue
+					frame.append(a.snapshot())
+				receive_frame.rpc_id(id,serial,phase,remaining,frame,recipient.used if recipient else false)
+
+
+@rpc("authority","call_remote","unreliable_ordered",1)
+func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill_used: bool) -> void:
+	if epoch!=serial or stage!=phase: return
+	remaining = seconds
+	var present := {}
+	for data: Array in frame:
+		var id: int = data[0]
+		present[id] = true
+		var fresh := not actors.has(id)
+		var a: Actor = spawn_actor(id) if fresh else actors[id]
+		a.dress(data[5],data[6])
+		if fresh and ink_cache.has(id): a.set_strokes(ink_cache[id])
+		a.target_position = data[1]
+		if fresh or a.position.distance_to(a.target_position)>3: a.position = a.target_position
+		a.rotation.y = data[2]
+		a.yaw = data[3]
+		a.pitch = data[4]
+		a.hunter = a.form=="hunter"
+		a.hp = data[7]
+		a.locked = data[8]
+		if id==multiplayer.get_unique_id(): a.used=skill_used
+		a.visible = a.hp>0
+	for id in actors.keys():
+		if not present.has(id):
+			actors[id].queue_free()
+			actors.erase(id)
+
+
+func submit_move(direction: Vector2,yaw: float,pitch: float,held: bool) -> void:
+	if hosted: accept_move(1,serial,direction,yaw,pitch,held)
+	else: movement.rpc_id(1,serial,direction,yaw,pitch,held)
+
+
+@rpc("any_peer","call_remote","unreliable_ordered",2)
+func movement(epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool) -> void:
+	if hosted: accept_move(multiplayer.get_remote_sender_id(),epoch,direction,yaw,pitch,held)
+
+
+func accept_move(id: int,epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool) -> void:
+	if epoch!=serial or not actors.has(id) or not direction.is_finite() or not is_finite(yaw) or not is_finite(pitch): return
+	var a: Actor = actors[id]
+	a.move_input = direction.limit_length(1)
+	a.yaw = wrapf(yaw,-PI,PI)
+	a.pitch = clampf(pitch,-1.45,1.45)
+	a.held = held
+	a.last_input = 0
+
+
+func action(verb: String, yaw: float, pitch: float, color := Color.WHITE) -> void:
+	if hosted: accept_action(1,serial,verb,yaw,pitch,color)
+	else: intent.rpc_id(1,serial,verb,yaw,pitch,color)
+
+
+@rpc("any_peer","reliable")
+func intent(epoch: int,verb: String,yaw: float,pitch: float,color: Color) -> void:
+	if hosted: accept_action(multiplayer.get_remote_sender_id(),epoch,verb,yaw,pitch,color)
+
+
+func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color: Color) -> void:
+	if epoch!=serial or phase not in ["hide","seek","frenzy"] or not actors.has(id): return
+	var a: Actor = actors[id]
+	if a.hp<=0 or (a.hunter and phase=="hide") or not is_finite(yaw) or not is_finite(pitch): return
+	a.yaw = wrapf(yaw,-PI,PI)
+	a.pitch = clampf(pitch,-1.45,1.45)
+	match verb:
+		"shot": shoot(a)
+		"jump": a.jump = true
+		"turn":
+			if not a.hunter and not a.locked: a.facing += PI/12
+		"settle":
+			if not a.hunter and (a.locked or (a.is_on_floor() and place_clear(a))):
+				a.locked = not a.locked
+			elif not a.hunter: note(id,"这里不能落稳，再挪一点")
+		"skill": use_skill(a)
+		"wipe":
+			if not a.hunter and a.locked: publish_ink(a,[])
+		"tint":
+			if a.form=="mini" and is_finite(color.r) and is_finite(color.g) and is_finite(color.b):
+				a.dress("mini",Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)))
+
+
+func paint(points: PackedVector2Array,color: Color) -> void:
+	if hosted: append_stroke(1,serial,points,color)
+	else: draw_stroke.rpc_id(1,serial,points,color)
+
+
+@rpc("any_peer","reliable")
+func draw_stroke(epoch: int,points: PackedVector2Array,color: Color) -> void:
+	if hosted: append_stroke(multiplayer.get_remote_sender_id(),epoch,points,color)
+
+
+func append_stroke(id: int,epoch: int,points: PackedVector2Array,color: Color) -> void:
+	var a: Actor = actors.get(id)
+	if not a or epoch!=serial or phase not in ["hide","seek","frenzy"] or a.hp<=0 or a.hunter or not a.locked: return
+	if points.is_empty() or points.size()>96 or a.strokes.size()>=(48 if a.form=="mini" else 3): return
+	for p in points:
+		if not p.is_finite() or p!=p.clamp(Vector2.ZERO,Vector2.ONE): return
+	if a.form!="mini" and color not in preload("res://paint_pad.gd").PALETTE: return
+	if not is_finite(color.r) or not is_finite(color.g) or not is_finite(color.b): return
+	var lines := a.strokes.duplicate()
+	lines.append([Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)),points])
+	publish_ink(a,lines)
+
+
+func publish_ink(a: Actor,lines: Array) -> void:
+	a.set_strokes(lines)
+	ink_update.rpc(serial,a.peer_id,lines)
+	ink_cache[a.peer_id]=lines
+
+
+@rpc("authority","reliable")
+func ink_update(epoch: int,id: int,lines: Array) -> void:
+	if epoch!=serial: return
+	ink_cache[id]=lines
+	if actors.has(id): actors[id].set_strokes(lines)
+
+
+func place_clear(a: Actor) -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = a.collider.shape
+	query.transform = a.collider.global_transform
+	query.transform.origin += Vector3.UP*.009
+	query.collision_mask = 3
+	query.exclude = [a.get_rid()]
+	var space := get_world_3d().direct_space_state
+	if not space.intersect_shape(query,1).is_empty(): return false
+	var target := a.position+Vector3.UP*a.extent.y*.52
+	for i in 8:
+		var offset := Vector3.FORWARD.rotated(Vector3.UP,i*TAU/8)*1.9
+		var probe := a.position+offset+Vector3.UP*.25
+		var floor_hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(probe,probe-Vector3.UP*2.4,1))
+		if floor_hit.is_empty() or floor_hit.normal.y<.65: continue
+		var eye_at: Vector3 = floor_hit.position+Vector3.UP*1.63
+		if absf(eye_at.x)>31.7 or absf(eye_at.z)>11.7: continue
+		if space.intersect_ray(PhysicsRayQueryParameters3D.create(eye_at,target,1)).is_empty(): return true
+	return false
+
+
+func use_skill(a: Actor) -> void:
+	if a.hunter or a.used: return
+	if a.job=="伪装师":
+		a.dress("mini",a.tint)
+		a.used = true
+		note(a.peer_id,"已缩至人形的十分之一，可调整伪装色")
+	else:
+		var viable := []
+		for spot: Vector3 in SAFE_SPOTS:
+			var safe := true
+			for seeker: Actor in actors.values():
+				if seeker.hunter and seeker.hp>0 and seeker.position.distance_to(spot)<=50: safe=false
+			if safe: viable.append(spot)
+		if viable.is_empty(): note(a.peer_id,"50 米外暂无安全落点，次数保留")
+		else:
+			a.position = viable.pick_random()
+			a.velocity = Vector3.ZERO
+			a.locked = false
+			a.used = true
+			note(a.peer_id,"已传送到安全货区")
+
+
+func sense(seeker: Actor) -> void:
+	var nearest: Actor
+	for a: Actor in actors.values():
+		if not a.hunter and a.hp>0 and (not nearest or a.position.distance_squared_to(seeker.position)<nearest.position.distance_squared_to(seeker.position)):
+			nearest = a
+	if not nearest: return
+	var local := (nearest.position-seeker.position).rotated(Vector3.UP,-seeker.yaw)
+	var side := "附近"
+	if Vector2(local.x,local.z).length()>.6:
+		side = ("右方" if local.x>0 else "左方") if absf(local.x)>absf(local.z) else ("前方" if local.z<0 else "后方")
+	note(seeker.peer_id,"杀意感知　"+side)
+
+
+func shoot(a: Actor) -> void:
+	if not a.hunter or a.hp<=0 or a.cooldown>.0001 or phase not in ["seek","frenzy"]: return
+	a.cooldown = .5 if phase=="frenzy" else 1.0
+	var origin := a.position+Vector3.UP*1.63
+	var direction := Vector3.FORWARD.rotated(Vector3.RIGHT,a.pitch).rotated(Vector3.UP,a.yaw)
+	var to := origin+direction*15
+	var query := PhysicsRayQueryParameters3D.create(origin,to,3,[a.get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var victim: Actor = hit.get("collider") as Actor
+	if not hit.is_empty():
+		tag_at.rpc(serial,hit.position,hit.normal)
+		tag_at(serial,hit.position,hit.normal)
+	if victim and not victim.hunter and victim.hp>0:
+		last_sighting = reveal_data(victim,origin,direction,true)
+		victim.hp = maxi(0,victim.hp-30)
+		a.points += 10
+		victim.hit_by[a.peer_id] = true
+		note(victim.peer_id,"被贴标！剩余 %d 生命" % victim.hp)
+		note(a.peer_id,"命中伪装物" if victim.hp else "已抓获一名躲藏者")
+		if victim.hp==0:
+			a.captures += 1
+			for id in victim.hit_by:
+				if actors.has(id): actors[id].points += 10.0/victim.hit_by.size()
+			eliminate(victim)
+	else:
+		if phase=="seek": a.hp = maxi(0,a.hp-10)
+		note(a.peer_id,"空击　生命 %d" % a.hp)
+		if a.hp==0: eliminate(a)
+	check_victory()
+
+
+func eliminate(a: Actor) -> void:
+	a.visible = false
+	a.collision_layer = 0
+
+
+func check_victory() -> void:
+	if phase not in ["seek","frenzy","hide"]: return
+	var has_hunter := false
+	var has_hider := false
+	for a: Actor in actors.values():
+		if a.hp>0:
+			if a.hunter: has_hunter=true
+			else: has_hider=true
+	if not has_hider: finish_round(true,"全部藏方已被抓获")
+	elif not has_hunter: finish_round(false,"抓捕者全部出局")
+
+
+func finish_round(hunter_win: bool,reason: String) -> void:
+	var lines := []
+	for a: Actor in actors.values():
+		var performance := a.points if a.hunter else floorf((a.survival+.02)/30)*10
+		if not a.hunter and a.hp>0 and reason=="抓捕者全部出局": performance=60
+		performance = clampf(performance,0,60)
+		var bonus := 40 if a.hunter==hunter_win else 0
+		totals[a.peer_id] += performance+bonus
+		lines.append({"id":a.peer_id,"name":names[a.peer_id],"hunter":a.hunter,"job":a.job,"hp":a.hp,
+			"performance":performance,"bonus":bonus,"points":performance+bonus,"total":totals[a.peer_id]})
+	lines.sort_custom(func(a,b): return a.total>b.total)
+	if last_sighting.is_empty():
+		for a: Actor in actors.values():
+			if not a.hunter:
+				last_sighting = reveal_data(a,a.position+Vector3(1.4,1.63,1.6),Vector3.ZERO,false)
+				break
+	result_data = {"round":round_no,"hunter_win":hunter_win,"reason":reason,"lines":lines,"reveal":last_sighting}
+	receive_result.rpc(serial,result_data)
+	receive_result(serial,result_data)
+
+
+func reveal_data(a: Actor,eye_position: Vector3,direction: Vector3,observed: bool) -> Dictionary:
+	return {"id":a.peer_id,"position":a.position,"facing":a.rotation.y,"form":a.form,"tint":a.tint,
+		"strokes":a.strokes.duplicate(true),"eye":eye_position,"direction":direction,"observed":observed}
+
+
+@rpc("authority","reliable")
+func receive_result(epoch: int,data: Dictionary) -> void:
+	if epoch!=serial: return
+	phase = "result"
+	remaining = REVEAL
+	result_data = data
+	last_summary = data.duplicate(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var lines := PackedStringArray(["第 %d 轮　%s胜利" % [round_no,"抓捕方" if data.hunter_win else "躲藏方"],data.reason,""])
+	for row: Dictionary in data.lines:
+		lines.append("%s　%s　表现 %s + 胜方 %d　累计 %s" % [row.name,row.job,str(row.performance),row.bonus,str(row.total)])
+	lines.append("\n10 秒后"+("返回房间" if round_no==4 else "重抽身份和职业"))
+	ui.show_result("\n".join(lines))
+	view.show_reveal(data.reveal)
+
+
+@rpc("authority","reliable")
+func tag_at(epoch: int,at: Vector3,normal: Vector3) -> void:
+	if epoch==serial: view.price_tag(at,normal)
+
+
+func note(id: int,message: String) -> void:
+	if id==1: flash(message)
+	else: flash.rpc_id(id,message)
+
+
+func broadcast_note(message: String) -> void:
+	flash.rpc(message)
+	flash(message)
+
+
+@rpc("authority","reliable")
+func flash(message: String) -> void:
+	hint_text = message
+	hint_time = 2.2

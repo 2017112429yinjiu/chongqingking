@@ -33,6 +33,9 @@ func capture() -> void:
 		["15_inside_counter",Vector3(-13.52,1.23,10.0),Vector3(-15.0,.59,8.5)],
 		["16_delivery_bays",Vector3(21,1.63,6.45),Vector3(16.4,1.0,3.95)],
 		["17_gallery_wall",Vector3(7.45,5.83,.95),Vector3(1.6,4.85,-2.4)],
+		["18_housewares",Vector3(-17.6,1.63,-1.9),Vector3(-7,1.1,-6.6)],
+		["19_dispatch",Vector3(24.3,1.63,5.85),Vector3(28.4,.97,3.45)],
+		["20_tea_stock",Vector3(13.7,5.83,7.9),Vector3(16.9,5.12,4.65)],
 	]
 	for view: Array in views:
 		camera.fov = 52 if "exterior" in str(view[0]) else 66

@@ -5,6 +5,7 @@ fixture is independently editable; the stairs have separate walk surfaces.
 Run with Blender 4.3.2 --background --factory-startup --python this_file.
 """
 import json
+import hashlib
 import math
 from pathlib import Path
 
@@ -637,6 +638,165 @@ for xx in (20.5,21.96):
         rod((xx,4.2,zz),(xx,6.03,zz),.024,"tinplate")
 hit(21.23,5.15,8.1,1.55,1.9,.65)
 
+section("09 Department stock by aisle")
+# Count complete articles when placed, not mesh parts, labels, shelves or doors.
+inventory = {}
+
+
+def stock_rack(name,x,base,z,rows,assortment,bays=9):
+    item(name)
+    width=bays*.50+.20
+    for dx in (-width/2+.05,width/2-.05):
+        for dz in (-.49,.49):
+            box(x+dx,base,z+dz,.075,rows*.49+.16,.075,"frame")
+    count=0
+    for row in range(rows):
+        shelf=base+.16+row*.49
+        box(x,shelf-.07,z,width,.07,1.07,"wood")
+        for dz in (-.52,.52):
+            box(x,shelf-.055,z+dz,width,.052,.022,"brass")
+        for bay in range(bays):
+            xx=x+(bay-(bays-1)/2)*.50
+            kind=assortment[(row+bay//3)%len(assortment)]
+            for side in (-1,1):
+                zz=z+side*.25
+                if kind in ("tea_tin","biscuit"):
+                    canister(xx,shelf,zz,kind)
+                    count+=1
+                elif kind=="cup":
+                    enamel_mug(xx-.10,shelf,zz)
+                    enamel_mug(xx+.12,shelf,zz+.055)
+                    count+=2
+                elif kind=="linen":
+                    for n in range(3):
+                        box(xx,shelf+n*.084,zz,.43,.084,.38,"wares" if n!=1 else "weave")
+                        box(xx+.12,shelf+n*.084+.001,zz,.035,.084,.382,"ink_blue")
+                    count+=3
+                else:
+                    for n in range(2):
+                        printed_pack(xx,shelf+n*.15,zz,.42,.15,.37,kind)
+                    count+=2
+    hit(x,base+(shelf-base+.36)/2,z,width,shelf-base+.36,1.08)
+    inventory[name]=count
+
+
+stock_rack("Soap and household paper aisle",-13,0,-5.5,3,("soap","match","linen"))
+stock_rack("Tea and bakery aisle",-5,0,-5.5,3,("tea_tin","cake","biscuit"))
+stock_rack("Enamel and sundries aisle",4,0,-5.5,3,("cup","linen","soap"))
+stock_rack("Receiving sorted dispatch",28.5,0,3.1,3,("cake","soap","match"),7)
+stock_rack("Upper tea service sideboard",-19.6,4.2,-9.8,3,("cup","tea_tin","biscuit"),6)
+stock_rack("Tea room spare linen",16.9,4.2,4.65,3,("linen","cup","tea_tin"),7)
+stock_rack("High entrance gift counter",-30.65,4.2,4.8,3,("tea_tin","cake","biscuit"),4)
+
+for x,z,name in [(28.5,9.1,"Incoming parcels"),(16.6,-8.8,"Transit reserves")]:
+    item(name)
+    for off in (-.85,0,.85):
+        box(x+off,0,z,.20,.13,1.75,"wood")
+    for dz in (-.73,-.37,0,.37,.73):
+        box(x,.13,z+dz,2.5,.075,.29,"wood")
+    for i in range(3):
+        for j in range(2):
+            for layer in range(1+(i+j)%3):
+                xx=x+(i-1)*.77
+                zz=z+(j-.5)*.77
+                yy=.205+.39*layer
+                box(xx,yy,zz,.72,.39,.68,"carton")
+                box(xx,yy+.385,zz,.075,.009,.68,"tape")
+                box(xx+.12,yy+.16,zz+.342,.18,.10,.007,"wares")
+    hit(x,.1025,z,2.50,.205,1.75)
+    for i in range(3):
+        for j in range(2):
+            height=.39*(1+(i+j)%3)
+            hit(x+(i-1)*.77,.205+height/2,z+(j-.5)*.77,.72,height,.68)
+    inventory[name]=12
+
+# Low benches with folded newspapers occupy wall bays outside the stair mouths.
+for i,(x,z) in enumerate([(29.0,6.7),(29.9,6.7),(29.0,7.35),(29.9,7.35)]):
+    item("Receiving cooler %02d" % i)
+    box(x,0,z,.68,.43,.49,"wares",True)
+    box(x,.43,z,.70,.07,.51,"ink_blue",True)
+    for dx in (-.25,.25):
+        box(x+dx,.33,z+.25,.066,.123,.025,"brass")
+    box(x,.50,z,.27,.04,.06,"frame")
+    inventory[label]=1
+
+for x,z,base in [(-30.6,.20,0),(-18.5,-11.28,0),(27.9,-10.8,4.2),(27.9,8.8,4.2)]:
+    item("Waiting bench %.1f %.1f" % (x,z))
+    table(x,base,z,2.7,.63,.49)
+    for dx in (-1.08,1.08):
+        box(x+dx,base+.48,z-.26,.08,.48,.08,"frame")
+    box(x,base+.65,z-.25,2.65,.25,.075,"wood")
+    for i in range(3):
+        xx=x-.92+i*.33
+        box(xx,base+.49,z,.28,.028,.36,"wares")
+        for line in range(4):
+            box(xx,base+.5185,z-.08+line*.034,.21,.001,.009,"ink_blue")
+    inventory[label]=3
+
+# Floor merchandise makes a plausible neighbour for a player-sized disguise.
+# Each row has an extra empty footprint. Keep shelves and walking axes fixed.
+for pool,base,centres in [
+        ("sales_floor_bins",0,[(-17.3,.05),(-16.48,.05),(-9.15,.22),(-8.33,.22),(-2.9,.15),(-2.08,.15),(6.3,.10),(7.12,.10)]),
+        ("tea_floor_baskets",4.2,[(-18.3,-4.15),(-17.48,-4.15),(-11.1,-10.55),(-10.28,-10.55),(3.7,-10.55),(4.52,-10.55)])]:
+    for i,(x,z) in enumerate(centres[:-1]):
+        item("Loose stock "+pool+" %02d"%i)
+        movable(pool,x,base,z,[(centres[-1][0],base,centres[-1][1])] if i==0 else [],True)
+        if pool=="sales_floor_bins":
+            levels=1+i%3
+            for layer in range(levels):
+                basket(x,base+layer*.335,z)
+            if i%2==0:
+                for dx in (-.16,.16):
+                    printed_pack(x+dx,base+(levels-1)*.335+.07,z,.265,.24,.29,"soap" if i<3 else "cake")
+            hit(x,base+(levels*.335)/2,z,.70,levels*.335,.45)
+            inventory[label]=levels+(2 if i%2==0 else 0)
+        else:
+            turned(x,base,z,[(0,.22),(.08,.26),(.42,.30),(.47,.32),(.48,.295),(.09,.20)],"weave",24)
+            turned(x,base+.456,z,[(0,.318),(.018,.328),(.032,.30)],"wood",24,caps=False)
+            for dx in (-.13,.10):
+                box(x+dx,base+.36,z,.20,.15,.30,"wares")
+            hit(x,base+.255,z,.65,.51,.65)
+            inventory[label]=3
+
+for name,x,base,z in [("Tea tray service cart",-12.6,4.2,-3.3),("Tea return cart",18.7,4.2,6.4),
+                       ("Packing and labels station",29.3,0,-3.5)]:
+    item(name)
+    for dx in (-.62,.62):
+        for dz in (-.32,.32):
+            rod((x+dx-.045,base+.095,z+dz),(x+dx+.045,base+.095,z+dz),.095,"frame",12)
+            box(x+dx,base+.14,z+dz,.045,.90,.045,"frame")
+    for dy in (.22,.83):
+        box(x,base+dy,z,1.37,.065,.76,"wood")
+        for dz in (-.36,.36):
+            box(x,base+dy+.065,z+dz,1.37,.055,.036,"brass")
+    if base:
+        for dx in (-.42,-.07,.28):
+            for dz in (-.16,.13): enamel_mug(x+dx,base+.895,z+dz)
+        for dx in (-.34,.34): enamel_basin(x+dx,base+.285,z)
+        inventory[name]=8
+    else:
+        for dx in (-.42,0,.42):
+            printed_pack(x+dx,base+.895,z,.36,.18,.41,"match")
+            box(x+dx,base+.285,z,.36,.31,.50,"carton")
+        inventory[name]=6
+    hit(x,base+.49,z,1.38,.98,.78)
+
+for name,x,base,z in [("Low lobby umbrellas",-30.8,0,2.3),("High street umbrellas",-30.9,4.2,-6.6)]:
+    item(name)
+    box(x,base,z,1.01,.14,.46,"wood")
+    for dx in (-.46,.46):
+        box(x+dx,base+.14,z,.055,.48,.40,"frame")
+    for dz in (-.18,.18):
+        box(x,base+.50,z+dz,.97,.04,.035,"brass")
+    for i in range(5):
+        xx=x-.36+i*.18
+        turned(xx,base+.14,z,[(0,.018),(.12,.046),(.43,.072),(.52,.054)],("ink_blue","flask_red","frame")[i%3],12)
+        rod((xx,base+.65,z),(xx,base+.91,z),.013,"wood")
+        rod((xx,base+.91,z),(xx+.052,base+.91,z),.014,"wood")
+        rod((xx+.052,base+.91,z),(xx+.052,base+.86,z),.014,"wood")
+    hit(x,base+.45,z,1.02,.90,.47)
+    inventory[name]=5
+
 section("07 Clock and light fixtures")
 item("Gallery wall clock")
 rod((-5,6.4,11.69),(-5,6.4,11.82),.73,"frame",48)
@@ -814,4 +974,9 @@ bpy.ops.export_scene.gltf(filepath=str(GAME/"store.glb"),export_format="GLB",exp
 (GAME/"collision.json").write_text(json.dumps(collisions,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 (GAME/"fixtures.json").write_text(json.dumps(fixtures,separators=(",",":")),encoding="utf-8")
 (GAME/"layout_slots.json").write_text(json.dumps(layout_pools,indent=2)+"\n",encoding="utf-8")
+fingerprint=hashlib.sha256()
+for asset in ("store.glb","layout_slots.json","collision.json","fixtures.json"):
+    fingerprint.update((GAME/asset).read_bytes())
+(GAME/"map_id.json").write_text(json.dumps({"sha256":fingerprint.hexdigest()})+"\n",encoding="utf-8")
+(ROOT/"source/stock_count.json").write_text(json.dumps(inventory,indent=2)+"\n",encoding="utf-8")
 print("Wrote %s editable fixtures and %s collision boxes" % (len(parts),len(collisions)))

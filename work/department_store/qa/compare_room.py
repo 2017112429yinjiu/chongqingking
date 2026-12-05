@@ -1,0 +1,52 @@
+"""Compare independent clients' scene transforms, role draws and score packets."""
+import json
+import sys
+from pathlib import Path
+
+
+def review(where):
+    logs=[json.loads((where/f"{name}.json").read_text(encoding="utf-8")) for name in ("host","two","three")]
+    assert all(any(e["event"]=="complete" for e in log) for log in logs)
+
+    def rows(log,event,number):
+        return [e["data"] for e in log if e["event"]==event and e["round"]==number]
+
+    rounds=[]
+    for number in range(1,5):
+        deals=[rows(log,"deal",number) for log in logs]
+        if not any(deals):
+            break
+        assert all(len(v)==1 for v in deals)
+        players=[v[0] for v in deals]
+        assert sum(v["hunter"] for v in players)==1
+        assert len({v["actual"] for v in players})==len({v["manifest"] for v in players})==1
+        if rounds:
+            assert players[0]["actual"]!=rounds[-1]["transform_sha256"]
+        result={"round":number,"seed":players[0]["seed"],"transform_sha256":players[0]["actual"],
+                "assignments":[[p["job"],p["form"]] for p in players]}
+        scores=[rows(log,"score",number) for log in logs]
+        if any(scores):
+            assert len(scores[0])==1 and scores[0]==scores[1]==scores[2]
+            s=scores[0][0]
+            assert all(0<=v["points"]<=100 for v in s["lines"])
+            assert all(2 in rows(log,"ink",number) for log in logs)
+            seeker=next(v for v in s["lines"] if v["hunter"])
+            hiders=[v for v in s["lines"] if not v["hunter"]]
+            if number in (1,4):
+                assert s["hunter_win"] and seeker["hp"]==90 and seeker["points"]==100
+                assert all(v["hp"]==0 for v in hiders)
+            elif number==2:
+                assert not s["hunter_win"] and seeker["hp"]==0
+                assert all(v["points"]==100 for v in hiders)
+            elif number==3:
+                assert s["reason"]=="时间到" and seeker["hp"]==100
+                assert any(rows(log,"late_miss",number) for log in logs)
+                assert all(any(stage=="frenzy" for stage,_ in rows(log,"phase",number)) for log in logs)
+            result.update(reason=s["reason"],hunter_hp=seeker["hp"],scores=[v["points"] for v in s["lines"]])
+        rounds.append(result)
+    (where/"comparison.json").write_text(json.dumps(rounds,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+
+
+if __name__=="__main__":
+    for directory in sys.argv[1:]:
+        review(Path(directory))
