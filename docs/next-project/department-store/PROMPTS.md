@@ -1,6 +1,6 @@
 # 山城百货概念图 · 生成记录
 
-四张分层概念图使用内置 ImageGen 分别生成，输入为下列文字。每张图共用第一段，然后追加相应楼层的指令。入库文件保留工具输出原图。
+两层定稿范围采用一楼与二楼的原图。各图由内置 ImageGen 生成，共用第一段描述，再追加相应楼层的指令。文末保留早期构想的生成记录，供回看来源。
 
 ## 全楼共用
 
@@ -24,7 +24,11 @@ Street level. TOP LEFT: from a recessed downhill street entrance, half-raised ro
 Upper-slope entrance and tea floor. TOP LEFT: street-level uphill back door and compact entrance landing with main customer staircase visibly descending towards the lower shop floor; exterior ground flush with this floor. TOP RIGHT: Chinese store tea room lined with square timber tables, low stools, bamboo baskets and red vacuum flasks, big windows skewed against a steep Chongqing street beyond. BOTTOM LEFT: tiny practical hot-water and washing room with enamel sinks, draining rack and large tea urn, tile walls, fixed handrail where needed. BOTTOM RIGHT: long narrow open indoor balcony overlooking household goods sales counters exactly one floor below, green rail, large period analog wall clock across the void, room to stand at railing; no contemporary mall or vast atrium.
 ```
 
-## 三楼 · 布匹与试衣
+## 旧稿存档
+
+以下两张图属于首轮构想。当前建模和试玩范围以[两层场景设计稿](SCENES.md)为准。
+
+### 原三楼 · 布匹与试衣
 
 `f3.png`
 
@@ -32,7 +36,7 @@ Upper-slope entrance and tea floor. TOP LEFT: street-level uphill back door and 
 Textile and customer service floor. TOP LEFT: broad fabric showroom, long dark timber counters, shelves of folded patterned cotton and ends of large fabric bolts facing customers. TOP RIGHT: small tailoring workroom behind a glazed partition, full-size cutting table with measuring tape inset, aged sewing machine, rolls under tabletop. BOTTOM LEFT: fitting alcove with two closed muted striped cloth curtains, narrow fixed bench and full-length framed mirror, daylight at the side. BOTTOM RIGHT: functional customer washroom entrance and full interior, a row of cream ceramic sinks on a jade tiled wall, louvered stall doors visible round the corner; no fancy brass fixtures.
 ```
 
-## 四楼 · 仓储与后场
+### 原四楼 · 仓储与后场
 
 `f4.png`
 
