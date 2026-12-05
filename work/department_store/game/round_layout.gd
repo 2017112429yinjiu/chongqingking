@@ -53,7 +53,12 @@ func changed_pools(next: Array[Dictionary]) -> int:
 
 
 func start_round(value: int) -> void:
-	placements = deal(value)
+	apply_placements(value,deal(value))
+
+
+func apply_placements(value: int, authoritative: Array) -> void:
+	placements = []
+	placements.assign(authoritative)
 	round_seed = value
 	for entry in placements:
 		var body: StaticBody3D = poses[entry.object]
@@ -70,7 +75,7 @@ func next_round() -> void:
 
 
 func manifest() -> Dictionary:
-	return {"map":"department_store_stock_01","seed":round_seed,"items":placements}
+	return {"map":"department_store_lan_01","seed":round_seed,"items":placements}
 
 
 func overlaps_walker(walker_shape: CollisionShape3D) -> bool:

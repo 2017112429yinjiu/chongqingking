@@ -1,0 +1,223 @@
+extends SceneTree
+
+var room
+var output: String
+var label_name: String
+var mode: String
+var stage_key := ""
+var epoch := -1
+var log_rows := []
+var last_action := 0.0
+var clock := 0.0
+var captures := {}
+var result_seen := 0
+var hider_moved := false
+var use_graphics := false
+var ink_sent := false
+var skill_sent := false
+var start_position := Vector3.ZERO
+
+
+func _initialize() -> void:
+	call_deferred("run")
+
+
+func save_log() -> void:
+	var file := FileAccess.open(output.path_join(label_name+".json"),FileAccess.WRITE)
+	file.store_string(JSON.stringify(log_rows,"  "))
+
+
+func record(kind: String, value: Variant) -> void:
+	log_rows.append({"event":kind,"round":room.round_no,"data":value})
+	save_log()
+
+
+func photo(key: String) -> void:
+	if not use_graphics or captures.has(key): return
+	captures[key]=true
+	for i in 4: await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_jpg(output.path_join(label_name+"_"+key+".jpg"),.92)
+
+
+func stick(world_direction: Vector3) -> void:
+	var axis := world_direction.rotated(Vector3.UP,-room.view.yaw)
+	for pair in [["walk_left",-axis.x],["walk_right",axis.x],["walk_forward",-axis.z],["walk_back",axis.z]]:
+		if pair[1]>.005: Input.action_press(pair[0],pair[1])
+		else: Input.action_release(pair[0])
+
+
+func walk_toward(me, goal: Vector3) -> bool:
+	var d: Vector3 = goal-me.position
+	d.y = 0
+	if d.length()<.22:
+		stick(Vector3.ZERO)
+		return true
+	stick(d.normalized())
+	return false
+
+
+func aim(me,target: Vector3) -> void:
+	var d: Vector3 = (target-me.position-Vector3.UP*1.63).normalized()
+	room.view.yaw = atan2(-d.x,-d.z)
+	room.view.pitch = asin(d.y)
+
+
+func click_fire() -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.position = Vector2(600,360)
+	e.pressed = true
+	Input.parse_input_event(e)
+	var release=e.duplicate()
+	release.pressed=false
+	Input.parse_input_event(release)
+
+
+func actual_layout() -> String:
+	var transforms := []
+	for entry in room.store.layout.placements:
+		var body: StaticBody3D = room.store.layout.poses[entry.object]
+		transforms.append([entry.object,body.global_position,roundi(body.rotation_degrees.y)])
+	return JSON.stringify(transforms).sha256_text()
+
+
+func play(delta: float) -> void:
+	clock+=delta
+	var key: String = str(room.serial)+"/"+room.phase
+	if key!=stage_key:
+		stage_key=key
+		record("phase",[room.phase,room.remaining])
+	if epoch!=room.serial and room.phase in ["sync","hide","seek"]:
+		epoch=room.serial
+		hider_moved=false
+		ink_sent=false
+		skill_sent=false
+		last_action=-5
+		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,
+			"seed":room.store.layout.round_seed,"actual":actual_layout(),
+			"manifest":JSON.stringify(room.store.layout.placements).sha256_text()})
+	if room.phase=="result" and result_seen!=room.round_no:
+		result_seen=room.round_no
+		record("score",room.result_data)
+		photo("score"+str(room.round_no))
+	if room.phase not in ["hide","seek","frenzy"]: return
+	var me=room.actors.get(room.multiplayer.get_unique_id())
+	if not me: return
+	var ink_count := 0
+	for stroke_set in room.ink_cache.values(): ink_count+=stroke_set.size()
+	var ink_key := "ink_%d_%d" % [room.round_no,ink_count]
+	if ink_count>0 and not captures.has(ink_key):
+		captures[ink_key]=true
+		record("ink",ink_count)
+	if me.used and not captures.has("skill"+str(room.round_no)):
+		captures["skill"+str(room.round_no)]=true
+		record("skill",[room.job,me.form,str(start_position),str(me.position)])
+	var hp_key := "hp%d_%d" % [room.round_no,me.hp]
+	if not captures.has(hp_key):
+		captures[hp_key]=true
+		record("hp",me.hp)
+	if not room.own_hunter:
+		if not me.locked and room.phase=="hide" and not skill_sent:
+			var ids: Array = room.names.keys()
+			ids.sort()
+			var n := ids.find(me.peer_id)
+			if walk_toward(me,Vector3(-20.8+n*.85,0,8.05+n*.23)) and clock-last_action>.55:
+				room.action("settle",room.view.yaw,room.view.pitch)
+				last_action=clock
+		elif me.locked and not hider_moved:
+			hider_moved=true
+			record("settled",str(me.position))
+			photo("prop"+str(room.round_no))
+		if me.locked and not ink_sent:
+			room.paint(PackedVector2Array([Vector2(.18,.65),Vector2(.45,.44),Vector2(.80,.44)]),preload("res://paint_pad.gd").PALETTE[1])
+			ink_sent=true
+		if room.round_no==2 and room.phase=="hide" and me.locked and ink_sent and not skill_sent:
+			start_position=me.position
+			room.action("skill",room.view.yaw,room.view.pitch)
+			skill_sent=true
+		return
+	if room.phase=="hide":
+		if not captures.has("locked_gun"+str(room.round_no)):
+			captures["locked_gun"+str(room.round_no)]=true
+			click_fire()
+		if room.remaining<33: photo("booth"+str(room.round_no))
+		return
+	if me.hp<=0: return
+	var ready := walk_toward(me,Vector3(-23.35,0,8.28))
+	if not ready or clock-last_action<1.12: return
+	if room.round_no==3:
+		# A late miss must cost zero HP. Let the production clock expire.
+		if room.phase=="frenzy" and not captures.has("late_miss"):
+			captures["late_miss"]=true
+			room.view.pitch=1.25
+			click_fire()
+			record("late_miss",me.hp)
+		return
+	if me.hp==100 or room.round_no==2:
+		room.view.pitch=1.25
+		click_fire()
+	else:
+		for a in room.actors.values():
+			if not a.hunter and a.hp>0:
+				aim(me,a.position+Vector3.UP*a.extent.y*.51)
+				click_fire()
+				photo("search"+str(room.round_no))
+				break
+	last_action=clock
+
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	output=args[0]
+	label_name=args[1]
+	mode=args[3]
+	use_graphics=DisplayServer.get_name()!="headless"
+	DirAccess.make_dir_recursive_absolute(output)
+	change_scene_to_file("res://private_room.tscn")
+	await scene_changed
+	room=current_scene
+	room.room_port=int(args[2])
+	room.ui.name_field.text={"host":"阿渝","two":"小林","three":"阿青"}[label_name]
+	if label_name=="host": room.ui.host_button.pressed.emit()
+	else: room.ui.join_button.pressed.emit()
+	var started := false
+	var dropped := false
+	var saw_cancel := false
+	var deadline := Time.get_ticks_msec()+int(args[4])*1000
+	while Time.get_ticks_msec()<deadline:
+		await physics_frame
+		if mode=="drop":
+			if room.phase=="lobby" and room.names.size()==2 and room_message_cancelled():
+				if not saw_cancel:
+					record("voided",room.ui.start_button.disabled)
+					saw_cancel=true
+					started=false
+			if label_name=="three" and room.phase=="hide" and not dropped:
+				dropped=true
+				room.ui.leave_pressed.emit()
+				await create_timer(1.0).timeout
+				room.ui.join_button.pressed.emit()
+				saw_cancel=true
+			if saw_cancel and room.serial>=2 and room.phase=="hide":
+				record("rejoined",actual_layout())
+				await create_timer(1.0).timeout
+				quit()
+				return
+		if label_name=="host" and room.phase=="lobby" and room.names.size()==3 and not started:
+			started=true
+			await photo("lobby")
+			room.ui.start_button.pressed.emit()
+		play(root.get_physics_process_delta_time())
+		var done: bool = (mode=="short" and room.round_no==2 and room.phase=="hide") or (mode=="full" and result_seen==4 and room.phase=="lobby")
+		if done:
+			record("complete",true)
+			# Leave time for the other processes to receive the last transition.
+			await create_timer(1.0).timeout
+			quit()
+			return
+	record("timeout",room.phase)
+	quit(1)
+
+
+func room_message_cancelled() -> bool:
+	return room.room_message.contains("作废")
