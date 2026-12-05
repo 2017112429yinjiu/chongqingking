@@ -7,6 +7,7 @@ Run with Blender 4.3.2 --background --factory-startup --python this_file.
 import json
 import hashlib
 import math
+import sys
 from pathlib import Path
 
 import bpy
@@ -14,6 +15,9 @@ from mathutils import Vector
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT / "source"))
+from build_traces import furnish
+
 GAME = ROOT / "game"
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
@@ -90,6 +94,33 @@ for name in ("worn_tile","rubbed_edge","soap","match","cake"):
     finish(name,(.54,.37,.21),rough=.43 if name=="rubbed_edge" else .70,relief=.62)
 finish("leaf",(.12,.23,.105),rough=.68)
 finish("terracotta",(.34,.115,.051),rough=.77)
+finish("dishcloth",(.53,.46,.30),rough=.98)
+finish("cloth stripe",(.27,.085,.063),rough=.93)
+# The opaque pages and leaves and the translucent floor marks share one atlas.
+trace_atlas=bpy.data.images.load(str(TEXTURES/"use_traces.png"),check_existing=True)
+for name,rough,transparent in [("ground traces",.91,True),("spilled water",.29,True),("printed scraps",.86,False)]:
+    finish(name,(.5,.5,.5),rough)
+    mat=materials[name]
+    tree=mat.node_tree
+    shader=tree.nodes.get("Principled BSDF")
+    tex=tree.nodes.new("ShaderNodeTexImage")
+    tex.image=trace_atlas
+    tree.links.new(tex.outputs["Color"],shader.inputs["Base Color"])
+    if transparent:
+        tree.links.new(tex.outputs["Alpha"],shader.inputs["Alpha"])
+        mat.surface_render_method="BLENDED"
+        if name=="ground traces":
+            # glTF supports a base alpha factor multiplied by the texture alpha.
+            for variant,strength in [("fading tread",.67),("last tread",.35)]:
+                faded=mat.copy()
+                faded.name=variant
+                nodes=faded.node_tree.nodes
+                mult=nodes.new("ShaderNodeMath")
+                mult.operation="MULTIPLY"
+                mult.inputs[1].default_value=strength
+                faded.node_tree.links.new(nodes[tex.name].outputs["Alpha"],mult.inputs[0])
+                faded.node_tree.links.new(mult.outputs[0],nodes[shader.name].inputs["Alpha"])
+                materials[variant]=faded
 
 
 def section(name):
@@ -934,6 +965,7 @@ def write_meshes():
             bevel.harden_normals=True
 
 
+furnish(section,item,mesh,box,rod,hit)
 write_meshes()
 font=bpy.data.fonts.load(str(ROOT.parent / "assets_incoming/r20_noto/NotoSansCJKsc-Bold.otf"))
 for name,at,size,facing in [
