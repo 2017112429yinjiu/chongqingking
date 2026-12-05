@@ -7,6 +7,9 @@ const RECEIVING := 4
 const WASH := 8
 const COLUMNS := 16
 const FACADE := 32
+const GALLERY := 64
+const FLOORS := 128
+const STAIRS := 256
 var space: PhysicsDirectSpaceState3D
 var result := {}
 var failed := false
@@ -57,6 +60,19 @@ func run() -> void:
 	for node in current_scene.get_node("Whitebox").find_children("*", "MeshInstance3D", true, false):
 		var name_text := str(node.name)
 		var layer := 0
+		if name_text == "Hillside beneath street retaining walls":
+			var overlap := 0
+			var vertices: PackedVector3Array = node.mesh.get_faces()
+			for i in range(0,vertices.size(),3):
+				var a: Vector3 = node.to_global(vertices[i])
+				var b: Vector3 = node.to_global(vertices[i+1])
+				var c: Vector3 = node.to_global(vertices[i+2])
+				var lo := a.min(b).min(c)
+				var hi := a.max(b).max(c)
+				if hi.x > -31.98 and lo.x < 31.98 and hi.z > -11.98 and lo.z < 11.98:
+					overlap += 1
+			result["scenery over indoor footprint"] = {"triangles": int(vertices.size()/3), "misses": overlap}
+			failed = failed or overlap > 0
 		if name_text.begins_with("Duty booth walls"):
 			layer = BOOTH
 		elif name_text.begins_with("Receiving partitions"):
@@ -65,6 +81,12 @@ func run() -> void:
 			layer = WASH
 		elif name_text.begins_with("Column grid"):
 			layer = COLUMNS
+		elif name_text == "Gallery balustrade":
+			layer = GALLERY
+		elif name_text in ["Ground floor", "Upper slab with atrium and stair wells", "Flat roof and parapets"]:
+			layer = FLOORS
+		elif name_text in ["Main return stair", "Service return stair"]:
+			layer = STAIRS
 		elif name_text in ["Low street ground", "Low street upper", "High street ground", "High street upper"] or name_text.begins_with("West end ") or name_text.begins_with("East end "):
 			layer = FACADE
 		if layer:
@@ -107,6 +129,34 @@ func run() -> void:
 	for x in [-16, -8, 0, 8]:
 		for z in [1.78, -9.7]:
 			section("column heads", Vector3(x,8.36,z), Vector3.RIGHT * 2, COLUMNS)
+	for x in [-20, 10]:
+		var at := Vector3(x, 5.23, 12)
+		var facade := hit(at - Vector3.BACK * .5, at + Vector3.BACK * .4, FACADE)
+		var rail_end := hit(at + Vector3.BACK * .4, at - Vector3.BACK * .5, GALLERY)
+		if facade.is_empty() or rail_end.is_empty():
+			push_error("Gallery end missing at " + str(at))
+			quit(2)
+			return
+		var gap := maxf(0, facade.position.z - rail_end.position.z)
+		result["gallery end x=" + str(x)] = {"gap_mm": roundi(gap*1000), "misses": int(gap > .002)}
+		failed = failed or gap > .002
+	# Both sides of floor joints including the narrow slabs beside the stair wells.
+	for x in [-31.97,-27.255,-27.245,-22.755,-22.745,-20.005,-19.995,0,9.995,10.005,21.745,21.755,26.245,26.255,31.97]:
+		for z in [-11.97,-8.805,-8.795,-3.005,-2.995,1.995,2.005,11.97]:
+			section("ground and roof", Vector3(x,0,z), Vector3.UP, FLOORS)
+			section("ground and roof", Vector3(x,8.40,z), Vector3.UP, FLOORS)
+			var atrium: bool = x > -20 and x < 10 and z > 2
+			var stair_well: bool = z > -8.8 and z < -3 and ((x > -27.25 and x < -22.75) or (x > 21.75 and x < 26.25))
+			if not atrium and not stair_well:
+				section("upper slab edges", Vector3(x,4.2,z), Vector3.UP, FLOORS)
+	for cx in [-25,24]:
+		for side in [-1,1]:
+			var lane: float = cx + side*1.125
+			for dx in [-.80,0,.80]:
+				for z in [-7.21,-7.19]:
+					section("return landings", Vector3(lane+dx,2.1,z), Vector3.UP*1.5, STAIRS)
+				section("stair foot and top", Vector3(lane+dx,(0.175 if side<0 else 4.2),-3.01), Vector3.UP*2, STAIRS)
+				section("stair foot and top", Vector3(lane+dx,(0 if side<0 else 4.2),-2.99), Vector3.UP, FLOORS)
 	# Check both sides of each facade bay at its sill, piers, head,
 	# and slab line. Include glass in the render mesh layer.
 	for floor_height in [0.0, 4.2]:

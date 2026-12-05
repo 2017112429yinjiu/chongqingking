@@ -1,5 +1,7 @@
 # 山城百货 · 两层白模 02
 
+本页保留白模 02 的图像和读数。随后复走又修合挑廊两端扶手，现行漫游已经铺设材质并布光。[两处新接缝、贴图版实机图与漫游入口](FINISHES.md)
+
 从一楼低街卷闸门内开始，WASD 移动，鼠标环顾，Shift 快走，Esc 释放鼠标，单击画面继续环顾。[启动本机漫游](../../../work/department_store/漫游山城百货.cmd) · [Blender 可编辑源](../../../work/department_store/source/store.blend) · [独立 Godot 工程](../../../work/department_store/game/project.godot)
 
 沿一楼日杂柜走到主梯，上二楼能在玻璃门内看到高街。在挑廊越过栏杆找一楼的筐，穿过茶座，从开水间旁的后勤梯下到收货长廊，再绕回值班窗。整圈都在室内。装卸门、卷闸门、沿街玻璃门和外窗都有实体阻挡。外观审看机位供核对建筑和坡街的关系。
@@ -35,7 +37,7 @@
 
 几何、陈设和碰撞尺寸共同定义在建模脚本中。用仓库内的 Blender 4.3.2 运行脚本，可重新生成可编辑场景、运行模型和碰撞清单。图中文字取自已有的 Noto Sans CJK SC Bold，随场景保存为网格。字体源文件 SHA-256 为 `b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a`。[建模脚本](../../../work/department_store/source/build_store.py) · [字体来源版本](../../../work/assets_incoming/r20_noto/source_commit.txt) · [字体署名与 OFL 许可](../../../work/assets_incoming/r20_noto/LICENSE.txt)
 
-从仓库根目录可独立重跑室内行走、接缝检查和十二个机位的截图。每次给 `-Run` 传一个新的目录名，结果保存在白模工程的 `qa` 下。[验证脚本](../../../work/department_store/qa/verify.ps1)
+从仓库根目录可独立重跑室内行走、接缝检查和固定机位截图。每次给 `-Run` 传一个新的目录名，结果保存在场景工程的 `qa` 下。[验证脚本](../../../work/department_store/qa/verify.ps1)
 
 ```powershell
 & ./work/department_store/qa/verify.ps1 -Run review_01
