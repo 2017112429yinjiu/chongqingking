@@ -73,9 +73,10 @@ func click_fire() -> void:
 	Input.parse_input_event(release)
 
 
-func actual_layout() -> String:
+func actual_layout(pool: String = "") -> String:
 	var transforms := []
 	for entry in room.store.layout.placements:
+		if not pool.is_empty() and entry.pool!=pool: continue
 		var body: StaticBody3D = room.store.layout.poses[entry.object]
 		transforms.append([entry.object,body.global_position,roundi(body.rotation_degrees.y)])
 	return JSON.stringify(transforms).sha256_text()
@@ -94,7 +95,8 @@ func play(delta: float) -> void:
 		skill_sent=false
 		last_action=-5
 		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,
-			"seed":room.store.layout.round_seed,"tea_plan":room.store.layout.tea_plan(room.store.layout.round_seed),"actual":actual_layout(),
+			"seed":room.store.layout.round_seed,"store_plan":room.store.layout.arrangement_index(room.store.layout.round_seed),
+			"ground_stock":actual_layout("ground_stock"),"actual":actual_layout(),
 			"manifest":JSON.stringify(room.store.layout.placements).sha256_text()})
 	if room.phase=="result" and result_seen!=room.round_no:
 		result_seen=room.round_no

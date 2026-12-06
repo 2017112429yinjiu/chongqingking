@@ -63,8 +63,8 @@ func _ready() -> void:
 
 
 func update_layout_label() -> void:
-	var tea := "分桌品茶" if layout.tea_plan(layout.round_seed)==0 else "拼桌茶叙"
-	$HUD/Controls.text = "WASD 移动　鼠标环顾　Shift 快走　Esc 释放鼠标\n茶庄 · %s　 陈设种子 %d　 N 换一局　 1 / 2 对照摆法" % [tea,layout.round_seed]
+	var plans := ["一楼 开柜展销　 二楼 分桌品茶","一楼 集中补货　 二楼 拼桌茶叙"]
+	$HUD/Controls.text = "WASD 移动　鼠标环顾　Shift 快走　Esc 释放鼠标\n%s　 种子 %d　 N 换一局　 1 / 2 对照摆法" % [plans[layout.arrangement_index(layout.round_seed)],layout.round_seed]
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

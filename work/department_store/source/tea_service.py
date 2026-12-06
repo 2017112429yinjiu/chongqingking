@@ -1,12 +1,13 @@
 """Upper-storey tea service. Both seating plans use the same physical articles."""
 import math
+from paired_layout import new_pool, register
 
 
 def build(section, item, mesh, box, rod, turned, hit):
     section("12 Tea shop and window service")
     floor=4.2
     signs=[]
-    pool={"members":[],"slots":[],"half_turn":False,"arrangements":[[],[]]}
+    pool=new_pool()
 
     def place(name,pose):
         nonlocal origin_x,origin_z,c,s
@@ -21,12 +22,7 @@ def build(section, item, mesh, box, rod, turned, hit):
         # Model in the first pose so the editable .blend opens in the split-table plan.
         name="Tea service - "+name
         place(name,first)
-        pool["members"].append({"name":name,"home":[first[0],floor,first[1]]})
-        for i,(x,z,yaw) in enumerate((first,second)):
-            position=[x,floor,z]
-            if position not in pool["slots"]:
-                pool["slots"].append(position)
-            pool["arrangements"][i].append([pool["slots"].index(position),(yaw-first[2])%360])
+        register(pool,name,floor,first,second)
 
     origin_x=origin_z=s=0
     c=1

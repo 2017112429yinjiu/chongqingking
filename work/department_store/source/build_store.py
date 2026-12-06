@@ -19,6 +19,8 @@ sys.path.insert(0,str(ROOT / "source"))
 from build_traces import furnish
 from large_fixtures import build as build_large_fixtures
 from tea_service import build as build_tea_service
+from paired_layout import new_pool, register
+from floor_stock import build as build_floor_stock
 
 GAME = ROOT / "game"
 bpy.ops.object.select_all(action="SELECT")
@@ -28,6 +30,7 @@ scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 parts, materials, collisions = {}, {}, []
 layout_pools = {}
+floor_stock = new_pool()
 group = label = ""
 
 
@@ -566,9 +569,13 @@ for i in range(15):
     angle=(i-7)*.20
     rod((17.6+.215*math.sin(angle),1.57+.215*math.cos(angle),9.71),
         (17.6+.255*math.sin(angle),1.57+.255*math.cos(angle),9.71),.008,"ink_blue")
-for i,(x,z) in enumerate(((15,2.7),(16,2.75),(15,3.63),(18.65,11.15),(19.7,10.4))):
+carton_poses = [((18.09,-3.69,0),(15.38,-3.65,180)), ((19.10,-3.69,0),(17.87,-2.47,90)),
+                ((29.03,-5.94,0),(19.98,-3.51,180)), ((30.03,-5.94,0),(29.38,-5.96,0)),
+                ((31.03,-5.94,0),(30.38,-5.96,90))]
+for i,(first,second) in enumerate(carton_poses):
+    x,z,_=first
     item("Receiving carton stack %02d" % i)
-    movable("receiving_cartons",x,0,z,[(14.1,0,4.6),(20.8,0,9.35)] if i==0 else [],True)
+    register(floor_stock,label,0,first,second)
     for layer in range(1+i%3):
         box(x,layer*.56,z,.89,.555,.72,"carton",True)
         box(x,layer*.56+.551,z,.11,.008,.72,"tape")
@@ -986,8 +993,10 @@ def write_meshes():
 
 
 furnish(section,item,mesh,box,rod,hit)
-furniture_signs=build_large_fixtures(section,item,mesh,box,rod,turned,hit,movable,enamel_mug)
+furniture_signs=build_large_fixtures(section,item,mesh,box,rod,turned,hit,floor_stock,enamel_mug)
 tea_signs,layout_pools["tea_service"]=build_tea_service(section,item,mesh,box,rod,turned,hit)
+build_floor_stock(section,item,mesh,box,rod,turned,hit,floor_stock)
+layout_pools["ground_stock"]=floor_stock
 write_meshes()
 font=bpy.data.fonts.load(str(ROOT.parent / "assets_incoming/r20_noto/NotoSansCJKsc-Bold.otf"))
 building_signs=[

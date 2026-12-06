@@ -55,8 +55,15 @@ func capture() -> void:
 		["37_tea_service",Vector3(19.91,5.83,-6.82),Vector3(16.94,5.21,-3.87)],
 		["38_booth_tables",Vector3(16.00,5.83,-7.78),Vector3(16.01,4.99,-4.70)],
 		["39_west_booth_tea",Vector3(-28.84,5.83,10.66),Vector3(-25.68,5.06,8.25)],
+		["40_cloth_service",Vector3(-9.85,1.63,3.28),Vector3(-13.1,1.04,1.12)],
+		["41_appliance_service",Vector3(5.28,1.63,3.25),Vector3(1.63,1.10,.95)],
+		["42_incoming_west",Vector3(20.68,1.63,-.86),Vector3(17.25,1.15,-4.42)],
+		["43_incoming_east",Vector3(26.49,1.63,-1.52),Vector3(29.02,1.19,-5.84)],
 	]
+	var saved := 0
 	for view: Array in views:
+		if "--ground-stock-views" in OS.get_cmdline_user_args() and int(str(view[0]).left(2))<40:
+			continue
 		camera.fov = 52 if "exterior" in str(view[0]) else 66
 		camera.position = view[1]
 		camera.look_at(view[2])
@@ -66,5 +73,6 @@ func capture() -> void:
 		if root.get_texture().get_image().save_jpg(path,.92) != OK:
 			quit(1)
 			return
-	print("Saved ",views.size()," engine views in ",output)
+		saved+=1
+	print("Saved ",saved," engine views in ",output)
 	quit()
