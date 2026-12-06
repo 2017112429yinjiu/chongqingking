@@ -1,16 +1,13 @@
 """Real merchandise and the open positions beside it. Coordinates are Godot metres."""
 import math
 
-from paired_layout import new_pool, register
-
-
 def shelf_bay(name, kind, floor, rise, z, xs, approach):
     return (name, kind, floor, rise, [(x,z) for x in xs], (0,approach))
 
 
 def build(section,item,mesh,box,rod,turned,hit,table,crate,basin,canister,bays):
     section("14 Shelves and public amenities")
-    pool=new_pool()
+    pools={}
     evidence=[]
     seen=set()
     for name,cx,width,kind in [("Weighing pallet",17.56,4.95,"carton"),("Loading pallet",29.05,4.52,"cooler")]:
@@ -206,17 +203,18 @@ def build(section,item,mesh,box,rod,turned,hit,table,crate,basin,canister,bays):
             body(.32,.47,.25)
 
     for i,(zone,kind,floor,rise,slots,approach) in enumerate(bays):
-        count=len(slots)-1
+        category="window" if kind=="plant" else "table" if kind in ("stool","flask") or "table" in zone.lower() else "shelf" if rise else "service"
+        pool={"density":category,"kind":kind,"half_turn":kind in ("basin","tin","basket","crate","stool","carton"),
+              "members":[],"slots":[[x,floor+rise,z] for x,z in slots]}
+        pools["disguise_stock_%02d"%i]=pool
         members=[]
-        for n in range(count):
+        for n,(ax,az) in enumerate(slots):
             name="Disguise sample - "+kind if kind not in seen else "Disguise stock - %s %d"%(zone,n+1)
             seen.add(kind)
             members.append(name)
-            ax,az=slots[(n+i)%len(slots)]
-            bx,bz=slots[(n+i+1)%len(slots)]
             item(name)
-            register(pool,name,floor+rise,(ax,az,0),(bx,bz,0))
+            pool["members"].append({"name":name,"home":[ax,floor+rise,az]})
             shape(kind,ax,floor+rise,az)
         evidence.append(dict(zone=zone,kind=kind,floor=floor,rise=rise,slots=slots,
                              approach=approach,members=members))
-    return pool,evidence
+    return pools,evidence

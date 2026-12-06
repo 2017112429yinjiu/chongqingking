@@ -47,7 +47,7 @@ func _ready() -> void:
 	# Broad sky patches through the two street facades. Keep the emitters
 	# outside the panes so the sill, stock and furniture interrupt the light.
 	for position_m in [Vector3(-14,3.0,13.1),Vector3(2,3.0,13.1),Vector3(22,3.0,13.1),
-			Vector3(-13,7.2,-13.1),Vector3(2,7.2,-13.1)]:
+			Vector3(-13,7.2,-13.1),Vector3(2,7.2,-13.1),Vector3(-17,11.35,13.1),Vector3(17,11.35,-13.1)]:
 		var sky_patch := SpotLight3D.new()
 		sky_patch.position = position_m
 		sky_patch.rotation_degrees = Vector3(-19.0,0.0 if position_m.z > 0 else 180.0,0.0)
@@ -64,7 +64,7 @@ func _ready() -> void:
 
 func update_layout_label() -> void:
 	var plans := ["一楼 开柜展销　 二楼 分桌品茶","一楼 集中补货　 二楼 拼桌茶叙"]
-	$HUD/Controls.text = "WASD 移动　鼠标环顾　Shift 快走　Esc 释放鼠标\n%s　 种子 %d　 N 换一局　 1 / 2 对照摆法" % [plans[layout.arrangement_index(layout.round_seed)],layout.round_seed]
+	$HUD/Controls.text = "WASD 移动　鼠标环顾　Shift 快走　Esc 释放鼠标\n%s　 三楼 钟表文具·旅行用品　 种子 %d　 N 换一局　 1 / 2 对照" % [plans[layout.arrangement_index(layout.round_seed)],layout.round_seed]
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

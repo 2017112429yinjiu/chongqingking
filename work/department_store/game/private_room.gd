@@ -9,7 +9,7 @@ const SEARCH := 150.0
 const FRENZY := 30.0
 const REVEAL := 10.0
 const SAFE_SPOTS := [Vector3(-29,.03,-1.4),Vector3(29,.03,-1.4),Vector3(-29,4.23,-1.5),Vector3(29,4.23,-1.5),
-	Vector3(-28,.03,8.28),Vector3(27,4.23,6.0)]
+	Vector3(-28,.03,8.28),Vector3(27,4.23,6.0),Vector3(-29,8.43,-1.5),Vector3(29,8.43,-1.5)]
 
 @onready var store = $Store
 @onready var ui = $Interface
@@ -323,7 +323,8 @@ func _physics_process(delta: float) -> void:
 				set_phase("frenzy",FRENZY)
 				var living := actors.values().filter(func(a): return not a.hunter and a.hp>0)
 				if not living.is_empty():
-					broadcast_note("火力全开！一名躲藏者在%s" % ("二楼" if living.pick_random().position.y>=4 else "一楼"))
+					var storey := clampi(floori((living.pick_random().position.y+.2)/4.2),0,2)
+					broadcast_note("火力全开！一名躲藏者在%s" % ["一楼","二楼","三楼"][storey])
 			"frenzy":
 				finish_round(false,"时间到")
 				return

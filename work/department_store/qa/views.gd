@@ -64,13 +64,21 @@ func capture() -> void:
 		["46_tea_refill",Vector3(13.92,5.83,7.93),Vector3(15.0,4.98,5.38)],
 		["47_service_delivery",Vector3(26.1,5.83,.42),Vector3(29.13,4.92,-.67)],
 		["48_checkout_bin",Vector3(4.31,1.63,9.58),Vector3(3.48,.61,11.26)],
+		["49_clock_department",Vector3(-20.7,10.03,-2.24),Vector3(-15.75,9.72,-8.6)],
+		["50_periodicals",Vector3(-9.65,10.03,3.83),Vector3(-1.2,9.57,-3.09)],
+		["51_luggage",Vector3(20.45,10.03,-1.69),Vector3(14.25,9.65,-7.43)],
+		["52_umbrella",Vector3(20.26,10.03,3.59),Vector3(16.94,9.43,.78)],
+		["53_ground_goods",Vector3(6.49,1.63,-4.63),Vector3(9.51,1.03,-8.34)],
+		["54_upstairs_papers",Vector3(15.49,5.83,2.95),Vector3(19.42,5.23,1.72)],
 	]
 	var saved := 0
 	for view: Array in views:
 		var number := int(str(view[0]).left(2))
 		if "--ground-stock-views" in OS.get_cmdline_user_args() and (number<40 or number>43):
 			continue
-		if "--disguise-views" in OS.get_cmdline_user_args() and number<44:
+		if "--disguise-views" in OS.get_cmdline_user_args() and (number<44 or number>48):
+			continue
+		if "--market-views" in OS.get_cmdline_user_args() and number<49:
 			continue
 		camera.fov = 52 if "exterior" in str(view[0]) else 66
 		camera.position = view[1]
