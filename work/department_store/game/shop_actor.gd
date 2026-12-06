@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-const FORMS := {"crate":"周转筐","stool":"木矮凳","cooler":"方保温箱","hunter":"巡场员","mini":"迷你伪装师"}
+const Catalog = preload("res://disguise_catalog.gd")
 var peer_id: int
 var form := ""
 var job := ""
@@ -28,6 +28,7 @@ var samples: Dictionary
 var target_position := Vector3.ZERO
 var strokes: Array = []
 var paint_face: MeshInstance3D
+var model_offset := Vector3.ZERO
 
 
 func setup(id: int, library: Dictionary) -> void:
@@ -84,9 +85,10 @@ func dress(kind: String, color: Color) -> void:
 		var original: MeshInstance3D = samples[kind]
 		var prop := MeshInstance3D.new()
 		prop.mesh = original.mesh
-		prop.basis = original.global_basis.orthonormalized()
+		prop.basis = original.basis.orthonormalized()
 		var bounds: AABB = prop.transform*prop.mesh.get_aabb()
 		prop.position = -Vector3(bounds.get_center().x,bounds.position.y,bounds.get_center().z)
+		model_offset = prop.position-original.position
 		visual.add_child(prop)
 		extent = bounds.size
 		var shape := BoxShape3D.new()
@@ -109,21 +111,16 @@ func set_strokes(lines: Array) -> void:
 		surface.material = mat
 		paint_face.mesh = surface
 		visual.add_child(paint_face)
-		match form:
-			"stool":
-				surface.size=Vector2(.42,.39)
-				paint_face.rotation.x=-PI/2
-				paint_face.position.y=extent.y+.001
-			"crate":
-				surface.size=Vector2(.36,.22)
-				paint_face.rotation.y=PI/2
-				paint_face.position=Vector3(extent.x/2+.001,.175,0)
-			"cooler":
-				surface.size=Vector2(.48,.27)
-				paint_face.position=Vector3(0,.21,.246)
-			"mini":
-				surface.size=Vector2(.041,.053)
-				paint_face.position=Vector3(0,.103,.0142)
+		if form=="mini":
+			surface.size=Vector2(.041,.053)
+			paint_face.position=Vector3(0,.103,.0142)
+		else:
+			var article: Dictionary = Catalog.ITEMS[form]
+			surface.size=article.size
+			paint_face.position=model_offset+article.face
+			var normal: Vector3=article.get("normal",Vector3.BACK)
+			if normal==Vector3.UP: paint_face.rotation.x=-PI/2
+			elif normal==Vector3.RIGHT: paint_face.rotation.y=PI/2
 	var im := Image.create(128,128,false,Image.FORMAT_RGBA8)
 	im.fill(Color.TRANSPARENT)
 	for stroke: Array in lines:

@@ -21,6 +21,7 @@ from large_fixtures import build as build_large_fixtures
 from tea_service import build as build_tea_service
 from paired_layout import new_pool, register
 from floor_stock import build as build_floor_stock
+from disguise_stock import build as build_disguises, shelf_bay
 
 GAME = ROOT / "game"
 bpy.ops.object.select_all(action="SELECT")
@@ -31,6 +32,7 @@ scene.unit_settings.system = "METRIC"
 parts, materials, collisions = {}, {}, []
 layout_pools = {}
 floor_stock = new_pool()
+hide_bays = []
 group = label = ""
 
 
@@ -108,6 +110,7 @@ finish("radio trim",(.36,.27,.15),rough=.44)
 finish("radio bezel",(.023,.024,.021),rough=.43)
 finish("tube glass",(.12,.185,.159),rough=.19,metal=.22)
 finish("stove glaze",(.16,.26,.23),rough=.43)
+finish("public_signs",(.80,.74,.59),rough=.82)
 finish("kettle copper",(.50,.234,.083),rough=.31,metal=.70)
 finish("bamboo",(.43,.285,.125),rough=.57)
 finish("pastry",(.67,.40,.17),rough=.88)
@@ -512,6 +515,7 @@ def counter(x,z,index):
              for dx,dz in ((-1,-1),(1,-1),(1,1),(-1,1))]
     mesh(corners,CUBE[1:],"glass")
     hit(x,.55,z,4,.65,1.1)
+    hit(x,.914,z,4.04,.052,1.10)
     for dx in (-1.94,0,1.94):
         for dz in (-.53,.53):
             box(x+dx,.22,z+dz,.065,.67,.065,"wood")
@@ -524,8 +528,8 @@ def counter(x,z,index):
     box(x,.28,z,3.9,.045,1.03,"wood")
     for n in range(3):
         item("Display %02d stock %02d" % (index,n))
-        xx=x-1.25+n*1.2
-        movable("counter_tops",xx,.94,z,half_turn=True)
+        xx=x-1.41+n*.94
+        movable("counter_tops_%02d"%index,xx,.94,z,[(x+1.41,.94,z)] if n==0 else [],half_turn=True)
         if index%3==0:
             basket(xx,.94,z)
             if n==1:
@@ -535,25 +539,29 @@ def counter(x,z,index):
         else:
             canister(xx,.94,z,"biscuit" if n!=1 else "tea_tin")
         item("Cabinet tray %02d %02d" % (index,n))
+        xx=x-1.25+n*1.2
         movable("inside_counters",xx,.325,z,half_turn=True)
         cabinet_lot(xx,z,(index*3+n)%7)
 
 
 for i,(x,z) in enumerate([(x,z) for z in (4.4,8.5) for x in (-15,-8,-1,6)]):
     counter(x,z,i)
-for x in (-14,-5,4):
+for x,form in [(-14,"crate"),(-5,"tin"),(4,"basin")]:
     item("Wall shelves "+str(x))
     for h in (.18,.83,1.47,2.12):
-        box(x,h,-10.95,5.8,.10,.7,"wood")
+        box(x,h,-10.95,5.8,.10,.80,"wood",True)
     for dx in (-2.82,2.82):
-        box(x+dx,0,-10.95,.12,2.36,.72,"wood")
-    hit(x,1.14,-10.95,5.8,2.28,.72)
+        box(x+dx,0,-10.95,.12,2.36,.80,"wood",True)
+    hide_bays.append(shelf_bay("Wall "+str(x),form,0,.28,-10.95,[x-1.15,x-.20,x+.86],1))
     for dx in (-2,-1,0,1,2):
         for h in (.28,.93,1.57):
+            if (h==.28 and dx<2) or (h==.93 and dx in (0,1)) or (h==1.57 and dx==-1):
+                continue
             if dx%2:
                 canister(x+dx,h,-10.94,"tea_tin" if h==.93 else "biscuit")
+                hit(x+dx,h+.15,-10.94,.45,.30,.45)
             else:
-                box(x+dx,h,-10.94,.44,.35,.46,"carton")
+                box(x+dx,h,-10.94,.44,.35,.46,"carton",True)
 
 section("05 Receiving room and passage")
 item("Receiving partitions with interior openings")
@@ -701,20 +709,31 @@ section("09 Department stock by aisle")
 inventory = {}
 
 
-def stock_rack(name,x,base,z,rows,assortment,bays=9):
+def stock_rack(name,x,base,z,rows,assortment,form,bays=9):
     item(name)
     width=bays*.50+.20
-    for dx in (-width/2+.05,width/2-.05):
+    split=(bays//2+1-bays/2)*.50
+    wing_top=.65
+    for dx in (-width/2+.05,split,width/2-.05):
         for dz in (-.49,.49):
-            box(x+dx,base,z+dz,.075,rows*.49+.16,.075,"frame")
+            box(x+dx,base,z+dz,.075,wing_top if dx<split else rows*.49+.16,.075,"frame",True)
+    lo=x-width/2+.48
+    hi=x+split-.45
+    slots=[lo,hi] if hi-lo<1.55 else [lo,(lo+hi)/2,hi]
+    hide_bays.append(shelf_bay(name,form,base,wing_top,z,slots,1))
     count=0
     for row in range(rows):
         shelf=base+.16+row*.49
-        box(x,shelf-.07,z,width,.07,1.07,"wood")
+        start=split if row>1 else -width/2
+        length=width/2-start
+        cx=x+start+length/2
+        box(cx,shelf-.07,z,length,.07,1.07,"wood",True)
         for dz in (-.52,.52):
-            box(x,shelf-.055,z+dz,width,.052,.022,"brass")
+            box(cx,shelf-.055,z+dz,length,.052,.022,"brass")
         for bay in range(bays):
             xx=x+(bay-(bays-1)/2)*.50
+            if (row>=1 and xx<x+split) or (row+bay*2)%7==2:
+                continue
             kind=assortment[(row+bay//3)%len(assortment)]
             for side in (-1,1):
                 zz=z+side*.25
@@ -734,17 +753,18 @@ def stock_rack(name,x,base,z,rows,assortment,bays=9):
                     for n in range(2):
                         printed_pack(xx,shelf+n*.15,zz,.42,.15,.37,kind)
                     count+=2
-    hit(x,base+(shelf-base+.36)/2,z,width,shelf-base+.36,1.08)
+                height={"cup":.186,"linen":.252,"biscuit":.30,"tea_tin":.30}.get(kind,.30)
+                hit(xx,shelf+height/2,zz,.45,height,.45)
     inventory[name]=count
 
 
-stock_rack("Soap and household paper aisle",-13,0,-5.5,3,("soap","match","linen"))
-stock_rack("Tea and bakery aisle",-5,0,-5.5,3,("tea_tin","cake","biscuit"))
-stock_rack("Enamel and sundries aisle",4,0,-5.5,3,("cup","linen","soap"))
-stock_rack("Receiving sorted dispatch",28.5,0,3.1,3,("cake","soap","match"),7)
-stock_rack("Upper tea service sideboard",-19.6,4.2,-9.8,3,("cup","tea_tin","biscuit"),6)
-stock_rack("Tea room spare linen",16.9,4.2,4.65,3,("linen","cup","tea_tin"),7)
-stock_rack("High entrance gift counter",-30.65,4.2,4.8,3,("tea_tin","cake","biscuit"),4)
+stock_rack("Soap and household paper aisle",-13,0,-5.5,3,("soap","match","linen"),"basin")
+stock_rack("Tea and bakery aisle",-5,0,-5.5,3,("tea_tin","cake","biscuit"),"tin")
+stock_rack("Enamel and sundries aisle",4,0,-5.5,3,("cup","linen","soap"),"basket")
+stock_rack("Receiving sorted dispatch",28.5,0,3.1,3,("cake","soap","match"),"crate",7)
+stock_rack("Upper tea service sideboard",-19.6,4.2,-9.8,3,("cup","tea_tin","biscuit"),"tin",6)
+stock_rack("Tea room spare linen",16.9,4.2,4.65,3,("linen","cup","tea_tin"),"flask",7)
+stock_rack("High entrance gift counter",-30.65,4.2,4.8,3,("tea_tin","cake","biscuit"),"basket",4)
 
 for x,z,name in [(28.5,9.1,"Incoming parcels"),(16.6,-8.8,"Transit reserves")]:
     item(name)
@@ -933,8 +953,8 @@ mesh(ground,faces,"bank")
 
 
 def write_meshes():
-    small_stock={entry["name"] for pool in ("counter_tops","tea_tableware")
-                 for entry in layout_pools[pool]["members"]}
+    small_stock={entry["name"] for name,pool in layout_pools.items()
+                 if name.startswith("counter_tops_") or name=="tea_tableware" for entry in pool["members"]}
     for (collection,name),(verts,faces,slots,face_uvs) in parts.items():
         bounds = list(zip(*verts))
         origin = Vector([(max(axis)+min(axis))/2 for axis in bounds])
@@ -997,6 +1017,14 @@ furniture_signs=build_large_fixtures(section,item,mesh,box,rod,turned,hit,floor_
 tea_signs,layout_pools["tea_service"]=build_tea_service(section,item,mesh,box,rod,turned,hit)
 build_floor_stock(section,item,mesh,box,rod,turned,hit,floor_stock)
 layout_pools["ground_stock"]=floor_stock
+layout_pools["disguise_stock"],rehearsal=build_disguises(section,item,mesh,box,rod,turned,hit,
+    table,basket,enamel_basin,canister,hide_bays)
+for i in range(8):
+    pool=layout_pools["counter_tops_%02d"%i]
+    rehearsal.append(dict(zone="Glass counter %02d"%i,kind=("crate","basin","tin")[i%3],
+        floor=0,rise=.94,approach=[0,1],footboard=True,slots=[[x,z] for x,y,z in pool["slots"]],
+        members=[entry["name"] for entry in pool["members"]]))
+(ROOT/"qa/disguise_bays.json").write_text(json.dumps(rehearsal,indent=2)+"\n",encoding="utf-8")
 write_meshes()
 font=bpy.data.fonts.load(str(ROOT.parent / "assets_incoming/r20_noto/NotoSansCJKsc-Bold.otf"))
 building_signs=[

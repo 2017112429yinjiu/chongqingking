@@ -213,7 +213,8 @@ func verify_placement() -> void:
 	supports.collision_mask = 0
 	current_scene.add_child(supports)
 	for node in current_scene.get_node("Whitebox").find_children("*","MeshInstance3D",true,false):
-		if str(node.name).begins_with("Display counter") or str(node.name).begins_with("Tea table ") or node.name in ["Ground floor","Upper slab with atrium and stair wells"]:
+		var is_shelf := str(node.name).begins_with("Wall shelves ") or str(node.name).begins_with("Store fitting - High pallet rack") or str(node.name).begins_with("Disguise display - ")
+		if is_shelf or str(node.name).begins_with("Display counter") or str(node.name).begins_with("Tea table ") or node.name in ["Ground floor","Upper slab with atrium and stair wells","Soap and household paper aisle","Tea and bakery aisle","Enamel and sundries aisle","Receiving sorted dispatch","Upper tea service sideboard","Tea room spare linen","High entrance gift counter"]:
 			var shape := CollisionShape3D.new()
 			shape.shape = node.mesh.create_trimesh_shape()
 			supports.add_child(shape)

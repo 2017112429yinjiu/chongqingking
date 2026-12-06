@@ -96,7 +96,7 @@ func play(delta: float) -> void:
 		last_action=-5
 		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,
 			"seed":room.store.layout.round_seed,"store_plan":room.store.layout.arrangement_index(room.store.layout.round_seed),
-			"ground_stock":actual_layout("ground_stock"),"actual":actual_layout(),
+			"ground_stock":actual_layout("ground_stock"),"disguise_stock":actual_layout("disguise_stock"),"actual":actual_layout(),
 			"manifest":JSON.stringify(room.store.layout.placements).sha256_text()})
 	if room.phase=="result" and result_seen!=room.round_no:
 		result_seen=room.round_no

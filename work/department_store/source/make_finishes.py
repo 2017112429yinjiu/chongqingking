@@ -226,6 +226,24 @@ def tea_papers():
         image.save(OUT/f"{name}_color.jpg",quality=95,subsampling=0)
 
 
+def public_signs():
+    image=Image.new("RGB",(512,512),(223,215,187))
+    draw=ImageDraw.Draw(image)
+    for col,row,header,lines,ink in [
+        (0,0,"山城百货",("一楼　日用百货","二楼　茶座休息"),(36,69,57)),
+        (1,0,"废物箱",("请踏下方踏板",),(39,70,66)),
+        (0,1,"万年青",("避强光　勤拭叶",),(61,85,55)),
+        (1,1,"收货交接",("点件　核单","拆箱后收好包材"),(119,62,41))]:
+        x,y=col*256,row*256
+        draw.rectangle((x+7,y+7,x+248,y+248),outline=ink,width=4)
+        draw.rectangle((x+13,y+13,x+242,y+242),outline=ink,width=1)
+        draw.text((x+128,y+75),header,font=ImageFont.truetype(str(FONT),44),fill=ink,anchor="mm")
+        draw.line((x+33,y+113,x+223,y+113),fill=ink,width=3)
+        for j,line in enumerate(lines):
+            draw.text((x+128,y+153+j*37),line,font=ImageFont.truetype(str(FONT),24),fill=ink,anchor="mm")
+    image.save(OUT/"public_signs_color.jpg",quality=94,subsampling=0)
+
+
 if __name__ == "__main__":
     materials()
     wall_tiles()
@@ -234,4 +252,5 @@ if __name__ == "__main__":
     split_bamboo()
     cloth_bolts()
     tea_papers()
+    public_signs()
     (OUT/"sources.json").write_text(json.dumps(SOURCES,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

@@ -212,8 +212,12 @@ func _process(delta: float) -> void:
 	elif aiming:
 		room.ui.action_label.text = "WASD 移动　左键贴标　有效距离 15 米　Esc 菜单"
 	else:
+		var kind: String = me.form if me else room.own_form
+		var article: Dictionary = Actor.Catalog.ITEMS.get(kind,{})
 		room.ui.action_label.text = "%s　WASD 移动　空格跳　R 转向　E %s　F 技能　P 补画" % [
-			Actor.FORMS.get(me.form if me else room.own_form,"物品"),"起身" if me and me.locked else "落位"]
+			article.get("title","迷你伪装师" if kind=="mini" else "物品"),"起身" if me and me.locked else "落位"]
+		if room.phase=="hide" and not article.is_empty() and not (me and me.locked):
+			room.ui.action_label.text += "\n常见摆放　"+str(article.hint)
 	room.ui.hint.text = room.hint_text if room.hint_time>0 else ""
 
 
