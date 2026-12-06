@@ -204,6 +204,28 @@ def cloth_bolts():
         save(name,colour,"color")
 
 
+def tea_papers():
+    noise=np.random.default_rng(120604)
+    for name,title,ink in [("tea_paper_red","普洱茶饼",(135,53,36)),("tea_paper_green","山城沱茶",(52,90,63))]:
+        grain=noise.normal(0,2.6,(384,384,1))
+        image=Image.fromarray(np.uint8(np.clip(np.array([223,202,154])+grain,0,255)))
+        draw=ImageDraw.Draw(image)
+        for edge,pen in [(14,4),(25,2),(49,1)]:
+            draw.ellipse((edge,edge,383-edge,383-edge),outline=ink,width=pen)
+        for j in range(36):
+            angle=j*np.pi/18
+            draw.line([(192+r*np.cos(angle),192+r*np.sin(angle)) for r in (151,159)],fill=ink,width=2)
+        def print_line(y,text,size):
+            draw.text((192,y),text,font=ImageFont.truetype(str(FONT),size),fill=ink,anchor="mm")
+        print_line(91,"山 城 茶 庄",27)
+        print_line(170,title,58)
+        for y in (224,231):
+            draw.line((92,y,292,y),fill=ink,width=2)
+        print_line(257,"精 制 紧 压 茶",20)
+        print_line(291,"净重  三五七克",14)
+        image.save(OUT/f"{name}_color.jpg",quality=95,subsampling=0)
+
+
 if __name__ == "__main__":
     materials()
     wall_tiles()
@@ -211,4 +233,5 @@ if __name__ == "__main__":
     shop_finishes()
     split_bamboo()
     cloth_bolts()
+    tea_papers()
     (OUT/"sources.json").write_text(json.dumps(SOURCES,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

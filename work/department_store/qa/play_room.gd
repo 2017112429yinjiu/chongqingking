@@ -94,7 +94,7 @@ func play(delta: float) -> void:
 		skill_sent=false
 		last_action=-5
 		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,
-			"seed":room.store.layout.round_seed,"actual":actual_layout(),
+			"seed":room.store.layout.round_seed,"tea_plan":room.store.layout.tea_plan(room.store.layout.round_seed),"actual":actual_layout(),
 			"manifest":JSON.stringify(room.store.layout.placements).sha256_text()})
 	if room.phase=="result" and result_seen!=room.round_no:
 		result_seen=room.round_no

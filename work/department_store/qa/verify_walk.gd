@@ -132,6 +132,56 @@ func traverse(label: String, points: Array) -> void:
 	check(label,true,points.size())
 
 
+func inspect_tea_seats() -> void:
+	var layout = current_scene.layout
+	var gap := []
+	var facing := {}
+	for pair in [["Counter","West booth"],["Window west","Window east"]]:
+		var first: Vector3 = layout.poses["Tea service - "+pair[0]+" tea table"].position
+		var second: Vector3 = layout.poses["Tea service - "+pair[1]+" tea table"].position
+		gap.append(first.distance_to(second))
+		for title: String in pair:
+			var table: Vector3 = layout.poses["Tea service - "+title+" tea table"].position
+			for number in [1,2]:
+				var label := "Tea service - "+title+" chair "+str(number)
+				var chair: StaticBody3D = layout.poses[label]
+				for child in chair.get_children():
+					if child is CollisionShape3D and is_equal_approx(child.shape.size.y,.41):
+						var front: Vector3 = chair.global_position-child.global_position
+						front.y = 0
+						facing[label] = front.normalized().dot((table-chair.position).normalized())
+	var together: bool = layout.tea_plan(layout.round_seed)==1
+	var spacing_ok: bool = (absf(gap[0]-1.17)<.01 and absf(gap[1]-1.17)<.01) if together else minf(gap[0],gap[1])>3.0
+	check("tea tables joined or dispersed",spacing_ok,{"joined":together,"centres_m":gap})
+	check("eight bamboo chairs face their tea table",facing.size()==8 and facing.values().min()>.95,facing)
+
+
+func walk_tea_service(west: bool, origin: Vector3) -> void:
+	var joined: bool = current_scene.layout.tea_plan(current_scene.layout.round_seed)==1
+	var route: Array
+	if west:
+		route=[Vector3(-21.15,4.2,1.1),Vector3(-23.18,4.2,1.38),Vector3(-27.4,4.2,1.38),
+			Vector3(-21.15,4.2,1.1),Vector3(-21.6,4.2,5.6),Vector3(-25.78,4.2,5.6),
+			Vector3(-25.78,4.2,5.34),Vector3(-25.78,4.2,5.6),Vector3(-29.25,4.2,5.60),
+			Vector3(-29.66,4.2,7.52),Vector3(-29.66,4.2,8.65),Vector3(-29.2,4.2,10.65),
+			Vector3(-22.35,4.2,10.65),Vector3(-22.68,4.2,8.50),Vector3(-21.6,4.2,5.6),Vector3(-21.15,4.2,1.1)]
+	else:
+		route=[Vector3(11.5,4.2,-2.12),Vector3(16.15,4.2,-2.12),Vector3(19.99,4.2,-2.12),
+			Vector3(19.99,4.2,-4.43)]
+		if joined:
+			route.append_array([Vector3(19.99,4.2,-5.19),Vector3(17.79,4.2,-5.19),Vector3(19.99,4.2,-5.19)])
+		else:
+			route.append_array([Vector3(18.18,4.2,-4.43),Vector3(19.99,4.2,-4.43)])
+		route.append_array([Vector3(20.49,4.2,-6.60),Vector3(20.49,4.2,-10.94),
+			Vector3(16.0,4.2,-10.94),Vector3(16.0,4.2,-6.60),Vector3(11.5,4.2,-6.60)])
+	route.push_front(origin)
+	route.append(origin)
+	var label := "counter to kettle and west seats" if west else "pastry service to window seats"
+	await traverse(label+" outbound",route)
+	route.reverse()
+	await traverse(label+" return",route)
+
+
 func verify_placement() -> void:
 	var layout = current_scene.layout
 	var supports := StaticBody3D.new()
@@ -244,10 +294,12 @@ func run() -> void:
 			if layout_checks and side=="forward" and reached==17:
 				await traverse("tea tables cross aisle", [Vector3(-15,4.2,-6.65),Vector3(8.9,4.2,-6.65),target])
 			if layout_checks and side=="forward" and reached==14:
+				await walk_tea_service(true,target)
 				await traverse("tea bar and west booth loop", [Vector3(-21.15,4.2,1.1),
 					Vector3(-21.6,4.2,5.6),Vector3(-29.2,4.2,5.6),Vector3(-29.2,4.2,10.65),
 					Vector3(-22.35,4.2,10.65),Vector3(-21.6,4.2,5.6),Vector3(-21.15,4.2,1.1),target])
 			if layout_checks and side=="forward" and reached==19:
+				await walk_tea_service(false,target)
 				await traverse("window booth loop and service stair approach", [Vector3(11.5,4.2,-6.6),
 					Vector3(16.0,4.2,-6.6),Vector3(16.0,4.2,-10.94),Vector3(20.49,4.2,-10.94),
 					Vector3(20.49,4.2,-6.6),Vector3(20.49,4.2,-1.3),target])
@@ -270,6 +322,7 @@ func run() -> void:
 		aisles.reverse()
 		await traverse("counter ends and delivery bays reverse",aisles)
 		await verify_placement()
+		inspect_tea_seats()
 	check("vertical movement continuous", max_step < .21, max_step)
 	await push_boundary("low shutter", Vector3(-22,.02,10.0), Vector3.BACK,12)
 	await push_boundary("high street glazed door", Vector3(-26,4.22,-10.25), Vector3.FORWARD,12)

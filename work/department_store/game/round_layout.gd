@@ -8,6 +8,10 @@ var placements: Array[Dictionary] = []
 var round_seed: int
 
 
+func tea_plan(value: int) -> int:
+	return 1 - posmod(value,2)
+
+
 func point(coords: Array) -> Vector3:
 	return Vector3(coords[0],coords[1],coords[2])
 
@@ -30,6 +34,13 @@ func deal(value: int) -> Array[Dictionary]:
 	var items: Array[Dictionary] = []
 	for pool_id: String in POOLS.data:
 		var pool: Dictionary = POOLS.data[pool_id]
+		if pool.has("arrangements"):
+			var arrangement: Array = pool.arrangements[tea_plan(value)]
+			for i in range(pool.members.size()):
+				var slot := int(arrangement[i][0])
+				items.append({"pool":pool_id, "object":pool.members[i].name, "slot":slot,
+					"position_m":pool.slots[slot], "yaw_degrees":int(arrangement[i][1])})
+			continue
 		var order := range(pool.slots.size())
 		for i in range(order.size()-1,0,-1):
 			var j := rng.randi_range(0,i)
@@ -47,7 +58,7 @@ func deal(value: int) -> Array[Dictionary]:
 func changed_pools(next: Array[Dictionary]) -> int:
 	var changed := {}
 	for i in range(next.size()):
-		if next[i].slot != placements[i].slot:
+		if next[i].slot != placements[i].slot or next[i].yaw_degrees != placements[i].yaw_degrees:
 			changed[next[i].pool] = true
 	return changed.size()
 
@@ -69,7 +80,7 @@ func apply_placements(value: int, authoritative: Array) -> void:
 
 func next_round() -> void:
 	var next := randi()
-	while changed_pools(deal(next)) < 2:
+	while tea_plan(next)==tea_plan(round_seed) or changed_pools(deal(next)) < 2:
 		next = randi()
 	start_round(next)
 
