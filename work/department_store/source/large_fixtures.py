@@ -1,8 +1,9 @@
 """Large shop fittings, in metres. Coordinates are east, height, south."""
 import math
+from paired_layout import register
 
 
-def build(section, start_item, mesh, box, rod, turned, hit, movable, mug):
+def build(section, start_item, mesh, box, rod, turned, hit, floor_stock, mug):
     section("11 Sales furniture and service bays")
     signs=[]
     fabrics=("bolt_indigo","bolt_madder","bolt_jade","bolt_ochre")
@@ -242,9 +243,12 @@ def build(section, start_item, mesh, box, rod, turned, hit, movable, mug):
                         box(cx+w*dx*.64,bottom,z+.543,.033,height,.005,"tape")
                         box(cx+w*dx*.64,bottom+height,z,.033,.005,1.08,"tape")
                     box(cx-.15,bottom+.18,z+.546,.19,.11,.008,"wares")
-    for i,(x,z) in enumerate(((23.78,3.20),(18.30,-2.96))):
-        item("Goods lift roll cage "+str(i+1))
-        movable("goods_roll_cages",x,0,z,[(27.60,0,.49)] if i==0 else [],True)
+    cages=[((16.15,-3.55,0),(16.94,-3.60,0)),((27.64,-5.65,0),(18.80,-3.60,0))]
+    for i,(first,second) in enumerate(cages):
+        x,z,_=first
+        name="Goods lift roll cage "+str(i+1)
+        item(name)
+        register(floor_stock,"Store fitting - "+name,0,first,second)
         for dx in (-.59,.59):
             for dz in (-.42,.42):
                 rod((x+dx-.045,.115,z+dz),(x+dx+.045,.115,z+dz),.115,"radio bezel",14)

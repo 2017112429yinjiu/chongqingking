@@ -132,6 +132,30 @@ func traverse(label: String, points: Array) -> void:
 	check(label,true,points.size())
 
 
+func gauge_shop_aisles() -> void:
+	for x: float in [-14.0,.90]:
+		var p := Vector3(x,.50,2.80)
+		var merchandise := ray(p,p+Vector3.FORWARD*2.4)
+		var glass_counter := ray(p,p+Vector3.BACK*2.4)
+		var width := 0.0
+		if not merchandise.is_empty() and not glass_counter.is_empty():
+			width = glass_counter.position.z-merchandise.position.z
+		check("counter clearance at half a metre high",width>1.2,{"x_m":x,"width_m":width})
+
+
+func walk_to_cages(origin: Vector3) -> void:
+	var layout = current_scene.layout
+	for n in [1,2]:
+		var cage: Vector3 = layout.poses["Store fitting - Goods lift roll cage "+str(n)].position
+		var approach := cage+Vector3.BACK*.96
+		if cage.x>26:
+			# The pallet stands on the right of this cage in the east bay.
+			approach.x-=.43
+		var lane := Vector3(approach.x,0,-1.50)
+		var waypoints := [origin,lane,approach,lane,origin]
+		await traverse("service stair to open face of cage "+str(n)+" and back",waypoints)
+
+
 func inspect_tea_seats() -> void:
 	var layout = current_scene.layout
 	var gap := []
@@ -150,14 +174,14 @@ func inspect_tea_seats() -> void:
 						var front: Vector3 = chair.global_position-child.global_position
 						front.y = 0
 						facing[label] = front.normalized().dot((table-chair.position).normalized())
-	var together: bool = layout.tea_plan(layout.round_seed)==1
+	var together: bool = layout.arrangement_index(layout.round_seed)==1
 	var spacing_ok: bool = (absf(gap[0]-1.17)<.01 and absf(gap[1]-1.17)<.01) if together else minf(gap[0],gap[1])>3.0
 	check("tea tables joined or dispersed",spacing_ok,{"joined":together,"centres_m":gap})
 	check("eight bamboo chairs face their tea table",facing.size()==8 and facing.values().min()>.95,facing)
 
 
 func walk_tea_service(west: bool, origin: Vector3) -> void:
-	var joined: bool = current_scene.layout.tea_plan(current_scene.layout.round_seed)==1
+	var joined: bool = current_scene.layout.arrangement_index(current_scene.layout.round_seed)==1
 	var route: Array
 	if west:
 		route=[Vector3(-21.15,4.2,1.1),Vector3(-23.18,4.2,1.38),Vector3(-27.4,4.2,1.38),
@@ -238,8 +262,8 @@ func preview_keys() -> void:
 		var before: Array = layout.placements
 		var occupied: bool = scenario[1]
 		if occupied:
-			# The A trolley occupies this point. Switching must recover safely.
-			player.position = Vector3(20,0,2.35)
+			# The cutting table occupies this point in A. Switching must recover safely.
+			player.position = Vector3(-13.46,0,1.92)
 		var previous := player.position
 		var event := InputEventKey.new()
 		event.physical_keycode = key
@@ -304,10 +328,26 @@ func run() -> void:
 					Vector3(16.0,4.2,-6.6),Vector3(16.0,4.2,-10.94),Vector3(20.49,4.2,-10.94),
 					Vector3(20.49,4.2,-6.6),Vector3(20.49,4.2,-1.3),target])
 			if layout_checks and side=="forward" and reached==4:
+				var counters := [target,Vector3(-18.72,0,-1.50),Vector3(-18.72,0,2.80),
+					Vector3(-10.9,0,2.80),Vector3(-10.9,0,6.55),Vector3(-4.5,0,6.55),
+					Vector3(-4.5,0,2.80),Vector3(2.55,0,2.80),Vector3(2.55,0,6.55),
+					Vector3(9.62,0,6.55),Vector3(9.62,0,2.80),Vector3(9.62,0,-1.50),target]
+				await traverse("cloth, wireless and three cross-counter aisles outbound",counters)
+				counters.reverse()
+				await traverse("cloth, wireless and three cross-counter aisles return",counters)
 				await traverse("both sides of new sales islands", [Vector3(-18.72,0,-1.5),
 					Vector3(9.18,0,-1.50),Vector3(9.62,0,2.74),Vector3(-18.72,0,2.74),
 					Vector3(-18.72,0,-1.50),target])
 			if layout_checks and side=="forward" and reached==27:
+				await walk_to_cages(target)
+				var delivery := [target,Vector3(21.04,0,-1.50),Vector3(16.08,0,-1.50),
+					Vector3(14.20,0,-1.50),Vector3(14.20,0,-4.05),Vector3(14.20,0,-1.50),
+					Vector3(26.72,0,-1.50),Vector3(26.72,0,-4.45),Vector3(26.72,0,-1.50),
+					Vector3(22.875,0,-1.50),Vector3(22.875,2.10,-7.94),Vector3(25.125,2.10,-7.94),
+					Vector3(25.125,4.20,-1.60)]
+				await traverse("two receiving bays to service stair upper landing",delivery)
+				delivery.reverse()
+				await traverse("service stair descent to both receiving bays",delivery)
 				await traverse("both sides of the reserve rack", [Vector3(21.04,0,-1.56),
 					Vector3(21.04,0,-7.13),Vector3(14.20,0,-7.13),Vector3(14.20,0,-1.56),target])
 			reached += 1
@@ -323,12 +363,14 @@ func run() -> void:
 		await traverse("counter ends and delivery bays reverse",aisles)
 		await verify_placement()
 		inspect_tea_seats()
+		gauge_shop_aisles()
 	check("vertical movement continuous", max_step < .21, max_step)
 	await push_boundary("low shutter", Vector3(-22,.02,10.0), Vector3.BACK,12)
 	await push_boundary("high street glazed door", Vector3(-26,4.22,-10.25), Vector3.FORWARD,12)
 	await push_boundary("loading double door", Vector3(26,.02,10.0), Vector3.BACK,12)
 	await push_boundary("ground shop window", Vector3(-4,.02,10.0), Vector3.BACK,12)
-	await push_boundary("upper tea window", Vector3(4,4.22,-10.20), Vector3.FORWARD,12)
+	# Aim through the same window bay, beside every possible basket position.
+	await push_boundary("upper tea window", Vector3(5.65,4.22,-10.20), Vector3.FORWARD,12)
 	await push_boundary("upper end window", Vector3(30,4.22,5), Vector3.RIGHT,32)
 	await push_boundary("atrium guard", Vector3(-4,4.22,.45), Vector3.BACK,2)
 	audit_shell()
