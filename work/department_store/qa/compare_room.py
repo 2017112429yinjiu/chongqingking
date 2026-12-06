@@ -44,6 +44,11 @@ def review(where):
                 assert all(any(stage=="frenzy" for stage,_ in rows(log,"phase",number)) for log in logs)
             result.update(reason=s["reason"],hunter_hp=seeker["hp"],scores=[v["points"] for v in s["lines"]])
         rounds.append(result)
+        if "disguise_stock" in players[0]:
+            layout=players[0]["disguise_stock"]
+            assert all(p["disguise_stock"]==layout for p in players)
+            if len(rounds)>1: assert rounds[-2]["disguise_stock_sha256"]!=layout
+            result["disguise_stock_sha256"]=layout
         if "store_plan" in players[0]:
             plan=players[0]["store_plan"]
             ground=players[0]["ground_stock"]

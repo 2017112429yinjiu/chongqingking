@@ -234,7 +234,12 @@ def build(section, start_item, mesh, box, rod, turned, hit, floor_stock, mug):
                     continue
                 w=width*.43
                 box(xx,h+.09,z,w,.083,1.26,"wood",True)
+                if level==0 and bay==-1:
+                    # The low pallet takes loose incoming stock and a player-sized vacancy.
+                    continue
                 for col in (-1,1):
+                    if level==2 and bay==1 and col==-1:
+                        continue
                     cx=xx+col*w*.246
                     bottom=h+.173
                     height=(.62,.81,.55)[(level+(1 if col>0 else 0))%3]

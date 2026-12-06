@@ -3,7 +3,7 @@ extends Node3D
 const Actor = preload("res://shop_actor.gd")
 const PORT := 24735
 const VERSION := "department_store_lan_01"
-const FORMS := ["crate","stool","cooler"]
+const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
 const SEARCH := 150.0
 const FRENZY := 30.0
@@ -45,9 +45,10 @@ func _ready() -> void:
 	store.get_node("Walker").process_mode = Node.PROCESS_MODE_DISABLED
 	store.get_node("Walker/BodyShape").disabled = true
 	store.get_node("HUD").hide()
-	library = {"crate":store.find_child("Display 00 stock 00",true,false),
-		"stool":store.find_child("Tea stool 00 A",true,false),
-		"cooler":store.find_child("Receiving cooler 00",true,false)}
+	for kind: String in Catalog.ITEMS:
+		var sample := store.find_child("Disguise sample - "+kind,true,false) as MeshInstance3D
+		assert(sample!=null,"Missing real article for "+kind)
+		if sample: library[kind]=sample
 	view.attach(self)
 	ui.host_pressed.connect(create_room)
 	ui.join_pressed.connect(join_room)
@@ -234,7 +235,7 @@ func begin_round() -> void:
 		actor.hunter = i<hunters
 		actor.job = "杀意感知" if actor.hunter else ["伪装师","逃生专家"].pick_random()
 		actor.hp = 100 if actor.hunter else 60
-		actor.dress("hunter" if actor.hunter else FORMS.pick_random(),Color("#55796b"))
+		actor.dress("hunter" if actor.hunter else library.keys().pick_random(),Color("#55796b"))
 		if actor.hunter:
 			actor.position = Vector3(-25.65-(i%2)*1.1,.025,8.28+(i/2)*.8)
 		else:

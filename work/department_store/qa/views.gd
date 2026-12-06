@@ -59,10 +59,18 @@ func capture() -> void:
 		["41_appliance_service",Vector3(5.28,1.63,3.25),Vector3(1.63,1.10,.95)],
 		["42_incoming_west",Vector3(20.68,1.63,-.86),Vector3(17.25,1.15,-4.42)],
 		["43_incoming_east",Vector3(26.49,1.63,-1.52),Vector3(29.02,1.19,-5.84)],
+		["44_entrance_green",Vector3(-21.67,1.63,7.35),Vector3(-18.9,.66,10.79)],
+		["45_enamel_stock",Vector3(-9.9,1.63,-.97),Vector3(-9.0,.67,-3.49)],
+		["46_tea_refill",Vector3(13.92,5.83,7.93),Vector3(15.0,4.98,5.38)],
+		["47_service_delivery",Vector3(26.1,5.83,.42),Vector3(29.13,4.92,-.67)],
+		["48_checkout_bin",Vector3(4.31,1.63,9.58),Vector3(3.48,.61,11.26)],
 	]
 	var saved := 0
 	for view: Array in views:
-		if "--ground-stock-views" in OS.get_cmdline_user_args() and int(str(view[0]).left(2))<40:
+		var number := int(str(view[0]).left(2))
+		if "--ground-stock-views" in OS.get_cmdline_user_args() and (number<40 or number>43):
+			continue
+		if "--disguise-views" in OS.get_cmdline_user_args() and number<44:
 			continue
 		camera.fov = 52 if "exterior" in str(view[0]) else 66
 		camera.position = view[1]
