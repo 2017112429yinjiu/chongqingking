@@ -44,6 +44,12 @@ def review(where):
                 assert all(any(stage=="frenzy" for stage,_ in rows(log,"phase",number)) for log in logs)
             result.update(reason=s["reason"],hunter_hp=seeker["hp"],scores=[v["points"] for v in s["lines"]])
         rounds.append(result)
+        if "tea_plan" in players[0]:
+            plan=players[0]["tea_plan"]
+            assert plan in (0,1) and all(p["tea_plan"]==plan for p in players)
+            if len(rounds)>1:
+                assert rounds[-2]["tea_plan"]!=plan
+            result["tea_plan"]=plan
     (where/"comparison.json").write_text(json.dumps(rounds,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
 

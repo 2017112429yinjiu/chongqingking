@@ -34,7 +34,9 @@ def audit():
     lanes=[(-21.85,6.55,25.3,6.55,0),(-11.5,2.9,-11.5,10.1,0),
            (-4.5,2.9,-4.5,6.55,0),(2.5,2.9,2.5,6.55,0),
            (17.2,-1.5,17.2,6.0,0),(-15,-6.65,8.9,-6.65,4.2),
-           (-18,.7,10,.7,4.2),(-4,-1.3,25.125,-1.3,4.2),(21.04,-1.56,21.04,-7.13,0)]
+           (-18,.7,10,.7,4.2),(-4,-1.3,25.125,-1.3,4.2),(21.04,-1.56,21.04,-7.13,0),
+           (-27.4,1.38,-23.18,1.38,4.2),(-29.25,5.60,-21.6,5.60,4.2),
+           (-29.66,7.52,-29.66,8.65,4.2),(16,-10.94,16,-6.60,4.2),(12,-2.12,19.99,-2.12,4.2)]
     reserved=[(f"aisle {i}",bounds(((a+c)/2,f+.86,(b+d)/2),
                (abs(c-a)+.64,1.72,abs(d-b)+.64))) for i,(a,b,c,d,f) in enumerate(lanes)]
     failures=[]
@@ -45,17 +47,30 @@ def audit():
                 if name!=other and overlaps(shape,volume):
                     failures.append([name,other])
     candidates=defaultdict(set)
+    plans=defaultdict(set)
     poses=0
     for key,pool in pools.items():
-        for member in pool["members"]:
+        variants=pool.get("arrangements")
+        if variants:
+            assert len(variants)==2
+            for layout in variants:
+                assert len(layout)==len(pool["members"])==len({slot for slot,yaw in layout})
+        for index,member in enumerate(pool["members"]):
             name=member["name"]
             hx,hy,hz=member["home"]
-            for slot,(sx,sy,sz) in enumerate(pool["slots"]):
-                for sign in ((1,-1) if pool["half_turn"] else (1,)):
-                    poses+=1
-                    for (x,y,z),size in shapes[name]:
-                        box=bounds((sx+sign*(x-hx),sy+y-hy,sz+sign*(z-hz)),size)
-                        candidates[(key,slot,box)].add(name)
+            options=([(layout[index][0],layout[index][1],{number}) for number,layout in enumerate(variants)]
+                     if variants else [(slot,yaw,{0,1}) for slot in range(len(pool["slots"]))
+                                      for yaw in ((0,180) if pool["half_turn"] else (0,))])
+            for slot,yaw,valid_plans in options:
+                assert yaw in (0,90,180,270)
+                sx,sy,sz=pool["slots"][slot]
+                c,s=round(math.cos(math.radians(yaw))),round(math.sin(math.radians(yaw)))
+                poses+=1
+                for (x,y,z),(w,h,d) in shapes[name]:
+                    box=bounds((sx+c*(x-hx)+s*(z-hz),sy+y-hy,sz-s*(x-hx)+c*(z-hz)),
+                               (w if c else d,h,d if c else w))
+                    candidates[key,slot,box].add(name)
+                    plans[key,slot,box].update(valid_plans)
     entries=sorted(candidates,key=lambda k:k[2][0])
     for i,(pool,slot,box) in enumerate(entries):
         for label,other in fixed+reserved:
@@ -65,6 +80,8 @@ def audit():
             if box2[0]>=box[3]:
                 break
             if pool==pool2 and slot==slot2:
+                continue
+            if plans[pool,slot,box].isdisjoint(plans[pool2,slot2,box2]):
                 continue
             if overlaps(box,box2) and len(candidates[pool,slot,box] | candidates[pool2,slot2,box2])>1:
                 failures.append([pool,slot,pool2,slot2])

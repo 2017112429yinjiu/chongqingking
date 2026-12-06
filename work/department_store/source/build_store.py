@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / "source"))
 from build_traces import furnish
 from large_fixtures import build as build_large_fixtures
+from tea_service import build as build_tea_service
 
 GAME = ROOT / "game"
 bpy.ops.object.select_all(action="SELECT")
@@ -103,6 +104,14 @@ for name in ("bolt_indigo","bolt_madder","bolt_jade","bolt_ochre"):
 finish("radio trim",(.36,.27,.15),rough=.44)
 finish("radio bezel",(.023,.024,.021),rough=.43)
 finish("tube glass",(.12,.185,.159),rough=.19,metal=.22)
+finish("stove glaze",(.16,.26,.23),rough=.43)
+finish("kettle copper",(.50,.234,.083),rough=.31,metal=.70)
+finish("bamboo",(.43,.285,.125),rough=.57)
+finish("pastry",(.67,.40,.17),rough=.88)
+for name in ("tea_paper_red","tea_paper_green"):
+    if not (TEXTURES/f"{name}_color.jpg").is_file():
+        raise FileNotFoundError(TEXTURES/f"{name}_color.jpg")
+    finish(name,(.77,.67,.49),rough=.87)
 finish("locker paint",(.18,.31,.25),rough=.53,metal=.25)
 finish("rack enamel",(.50,.19,.075),rough=.50,metal=.26)
 finish("dishcloth",(.53,.46,.30),rough=.98)
@@ -978,14 +987,16 @@ def write_meshes():
 
 furnish(section,item,mesh,box,rod,hit)
 furniture_signs=build_large_fixtures(section,item,mesh,box,rod,turned,hit,movable,enamel_mug)
+tea_signs,layout_pools["tea_service"]=build_tea_service(section,item,mesh,box,rod,turned,hit)
 write_meshes()
 font=bpy.data.fonts.load(str(ROOT.parent / "assets_incoming/r20_noto/NotoSansCJKsc-Bold.otf"))
 building_signs=[
     ("山城百货",(-17,6.92,12.375),3.12,0),("日杂",(-10,1.98,-10.51),.78,0),
     ("收货验货",(17.5,2.54,11.74),.91,math.pi),("茶座",(-11,6.3,-11.58),.82,0),
     ("开水间",(17.5,6.64,3.69),.84,math.pi)]
-for name,at,size,facing in building_signs+furniture_signs:
-    furniture=(name,at,size,facing) in furniture_signs
+for name,at,size,facing in building_signs+furniture_signs+tea_signs:
+    tea_sign=(name,at,size,facing) in tea_signs
+    furniture=tea_sign or (name,at,size,facing) in furniture_signs
     curve=bpy.data.curves.new(name,"FONT")
     curve.body=name
     curve.font=font
@@ -996,6 +1007,8 @@ for name,at,size,facing in building_signs+furniture_signs:
     curve.extrude=.012
     obj=bpy.data.objects.new(name,curve)
     collection="11 Sales furniture and service bays" if furniture else "02 Facades and closed street doors"
+    if tea_sign:
+        collection="12 Tea shop and window service"
     bpy.data.collections[collection].objects.link(obj)
     obj.location=vector(at)
     obj.rotation_euler=(math.pi/2,0,facing)
