@@ -32,7 +32,7 @@ func check(label: String, ok: bool, details: Variant) -> void:
 
 
 func inside(p: Vector3) -> bool:
-	return absf(p.x) < 31.85 and absf(p.z) < 11.85 and p.y > -0.1 and p.y < 4.5
+	return absf(p.x) < 31.85 and absf(p.z) < 11.85 and p.y > -0.1 and p.y < 8.7
 
 
 func walk_to(target: Vector3) -> bool:
@@ -94,7 +94,7 @@ func ray(start: Vector3, end: Vector3) -> Dictionary:
 func audit_shell() -> void:
 	var missing := []
 	var rays := 0
-	for h in [0.5, 2.0, 3.65, 4.7, 6.5, 7.85]:
+	for h in [0.5, 2.0, 3.65, 4.7, 6.5, 7.85,8.90,10.40,12.05]:
 		for sign_value in [-1.0,1.0]:
 			for n in range(-63,64):
 				var start := Vector3(n*.5,h,sign_value*11.64)
@@ -106,7 +106,7 @@ func audit_shell() -> void:
 				if ray(start,start+Vector3.RIGHT*sign_value*.8).is_empty():
 					missing.append(str(start))
 				rays += 1
-	check("facade enclosure at six heights", missing.is_empty(), {"rays":rays,"missing":missing})
+	check("facade enclosure across three storeys", missing.is_empty(), {"rays":rays,"missing":missing})
 	var left := Vector3(-28,1.7,-1.4)
 	var right := Vector3(28,1.7,-1.4)
 	var floor_a := ray(left,left+Vector3.DOWN*2.0)
@@ -213,7 +213,7 @@ func verify_placement() -> void:
 	supports.collision_mask = 0
 	current_scene.add_child(supports)
 	for node in current_scene.get_node("Whitebox").find_children("*","MeshInstance3D",true,false):
-		var is_shelf := str(node.name).begins_with("Wall shelves ") or str(node.name).begins_with("Store fitting - High pallet rack") or str(node.name).begins_with("Disguise display - ")
+		var is_shelf := str(node.name).begins_with("Wall shelves ") or str(node.name).begins_with("Store fitting - High pallet rack") or str(node.name).begins_with("Disguise display - ") or str(node.name).begins_with("Market - ") or node.name=="Third floor with stair wells"
 		if is_shelf or str(node.name).begins_with("Display counter") or str(node.name).begins_with("Tea table ") or node.name in ["Ground floor","Upper slab with atrium and stair wells","Soap and household paper aisle","Tea and bakery aisle","Enamel and sundries aisle","Receiving sorted dispatch","Upper tea service sideboard","Tea room spare linen","High entrance gift counter"]:
 			var shape := CollisionShape3D.new()
 			shape.shape = node.mesh.create_trimesh_shape()
@@ -227,6 +227,7 @@ func verify_placement() -> void:
 	var space := player.get_world_3d().direct_space_state
 	for entry in layout.placements:
 		var body: StaticBody3D = layout.poses[entry.object]
+		if not body.visible: continue
 		var p := body.global_position
 		# Probe the GLB shelf, glass counter top, table top or floor directly.
 		var support_query := PhysicsRayQueryParameters3D.create(p+Vector3.UP*.013,p-Vector3.UP*.013,1024)
@@ -319,6 +320,15 @@ func run() -> void:
 			if layout_checks and side=="forward" and reached==17:
 				await traverse("tea tables cross aisle", [Vector3(-15,4.2,-6.65),Vector3(8.9,4.2,-6.65),target])
 			if layout_checks and side=="forward" and reached==14:
+				var market := [target,Vector3(-26.125,4.2,-1.5),Vector3(-26.125,6.3,-7.94),
+					Vector3(-23.875,6.3,-7.94),Vector3(-23.875,8.4,-1.5),Vector3(-20.8,8.4,-1.5),
+					Vector3(-20.8,8.4,-7.25),Vector3(10.3,8.4,-7.25),Vector3(10.3,8.4,4.25),
+					Vector3(-20.8,8.4,4.25),Vector3(-20.8,8.4,9.45),Vector3(20.3,8.4,9.45),
+					Vector3(20.3,8.4,-1.5),Vector3(25.125,8.4,-1.6),Vector3(25.125,6.3,-7.94),
+					Vector3(22.875,6.3,-7.94),Vector3(22.875,4.2,-1.6),target]
+				await traverse("third floor circuit via both stairs",market)
+				market.reverse()
+				await traverse("third floor circuit in reverse",market)
 				await walk_tea_service(true,target)
 				await traverse("tea bar and west booth loop", [Vector3(-21.15,4.2,1.1),
 					Vector3(-21.6,4.2,5.6),Vector3(-29.2,4.2,5.6),Vector3(-29.2,4.2,10.65),

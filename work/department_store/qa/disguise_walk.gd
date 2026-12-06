@@ -46,12 +46,13 @@ func timed_trip(bay: Dictionary, via: Array, outwards: Vector3) -> Dictionary:
 		var p:=Vector3(slot[0],bay.floor+bay.rise,slot[1])
 		var occupied:=false
 		for label: String in bay.members:
-			if room.store.layout.poses[label].position.distance_to(p)<.05: occupied=true
+			if room.store.layout.poses[label].visible and room.store.layout.poses[label].position.distance_to(p)<.05: occupied=true
 		if not occupied: target=p
 	via.append(Vector3(target.x,bay.floor,target.z)+outwards*1.6)
 	via.append(target)
 	var ticks:=0
 	var jumped:=false
+	if target==Vector3.ZERO: return {"bay":bay.zone,"fully_stocked":true,"pass":true}
 	for waypoint: Vector3 in via:
 		for tick in 1200:
 			var delta:=waypoint-actor.position
@@ -108,8 +109,8 @@ func inspect(bay: Dictionary, target: Vector3, approach: Vector3, index: int) ->
 	capsule.radius=.32
 	standing.shape=capsule
 	standing.collision_mask=1
-	for dist: float in [3.1,4.3,2.0,5.2]:
-		for dx: float in [.65,-.65,0.0,1.25,-1.25]:
+	for dist: float in [3.1,4.3,2.0,5.2,1.14]:
+		for dx: float in [.65,-.65,0.0,1.25,-1.25,2.25,-2.25]:
 			var p := target+approach*dist+side*dx
 			p.y=bay.floor+1.63
 			var floor_hit:=space.intersect_ray(PhysicsRayQueryParameters3D.create(p,p-Vector3.UP*1.9,1))
@@ -150,6 +151,38 @@ func inspect(bay: Dictionary, target: Vector3, approach: Vector3, index: int) ->
 	return result
 
 
+func audit_stairs() -> void:
+	for kind: String in room.library:
+		actor.dress(kind,Color.WHITE)
+		for cx: float in [-25.0,24.0]:
+			var path: Array[Vector3]=[Vector3(cx-1.125,0,-1.6)]
+			for level: float in [0.0,4.2]:
+				path.append_array([Vector3(cx-1.125,level,-1.6),Vector3(cx-1.125,level+2.1,-7.94),
+					Vector3(cx+1.125,level+2.1,-7.94),Vector3(cx+1.125,level+4.2,-1.6)])
+			var start:=path[0]
+			actor.position=start+Vector3.UP*.015
+			actor.velocity=Vector3.ZERO
+			for direction: String in ["up","down"]:
+				var ok:=true
+				for point: Vector3 in path:
+					for tick in 220:
+						var delta:=point-actor.position
+						delta.y=0
+						if delta.length()<.10 and absf(actor.position.y-point.y)<.16: break
+						await step(delta.normalized() if delta.length()>.07 else Vector3.ZERO)
+					if actor.position.distance_to(point)>.21:
+						ok=false
+						print("Stair blocked ",kind," ",cx," ",direction," ",actor.position," -> ",point)
+						break
+				results.append({"kind":kind,"stair_x":cx,"direction":direction,"pass":ok})
+				success=success and ok
+				path.reverse()
+	var f:=FileAccess.open(out.path_join("prop_stairs.json"),FileAccess.WRITE)
+	f.store_string(JSON.stringify(results,"  "))
+	print("Prop stairs ",results.size()," passed=",success)
+	quit(0 if success else 1)
+
+
 func run() -> void:
 	var args:=OS.get_cmdline_user_args()
 	out=args[0]
@@ -171,6 +204,9 @@ func run() -> void:
 	camera.current=true
 	var bays: Array=JSON.parse_string(FileAccess.get_file_as_string(args[1]))
 	var layout=room.store.layout
+	if "--prop-stairs" in args:
+		await audit_stairs()
+		return
 	if "--from-entrance" in args:
 		for bay: Dictionary in bays:
 			var route: Array=[]
@@ -180,6 +216,14 @@ func run() -> void:
 				route=[Vector3(-21.65,0,6.55),Vector3(11,0,6.55),Vector3(11,0,-1.50),
 					Vector3(22.875,0,-1.60),Vector3(22.875,2.10,-7.94),Vector3(25.125,2.10,-7.94),
 					Vector3(25.125,4.20,-1.60),Vector3(26.72,4.2,.90)]
+			elif bay.zone in ["Watch repair collection table","Reading stools west"]:
+				route=[Vector3(-21.65,0,6.55),Vector3(-21.65,0,-1.6)]
+				for floor_y: float in [0.0,4.2]:
+					route.append_array([Vector3(-26.125,floor_y,-1.6),Vector3(-26.125,floor_y+2.1,-7.94),
+						Vector3(-23.875,floor_y+2.1,-7.94),Vector3(-23.875,floor_y+4.2,-1.6)])
+				if bay.zone=="Reading stools west":
+					route.append_array([Vector3(-20.8,8.4,-1.6),Vector3(-20.8,8.4,4.25)])
+				else: route.append(Vector3(-14.2,8.4,-1.6))
 			else: continue
 			var r:=await timed_trip(bay,route,Vector3.BACK)
 			results.append(r)
@@ -199,17 +243,16 @@ func run() -> void:
 			var point:=Vector3(slot[0],bay.floor+bay.rise,slot[1])
 			var empty:=true
 			for name: String in bay.members:
-				if layout.poses[name].position.distance_to(point)<.05: empty=false
+				if layout.poses[name].visible and layout.poses[name].position.distance_to(point)<.05: empty=false
 			if empty: vacant.append(point)
-		if vacant.size()!=1:
-			results.append({"bay":bay.zone,"pass":false,"empty_slots":vacant.size()})
-			success=false
-			continue
-		var result:=await inspect(bay,vacant[0],Vector3(bay.approach[0],0,bay.approach[1]),index)
-		results.append(result)
-		if not result.pass:
-			success=false
-			print("BLOCKED ",result)
+		if vacant.is_empty(): results.append({"bay":bay.zone,"fully_stocked":true,"pass":true})
+		for point in vacant:
+			actor.locked=false
+			var result:=await inspect(bay,point,Vector3(bay.approach[0],0,bay.approach[1]),results.size())
+			results.append(result)
+			if not result.pass:
+				success=false
+				print("BLOCKED ",result)
 	var report:=FileAccess.open(out.path_join("landings.json"),FileAccess.WRITE)
 	report.store_string(JSON.stringify({"seed":layout.round_seed,"forms":room.library.keys(),"checks":results},"  "))
 	report.close()

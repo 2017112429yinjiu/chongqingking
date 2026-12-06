@@ -22,6 +22,7 @@ from tea_service import build as build_tea_service
 from paired_layout import new_pool, register
 from floor_stock import build as build_floor_stock
 from disguise_stock import build as build_disguises, shelf_bay
+from upper_market import furnish as build_market
 
 GAME = ROOT / "game"
 bpy.ops.object.select_all(action="SELECT")
@@ -258,11 +259,11 @@ def cut_wall_x(x, spans, y=0, top=3.94):
         hit(x,y+top/2,z,.22,top,zb-za)
 
 
-def stairs(cx, name):
+def stairs(cx, name, floor=0):
     item(name)
     # Twelve 175 mm risers per flight, split by a full-width return landing.
     w = 2.25
-    for lane,start_z,sign,base in ((cx-w/2,-3,-1,0),(cx+w/2,-7.2,1,2.1)):
+    for lane,start_z,sign,base in ((cx-w/2,-3,-1,floor),(cx+w/2,-7.2,1,floor+2.1)):
         for i in range(12):
             top = base+(i+1)*.175
             z = start_z+sign*(i+.5)*.35
@@ -280,28 +281,33 @@ def stairs(cx, name):
             rail((edge,base,start_z),(edge,base+dy,start_z+dz),False)
             hit(edge,base+dy/2+.48,start_z+dz/2,.10,.94*math.cos(angle),
                 math.hypot(dy,dz),angle)
-    slab(cx-w,cx+w,-8.8,-7.2,2.1,.22,"stone")
-    rail((cx-w,2.1,-8.72),(cx+w,2.1,-8.72))
+    landing=floor+2.1
+    top=floor+4.2
+    slab(cx-w,cx+w,-8.8,-7.2,landing,.22,"stone")
+    rail((cx-w,landing,-8.72),(cx+w,landing,-8.72))
     for edge in (cx-w,cx+w):
-        rail((edge,4.2,-8.8),(edge,4.2,-3))
-        rail((edge,2.1,-8.7),(edge,2.1,-7.2))
-    rail((cx-w,4.2,-8.8),(cx+w,4.2,-8.8))
-    rail((cx-w,4.2,-3),(cx,4.2,-3))
+        rail((edge,top,-8.8),(edge,top,-3))
+        rail((edge,landing,-8.7),(edge,landing,-7.2))
+    rail((cx-w,top,-8.8),(cx+w,top,-8.8))
+    if floor: rail((cx-w,top,-3),(cx,top,-3))
 
 
 section("01 Structure and stairs")
 item("Ground floor")
 slab(-32,32,-12,12,0,.32,"floor")
-item("Upper slab with atrium and stair wells")
 cuts = [(-27.25,-22.75,-8.8,-3),(21.75,26.25,-8.8,-3),(-20,10,2,12)]
 xs = sorted({-32,32,*[n for c in cuts for n in c[:2]]})
 zs = sorted({-12,12,*[n for c in cuts for n in c[2:]]})
-for x0,x1 in zip(xs,xs[1:]):
-    for z0,z1 in zip(zs,zs[1:]):
-        if not any(a < (x0+x1)/2 < b and c < (z0+z1)/2 < d for a,b,c,d in cuts):
-            slab(x0,x1,z0,z1,4.2,.26,"floor")
+for name,level,holes in [("Upper slab with atrium and stair wells",4.2,cuts),("Third floor with stair wells",8.4,cuts[:2])]:
+    item(name)
+    for x0,x1 in zip(xs,xs[1:]):
+        for z0,z1 in zip(zs,zs[1:]):
+            if not any(a < (x0+x1)/2 < b and c < (z0+z1)/2 < d for a,b,c,d in holes):
+                slab(x0,x1,z0,z1,level,.26,"floor")
 stairs(-25,"Main return stair")
 stairs(24,"Service return stair")
+stairs(-25,"Main stair to third floor",4.2)
+stairs(24,"Service stair to third floor",4.2)
 item("Gallery balustrade")
 rail((-20,4.2,2),(10,4.2,2))
 rail((-20,4.2,2),(-20,4.2,11.96))
@@ -309,11 +315,13 @@ rail((10,4.2,2),(10,4.2,11.96))
 item("Column grid and gallery beams")
 for x in (-16,-8,0,8):
     for z in (1.78,-9.7):
-        box(x,0,z,.50,8.4,.50,"plaster",True)
+        box(x,0,z,.50,12.6,.50,"plaster",True)
         box(x,0,z,.515,1.05,.515,"dado")
         box(x,4.2,z,.515,1.05,.515,"dado")
+        box(x,8.4,z,.515,1.05,.515,"dado")
 for x in range(-28,32,8):
     box(x,7.96,0,.28,.44,23.85)
+    box(x,12.16,0,.28,.44,23.85)
 box(-5,3.59,1.78,30,.36,.46)
 
 
@@ -352,9 +360,9 @@ def facade_bay(x,z,h,axis,door=None,blind=False):
                 piece(off,1.08,.04,.38,.25,"wood")
 
 
-for level in (0,4.2):
+for level in (0,4.2,8.4):
     for z,face in ((12,"Low street"),(-12,"High street")):
-        item(face + (" ground" if not level else " upper"))
+        item(face + {0:" ground",4.2:" upper",8.4:" third"}[level])
         for x in range(-30,32,4):
             door = "shutter" if (level,z,x)==(0,12,-22) else None
             if (level,z,x) in ((0,12,26),(4.2,-12,-26)):
@@ -386,16 +394,16 @@ for xx in (-28.3,-23.7):
     rod((xx,7.44,-13.55),(xx,8.18,-12.05),.04,"frame")
 box(26,3.6,12.35,4.75,.23,.75,"stone")
 for xx in (-31.9,31.9):
-    box(xx,0,12.06,.53,8.48,.47,"stone")
+    box(xx,0,12.06,.53,12.67,.47,"stone")
 box(0,8.18,12.10,64.12,.25,.42,"plaster")
 
 section("03 Roof exterior only")
 item("Flat roof and parapets")
-slab(-32.14,32.14,-12.14,12.14,8.62,.22,"roof")
+slab(-32.14,32.14,-12.14,12.14,12.82,.22,"roof")
 for z in (-12,12):
-    box(0,8.62,z,64,.51,.22,"plaster")
+    box(0,12.82,z,64,.51,.22,"plaster")
 for x in (-32,32):
-    box(x,8.62,0,.22,.51,24,"plaster")
+    box(x,12.82,0,.22,.51,24,"plaster")
 
 
 section("04 Day goods and duty window")
@@ -526,10 +534,10 @@ def counter(x,z,index):
         for dz in (-.54,.54):
             box(x+dx,.865,z+dz,.083,.07,.074,"brass")
     box(x,.28,z,3.9,.045,1.03,"wood")
-    for n in range(3):
+    for n in range(4):
         item("Display %02d stock %02d" % (index,n))
         xx=x-1.41+n*.94
-        movable("counter_tops_%02d"%index,xx,.94,z,[(x+1.41,.94,z)] if n==0 else [],half_turn=True)
+        movable("counter_tops_%02d"%index,xx,.94,z,half_turn=True)
         if index%3==0:
             basket(xx,.94,z)
             if n==1:
@@ -538,6 +546,7 @@ def counter(x,z,index):
             enamel_basin(xx,.94,z)
         else:
             canister(xx,.94,z,"biscuit" if n!=1 else "tea_tin")
+        if n==3: continue
         item("Cabinet tray %02d %02d" % (index,n))
         xx=x-1.25+n*1.2
         movable("inside_counters",xx,.325,z,half_turn=True)
@@ -886,14 +895,14 @@ for i in range(12):
 for dx,dy in ((-.31,.22),(.43,.12)):
     rod((-5,6.4,11.62),(-5+dx,6.4+dy,11.62),.027,"frame")
 fixtures = []
-for level in (0,4.2):
+for level in (0,4.2,8.4):
     item("Strip lights "+str(level))
     for x in range(-28,32,8):
         for z in (-7.8,-.65,6.0):
             if not level and -20<x<10 and z>2:
                 continue
             y=level+3.63
-            soffit = 3.94 if not level else 8.4
+            soffit = level+3.94 if level<8 else 12.6
             for dx in (-.69,.69):
                 rod((x+dx,y+.08,z),(x+dx,soffit,z),.012,"tinplate")
             box(x,y,z,1.85,.09,.26,"wares")
@@ -965,7 +974,7 @@ def write_meshes():
         data=bpy.data.meshes.new(name)
         data.from_pydata([Vector(v)-origin for v in verts],[],faces)
         data.update()
-        if name.startswith(("Upper slab","Flat roof")):
+        if name.startswith(("Upper slab","Third floor","Flat roof")):
             for poly in data.polygons:
                 if poly.normal.z < -.5:
                     slots[poly.index]="plaster"
@@ -1017,10 +1026,13 @@ furniture_signs=build_large_fixtures(section,item,mesh,box,rod,turned,hit,floor_
 tea_signs,layout_pools["tea_service"]=build_tea_service(section,item,mesh,box,rod,turned,hit)
 build_floor_stock(section,item,mesh,box,rod,turned,hit,floor_stock)
 layout_pools["ground_stock"]=floor_stock
-layout_pools["disguise_stock"],rehearsal=build_disguises(section,item,mesh,box,rod,turned,hit,
+market_signs=build_market(section,item,mesh,box,rod,turned,table,hit,hide_bays)
+disguise_pools,rehearsal=build_disguises(section,item,mesh,box,rod,turned,hit,
     table,basket,enamel_basin,canister,hide_bays)
+layout_pools.update(disguise_pools)
 for i in range(8):
     pool=layout_pools["counter_tops_%02d"%i]
+    pool.update(density="counter",kind=("crate","basin","tin")[i%3])
     rehearsal.append(dict(zone="Glass counter %02d"%i,kind=("crate","basin","tin")[i%3],
         floor=0,rise=.94,approach=[0,1],footboard=True,slots=[[x,z] for x,y,z in pool["slots"]],
         members=[entry["name"] for entry in pool["members"]]))
@@ -1031,9 +1043,10 @@ building_signs=[
     ("山城百货",(-17,6.92,12.375),3.12,0),("日杂",(-10,1.98,-10.51),.78,0),
     ("收货验货",(17.5,2.54,11.74),.91,math.pi),("茶座",(-11,6.3,-11.58),.82,0),
     ("开水间",(17.5,6.64,3.69),.84,math.pi)]
-for name,at,size,facing in building_signs+furniture_signs+tea_signs:
+for name,at,size,facing in building_signs+furniture_signs+tea_signs+market_signs:
     tea_sign=(name,at,size,facing) in tea_signs
-    furniture=tea_sign or (name,at,size,facing) in furniture_signs
+    market_sign=(name,at,size,facing) in market_signs
+    furniture=tea_sign or market_sign or (name,at,size,facing) in furniture_signs
     curve=bpy.data.curves.new(name,"FONT")
     curve.body=name
     curve.font=font
@@ -1046,6 +1059,8 @@ for name,at,size,facing in building_signs+furniture_signs+tea_signs:
     collection="11 Sales furniture and service bays" if furniture else "02 Facades and closed street doors"
     if tea_sign:
         collection="12 Tea shop and window service"
+    if market_sign:
+        collection="15 Stationery, travel and clock department"
     bpy.data.collections[collection].objects.link(obj)
     obj.location=vector(at)
     obj.rotation_euler=(math.pi/2,0,facing)

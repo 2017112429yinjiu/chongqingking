@@ -83,11 +83,11 @@ func run() -> void:
 			layer = COLUMNS
 		elif name_text == "Gallery balustrade":
 			layer = GALLERY
-		elif name_text in ["Ground floor", "Upper slab with atrium and stair wells", "Flat roof and parapets"]:
+		elif name_text in ["Ground floor", "Upper slab with atrium and stair wells", "Third floor with stair wells","Flat roof and parapets"]:
 			layer = FLOORS
-		elif name_text in ["Main return stair", "Service return stair"]:
+		elif name_text in ["Main return stair", "Service return stair","Main stair to third floor","Service stair to third floor"]:
 			layer = STAIRS
-		elif name_text in ["Low street ground", "Low street upper", "High street ground", "High street upper"] or name_text.begins_with("West end ") or name_text.begins_with("East end "):
+		elif name_text in ["Low street ground", "Low street upper","Low street third", "High street ground", "High street upper","High street third"] or name_text.begins_with("West end ") or name_text.begins_with("East end "):
 			layer = FACADE
 		if layer:
 			install_mesh_probe(node, layer)
@@ -144,11 +144,12 @@ func run() -> void:
 	for x in [-31.97,-27.255,-27.245,-22.755,-22.745,-20.005,-19.995,0,9.995,10.005,21.745,21.755,26.245,26.255,31.97]:
 		for z in [-11.97,-8.805,-8.795,-3.005,-2.995,1.995,2.005,11.97]:
 			section("ground and roof", Vector3(x,0,z), Vector3.UP, FLOORS)
-			section("ground and roof", Vector3(x,8.40,z), Vector3.UP, FLOORS)
+			section("ground and roof", Vector3(x,12.60,z), Vector3.UP, FLOORS)
 			var atrium: bool = x > -20 and x < 10 and z > 2
 			var stair_well: bool = z > -8.8 and z < -3 and ((x > -27.25 and x < -22.75) or (x > 21.75 and x < 26.25))
 			if not atrium and not stair_well:
 				section("upper slab edges", Vector3(x,4.2,z), Vector3.UP, FLOORS)
+			if not stair_well: section("third slab edges",Vector3(x,8.4,z),Vector3.UP,FLOORS)
 	for cx in [-25,24]:
 		for side in [-1,1]:
 			var lane: float = cx + side*1.125
@@ -159,7 +160,7 @@ func run() -> void:
 				section("stair foot and top", Vector3(lane+dx,(0 if side<0 else 4.2),-2.99), Vector3.UP, FLOORS)
 	# Check both sides of each facade bay at its sill, piers, head,
 	# and slab line. Include glass in the render mesh layer.
-	for floor_height in [0.0, 4.2]:
+	for floor_height in [0.0, 4.2, 8.4]:
 		for local_height in [.012, .675, .685, .915, .925, 1.63, 3.545, 3.555, 4.19]:
 			var h: float = floor_height + local_height
 			for side in [-1.0, 1.0]:
@@ -169,6 +170,7 @@ func run() -> void:
 					for z in range(-10,12,4):
 						section("exterior wall bays", Vector3(side*32,h,z+offset), Vector3.RIGHT, FACADE)
 	var output := OS.get_cmdline_user_args()[0]
+	DirAccess.make_dir_recursive_absolute(output)
 	var file := FileAccess.open(output.path_join("wall_joints.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify({"gap_metres_by_height":gaps, "sections":result}, "  "))
 	file.close()

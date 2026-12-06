@@ -40,11 +40,14 @@ def audit():
            (-18.72,2.80,9.62,2.80,0),(-18.72,-1.50,9.62,-1.50,0),
            (-10.9,2.80,-10.9,6.55,0),(2.55,2.80,2.55,6.55,0),
            (14.20,-1.50,28.0,-1.50,0),(22.875,-1.50,22.875,-2.97,0),
-           (26.72,-1.50,26.72,-4.45,0)]
+           (26.72,-1.50,26.72,-4.45,0),
+           (-20.8,-7.25,10.3,-7.25,8.4),(10.3,-7.25,10.3,4.25,8.4),
+           (-20.8,4.25,20.3,4.25,8.4),(-20.8,9.45,20.3,9.45,8.4),
+           (-26.125,-1.6,25.125,-1.6,8.4)]
     reserved=[(f"aisle {i}",bounds(((a+c)/2,f+.86,(b+d)/2),
                (abs(c-a)+.64,1.72,abs(d-b)+.64))) for i,(a,b,c,d,f) in enumerate(lanes)]
     failures=[]
-    fittings={name for name,_,_,_,_,_,_,_ in solids if name.startswith("Store fitting - ")}
+    fittings={name for name,_,_,_,_,_,_,_ in solids if name.startswith(("Store fitting - ","Market - "))}
     for name,shape in fixed:
         if name in fittings:
             for other,volume in fixed+reserved:

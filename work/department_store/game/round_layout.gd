@@ -31,6 +31,7 @@ func bind(model: Node3D) -> void:
 func deal(value: int) -> Array[Dictionary]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = value
+	var counts := density_counts(rng)
 	var items: Array[Dictionary] = []
 	for pool_id: String in POOLS.data:
 		var pool: Dictionary = POOLS.data[pool_id]
@@ -42,17 +43,75 @@ func deal(value: int) -> Array[Dictionary]:
 					"position_m":pool.slots[slot], "yaw_degrees":int(arrangement[i][1])})
 			continue
 		var order := range(pool.slots.size())
-		for i in range(order.size()-1,0,-1):
-			var j := rng.randi_range(0,i)
-			var old: int = order[i]
-			order[i] = order[j]
-			order[j] = old
+		shuffle_with(order,rng)
+		var available := range(pool.members.size())
+		if counts.has(pool_id):
+			shuffle_with(available,rng)
+			available.resize(counts[pool_id])
 		for i in range(pool.members.size()):
 			var slot: int = order[i]
 			var half_turn: bool = pool.half_turn and rng.randi_range(0,1)==1
 			items.append({"pool":pool_id, "object":pool.members[i].name, "slot":slot,
-				"position_m":pool.slots[slot], "yaw_degrees":180 if half_turn else 0})
+				"position_m":pool.slots[slot], "yaw_degrees":180 if half_turn else 0,"active":i in available})
 	return items
+
+
+func shuffle_with(list: Array, rng: RandomNumberGenerator) -> void:
+	for i in range(list.size()-1,0,-1):
+		var j := rng.randi_range(0,i)
+		var swap: Variant=list[i]
+		list[i]=list[j]
+		list[j]=swap
+
+
+func density_counts(rng: RandomNumberGenerator) -> Dictionary:
+	var counts := {}
+	var by_kind := {}
+	var by_area := {}
+	var reserved := {}
+	for id: String in POOLS.data:
+		var pool: Dictionary=POOLS.data[id]
+		if not pool.has("density"): continue
+		if not by_kind.has(pool.kind): by_kind[pool.kind]=[]
+		if not by_area.has(pool.density): by_area[pool.density]=[]
+		by_kind[pool.kind].append(id)
+		by_area[pool.density].append(id)
+		counts[id]=rng.randi_range(1 if pool.slots.size()>=4 else 0,pool.members.size())
+	# Every draw still has a genuine article and a place for a second one nearby.
+	for choices: Array in by_kind.values():
+		var id: String=choices[rng.randi_range(0,choices.size()-1)]
+		counts[id]=rng.randi_range(1,POOLS.data[id].members.size()-1)
+		reserved[id]=true
+	for choices: Array in by_area.values():
+		var free: Array=choices.filter(func(id): return not reserved.has(id))
+		shuffle_with(free,rng)
+		if free.size()>=2:
+			counts[free[0]]=POOLS.data[free[0]].members.size()
+			var cap: int=POOLS.data[free[1]].slots.size()
+			counts[free[1]]=maxi(0,cap-rng.randi_range(2,mini(3,cap)))
+	return counts
+
+
+func vacancy_masks(items: Array[Dictionary]) -> Dictionary:
+	var masks := {}
+	for entry in items:
+		if not POOLS.data[entry.pool].has("density"): continue
+		var mask: int=masks.get(entry.pool,0)
+		if entry.active: mask |= 1 << int(entry.slot)
+		masks[entry.pool]=mask
+	return masks
+
+
+func new_vacancies(old: Dictionary, fresh: Dictionary) -> bool:
+	var changed := {}
+	var total := {}
+	for key: String in old:
+		var area: String=POOLS.data[key].density
+		total[area]=int(total.get(area,0))+1
+		if old[key]!=fresh[key]: changed[area]=int(changed.get(area,0))+1
+	for area: String in total:
+		if int(changed.get(area,0))*2<total[area]: return false
+	return true
 
 
 func changed_pools(next: Array[Dictionary]) -> int:
@@ -73,16 +132,24 @@ func apply_placements(value: int, authoritative: Array) -> void:
 	round_seed = value
 	for entry in placements:
 		var body: StaticBody3D = poses[entry.object]
+		var active: bool=entry.get("active",true)
+		body.visible=active
+		body.collision_layer=1 if active else 0
+		body.collision_mask=body.collision_layer
 		body.position = point(entry.position_m)
 		body.rotation.y = deg_to_rad(entry.yaw_degrees)
 		body.reset_physics_interpolation()
 
 
 func next_round() -> void:
-	var next := randi()
-	while arrangement_index(next)==arrangement_index(round_seed) or changed_pools(deal(next)) < 2:
-		next = randi()
-	start_round(next)
+	var old:=vacancy_masks(placements)
+	while true:
+		var next:=randi()
+		if arrangement_index(next)==arrangement_index(round_seed): continue
+		var items:=deal(next)
+		if new_vacancies(old,vacancy_masks(items)):
+			apply_placements(next,items)
+			return
 
 
 func manifest() -> Dictionary:
@@ -95,6 +162,7 @@ func overlaps_walker(walker_shape: CollisionShape3D) -> bool:
 	# Every movable collider is an upright box. Use its new transform directly
 	# so a preview key can keep the camera in place before the next physics tick.
 	for body: StaticBody3D in poses.values():
+		if not body.visible: continue
 		for child in body.get_children():
 			if child is CollisionShape3D:
 				var half: Vector3 = child.shape.size*.5

@@ -76,9 +76,9 @@ func click_fire() -> void:
 func actual_layout(pool: String = "") -> String:
 	var transforms := []
 	for entry in room.store.layout.placements:
-		if not pool.is_empty() and entry.pool!=pool: continue
+		if not pool.is_empty() and entry.pool!=pool and not str(entry.pool).begins_with(pool+"_"): continue
 		var body: StaticBody3D = room.store.layout.poses[entry.object]
-		transforms.append([entry.object,body.global_position,roundi(body.rotation_degrees.y)])
+		transforms.append([entry.object,body.global_position,roundi(body.rotation_degrees.y),body.visible,body.collision_layer])
 	return JSON.stringify(transforms).sha256_text()
 
 

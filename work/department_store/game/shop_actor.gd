@@ -157,7 +157,20 @@ func simulate(delta: float, allowed: bool) -> void:
 	else:
 		velocity.y = minf(velocity.y,0) if is_on_floor() else velocity.y-16*delta
 	jump = false
+	var previous := position
 	move_and_slide()
+	# A flat-bottomed article can catch the millimetre seam between the stair
+	# ramp and the landing. Clear only a low lip with headroom and a free step.
+	var stride := axis*speed*delta
+	if is_on_floor() and is_on_wall() and stride.length_squared()>.0001:
+		var travelled := Vector2(position.x-previous.x,position.z-previous.z).length()
+		if travelled<stride.length()*.2:
+			var lift := Vector3.UP*.018
+			var raised := global_transform.translated(lift)
+			if not test_move(global_transform,lift) and not test_move(raised,stride):
+				move_and_collide(lift)
+				move_and_collide(stride)
+				move_and_collide(-lift)
 	rotation.y = yaw if hunter else facing
 
 
