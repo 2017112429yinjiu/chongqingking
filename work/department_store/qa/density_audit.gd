@@ -34,7 +34,8 @@ func audit() -> void:
 				pass_all=false
 			if not history.has(key): history[key]={}
 			for i: int in values: history[key][i]=int(history[key].get(i,0))+1
-		if mixed.size()!=12: pass_all=false
+		for kind: String in preload("res://disguise_catalog.gd").ITEMS:
+			if not mixed.has(kind): pass_all=false
 		forms=mixed
 	seed(41627)
 	layout.start_round(0)
@@ -44,11 +45,16 @@ func audit() -> void:
 		layout.next_round()
 		var next: Dictionary=layout.vacancy_masks(layout.placements)
 		var counts: Dictionary={}
+		var altered_types: Dictionary={}
 		for id: String in previous:
 			var area: String=Layout.POOLS.data[id].density
 			if not counts.has(area): counts[area]=[0,0]
 			counts[area][1]+=1
-			if previous[id]!=next[id]: counts[area][0]+=1
+			if previous[id]!=next[id]:
+				counts[area][0]+=1
+				altered_types[Layout.POOLS.data[id].kind]=true
+		for kind: String in preload("res://disguise_catalog.gd").ITEMS:
+			if not altered_types.has(kind): pass_all=false
 		if not layout.new_vacancies(previous,next): pass_all=false
 		changes.append(counts)
 	var f:=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)

@@ -13,5 +13,8 @@ const ITEMS := {
 	"flask":{"title":"暖水瓶","hint":"开水间备品架、候座续水台","face":Vector3(0,.212,.125),"size":Vector2(.098,.064)},
 	"plant":{"title":"盆栽万年青","hint":"一楼入口、茶庄候座、三楼书刊或箱包区窗边","face":Vector3(0,.503,.163),"size":Vector2(.124,.076)},
 	"bin":{"title":"脚踏垃圾桶","hint":"包货台、收货间或开水间墙边","face":Vector3(0,.395,.207),"size":Vector2(.158,.073)},
+	"suitcase":{"title":"硬壳旅行箱","hint":"三楼箱包部的两座阶梯展台，低台朝过道的一排","face":Vector3(.051,.218,.178),"size":Vector2(.137,.060)},
+	"periodical":{"title":"一摞山城画报","hint":"三楼文学书刊架和窗边画报架前的矮台","face":Vector3(0,.126,.105),"size":Vector2(.31,.101),"normal":Vector3.UP},
+	"umbrella":{"title":"收拢的晴雨伞","hint":"三楼晴雨伞柜和旅行用品部的补货伞架","face":Vector3(0,.622,.105),"size":Vector2(.086,.072)},
 	"board":{"title":"折叠告示牌","hint":"营业厅入口、二楼挑廊的通道侧边","face":Vector3(0,.605,.045),"size":Vector2(.38,.39)}
 }
