@@ -1,5 +1,6 @@
 """Compare three room copies and compile the unmarked patrol and store views."""
 import json
+import math
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -34,12 +35,26 @@ def review(patrol, gallery, output, font):
              "Reading stools east":"东桌凳列","Reading stools west":"西桌凳列",
              "Bookshop window plants":"书刊部窗边","Travel window plants":"旅行用品部窗边",
              "Travel packing table":"包裹打包桌"}
-    for n, expected in ((1,11),(2,8)):
+    articles=any(v["zone"]=="Literary browsing bin" for v in views)
+    if articles:
+        zones.update({"Mantel clock showcase":"座钟陈列柜","Literary browsing bin":"文学书刊矮台",
+                      "Window periodicals bin":"窗边画报矮台","Stepped suitcase island":"中央箱包展台",
+                      "Window suitcase island":"窗边箱包展台","Umbrella fitting rack":"晴雨伞展架",
+                      "Travel umbrella reserve":"旅行部补货伞架"})
+        assert {a["form"] for a in answers}=={"suitcase","periodical","umbrella"}
+    for n, expected in ((1,8 if articles else 11),(2,8)):
         shots = sorted((v for v in views if v["round"]==n),key=lambda v:v["photo"])
         assert len(shots)==expected and len({v["zone"] for v in shots})==expected
         subjects = [a for a in answers if a["round"]==n]
         assert len(subjects)==len({a["zone"] for a in subjects})==2
         assert all(a["real_neighbours"]>0 and any(v["zone"]==a["zone"] for v in shots) for a in subjects)
+        if articles:
+            for a in subjects:
+                shot=next(v for v in shots if v["zone"]==a["zone"])
+                assert a["id"] in shot["visible_ids"], (a["zone"],shot)
+                assert 0<a["settled_with_seconds_left"]<35
+                previous,actual=([float(n) for n in a[k].strip("()").split(",")] for k in ("slot","settled_position"))
+                assert math.dist(previous,actual)<.16,(previous,actual)
         panels = []
         for v in shots:
             key = v["zone"]
@@ -51,6 +66,9 @@ def review(patrol, gallery, output, font):
     f.write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     names=["三楼 · 钟表修配","三楼 · 文具书刊","三楼 · 旅行箱包","三楼 · 晴雨伞",
            "一楼 · 日用针线","二楼 · 茶座报刊"]
+    if articles:
+        names=["座钟陈列柜与落地钟","修配工作台与表带样板","画报矮台与书刊架",
+               "箱包展台与行李秤","旅行木箱与帽盒","晴雨伞展架"]
     contact(list(zip(sorted(gallery.glob("*.jpg")),names,strict=True)),output/"departments.jpg",font)
 
 

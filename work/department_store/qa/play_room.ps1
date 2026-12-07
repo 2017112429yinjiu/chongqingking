@@ -1,5 +1,5 @@
 param([Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Run,[int]$Port=24735,
-      [ValidateSet('short','full','drop','patrol')][string]$Mode='short',[int]$Speed=1,[switch]$Graphics,[string]$PackageDir)
+      [ValidateSet('short','full','drop','patrol','articles')][string]$Mode='short',[int]$Speed=1,[switch]$Graphics,[string]$PackageDir)
 $ErrorActionPreference='Stop'
 $path=Join-Path $PSScriptRoot $Run
 if (Test-Path -LiteralPath $path) {throw 'Choose a fresh run name'}
@@ -11,15 +11,15 @@ if($PackageDir) {
     $engine=(Resolve-Path "$PackageDir/Godot_v4.6.3-stable_win64.exe").Path
     $source=@('--main-pack',(Resolve-Path "$PackageDir/DepartmentStore.pck").Path)
 }
-$runner=if($Mode -eq 'patrol'){'hunter_patrol.gd'}else{'play_room.gd'}
-$deadline=if($Mode -in 'full','patrol'){[int](540/$Speed)+45}else{[int](95/$Speed)+30}
+$runner=if($Mode -in 'patrol','articles'){'hunter_patrol.gd'}else{'play_room.gd'}
+$deadline=if($Mode -in 'full','patrol','articles'){[int](540/$Speed)+45}else{[int](95/$Speed)+30}
 $children=@()
 try {
     foreach ($name in 'host','two','three') {
         $pi=[Diagnostics.ProcessStartInfo]::new($engine)
         $pi.UseShellExecute=$false
         $pi.CreateNoWindow=$true
-        [string[]]$opts=if($Graphics){@('--resolution','960x600','--disable-vsync','--max-fps','40')}else{@('--headless')}
+        [string[]]$opts=if($Graphics -and $Mode -eq 'articles'){@('--resolution','1280x720','--disable-vsync','--max-fps','40')}elseif($Graphics){@('--resolution','960x600','--disable-vsync','--max-fps','40')}else{@('--headless')}
         foreach ($s in ($opts+$source+@('--time-scale',"$Speed",'--log-file',"$out/$name.log",
                    '--script',"$PSScriptRoot/$runner",'--',$out,$name,"$Port",$Mode,"$deadline"))) {$pi.ArgumentList.Add($s)}
         $children+=[Diagnostics.Process]::Start($pi)

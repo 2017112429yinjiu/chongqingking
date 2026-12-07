@@ -1,5 +1,6 @@
 """Real merchandise and the open positions beside it. Coordinates are Godot metres."""
 import math
+from market_articles import third_floor_article
 
 def shelf_bay(name, kind, floor, rise, z, xs, approach):
     return (name, kind, floor, rise, [(x,z) for x in xs], (0,approach))
@@ -201,10 +202,12 @@ def build(section,item,mesh,box,rod,turned,hit,table,crate,basin,canister,bays):
             r((.166,.12,0),(.166,.29,0),.015,"radio bezel")
             b(0,.174,.119,.115,.078,.008,"wares")
             body(.32,.47,.25)
+        else:
+            third_floor_article(kind,x,y,z,mesh,box,rod,turned,hit)
 
     for i,(zone,kind,floor,rise,slots,approach) in enumerate(bays):
         category="window" if kind=="plant" else "table" if kind in ("stool","flask") or "table" in zone.lower() else "shelf" if rise else "service"
-        pool={"density":category,"kind":kind,"half_turn":kind in ("basin","tin","basket","crate","stool","carton"),
+        pool={"density":category,"kind":kind,"half_turn":kind in ("basin","tin","basket","crate","stool","carton","suitcase","periodical"),
               "members":[],"slots":[[x,floor+rise,z] for x,z in slots]}
         pools["disguise_stock_%02d"%i]=pool
         members=[]

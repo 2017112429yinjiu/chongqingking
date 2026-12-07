@@ -1,6 +1,7 @@
 """Clock repair, stationery and travel goods on the public third floor."""
 import math
 from disguise_stock import shelf_bay
+from market_articles import printed
 
 
 def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
@@ -23,6 +24,25 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         for dy,scale in ((.55,.49),(.47,.40),(.40,.50)):
             box(x,y+h*dy,z+.062,w*scale,.013,.004,"ink_blue")
         box(x-w*.40,y+.015,z+.058,.015,h-.033,.006,"brass")
+
+    def placard(x,y,z,w,h,tile):
+        box(x,y,z,w+.055,h+.055,.076,"wood")
+        left,right=x-w/2,x+w/2
+        printed(mesh,tile,[(left,y+.027,z+.041),(right,y+.027,z+.041),
+                           (right,y+h+.027,z+.041),(left,y+h+.027,z+.041)])
+
+    def browsing_bin(x,z,w,zone):
+        fixture(zone)
+        box(x,floor,z,w,.115,.88,"frame",True)
+        box(x,floor+.115,z,w-.12,.28,.77,"wood",True)
+        box(x,floor+.395,z,w,.063,.89,"rubbed_edge",True)
+        for dx in (-w*.47,w*.47):
+            box(x+dx,floor+.458,z,.068,.116,.86,"wood",True)
+        for j in range(3):
+            xx=x+(j-1)*.54
+            placard(xx,floor+.458,z-.34,.31,.42,(0,0,2)[j])
+        bays.append(shelf_bay(zone,"periodical",floor,.458,z+.06,
+                              [x-1.36,x-.48,x+.41,x+1.34],1))
 
     def bookstand(x,y,z,w,name,heading):
         fixture(name)
@@ -55,7 +75,11 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
                         for col in (-.086,.086):
                             for row in range(4):
                                 box(xx+col,h+.12+row*.024,zz,.127,.006,.008,"radio trim")
-                    elif side>0: folio(xx,h+.073,z+.30,.433,hh,mat)
+                    elif side>0:
+                        folio(xx,h+.073,z+.30,.433,hh,mat)
+                        if (j+level)%3==1:
+                            printed(mesh,0,[(xx-.15,h+.083,z+.365),(xx+.15,h+.083,z+.365),
+                                            (xx+.15,h+hh+.065,z+.365),(xx-.15,h+hh+.065,z+.365)])
                     else:
                         box(xx,h+.08,z-.31,.43,hh,.15,mat)
                         box(xx,h+.18,z-.39,.28,.108,.012,"wares")
@@ -65,6 +89,8 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         title(heading,x,y+1.85,z,w*.74,.37)
 
     def luggage(x,y,z,w,h,d,material):
+        for dx in (-w*.34,w*.34):
+            for dz in (-d*.32,d*.32): box(x+dx,y,z+dz,.077,.028,.069,"radio bezel")
         box(x,y+.028,z,w,h,d,material,True)
         for u in (-.30,.30):
             box(x+u*w,y+.023,z,.042,h+.018,d+.018,"radio trim")
@@ -78,12 +104,11 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         fixture(name)
         box(x,floor,z,5.10,.19,1.97,"wood",True)
         box(x,floor+.19,z-.37,4.88,.42,.94,"radio trim",True)
-        for side in range(2):
-            for j in range(4-side):
-                xx=x+(j-(3-side)*.5)*(1.12+.17*side)
-                luggage(xx,floor+(.61 if side else .19),z+(-.38 if side else .55),
-                        .81+j%2*.12,.55+.10*((j+side)%3),.33 if not side else .42,
-                        ("bolt_indigo","weave","bolt_madder","stove glaze")[(j+side)%4])
+        for j in range(3):
+            luggage(x+(j-1)*1.29,floor+.61,z-.38,.84+j*.06,.59+.06*j,.42,
+                    ("bolt_indigo","weave","bolt_madder")[j])
+        bays.append(shelf_bay(name,"suitcase",floor,.19,z+.55,
+                              [x-1.84,x-.60,x+.61,x+1.81],1))
 
     def dial(x,y,z,r,index):
         for start,end,rad,mat in ((0,.073,r,"wood"),(.074,.095,r*.92,"brass"),(.096,.104,r*.85,"wares")):
@@ -119,6 +144,54 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         for k in range(5): box(xx-.15+k*.076,floor+.885,-5.0,.013,.013,.096,"brass")
     bays.append(shelf_bay("Watch repair collection table","tin",floor,.84,-5.30,[-15.65,-14.89,-14.10,-13.48],1))
 
+    # Floor clocks and the watch-glass counter draw a second silhouette in front of the repair wall.
+    fixture("Mantel clock showcase")
+    cx,cz=-17.25,.48
+    box(cx,floor,cz,3.85,.19,1.24,"wood",True)
+    box(cx,floor+.19,cz,3.65,.58,1.09,"radio trim",True)
+    box(cx,floor+.77,cz,3.78,.07,1.16,"brass",True)
+    for dx in (-1.83,1.83):
+        for dz in (-.53,.53): box(cx+dx,floor+.84,cz+dz,.042,.72,.042,"brass")
+    box(cx,floor+.84,cz+.551,3.67,.72,.012,"glass")
+    box(cx,floor+1.56,cz,3.77,.022,1.15,"glass")
+    hit(cx,floor+1.205,cz,3.76,.73,1.15)
+    for i,xx in enumerate([-18.48,-17.26,-16.06]):
+        box(xx,floor+.84,cz,.85,.073,.54,"wood")
+        box(xx,floor+.913,cz-.063,.57,.42,.27,"radio trim")
+        dial(xx,floor+1.16,cz+.055,.25,i+2)
+        if i==0:
+            for u in (-.22,.22):
+                turned(xx+u,floor+1.32,cz-.045,[(0,.067),(.053,.115),(.076,.122),(.087,.052)],"brass",20)
+            rod((xx-.095,floor+1.40,cz-.045),(xx+.095,floor+1.40,cz-.045),.015,"brass")
+        elif i==1:
+            for u in (-.317,.317):
+                turned(xx+u,floor+.92,cz+.066,[(0,.054),(.053,.050),(.28,.033),(.35,.055)],"brass",16)
+            box(xx,floor+1.33,cz-.012,.75,.056,.39,"wood")
+            box(xx,floor+1.386,cz-.012,.59,.04,.35,"wood")
+        else:
+            for u in (-.31,.31):
+                rod((xx+u,floor+.96,cz-.012),(xx+u,floor+1.31,cz-.012),.041,"kettle copper")
+            rod((xx-.18,floor+1.38,cz),(xx+.18,floor+1.38,cz),.021,"kettle copper")
+    for i,(xx,zz) in enumerate([(-13.7,.59),(-12.54,.59)]):
+        fixture("Longcase clock "+str(i+1))
+        for y,w,h,d,mat in [(0,.93,.17,.62,"wood"),(.17,.75,.37,.50,"radio trim"),
+                             (.54,.68,1.12,.47,"wood"),(1.66,.86,.69,.56,"radio trim"),
+                             (2.35,.94,.085,.61,"wood"),(2.435,.69,.09,.49,"wood")]:
+            box(xx,floor+y,zz,w,h,d,mat,True)
+        box(xx,floor+.63,zz+.244,.47,.91,.018,"radio bezel")
+        for dx in (-.25,.25): box(xx+dx,floor+.61,zz+.258,.034,.96,.025,"brass")
+        rod((xx,floor+.79,zz+.273),(xx,floor+1.51,zz+.273),.012,"brass")
+        rod((xx,floor+.84,zz+.265),(xx,floor+.84,zz+.293),.145,"brass",32)
+        dial(xx,floor+1.99,zz+.268,.294,5+i)
+    fixture("Watch strap samples and service chart")
+    box(-18.34,floor+.84,-5.76,1.38,.86,.09,"wood",True)
+    for j in range(7):
+        xx=-18.88+j*.177
+        box(xx,floor+1.04,-5.704,.063,.41,.018,("wood","ink_blue","radio bezel")[j%3])
+        box(xx,floor+1.35,-5.687,.084,.081,.022,"brass")
+    placard(-17.18,floor+.84,-5.76,.69,.89,1)
+    for xx in (-17.49,-16.87): box(xx,floor+.84,-5.77,.045,.94,.09,"frame",True)
+
     for x,z,w,name,heading in [
         (-5.8,-10.83,5.8,"School supplies","学生用品"),(4.2,-10.82,6.1,"Art materials","绘图纸品"),
         (-6.1,-4.75,4.88,"Book island west","文学书刊"),(4.75,-4.81,4.08,"Book island east","连环画"),
@@ -126,6 +199,40 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         (9.55,-8.36,3.48,"Ground haberdashery cards","日用针线"),(19.42,1.70,3.62,"Tea room newspaper stand","报刊阅览")]:
         level=0 if name.startswith("Ground") else 4.2 if name.startswith("Tea room") else floor
         bookstand(x,level,z,w,name,heading)
+
+    browsing_bin(-6.1,-3.76,3.71,"Literary browsing bin")
+    browsing_bin(-7.36,7.64,3.69,"Window periodicals bin")
+    fixture("Returns trolley by the periodicals")
+    cx,cz=-3.18,6.53
+    for dx in (-.45,.45):
+        for dz in (-.23,.23):
+            rod((cx+dx-.025,floor+.115,cz+dz),(cx+dx+.025,floor+.115,cz+dz),.111,"radio bezel")
+            box(cx+dx,floor+.14,cz+dz,.044,.79,.047,"brass",True)
+    for h in (.25,.70):
+        box(cx,floor+h,cz,1.19,.055,.65,"wood",True)
+        for j in range(6):
+            xx=cx-.44+j*.152
+            box(xx,floor+h+.055,cz,.121,.22+.045*(j%3),.38,("flask_red","ink_blue","wares")[j%3])
+    rod((cx-.53,floor+.92,cz-.28),(cx+.53,floor+.92,cz-.28),.023,"brass")
+
+    fixture("Illustrated postcard spinner")
+    x,z=-2.73,-4.90
+    turned(x,floor,z,[(0,.39),(.055,.43),(.11,.37),(.15,.15)],"wood",32)
+    rod((x,floor+.11,z),(x,floor+2.03,z),.034,"brass")
+    hit(x,floor+.96,z,.82,1.92,.77)
+    for k in range(3):
+        h=floor+.22+k*.48
+        box(x,h,z,.77,.038,.69,"wood")
+        for side in (-1,1):
+            zz=z+side*.276
+            for j in (-1,1):
+                xx=x+j*.18
+                box(xx,h+.04,zz,.297,.363,.044,"wares")
+                half=side*.145
+                printed(mesh,(k+int(j>0))%3,[(xx-half,h+.047,zz+side*.026),(xx+half,h+.047,zz+side*.026),
+                                              (xx+half,h+.391,zz+side*.026),(xx-half,h+.391,zz+side*.026)])
+            rod((x-.38,h+.138,zz+side*.043),(x+.38,h+.138,zz+side*.043),.009,"brass")
+    title("山城明信片",x,floor+1.76,z,1.02,.28)
 
     fixture("Reading commons")
     for x in (-6.75,1.95):
@@ -157,19 +264,61 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     box(29.66,floor+.69,4.17,.68,.08,.58,"weave")
     rod((29.52,floor+.865,4.14),(29.93,floor+.865,4.14),.09,"tape")
     bays.append(shelf_bay("Travel packing table","carton",floor,.69,4.20,[25.97,26.93,27.88,28.79],1))
-    fixture("Umbrella fitting rack")
-    box(16.8,floor,.73,4.72,.16,.86,"wood",True)
-    for dx in (-2.22,2.22):
-        box(16.8+dx,floor+.16,.73,.072,1.29,.63,"wood",True)
-    for dz in (-.24,.24): box(16.8,floor+.73,.73+dz,4.44,.076,.048,"brass",True)
-    for j in range(11):
-        xx=14.86+j*.37
-        turned(xx,floor+.16,.74,[(0,.021),(.13,.054),(.54,.122),(.78,.083),(.89,.031)],
-               ("bolt_indigo","bolt_madder","bolt_jade","bolt_ochre")[j%4],14)
-        rod((xx,floor+1.04,.74),(xx,floor+1.38,.74),.019,"wood")
-        rod((xx,floor+1.38,.74),(xx+.085,floor+1.36,.74),.022,"wood")
-        hit(xx,floor+.71,.74,.25,1.10,.25)
-    title("晴雨伞",16.8,floor+1.50,.73,3.3,.36)
+    # Open-front drip trays let a folded umbrella slide in from the aisle.
+    for xx,zz,name,heading in [(16.8,.73,"Umbrella fitting rack","晴雨伞"),(13.52,-9.05,"Travel umbrella reserve","雨具补货")]:
+        fixture(name)
+        box(xx,floor,zz,4.52,.15,.84,"wood",True)
+        box(xx,floor+.15,zz,4.38,.036,.73,"tinplate",True)
+        box(xx,floor+.186,zz,4.25,.006,.63,"radio bezel",True)
+        for u in [-1.92,-1.657,-1.394,-.86,-.17,.54,1.26,1.93]:
+            sides=(1,) if u in (-1.657,-1.394) else (-1,1)
+            for side in sides:
+                px=xx+u+side*(.132 if u<-1.25 else .193)
+                rod((px,floor+.84,zz-.298),(px,floor+.84,zz+.078),.012,"brass")
+                hit(px,floor+.84,zz-.11,.024,.024,.376)
+            for dx in (-.066,0,.066): box(xx+u+dx,floor+.192,zz+.13,.025,.002,.093,"frame")
+        for dx in (-2.12,2.12): box(xx+dx,floor+.15,zz-.32,.075,1.43,.081,"frame",True)
+        box(xx,floor+.84,zz-.315,4.26,.049,.048,"brass",True)
+        title(heading,xx,floor+1.58,zz-.32,3.38,.33)
+        for j in range(3):
+            px=xx-1.92+j*.263
+            turned(px,floor+.192,zz,[(0,.021),(.14,.054),(.54,.107),(.78,.079),(.89,.031)],
+                   ("bolt_madder","bolt_ochre","bolt_indigo")[j],14)
+            rod((px,floor+1.06,zz),(px,floor+1.35,zz),.019,"wood")
+            rod((px,floor+1.35,zz),(px+.081,floor+1.33,zz),.021,"wood")
+            hit(px,floor+.76,zz,.224,1.14,.223)
+        bays.append(shelf_bay(name,"umbrella",floor,.192,zz,[xx-.86,xx-.17,xx+.54,xx+1.26,xx+1.93],1))
+
+    fixture("Baggage weighing station")
+    x,z=19.17,-5.16
+    box(x,floor,z,1.39,.14,1.09,"radio trim",True)
+    box(x,floor+.14,z+.07,1.21,.091,.81,"tinplate",True)
+    box(x,floor+.14,z-.44,.105,1.29,.098,"frame",True)
+    gauge_y,gauge_z=floor+1.42,z-.36
+    rod((x,gauge_y,gauge_z-.086),(x,gauge_y,gauge_z),.322,"radio trim",48)
+    points=[(x,gauge_y,gauge_z+.004)]
+    uvs=[(.875,.5)]
+    for j in range(48):
+        a=j*math.tau/48
+        points.append((x+.293*math.cos(a),gauge_y+.293*math.sin(a),gauge_z+.004))
+        uvs.append((.875+.122*math.cos(a),.5+.488*math.sin(a)))
+    faces=[(0,1+j,1+(j+1)%48) for j in range(48)]
+    mesh(points,faces,"market_print",[[uvs[i] for i in face] for face in faces])
+    rod((x,gauge_y,gauge_z+.012),(x-.167,gauge_y-.166,gauge_z+.012),.009,"flask_red")
+    for j in range(7):
+        box(x-.45+j*.15,floor+.231,z+.08,.012,.006,.59,"radio trim")
+
+    hit(x,floor+1.42,z-.37,.62,.62,.20)
+    fixture("Trunks and hatboxes")
+    for xx,zz,y,w,h,d,mat in [(12.72,6.9,0,1.38,.57,.85,"wood"),(12.63,6.87,.60,1.21,.47,.69,"weave"),
+                              (13.54,7.64,0,.80,.56,.49,"bolt_ochre")]:
+        luggage(xx,floor+y,zz,w,h,d,mat)
+    for lift,r in [(1.10,.314),(1.32,.282)]:
+        turned(12.61,floor+lift,6.86,[(0,r),(.19,r),(.20,r+.015),(.22,r+.015)],"carton",32)
+        turned(12.61,floor+lift+.173,6.86,[(0,r+.011),(.016,r+.011)],"cloth stripe",32)
+    fixture("Travel ticket poster")
+    for dx in (-.46,.46): box(19.10+dx,floor,-9.77,.066,1.72,.065,"wood",True)
+    placard(19.10,floor+1.42,-9.77,.98,1.22,2)
 
     # A shallow bank of numbered drawers and two fitted benches divide the
     # west window service area into a repair queue and a waiting room.

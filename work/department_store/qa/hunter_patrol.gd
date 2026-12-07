@@ -5,6 +5,7 @@ var output: String
 var peer_label: String
 var bays: Array
 const AISLE_BAYS := ["Soap and household paper aisle","Tea and bakery aisle","Enamel and sundries aisle"]
+var articles := false
 var prepared := 0
 var answer := []
 var sightings := []
@@ -16,6 +17,11 @@ var next_trace := 0
 var pause_until := 0
 var last_shot := 0
 var checked := {}
+var hider_route: Array[Vector3]=[]
+var hider_step:=0
+var hider_zone:=""
+var jumped_at:=-10000
+var settle_at:=-10000
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -27,12 +33,58 @@ func save(name: String, data: Variant) -> void:
 func station(x: float,y: float,z: float,bay := "",look := Vector3.ZERO) -> void:
 	route.append([Vector3(x,y,z),bay,look])
 
+func merchandise_patrol(n: int) -> void:
+	# Both routes look at every new bay before consulting any player's location.
+	var east:=n==2
+	if east:
+		station(11,0,6.55)
+		station(11,0,-1.6)
+	else: station(-21.65,0,-1.6)
+	var cx:=24.0 if east else -25.0
+	for level: float in [0.0,4.2]:
+		station(cx-1.125,level,-1.6)
+		station(cx-1.125,level+2.10,-7.94)
+		station(cx+1.125,level+2.10,-7.94)
+		station(cx+1.125,level+4.20,-1.6)
+	var entrance:=route.size()
+	var f:=8.4
+	station(-20.8,f,-1.55)
+	station(-20.8,f,3.75)
+	station(-16.4,f,3.75,"Mantel clock showcase",Vector3(-16.2,f+1.17,.52))
+	station(-20.8,f,3.75)
+	station(-20.8,f,-1.55)
+	station(-16.4,f,-1.55,"Watch repair collection table",Vector3(-16.9,f+1.16,-5.3))
+	station(-6.1,f,-1.55,"Literary browsing bin",Vector3(-6.1,f+.53,-3.70))
+	station(-10.65,f,-1.55)
+	station(-10.65,f,9.83)
+	station(-7.36,f,9.83,"Window periodicals bin",Vector3(-7.36,f+.53,7.70))
+	station(16.68,f,9.83,"Window suitcase island",Vector3(16.68,f+.52,7.44))
+	station(20.75,f,9.83)
+	station(20.75,f,3.58)
+	station(16.8,f,3.58,"Umbrella fitting rack",Vector3(16.8,f+.67,.73))
+	station(20.75,f,3.58)
+	station(20.75,f,-1.60)
+	station(15.32,f,-1.60,"Stepped suitcase island",Vector3(15.32,f+.52,-4.52))
+	station(20.75,f,-1.6)
+	station(20.75,f,-6.75)
+	station(13.52,f,-6.75,"Travel umbrella reserve",Vector3(13.52,f+.67,-9.05))
+	station(20.75,f,-6.75)
+	station(20.75,f,-1.60)
+	if east:
+		var floor_route:=route.slice(entrance)
+		floor_route.reverse()
+		route.resize(entrance)
+		route.append_array(floor_route)
+
 func patrol(n: int) -> void:
 	route.clear()
 	step=0
 	pause_until=0
 	station(-22.0,0,8.28)
 	station(-21.65,0,6.55)
+	if articles:
+		merchandise_patrol(n)
+		return
 	if n==1:
 		for i in 4:
 			var x: float=-15+i*7
@@ -71,8 +123,10 @@ func stage_hiders() -> void:
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=room.store.layout.round_seed
 	for bay: Dictionary in bays:
-		if room.round_no==1 and not bay.zone.begins_with("Glass counter") and bay.zone not in AISLE_BAYS: continue
-		if room.round_no==2 and bay.zone not in ["Watch repair collection table","Reading table west","Reading table east","Reading stools west","Reading stools east","Bookshop window plants","Travel window plants","Travel packing table"]: continue
+		if articles:
+			if bay.kind not in (["suitcase","periodical"] if room.round_no==1 else ["umbrella","suitcase"]): continue
+		elif room.round_no==1 and not bay.zone.begins_with("Glass counter") and bay.zone not in AISLE_BAYS: continue
+		elif room.round_no==2 and bay.zone not in ["Watch repair collection table","Reading table west","Reading table east","Reading stools west","Reading stools east","Bookshop window plants","Travel window plants","Travel packing table"]: continue
 		var empty: Array=[]
 		for slot: Array in bay.slots:
 			var target:=Vector3(slot[0],bay.floor+bay.rise,slot[1])
@@ -88,6 +142,7 @@ func stage_hiders() -> void:
 	for option: Array in options:
 		var zone: String=option[0].zone
 		var category:=int(zone in AISLE_BAYS if room.round_no==1 else zone.ends_with("window plants"))
+		if articles: category=int(option[0].kind=="suitcase")
 		sectors[category].append(option)
 	if sectors[0].is_empty() or sectors[1].is_empty():
 		push_error("No mixed shelf or window for patrol setup")
@@ -98,8 +153,13 @@ func stage_hiders() -> void:
 		if a.hunter: continue
 		var choice: Array=chosen.pop_back()
 		a.dress(choice[0].kind,a.tint)
-		a.position=choice[1]+Vector3.UP*.015
-		a.velocity=Vector3.ZERO
+		if articles:
+			var slot: Vector3=choice[1]
+			save("destination_%d_%d.json"%[room.round_no,a.peer_id],
+				{"zone":choice[0].zone,"target":[slot.x,slot.y,slot.z]})
+		else:
+			a.position=choice[1]+Vector3.UP*.015
+			a.velocity=Vector3.ZERO
 		a.facing=0
 		answer.append({"round":room.round_no,"zone":choice[0].zone,"form":a.form,"slot":str(choice[1]),"real_neighbours":choice[2],"id":a.peer_id})
 
@@ -108,6 +168,57 @@ func movement(d: Vector3) -> void:
 	for pair in [["walk_left",-axis.x],["walk_right",axis.x],["walk_forward",-axis.z],["walk_back",axis.z]]:
 		if pair[1]>.005: Input.action_press(pair[0],pair[1])
 		else: Input.action_release(pair[0])
+
+func enter_bay(me) -> void:
+	if me.locked:
+		movement(Vector3.ZERO)
+		return
+	if hider_route.is_empty():
+		var file:=output.path_join("destination_%d_%d.json"%[room.round_no,me.peer_id])
+		if not FileAccess.file_exists(file): return
+		var task: Variant=JSON.parse_string(FileAccess.get_file_as_string(file))
+		if not task is Dictionary: return
+		hider_zone=task.zone
+		var coords: Array=task.target
+		var target:=Vector3(coords[0],coords[1],coords[2])
+		hider_route=[Vector3(-21.65,0,6.55),Vector3(-21.65,0,-1.6)]
+		for level: float in [0.0,4.2]:
+			hider_route.append_array([Vector3(-26.125,level,-1.6),Vector3(-26.125,level+2.1,-7.94),
+				Vector3(-23.875,level+2.1,-7.94),Vector3(-23.875,level+4.2,-1.6)])
+		if hider_zone in ["Window periodicals bin","Window suitcase island"]:
+			var cross_x:=-10.65 if hider_zone=="Window periodicals bin" else 10.3
+			hider_route.append_array([Vector3(cross_x,8.4,-1.6),Vector3(cross_x,8.4,9.42),Vector3(target.x,8.4,9.42)])
+		elif hider_zone in ["Umbrella fitting rack","Travel umbrella reserve"]:
+			var cross_z:=3.42 if hider_zone=="Umbrella fitting rack" else -7.18
+			hider_route.append_array([Vector3(10.3,8.4,-1.6),Vector3(10.3,8.4,cross_z),Vector3(target.x,8.4,cross_z)])
+		else: hider_route.append(Vector3(target.x,8.4,-1.6))
+		hider_route.append(Vector3(target.x,8.4,target.z+1.53))
+		hider_route.append(target)
+	var goal: Vector3=hider_route[hider_step]
+	var d: Vector3=goal-me.position
+	d.y=0
+	var final_step:=hider_step==hider_route.size()-1
+	var now:=Time.get_ticks_msec()
+	if final_step and d.length()<1.38 and me.position.y<goal.y-.09 and now-jumped_at>800:
+		jumped_at=now
+		room.action("jump",room.view.yaw,room.view.pitch)
+	if d.length()>(.075 if final_step else .24):
+		room.view.yaw=atan2(-d.x,-d.z)
+		var speed:=lerpf(InputMap.action_get_deadzone("walk_forward"),1.0,clampf(d.length()*1.8,.12,1.0)) if final_step else 1.0
+		movement(d.normalized()*speed)
+	elif absf(me.position.y-goal.y)<(.066 if final_step else .23):
+		if not final_step:
+			hider_step+=1
+		else:
+			movement(Vector3.ZERO)
+			if now-settle_at>450:
+				settle_at=now
+				room.action("settle",room.view.yaw,0)
+	else: movement(Vector3.ZERO)
+	if now>=next_trace:
+		next_trace=now+350
+		trace.append([room.round_no,hider_step,snappedf(room.remaining,.1),str(me.position)])
+		save(peer_label+"_path.json",trace)
 
 func search(me) -> void:
 	var now:=Time.get_ticks_msec()
@@ -141,7 +252,19 @@ func search(me) -> void:
 		var file: String="round%d_%02d.jpg"%[room.round_no,step]
 		if DisplayServer.get_name()!="headless":
 			if root.get_texture().get_image().save_jpg(output.path_join(file),.94)!=OK: push_error(file)
-		sightings.append({"round":room.round_no,"zone":label,"photo":file,"eye":str(room.view.eye.global_position)})
+		var frame: Dictionary={"round":room.round_no,"zone":label,"photo":file,"eye":str(room.view.eye.global_position)}
+		if articles:
+			var visible_ids: Array=[]
+			var eye: Camera3D=room.view.eye
+			var space: PhysicsDirectSpaceState3D=room.get_world_3d().direct_space_state
+			for actor in room.actors.values():
+				if actor.hunter: continue
+				var target: Vector3=actor.position+Vector3.UP*actor.extent.y*.5
+				var ray:=PhysicsRayQueryParameters3D.create(eye.global_position,target,3,[me.get_rid()])
+				if eye.is_position_in_frustum(target) and space.intersect_ray(ray).get("collider")==actor:
+					visible_ids.append(actor.peer_id)
+			frame["visible_ids"]=visible_ids
+		sightings.append(frame)
 		save(peer_label+"_views.json",sightings)
 	pause_until=0
 	step+=1
@@ -150,6 +273,7 @@ func run() -> void:
 	var args:=OS.get_cmdline_user_args()
 	output=args[0]
 	peer_label=args[1]
+	articles=args[3]=="articles"
 	bays=JSON.parse_string(FileAccess.get_file_as_string(get_script().resource_path.get_base_dir().path_join("disguise_bays.json")))
 	change_scene_to_file("res://private_room.tscn")
 	await scene_changed
@@ -166,6 +290,9 @@ func run() -> void:
 			room.ui.start_button.pressed.emit()
 		if room.phase=="hide" and last_round!=room.round_no:
 			last_round=room.round_no
+			hider_route.clear()
+			hider_step=0
+			movement(Vector3.ZERO)
 			patrol(last_round)
 			var actual: Array=[]
 			for entry in room.store.layout.placements:
@@ -178,7 +305,17 @@ func run() -> void:
 				prepared=room.round_no
 				stage_hiders()
 			for a in room.actors.values():
+				if articles:
+					if a.locked:
+						for subject: Dictionary in answer:
+							if subject.round==room.round_no and subject.id==a.peer_id and not subject.has("settled_with_seconds_left"):
+								subject["settled_with_seconds_left"]=room.remaining
+								subject["settled_position"]=str(a.position)
+					continue
 				if not a.hunter and not a.locked and a.is_on_floor(): room.accept_action(a.peer_id,room.serial,"settle",0,0,Color.WHITE)
+		if articles and room.phase=="hide" and not room.own_hunter:
+			var me=room.actors.get(room.multiplayer.get_unique_id())
+			if me: enter_bay(me)
 		if room.phase in ["seek","frenzy"] and room.own_hunter:
 			var me=room.actors.get(room.multiplayer.get_unique_id())
 			if me: search(me)

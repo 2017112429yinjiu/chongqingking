@@ -151,6 +151,48 @@ func inspect(bay: Dictionary, target: Vector3, approach: Vector3, index: int) ->
 	return result
 
 
+func article_slots(bays: Array) -> void:
+	var needed: Dictionary={}
+	for bay: Dictionary in bays:
+		if bay.kind in ["suitcase","periodical","umbrella"]:
+			needed[bay.zone]=range(bay.slots.size())
+	var layout=room.store.layout
+	var count:=0
+	for seed_value in range(1205,1405):
+		layout.start_round(seed_value)
+		await physics_frame
+		await physics_frame
+		for bay: Dictionary in bays:
+			if not needed.has(bay.zone): continue
+			var real: Array=[]
+			for member: String in bay.members:
+				var body: StaticBody3D=layout.poses[member]
+				if body.visible: real.append(body.position)
+			if real.is_empty(): continue
+			for slot: int in needed[bay.zone].duplicate():
+				var coord: Array=bay.slots[slot]
+				var target:=Vector3(coord[0],bay.floor+bay.rise,coord[1])
+				if target in real: continue
+				actor.locked=false
+				actor.dress(bay.kind,Color.WHITE)
+				var result:=await inspect(bay,target,Vector3(bay.approach[0],0,bay.approach[1]),count)
+				result["seed"]=seed_value
+				result["slot"]=slot
+				result["real_neighbours"]=real.size()
+				results.append(result)
+				needed[bay.zone].erase(slot)
+				count+=1
+				if not result.pass: print("Blocked mixed bay ",result)
+				success=success and result.pass
+			if needed[bay.zone].is_empty(): needed.erase(bay.zone)
+		if needed.is_empty(): break
+	success=success and needed.is_empty() and count>0
+	var f:=FileAccess.open(out.path_join("article_positions.json"),FileAccess.WRITE)
+	f.store_string(JSON.stringify({"checks":results,"unvisited":needed,"pass":success},"  "))
+	print("New article positions beside real stock ",count," pass=",success)
+	quit(0 if success else 1)
+
+
 func audit_stairs() -> void:
 	for kind: String in room.library:
 		actor.dress(kind,Color.WHITE)
@@ -204,6 +246,9 @@ func run() -> void:
 	camera.current=true
 	var bays: Array=JSON.parse_string(FileAccess.get_file_as_string(args[1]))
 	var layout=room.store.layout
+	if "--article-positions" in args:
+		await article_slots(bays)
+		return
 	if "--prop-stairs" in args:
 		await audit_stairs()
 		return

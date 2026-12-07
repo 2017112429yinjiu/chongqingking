@@ -104,11 +104,17 @@ func vacancy_masks(items: Array[Dictionary]) -> Dictionary:
 
 func new_vacancies(old: Dictionary, fresh: Dictionary) -> bool:
 	var changed := {}
+	var types := {}
 	var total := {}
 	for key: String in old:
 		var area: String=POOLS.data[key].density
 		total[area]=int(total.get(area,0))+1
-		if old[key]!=fresh[key]: changed[area]=int(changed.get(area,0))+1
+		var kind: String=POOLS.data[key].kind
+		if not types.has(kind): types[kind]=false
+		if old[key]!=fresh[key]:
+			changed[area]=int(changed.get(area,0))+1
+			types[kind]=true
+	if false in types.values(): return false
 	for area: String in total:
 		if int(changed.get(area,0))*2<total[area]: return false
 	return true
