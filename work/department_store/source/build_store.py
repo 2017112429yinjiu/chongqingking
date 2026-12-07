@@ -1037,6 +1037,10 @@ for i in range(8):
     rehearsal.append(dict(zone="Glass counter %02d"%i,kind=("crate","basin","tin")[i%3],
         floor=0,rise=.94,approach=[0,1],footboard=True,slots=[[x,z] for x,y,z in pool["slots"]],
         members=[entry["name"] for entry in pool["members"]]))
+approaches={bay["members"][0]:bay["approach"] for bay in rehearsal}
+for pool in layout_pools.values():
+    if "density" in pool:
+        pool["approach"]=approaches[pool["members"][0]["name"]]
 (ROOT/"qa/disguise_bays.json").write_text(json.dumps(rehearsal,indent=2)+"\n",encoding="utf-8")
 write_meshes()
 font=bpy.data.fonts.load(str(ROOT.parent / "assets_incoming/r20_noto/NotoSansCJKsc-Bold.otf"))

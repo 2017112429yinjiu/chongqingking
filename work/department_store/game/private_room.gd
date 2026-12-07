@@ -1,8 +1,10 @@
 extends Node3D
 
 const Actor = preload("res://shop_actor.gd")
+const Bot = preload("res://shop_bot.gd")
+const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_01"
+const VERSION := "department_store_lan_09"
 const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
 const SEARCH := 150.0
@@ -38,6 +40,8 @@ var room_message := ""
 var last_summary := {}
 var ink_cache := {}
 var last_sighting := {}
+var bot_map: BotMap
+var controllers := {}
 
 
 func _ready() -> void:
@@ -53,6 +57,8 @@ func _ready() -> void:
 	ui.host_pressed.connect(create_room)
 	ui.join_pressed.connect(join_room)
 	ui.start_pressed.connect(start_match)
+	ui.add_bot_pressed.connect(add_bots)
+	ui.remove_bot_pressed.connect(remove_bot)
 	ui.leave_pressed.connect(func(): leave_room("已离开房间"))
 	ui.solo_pressed.connect(func(): get_tree().change_scene_to_file("res://walk.tscn"))
 	multiplayer.peer_disconnected.connect(peer_left)
@@ -126,6 +132,23 @@ func publish_roster() -> void:
 	refresh_menu()
 
 
+func add_bots() -> void:
+	if not hosted or phase!="lobby" or names.size()>=16: return
+	for i in maxi(1,3-names.size()):
+		var id := -1
+		while names.has(id): id-=1
+		names[id]="AI 店员 %02d" % -id
+	publish_roster()
+
+
+func remove_bot() -> void:
+	if not hosted or phase!="lobby": return
+	var id: int = names.keys().min()
+	if id<0:
+		names.erase(id)
+		publish_roster()
+
+
 @rpc("authority","reliable")
 func roster_update(roster: Dictionary) -> void:
 	names = roster
@@ -143,14 +166,18 @@ func refresh_menu() -> void:
 			if ip.contains(".") and not ip.begins_with("127.") and not ip.begins_with("169.254."):
 				addresses.append(ip)
 		message += "\n房主地址  %s    UDP %d" % [" / ".join(addresses) if not addresses.is_empty() else "127.0.0.1",room_port]
-	if online: message += "\n满 3 人后由房主开局。"
+	if hosted: message += "\n一个人也能测试。用 AI 补足 3 人后即可开局。"
+	elif online: message += "\n满 3 人后由房主开局。"
 	else: message += "\n朋友在同一局域网内加入，3–16 人开局。"
 	ui.roster.text = "在房间内  %d / 16\n%s" % [names.size(),"  ·  ".join(names.values())]
-	ui.show_lobby(online,hosted,names.size(),message.strip_edges())
+	var bots := names.keys().filter(func(id): return id<0).size()
+	ui.show_lobby(online,hosted,names.size(),message.strip_edges(),bots)
 	view.lobby_camera()
 
 
 func clear_actors() -> void:
+	controllers.clear()
+	bot_map=null
 	for actor in actors.values():
 		$Players.remove_child(actor)
 		actor.queue_free()
@@ -229,6 +256,9 @@ func begin_round() -> void:
 	var ids := names.keys()
 	ids.shuffle()
 	var hunters := maxi(1,floori(ids.size()/4.0))
+	if round_no==1 and ui.practice_role.visible and ui.practice_role.selected!=0:
+		ids.erase(1)
+		ids.insert(randi_range(0,hunters-1) if ui.practice_role.selected==1 else randi_range(hunters,ids.size()),1)
 	for i in ids.size():
 		var id: int = ids[i]
 		var actor := spawn_actor(id)
@@ -242,6 +272,7 @@ func begin_round() -> void:
 			var n := i-hunters
 			actor.position = Vector3(-21.6+(n%4)*1.12,.025,7.45+(n/4)*.8)
 		actor.yaw = -PI/2
+		if id<0: controllers[id]=Bot.new()
 		totals[id] = totals.get(id,0.0)
 	phase = "sync"
 	remaining = 15
@@ -250,8 +281,10 @@ func begin_round() -> void:
 	last_sighting = {}
 	waiting.clear()
 	for id: int in ids:
-		if id!=1: waiting[id]=true
-	for id: int in ids: send_setup(id)
+		if id>1: waiting[id]=true
+	for id: int in ids:
+		if id>0: send_setup(id)
+	if waiting.is_empty(): set_phase("hide",HIDING)
 
 
 func send_setup(id: int) -> void:
@@ -330,6 +363,12 @@ func _physics_process(delta: float) -> void:
 				return
 	for actor: Actor in actors.values():
 		if actor.hp<=0: continue
+		if controllers.has(actor.peer_id):
+			if not bot_map:
+				bot_map=BotMap.new()
+				bot_map.build(get_world_3d().direct_space_state,store.layout)
+			controllers[actor.peer_id].tick(self,actor,bot_map,delta)
+			if phase=="result": return
 		actor.simulate(delta,phase!="hide" or not actor.hunter)
 		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
 		if phase=="frenzy" and actor.hunter and actor.held: shoot(actor)
@@ -344,7 +383,7 @@ func _physics_process(delta: float) -> void:
 	if sync_clock>=.05:
 		sync_clock = 0
 		for id: int in names:
-			if id!=1:
+			if id>1:
 				var frame := []
 				var recipient: Actor = actors.get(id)
 				for a: Actor in actors.values():
@@ -411,7 +450,7 @@ func intent(epoch: int,verb: String,yaw: float,pitch: float,color: Color) -> voi
 	if hosted: accept_action(multiplayer.get_remote_sender_id(),epoch,verb,yaw,pitch,color)
 
 
-func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color: Color) -> void:
+func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color := Color.WHITE) -> void:
 	if epoch!=serial or phase not in ["hide","seek","frenzy"] or not actors.has(id): return
 	var a: Actor = actors[id]
 	if a.hp<=0 or (a.hunter and phase=="hide") or not is_finite(yaw) or not is_finite(pitch): return
@@ -523,6 +562,9 @@ func sense(seeker: Actor) -> void:
 	var side := "附近"
 	if Vector2(local.x,local.z).length()>.6:
 		side = ("右方" if local.x>0 else "左方") if absf(local.x)>absf(local.z) else ("前方" if local.z<0 else "后方")
+		if controllers.has(seeker.peer_id):
+			var direction: Vector3={"右方":Vector3.RIGHT,"左方":Vector3.LEFT,"前方":Vector3.FORWARD,"后方":Vector3.BACK}[side]
+			controllers[seeker.peer_id].sense_direction=direction.rotated(Vector3.UP,seeker.yaw)
 	note(seeker.peer_id,"杀意感知　"+side)
 
 
@@ -623,7 +665,7 @@ func tag_at(epoch: int,at: Vector3,normal: Vector3) -> void:
 
 func note(id: int,message: String) -> void:
 	if id==1: flash(message)
-	else: flash.rpc_id(id,message)
+	elif id>1: flash.rpc_id(id,message)
 
 
 func broadcast_note(message: String) -> void:

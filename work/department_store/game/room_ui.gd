@@ -5,6 +5,8 @@ signal join_pressed
 signal start_pressed
 signal leave_pressed
 signal solo_pressed
+signal add_bot_pressed
+signal remove_bot_pressed
 
 var menu := PanelContainer.new()
 var column := VBoxContainer.new()
@@ -15,6 +17,10 @@ var join_button: Button
 var solo_button: Button
 var start_button: Button
 var leave_button: Button
+var bot_row := HBoxContainer.new()
+var add_bot_button: Button
+var remove_bot_button: Button
+var practice_role := OptionButton.new()
 var status := Label.new()
 var roster := Label.new()
 var veil := ColorRect.new()
@@ -89,9 +95,16 @@ func _ready() -> void:
 	column.add_child(row)
 	host_button = button(row,"创建房间",func(): host_pressed.emit())
 	join_button = button(row,"加入房间",func(): join_pressed.emit())
+	roster.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(roster)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(status)
+	column.add_child(bot_row)
+	add_bot_button = button(bot_row,"添加 AI",func(): add_bot_pressed.emit())
+	remove_bot_button = button(bot_row,"移除 AI",func(): remove_bot_pressed.emit())
+	column.add_child(practice_role)
+	for choice in ["首轮身份 · 随机","首轮身份 · 我来抓","首轮身份 · 我来躲"]:
+		practice_role.add_item(choice)
 	start_button = button(column,"开始对局",func(): start_pressed.emit())
 	solo_button = button(column,"单人漫游",func(): solo_pressed.emit())
 	leave_button = button(column,"离开房间",func(): leave_pressed.emit())
@@ -125,7 +138,7 @@ func _ready() -> void:
 	show_lobby(false,false,0,"")
 
 
-func show_lobby(in_room: bool, hosting: bool, count: int, message: String) -> void:
+func show_lobby(in_room: bool, hosting: bool, count: int, message: String, bots := 0) -> void:
 	menu.show()
 	hud.hide()
 	score.hide()
@@ -138,6 +151,12 @@ func show_lobby(in_room: bool, hosting: bool, count: int, message: String) -> vo
 	solo_button.visible = not in_room
 	start_button.visible = in_room and hosting
 	start_button.disabled = count < 3
+	bot_row.visible = in_room and hosting
+	add_bot_button.text = "用 AI 补到 3 人" if count<3 else "添加 1 名 AI"
+	add_bot_button.disabled = count>=16
+	remove_bot_button.disabled = bots==0
+	practice_role.visible = hosting and bots>0 and count-bots==1
+	if not practice_role.visible: practice_role.select(0)
 	leave_button.visible = in_room
 	roster.visible = in_room
 	status.text = message
