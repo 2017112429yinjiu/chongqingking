@@ -1,6 +1,8 @@
 """Upper-storey tea service. Both seating plans use the same physical articles."""
 import math
 from paired_layout import new_pool, register
+from counter_goods import pastry
+from store_surfaces import rounded_case
 
 
 def build(section, item, mesh, box, rod, turned, hit):
@@ -156,14 +158,18 @@ def build(section, item, mesh, box, rod, turned, hit):
         block(0,h,0,3.35,.06,.94,"wood",True)
         for j in range(4):
             x=(j-1.5)*.79
-            block(x,h+.06,0,.69,.037,.54,"wares")
+            # Enamel dish with a short foot, sloping rim and indigo rolled lip.
+            rounded_case(mesh,*point(x,h+.06,0),[(0,.59,.41,.045),(.011,.61,.43,.045),(.025,.68,.52,.06)],"wares")
+            rounded_case(mesh,*point(x,h+.086,0),[(0,.68,.52,.06),(.008,.69,.53,.06)],"ink_blue")
+            rounded_case(mesh,*point(x,h+.094,0),[(0,.657,.497,.057),(.002,.655,.495,.057)],"wares")
             for k in range(6):
                 xx=x+(k%3-1)*.186
                 zz=(k//3-.5)*.204
-                if j%2:
-                    profile(xx,h+.097,zz,[(0,.065),(.027,.086),(.070,.076),(.082,.059)],"pastry",12)
-                    profile(xx,h+.179,zz,[(0,.024),(.005,.020)],"terracotta",12)
-                else: block(xx,h+.097,zz,.152,.087,.147,"carton")
+                pastry(mesh,point,xx,h+.096,zz,j,k+j*23+round(h*100))
+            if h==.72:
+                for side,angle in ((-1,math.pi),(1,0)):
+                    block(x,h+.061,side*.333,.345,.108,.018,"frame")
+                    signs.append((("菊花饼","小麻花","绿豆糕","芝麻薄脆")[j],point(x,h+.080,side*.350),.103,angle))
     for dx in (-1.64,0,1.64):
         for dz in (-.44,.44): block(dx,.78,dz,.042,.89,.047,"brass",True)
     for dz in (-.44,.44): block(0,.78,dz,3.24,.87,.019,"glass",True)

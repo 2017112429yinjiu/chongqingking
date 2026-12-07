@@ -5,6 +5,7 @@ var checks: Array = []
 var failed := false
 var samples := 0
 var max_step := 0.0
+var largest_step_path := []
 var output: String
 
 # Record the existing walking camera only after the controller reaches the
@@ -47,7 +48,10 @@ func walk_to(target: Vector3) -> bool:
 		player.rotation.y = atan2(-toward.x, -toward.y)
 		await physics_frame
 		samples += 1
-		max_step = maxf(max_step, absf(player.position.y-old.y))
+		var step_height:=absf(player.position.y-old.y)
+		if step_height>max_step:
+			max_step=step_height
+			largest_step_path=[str(old),str(player.position),str(target)]
 		if not inside(player.position):
 			break
 		old = player.position
@@ -376,6 +380,7 @@ func run() -> void:
 		inspect_tea_seats()
 		gauge_shop_aisles()
 	check("vertical movement continuous", max_step < .21, max_step)
+	if max_step>=.21: print("Largest vertical step (from, to, target) ",largest_step_path)
 	await push_boundary("low shutter", Vector3(-22,.02,10.0), Vector3.BACK,12)
 	await push_boundary("high street glazed door", Vector3(-26,4.22,-10.25), Vector3.FORWARD,12)
 	await push_boundary("loading double door", Vector3(26,.02,10.0), Vector3.BACK,12)

@@ -1,6 +1,7 @@
 """Large shop fittings, in metres. Coordinates are east, height, south."""
 import math
 from paired_layout import register
+from counter_goods import locker_bank
 
 
 def build(section, start_item, mesh, box, rod, turned, hit, floor_stock, mug):
@@ -199,20 +200,8 @@ def build(section, start_item, mesh, box, rod, turned, hit, floor_stock, mug):
 
     item("Left luggage - enamel parcel lockers")
     x,z=-28.22,4.48
-    box(x,0,z,3.77,.15,.81,"radio bezel",True)
-    box(x,.15,z,3.85,1.98,.83,"locker paint",True)
-    for i in range(7):
-        for row in range(3):
-            xx=x+(i-3)*.535
-            yy=.186+row*.641
-            box(xx,yy,z-.425,.509,.606,.024,"frame")
-            box(xx,yy+.014,z-.447,.482,.577,.025,"locker paint")
-            box(xx,yy+.38,z-.466,.15,.071,.012,"brass")
-            box(xx,yy+.393,z-.473,.116,.041,.004,"wares")
-            box(xx+.154,yy+.23,z-.469,.024,.115,.033,"radio bezel")
-            for line in range(3):
-                box(xx,yy+.10+line*.024,z-.463,.26,.008,.008,"frame")
-    fascia("寄存处",x,2.12,z,3.87,.27)
+    locker_bank(mesh,box,rod,hit,x,z)
+    fascia("寄存处",x,2.20,z-.32,2.49,.31)
 
     for name,x,z,width in [("Weighing reserve",17.56,-5.35,4.95),("Loading reserve",29.05,-7.45,4.52)]:
         item("High pallet rack - "+name)

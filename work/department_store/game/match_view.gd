@@ -251,6 +251,7 @@ func _process(delta: float) -> void:
 				follow=other
 				break
 	for a: Actor in room.actors.values():
+		if room.hosted: a.smooth_host_pose(Engine.get_physics_interpolation_fraction())
 		a.visual.visible = not (a==follow and a.hunter)
 	if spirit.visible:
 		spirit.fly(eye,room,delta)
@@ -258,9 +259,10 @@ func _process(delta: float) -> void:
 		var camera_yaw := follow.yaw if spectating else yaw
 		var camera_pitch := follow.pitch if spectating else pitch
 		eye.rotation = Vector3(camera_pitch,camera_yaw,0)
-		if follow.hunter: eye.position = follow.position+Vector3.UP*1.63
+		var anchor: Vector3=follow.visual.global_position
+		if follow.hunter: eye.position = anchor+Vector3.UP*1.63
 		else:
-			var pivot := follow.position+Vector3.UP*maxf(.14,follow.extent.y*.8)
+			var pivot := anchor+Vector3.UP*maxf(.14,follow.extent.y*.8)
 			var dest := pivot+eye.basis.z*2.45+Vector3.UP*.47
 			var q := PhysicsRayQueryParameters3D.create(pivot,dest,1)
 			var hit := get_world_3d().direct_space_state.intersect_ray(q)

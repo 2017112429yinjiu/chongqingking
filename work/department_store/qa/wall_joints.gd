@@ -53,6 +53,22 @@ func section(label: String, p: Vector3, normal: Vector3, layer: int, solid := tr
 					result[label].first_mismatch = [str(p), mask]
 
 
+func washroom_ceiling_joint(x: float, z: float) -> void:
+	var below := Vector3(x, 8.0, z)
+	var above := Vector3(x, 8.55, z)
+	var cap := hit(above, below, WASH)
+	var soffit := hit(below, above, FLOORS)
+	var tile := hit(above, below, FLOORS)
+	var seal := {"misses": 1}
+	if not cap.is_empty() and not soffit.is_empty() and not tile.is_empty():
+		var overlap: float = cap.position.y - soffit.position.y
+		var cover: float = tile.position.y - cap.position.y
+		seal = {"overlap_mm": roundi(overlap * 1000), "cover_mm": roundi(cover * 1000),
+			"misses": int(overlap < -.001 or cover < .002)}
+	result["washroom ceiling at " + str(Vector2(x, z))] = seal
+	failed = failed or seal.misses > 0
+
+
 func run() -> void:
 	change_scene_to_file("res://walk.tscn")
 	await scene_changed
@@ -122,10 +138,12 @@ func run() -> void:
 		section("receiving wall ends", Vector3(13,h,-11.97), Vector3.RIGHT, RECEIVING)
 	for x in [13.0, 22.4]:
 		for z in [5.0, 10.0, 11.95, 11.97]:
-			for h in [4.23, 5.83, 8.17, 8.38]:
+			for h in [4.23, 5.83, 8.10, 8.138]:
 				section("washroom walls", Vector3(x,h,z), Vector3.RIGHT, WASH)
+			washroom_ceiling_joint(x, z)
 	for x in [13.15, 17.7, 22.22]:
-		section("washroom walls", Vector3(x,8.38,3.8), Vector3.BACK, WASH)
+		section("washroom walls", Vector3(x,8.138,3.8), Vector3.BACK, WASH)
+		washroom_ceiling_joint(x, 3.8)
 	for x in [-16, -8, 0, 8]:
 		for z in [1.78, -9.7]:
 			section("column heads", Vector3(x,8.36,z), Vector3.RIGHT * 2, COLUMNS)

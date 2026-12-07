@@ -2,7 +2,8 @@
 import math
 from disguise_stock import shelf_bay
 from market_articles import printed
-from store_surfaces import print_face
+from store_surfaces import print_face,rounded_case
+from counter_goods import print_patch,folded_paper,parts_drawer,bench
 
 
 def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
@@ -90,14 +91,24 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     def luggage(x,y,z,w,h,d,material):
         for dx in (-w*.34,w*.34):
             for dz in (-d*.32,d*.32): box(x+dx,y,z+dz,.077,.028,.069,"radio bezel")
-        box(x,y+.028,z,w,h,d,material,True)
+        rounded_case(mesh,x,y,z,[(.028,w*.91,d*.78,.065),(.052,w*.98,d*.94,.078),
+                     (.095,w,d,.083),(h-.063,w,d,.083),(h-.018,w*.98,d*.94,.076),
+                     (h+.028,w*.91,d*.78,.06)],material)
+        hit(x,y+.028+h*.5,z,w,h,d)
         for u in (-.30,.30):
-            box(x+u*w,y+.023,z,.042,h+.018,d+.018,"radio trim")
+            shoulder=[(.026,d*.39),(.052,d*.48),(.094,d*.507),(h-.062,d*.507),(h-.018,d*.48),(h+.029,d*.39)]
+            path=shoulder+[(ht,-dz) for ht,dz in reversed(shoulder)]
+            for k,(a,za) in enumerate(path):
+                b,zb=path[(k+1)%len(path)]
+                mesh([(x+u*w-.023,y+a,z+za),(x+u*w+.023,y+a,z+za),
+                      (x+u*w+.023,y+b,z+zb),(x+u*w-.023,y+b,z+zb)],[(0,1,2,3)],"radio trim")
             box(x+u*w,y+h*.54,z+d*.5+.014,.055,.077,.030,"brass")
         for dx in (-.12,.12):
             rod((x+dx,y+h+.021,z),(x+dx,y+h+.119,z),.018,"radio bezel")
         rod((x-.123,y+h+.119,z),(x+.123,y+h+.119,z),.019,"radio bezel")
-        box(x+w*.085,y+h*.29,z+d*.5+.004,w*.14,.088,.007,"wares")
+        for side in (-1,1):
+            zz=z+side*(d*.5+.006)
+            print_patch(mesh,7,lambda u,v:(x+side*(u-.5)*.15+w*.08,y+h*.28+v*.085,zz),cell=3)
 
     def luggage_island(x,z,name):
         fixture(name)
@@ -109,15 +120,15 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         bays.append(shelf_bay(name,"suitcase",floor,.19,z+.55,
                               [x-1.84,x-.60,x+.61,x+1.81],1))
 
-    def dial(x,y,z,r,index):
+    def dial(x,y,z,r,index,side=1):
         for start,end,rad,mat in ((0,.073,r,"wood"),(.074,.095,r*.92,"brass"),(.096,.104,r*.85,"wares")):
-            rod((x,y,z+start),(x,y,z+end),rad,mat,40)
+            rod((x,y,z+side*start),(x,y,z+side*end),rad,mat,40)
         for j in range(12):
             a=j*math.tau/12
-            rod((x+math.sin(a)*r*.67,y+math.cos(a)*r*.67,z+.108),
-                (x+math.sin(a)*r*.79,y+math.cos(a)*r*.79,z+.108),r*.017,"radio bezel",6)
+            rod((x+math.sin(a)*r*.67,y+math.cos(a)*r*.67,z+side*.108),
+                (x+math.sin(a)*r*.79,y+math.cos(a)*r*.79,z+side*.108),r*.017,"radio bezel",6)
         for angle,length in ((index*.81+.35,.43),(index*.26+2.1,.64)):
-            rod((x,y,z+.119),(x+r*length*math.sin(angle),y+r*length*math.cos(angle),z+.119),
+            rod((x,y,z+side*.119),(x+side*r*length*math.sin(angle),y+r*length*math.cos(angle),z+side*.119),
                 r*.022,"ink_blue")
 
     # Handmade clock wall, repair bench and customers' pickup counter.
@@ -333,25 +344,26 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         for j in range(4):
             xx=x-width*.39+j*width*.22
             box(xx,floor+1.065,z,.59,.095,.44,"weave")
-            dial(xx,floor+1.37,z-.06,.235,j)
+            # Both public counter fronts can be approached from this side.
+            dial(xx,floor+1.37,z-.06,.235,j,-1 if x==-25.55 else 1)
     for x,z,name in [(-26.1,3.32,"Repair waiting bench"),(23.35,9.85,"Travel waiting bench"),
                       (-20.05,-8.41,"Ground wrapping bench"),(28.35,-8.7,"Upper reading bench")]:
         y=0 if name.startswith("Ground") else 4.2 if name.startswith("Upper") else floor
         fixture(name)
-        table(x,y,z,2.95,.76,.50)
-        for dx in (-1.27,1.27): box(x+dx,y+.49,z-.265,.071,.57,.075,"frame",True)
-        box(x,y+.75,z-.29,2.96,.27,.078,"wood",True)
-        for j in range(3): box(x-.93+j*.095,y+.50+j*.016,z,.47,.016,.33,"wares")
+        bench(mesh,rod,hit,x,y,z,2.95,.76,.50)
+        for j in range(3):
+            folded_paper(mesh,x-.93+j*.106,y+.50+j*.012,z,.46,.33,-.08+j*.074,(0,2,1)[j])
 
     fixture("Repair intake backboard and parts bins")
-    box(-25.55,floor+1.065,9.14,5.63,1.24,.14,"locker paint",True)
+    box(-25.55,floor+1.065,9.27,5.63,1.24,.085,"locker paint",True)
+    for h in (1.09,1.58,2.15):
+        box(-25.55,floor+h,9.11,5.65,.045,.34,"wood")
+    for dx in (-2.80,0,2.80): box(-25.55+dx,floor+1.09,9.13,.04,1.10,.29,"wood")
     for j in range(10):
         xx=-27.99+j*.542
         for k in range(2):
-            yy=floor+1.20+k*.49
-            box(xx,yy,9.047,.45,.31,.09,"radio trim")
-            box(xx,yy+.09,8.994,.24,.11,.022,"wares")
-            box(xx,yy+.13,8.978,.16,.012,.008,"ink_blue")
+            yy=floor+1.135+k*.49
+            parts_drawer(mesh,box,rod,xx,yy,9.002,k*10+j)
     title("修配取件",-25.55,floor+2.31,9.14,3.5,.36)
     fixture("Wrapping bench paper dispenser")
     for xx in (-20.64,-19.47):
@@ -361,11 +373,18 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         rod((-20.59,y,zz),(-19.53,y,zz),.092,mat,24)
     fixture("Reader notice rail")
     box(28.35,5.26,-8.99,2.84,.94,.075,"wood",True)
+    for h in (5.26,6.175): box(28.35,h,-8.944,2.85,.036,.057,"rubbed_edge")
+    for xx in (26.947,29.753): box(xx,5.285,-8.942,.035,.89,.048,"wood")
     for j in range(4):
-        xx=27.41+j*.61
-        box(xx,5.38,-8.94,.51,.57,.026,"wares")
-        box(xx,5.80,-8.92,.37,.054,.015,"flask_red" if j==0 else "ink_blue")
-        for k in range(4): box(xx,5.45+k*.075,-8.92,.35-.045*(k%3),.012,.012,"radio trim")
+        xx=27.38+j*.64
+        tilt=(-.034,.018,-.014,.044)[j]
+        def pinned(u,v):
+            dx=(u-.5)*.52
+            return xx+dx-(v-.5)*tilt,5.37+v*.725+dx*tilt,-8.943+.016*(1-v)**2+.013*(1-v)**4*u**6
+        print_patch(mesh,j,pinned,(0,.32,.84,1),(0,.17,.52,1))
+        for u in (.10,.90):
+            px,py,pz=pinned(u,.975)
+            rod((px,py,pz),(px,py,pz+.007),.012,"brass",12)
 
     # High fabric banners break the long view across the floor above clear paths.
     for xx,zz,heading,colour in [(-16,-2.55,"钟表修配","stove glaze"),(-4,4.95,"书刊阅览","rack enamel"),

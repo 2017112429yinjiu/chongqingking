@@ -1,8 +1,24 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 11](../../../outputs/山城百货-局域网试玩-11.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 12](../../../outputs/山城百货-局域网试玩-12.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 12 · 长椅上的报纸、三楼白线和行走抖动
+
+本轮按玩家七张截图里的种子 `2540399280` 回到柜台前。一楼寄存柜的 21 扇门有编号、门锁、百叶通风口和冲压边，两格敞开的门后能看到寄存物。二楼茶点柜陈列菊花饼、小麻花、绿豆糕和芝麻薄脆。阅报栏的四张纸有不同刊头和正文，等候椅上能看到折页和夹在下方的纸边。收货台的摊开账簿印着货名、数量和复核章。三楼修配柜的料匣有取件号、掏手缺口和拉开的抽屉，台上的钟面朝顾客。旅行用品部的样品箱有弧形箱肩和随箱体收折的束带。[七张原始反馈](../../../work/department_store/qa/customer12_reports) · [柜台实机对照](../../../work/department_store/qa/customer12_final/counters.jpg) · [交接簿、修配柜与三楼地面对照](../../../work/department_store/qa/customer12_final/service.jpg)
+
+漫游角色的碰撞和移动以每秒 60 次更新。旧相机直接继承碰撞体的位置，较高渲染帧率下会连续两帧看到同一位置，随后一次前进约 6.8 厘米。本版在两个物理位置之间按渲染时刻放置相机，鼠标转向沿用即时输入。房主的跟随相机和可见角色也按同样的时间比例显示。[相机位移、GPU 和帧间隔原始对照](../../../work/department_store/qa/customer12_final/review.json)
+
+箱包区脚下交叉的两条白线来自下层八道梁及茶水间的隔墙。两者原来的顶面标高均为 8.40 米，24 个抹灰三角面与三楼水磨石重叠。现将顶面收到 8.15 米，封接在楼板厚度内。按同一段侧移连续渲染 25 帧，在这两条线上各取 48 个固定地面点，两条线旁边另各取 48 个对照点。[导出网格标高](../../../work/department_store/qa/customer12_review/caps.json) · [修前镜位](../../../work/department_store/qa/customer12_before_720/travel.jpg) · [修后镜位](../../../work/department_store/qa/customer12_ship_720/travel.jpg)
+
+在 RTX 4070 Laptop 的 2560 × 1370 窗口内，两版都关闭垂直同步、渲染上限设为 120 FPS。连续按住 W 的 140 帧里，两版各走 4.78 米，GPU 耗时中位数分别为 6.62 和 6.61 毫秒，陈设一直稳定。相机原地重复帧从 70 降至 0，单帧位移第 95 百分位从 6.83 降至 3.42 厘米。联机房主的抓捕相机也独立采了 120 帧，本段原地重复帧为 0。隔墙正上方 48 个样点在 25 帧中的亮度摆幅中位数由 46 降至 5（0–255）。[房主镜头原始数据](../../../work/department_store/qa/customer12_ship/host_camera.json) · [地面侧移动图](../../../work/department_store/qa/customer12_final/floor_walk.webp)
+
+首轮回归还记录到二楼茶廊告示牌旁曾有一次向下吸附 28 厘米。将漫游角色的贴地距离缩到 9 厘米后，原路径最大单步高差约 3.2 厘米。截图种子的 48 项检查已通过。[出现问题时的走查](../../../work/department_store/qa/customer12_step_trial/walk.json) · [原路径复测](../../../work/department_store/qa/customer12_snap_trial/walk.json) · [玩家种子双楼梯走查](../../../work/department_store/qa/routes12_player_seed/walk.json)
+
+两套参考陈设（1205、1210）也各通过 48 项路线检查。另在二楼隔墙的 11 处接头逐点量到墙顶伸进楼板底面 10 毫米，距上层砖面 250 毫米。同机打开解压后的试玩包，以三个独立进程完成四轮，逐轮核对了陈设、落位与结算。[第一套路线](../../../work/department_store/qa/routes12_joint_a/walk/walk.json) · [第二套路线](../../../work/department_store/qa/routes12_joint_b/walk/walk.json) · [墙顶接头](../../../work/department_store/qa/routes12_joint_b/walk/wall_joints.json) · [三端四轮对照](../../../work/department_store/qa/room12_ship/comparison.json)
 
 ## 试玩 11 · 旧百货与可绘制的小人
+
+[Windows x64 试玩 11 归档](../../../outputs/山城百货-局域网试玩-11.zip)
 
 一楼从布匹、家电柜往收货区走，可以看到家电展销画、交接单和旧报纸。二楼的茶庄有春茶招贴和茶样挂签。三楼旅行用品部用山城渡船与箱包的广告画标出货区，书刊区增加了阅报栏。印刷品有纸边、折痕、钉点和轻微褪色，部分墙裙留下了低处的擦痕。保温箱、纸箱和硬壳旅行箱分别重做了箱盖模线、折盖封带和贴壳护角。真货与玩家的变形使用同一套商品网格。[试玩 10 / 11 同镜位对照](../../../work/department_store/qa/merch11_final/comparison.jpg) · [一楼收货告示](../../../work/department_store/qa/merch11_final/receiving.jpg) · [三楼旅行用品部](../../../work/department_store/qa/merch11_final/travel.jpg)
 
