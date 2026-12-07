@@ -12,6 +12,8 @@ var color_button := ColorPickerButton.new()
 var paint_tools := VBoxContainer.new()
 var pad := preload("res://paint_pad.gd").new()
 var paused := false
+var spirit := preload("res://spirit_view.gd").new()
+var brush_status := Label.new()
 
 
 func attach(owner_room: Node) -> void:
@@ -26,6 +28,9 @@ func attach(owner_room: Node) -> void:
 	Actor.block(marker_tool,Vector3(0,-.08,.05),Vector3(.08,.13,.09),Color("#29423c"))
 	Actor.block(marker_tool,Vector3(0,.046,-.09),Vector3(.093,.045,.09),Color("#e7d7ab"))
 	room.ui.add_child(pause)
+	room.ui.add_child(spirit)
+	spirit.theme=room.ui.menu.theme
+	pause.theme=room.ui.menu.theme
 	pause.position = Vector2(28,190)
 	pause.add_theme_stylebox_override("panel",room.ui.panel_style())
 	var column := VBoxContainer.new()
@@ -50,12 +55,21 @@ func attach(owner_room: Node) -> void:
 	paint_tools.add_child(pad)
 	pad.custom_minimum_size=Vector2(260,127)
 	pad.completed.connect(func(points): room.paint(points,pad.pen))
-	room.ui.button(paint_tools,"清除笔迹",func(): room.action("wipe",yaw,pitch))
+	paint_tools.add_child(brush_status)
+	var stamps := HBoxContainer.new()
+	paint_tools.add_child(stamps)
+	room.ui.button(stamps,"画色带",func(): room.paint(PackedVector2Array([Vector2(.04,.55),Vector2(.96,.55)]),pad.pen))
+	room.ui.button(stamps,"画价签框",func(): room.paint(PackedVector2Array([Vector2(.12,.28),Vector2(.63,.28),Vector2(.63,.68),Vector2(.12,.68),Vector2(.12,.28)]),pad.pen))
+	var edits := HBoxContainer.new()
+	paint_tools.add_child(edits)
+	room.ui.button(edits,"撤销一笔",func(): room.action("undo",yaw,pitch))
+	room.ui.button(edits,"清除笔迹",func(): room.action("wipe",yaw,pitch))
 	room.ui.button(column,"离开房间",func(): room.leave_room("已离开房间"))
 	lobby_camera()
 
 
 func lobby_camera() -> void:
+	spirit.clear()
 	paused = false
 	pause.hide()
 	marker_tool.hide()
@@ -64,15 +78,19 @@ func lobby_camera() -> void:
 
 
 func menu(open: bool) -> void:
+	if open: spirit.hide()
+	else: get_viewport().gui_release_focus()
 	paused = open
 	pause.visible = open
 	var a = room.actors.get(multiplayer.get_unique_id())
 	color_button.visible = a!=null and a.form=="mini"
 	paint_tools.visible = a!=null and not a.hunter and a.locked and a.hp>0
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open or picking() else Input.MOUSE_MODE_CAPTURED
 
 
 func reset_round(initial_yaw: float) -> void:
+	spirit.clear()
+	room.ui.picker.hide()
 	clear_reveal()
 	yaw = initial_yaw
 	pitch = 0
@@ -134,10 +152,34 @@ func show_reveal(data: Dictionary) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not room or room.phase not in ["hide","seek","frenzy"]: return
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_ESCAPE,KEY_P]:
-		menu(not paused)
-		return
+	var me: Actor=room.actors.get(multiplayer.get_unique_id())
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_ESCAPE:
+				menu(not paused)
+				return
+			KEY_P:
+				if me and me.locked and not spirit.visible and me.hp>0: menu(not paused)
+				return
+			KEY_1,KEY_2,KEY_3:
+				if picking() and not paused: room.request_pick(event.physical_keycode-KEY_1,false)
+				return
 	if paused: return
+	if picking(): return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode==KEY_Q:
+			if spirit.visible: spirit.hide()
+			else: spirit.enter(eye,me)
+			return
+		if event.physical_keycode==KEY_TAB and spirit.visible:
+			spirit.visit(eye,room)
+			get_viewport().set_input_as_handled()
+			return
+	if spirit.visible:
+		if event is InputEventMouseMotion:
+			spirit.yaw-=event.relative.x*.0024
+			spirit.pitch=clampf(spirit.pitch-event.relative.y*.0024,-1.49,1.49)
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		yaw -= event.relative.x*.0024
 		pitch = clampf(pitch-event.relative.y*.0024,-1.4,1.4)
@@ -150,11 +192,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not room or room.phase not in ["hide","seek","frenzy"]: return
+	if picking() or spirit.visible: return
 	send_clock += delta
 	if send_clock>=.032:
 		send_clock = 0
 		var axis := Vector2.ZERO if paused else Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
 		room.submit_move(axis,yaw,pitch,not paused and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+
+
+func picking() -> bool:
+	return room and room.phase=="hide" and not room.own_cards.is_empty()
 
 
 func _process(delta: float) -> void:
@@ -163,6 +210,15 @@ func _process(delta: float) -> void:
 		pause.hide()
 		marker_tool.hide()
 		return
+	var picker=room.ui.picker
+	if picking() and not paused:
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+		picker.display(room.own_cards,room.library,room.remaining-room.HIDING+room.PICK_TIME)
+	elif picker.visible:
+		picker.hide()
+		if not paused:
+			get_viewport().gui_release_focus()
+			Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	room.hint_time -= delta
 	if not room.hosted:
 		for a: Actor in room.actors.values():
@@ -171,6 +227,9 @@ func _process(delta: float) -> void:
 	if paused and me:
 		pad.strokes = me.strokes
 		pad.queue_redraw()
+		brush_status.text="已用 %d / %d 笔" % [me.strokes.size(),48 if me.form=="mini" else 3]
+		if me.hp<=0: menu(false)
+	if spirit.visible and (not me or not me.locked or me.hp<spirit.body_hp): spirit.hide()
 	var spectating: bool = room.job=="观战" or (me and me.hp<=0)
 	var blind: bool = room.phase=="sync" or ((room.own_hunter or spectating) and room.phase=="hide")
 	var aiming: bool = room.own_hunter and not spectating and not blind
@@ -185,7 +244,9 @@ func _process(delta: float) -> void:
 				break
 	for a: Actor in room.actors.values():
 		a.visual.visible = not (a==follow and a.hunter)
-	if follow:
+	if spirit.visible:
+		spirit.fly(eye,room,delta)
+	elif follow:
 		var camera_yaw := follow.yaw if spectating else yaw
 		var camera_pitch := follow.pitch if spectating else pitch
 		eye.rotation = Vector3(camera_pitch,camera_yaw,0)
@@ -201,24 +262,47 @@ func _process(delta: float) -> void:
 	if room.phase=="hide": seconds+=180
 	if room.phase=="seek": seconds+=30
 	var stages := {"sync":"同步货位","hide":"布置","seek":"搜捕","frenzy":"火力全开"}
-	room.ui.clock_label.text = "第 %d 轮　%s　%d:%02d" % [room.round_no,stages.get(room.phase,""),seconds/60,seconds%60]
+	room.ui.clock_label.text = "第 %d / 4 轮　%s　%d:%02d" % [room.round_no,stages.get(room.phase,""),seconds/60,seconds%60]
+	var status: String
+	if spirit.visible:
+		status="灵魂出窍　·　镜头在 %d 楼" % clampi(floori(eye.position.y/4.2)+1,1,3)
+	elif room.phase=="hide": status="距值班室开门　%d 秒" % ceili(room.remaining)
+	elif room.phase=="sync": status="正在同步本轮货位"
+	else:
+		var hunters := 0
+		var hiders := 0
+		for a: Actor in room.actors.values():
+			if a.hp>0:
+				if a.hunter: hunters+=1
+				else: hiders+=1
+		status="场上存活　抓捕 %d　·　躲藏 %d" % [hunters,hiders]
+	room.ui.situation.text=status
 	var role := "观战" if spectating else ("抓捕者" if room.own_hunter else "躲藏者")
 	var skill_status := " · 已使用" if me and me.used else ""
 	room.ui.role_label.text = "%s　%s%s　%s" % [role,room.job,skill_status,"生命 %d" % me.hp if me else ""]
+	room.ui.vitality.visible=me!=null and not spectating
+	if me:
+		room.ui.vitality.max_value=100 if me.hunter else 60
+		room.ui.vitality.value=me.hp
 	if blind:
 		room.ui.action_label.text = "值班室待命，搜捕开始时开门" if room.own_hunter else "等待场景同步或开放观战"
 	elif spectating:
 		room.ui.action_label.text = "观战巡场员　Esc 房间菜单"
 	elif aiming:
-		room.ui.action_label.text = "WASD 移动　左键贴标　有效距离 15 米　Esc 菜单"
+		room.ui.action_label.text = ("按住左键连贴　·　空击不扣血" if room.phase=="frenzy" else "左键贴标　·　空击扣 10 生命")+"　｜　射程 15 米　Esc 菜单"
+	elif spirit.visible:
+		room.ui.action_label.text = "WASD 飞行　空格上升　Ctrl 下降　Shift 加速\nTab 看下一人　Q 回到本体　·　本体仍可被贴标"
+	elif me and me.locked:
+		room.ui.action_label.text = "已落位　%s　｜　Q 灵魂出窍　P 补画　E 起身" % Actor.Catalog.ITEMS.get(me.form,{}).get("title","迷你伪装师")
 	else:
 		var kind: String = me.form if me else room.own_form
 		var article: Dictionary = Actor.Catalog.ITEMS.get(kind,{})
-		room.ui.action_label.text = "%s　WASD 移动　空格跳　R 转向　E %s　F 技能　P 补画" % [
-			article.get("title","迷你伪装师" if kind=="mini" else "物品"),"起身" if me and me.locked else "落位"]
+		room.ui.action_label.text = "%s　｜　WASD 移动　空格跳　R 转向　E 落位　F %s" % [
+			article.get("title","迷你伪装师" if kind=="mini" else "物品"),"缩小" if room.job=="伪装师" else "安全瞬移"]
 		if room.phase=="hide" and not article.is_empty() and not (me and me.locked):
 			room.ui.action_label.text += "\n常见摆放　"+str(article.hint)
 	room.ui.hint.text = room.hint_text if room.hint_time>0 else ""
+	room.ui.hint.visible=not room.ui.hint.text.is_empty()
 
 
 func price_tag(at: Vector3,normal: Vector3) -> void:

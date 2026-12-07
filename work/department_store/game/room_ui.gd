@@ -7,6 +7,7 @@ signal leave_pressed
 signal solo_pressed
 signal add_bot_pressed
 signal remove_bot_pressed
+signal pick_requested(slot: int,redraw: bool)
 
 var menu := PanelContainer.new()
 var column := VBoxContainer.new()
@@ -25,6 +26,10 @@ var status := Label.new()
 var roster := Label.new()
 var veil := ColorRect.new()
 var hud := PanelContainer.new()
+var controls_panel := PanelContainer.new()
+var vitality := ProgressBar.new()
+var situation := Label.new()
+var picker := preload("res://article_picker.gd").new()
 var clock_label := Label.new()
 var role_label := Label.new()
 var action_label := Label.new()
@@ -32,6 +37,7 @@ var hint := Label.new()
 var reticle := Label.new()
 var score := PanelContainer.new()
 var score_text := Label.new()
+var score_scroll := ScrollContainer.new()
 var score_exit: Button
 var reveals := HBoxContainer.new()
 
@@ -73,10 +79,11 @@ func _ready() -> void:
 	veil.color = Color("#101d1a")
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	veil.hide()
-	for panel: PanelContainer in [menu,hud,score]:
+	for panel: PanelContainer in [menu,hud,controls_panel,score,picker]:
 		add_child(panel)
 		panel.theme = theme
 		panel.add_theme_stylebox_override("panel",panel_style())
+	picker.requested.connect(func(slot,redraw): pick_requested.emit(slot,redraw))
 	menu.position = Vector2(45,55)
 	menu.custom_minimum_size.x = 390
 	menu.add_child(column)
@@ -111,8 +118,24 @@ func _ready() -> void:
 	hud.position = Vector2(20,16)
 	var stats := VBoxContainer.new()
 	hud.add_child(stats)
-	for line: Label in [clock_label,role_label,action_label,hint]:
-		stats.add_child(line)
+	stats.add_child(clock_label)
+	stats.add_child(situation)
+	stats.add_child(role_label)
+	stats.add_child(vitality)
+	vitality.show_percentage=false
+	vitality.custom_minimum_size.y=7
+	var fill := StyleBoxFlat.new()
+	fill.bg_color=Color("#a9c997")
+	vitality.add_theme_stylebox_override("fill",fill)
+	controls_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	controls_panel.offset_left=20
+	controls_panel.offset_bottom=-16
+	controls_panel.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	var actions := VBoxContainer.new()
+	controls_panel.add_child(actions)
+	actions.add_child(hint)
+	actions.add_child(action_label)
+	label_style(situation,16,Color("#f2c579"))
 	label_style(clock_label,24,Color("#f5e8cd"))
 	label_style(action_label,15,Color("#d0d9d0"))
 	label_style(hint,19,Color("#f2c579"))
@@ -130,7 +153,10 @@ func _ready() -> void:
 	score.custom_minimum_size.x = 460
 	var end_column := VBoxContainer.new()
 	score.add_child(end_column)
-	end_column.add_child(score_text)
+	end_column.add_child(score_scroll)
+	score_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	score_scroll.custom_minimum_size.x=620
+	score_scroll.add_child(score_text)
 	label_style(score_text,21,Color("#f5e8cd"))
 	end_column.add_child(reveals)
 	score_exit = button(end_column,"离开房间",func(): leave_pressed.emit())
@@ -139,6 +165,8 @@ func _ready() -> void:
 
 
 func show_lobby(in_room: bool, hosting: bool, count: int, message: String, bots := 0) -> void:
+	picker.hide()
+	controls_panel.hide()
 	menu.show()
 	hud.hide()
 	score.hide()
@@ -166,14 +194,20 @@ func show_game(blind: bool, aiming: bool) -> void:
 	menu.hide()
 	score.hide()
 	hud.show()
+	controls_panel.visible=not picker.visible
 	veil.visible = blind
 	reticle.visible = aiming and not blind
 
 
 func show_result(details: String) -> void:
+	picker.hide()
+	controls_panel.hide()
 	menu.hide()
 	hud.hide()
 	veil.hide()
 	reticle.hide()
 	score.show()
 	score_text.text = details
+	score_text.add_theme_font_size_override("font_size",17 if details.count("\n")>14 else 21)
+	score_scroll.custom_minimum_size.y=minf(score_text.get_minimum_size().y,345)
+	score_scroll.scroll_vertical=0

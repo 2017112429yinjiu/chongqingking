@@ -4,9 +4,10 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_09"
+const VERSION := "department_store_lan_10"
 const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
+const PICK_TIME := 10.0
 const SEARCH := 150.0
 const FRENZY := 30.0
 const REVEAL := 10.0
@@ -42,6 +43,8 @@ var ink_cache := {}
 var last_sighting := {}
 var bot_map: BotMap
 var controllers := {}
+var offers := {}
+var own_cards := {}
 
 
 func _ready() -> void:
@@ -54,6 +57,7 @@ func _ready() -> void:
 		assert(sample!=null,"Missing real article for "+kind)
 		if sample: library[kind]=sample
 	view.attach(self)
+	ui.pick_requested.connect(request_pick)
 	ui.host_pressed.connect(create_room)
 	ui.join_pressed.connect(join_room)
 	ui.start_pressed.connect(start_match)
@@ -176,6 +180,8 @@ func refresh_menu() -> void:
 
 
 func clear_actors() -> void:
+	offers.clear()
+	own_cards={}
 	controllers.clear()
 	bot_map=null
 	for actor in actors.values():
@@ -203,6 +209,7 @@ func leave_room(message: String) -> void:
 
 func peer_left(id: int) -> void:
 	if not hosted: return
+	offers.erase(id)
 	names.erase(id)
 	waiting.erase(id)
 	if actors.has(id):
@@ -266,6 +273,16 @@ func begin_round() -> void:
 		actor.job = "杀意感知" if actor.hunter else ["伪装师","逃生专家"].pick_random()
 		actor.hp = 100 if actor.hunter else 60
 		actor.dress("hunter" if actor.hunter else library.keys().pick_random(),Color("#55796b"))
+		if not actor.hunter:
+			# A private deck keeps redraws distinct without changing the layout or role RNG.
+			var deck := library.keys()
+			deck.erase(actor.form)
+			var rng := RandomNumberGenerator.new()
+			rng.seed=hash([store.layout.round_seed,id])
+			store.layout.shuffle_with(deck,rng)
+			var cards := [actor.form,deck.pop_back(),deck.pop_back()]
+			# The AI confirms the uniformly drawn first card and starts finding a bay.
+			if id>0: offers[id]={"cards":cards,"spent":[false,false,false],"deck":deck}
 		if actor.hunter:
 			actor.position = Vector3(-25.65-(i%2)*1.1,.025,8.28+(i/2)*.8)
 		else:
@@ -292,7 +309,7 @@ func send_setup(id: int) -> void:
 	var data := {"serial":serial,"round":round_no,"layout":store.layout.manifest(),
 		"phase":phase,"time":remaining,"job":actor.job if actor else "观战",
 		"hunter":actor.hunter if actor else false,"form":actor.form if actor else "",
-		"yaw":actor.yaw if actor else 0.0}
+		"yaw":actor.yaw if actor else 0.0,"offer":public_offer(id)}
 	if id==1: receive_setup(data)
 	else: receive_setup.rpc_id(id,data)
 
@@ -310,9 +327,58 @@ func receive_setup(data: Dictionary) -> void:
 	job = data.job
 	own_hunter = data.hunter
 	own_form = data.form
+	own_cards=data.offer
 	hint_text = ""
 	view.reset_round(data.yaw)
 	if not hosted: loaded.rpc_id(1,serial)
+
+
+func public_offer(id: int) -> Dictionary:
+	if not offers.has(id): return {}
+	return {"cards":offers[id].cards.duplicate(),"spent":offers[id].spent.duplicate()}
+
+
+func request_pick(slot: int, redraw: bool) -> void:
+	if own_cards.is_empty() or slot<0 or slot>=3: return
+	var expected: String=own_cards.cards[slot]
+	if hosted: accept_pick(1,serial,slot,expected,redraw)
+	else: pick_card.rpc_id(1,serial,slot,expected,redraw)
+
+
+@rpc("any_peer","reliable")
+func pick_card(epoch: int,slot: int,expected: String,redraw: bool) -> void:
+	if hosted: accept_pick(multiplayer.get_remote_sender_id(),epoch,slot,expected,redraw)
+
+
+func accept_pick(id: int,epoch: int,slot: int,expected: String,redraw: bool) -> void:
+	if phase!="hide" or epoch!=serial or not offers.has(id) or slot<0 or slot>=3: return
+	if remaining<=HIDING-PICK_TIME or offers[id].cards[slot]!=expected: return
+	if redraw:
+		var offer: Dictionary=offers[id]
+		if offer.spent[slot]: return
+		offer.spent[slot]=true
+		offer.cards[slot]=offer.deck.pop_back()
+		send_offer(id)
+	else: finish_pick(id,slot)
+
+
+func finish_pick(id: int,slot: int) -> void:
+	var a: Actor=actors[id]
+	a.dress(offers[id].cards[slot],a.tint)
+	offers.erase(id)
+	send_offer(id)
+
+
+func send_offer(id: int) -> void:
+	if id==1: update_offer(serial,public_offer(id),actors[id].form)
+	else: update_offer.rpc_id(id,serial,public_offer(id),actors[id].form)
+
+
+@rpc("authority","reliable")
+func update_offer(epoch: int,offer: Dictionary,form: String) -> void:
+	if epoch==serial:
+		own_cards=offer
+		own_form=form
 
 
 @rpc("any_peer","reliable")
@@ -349,6 +415,8 @@ func _physics_process(delta: float) -> void:
 		if remaining<=0: lobby_all("场景同步超时，本轮作废")
 		return
 	remaining = maxf(0,remaining-delta)
+	if phase=="hide" and remaining<=HIDING-PICK_TIME:
+		for id: int in offers.keys(): finish_pick(id,0)
 	if remaining<=.0001:
 		match phase:
 			"hide": set_phase("seek",SEARCH)
@@ -369,7 +437,7 @@ func _physics_process(delta: float) -> void:
 				bot_map.build(get_world_3d().direct_space_state,store.layout)
 			controllers[actor.peer_id].tick(self,actor,bot_map,delta)
 			if phase=="result": return
-		actor.simulate(delta,phase!="hide" or not actor.hunter)
+		actor.simulate(delta,(phase!="hide" or not actor.hunter) and not offers.has(actor.peer_id))
 		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
 		if phase=="frenzy" and actor.hunter and actor.held: shoot(actor)
 		if phase=="result": return
@@ -431,6 +499,7 @@ func movement(epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool) 
 
 
 func accept_move(id: int,epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool) -> void:
+	if offers.has(id): return
 	if epoch!=serial or not actors.has(id) or not direction.is_finite() or not is_finite(yaw) or not is_finite(pitch): return
 	var a: Actor = actors[id]
 	a.move_input = direction.limit_length(1)
@@ -451,6 +520,7 @@ func intent(epoch: int,verb: String,yaw: float,pitch: float,color: Color) -> voi
 
 
 func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color := Color.WHITE) -> void:
+	if offers.has(id): return
 	if epoch!=serial or phase not in ["hide","seek","frenzy"] or not actors.has(id): return
 	var a: Actor = actors[id]
 	if a.hp<=0 or (a.hunter and phase=="hide") or not is_finite(yaw) or not is_finite(pitch): return
@@ -468,6 +538,9 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 		"skill": use_skill(a)
 		"wipe":
 			if not a.hunter and a.locked: publish_ink(a,[])
+		"undo":
+			if not a.hunter and a.locked and not a.strokes.is_empty():
+				publish_ink(a,a.strokes.slice(0,a.strokes.size()-1))
 		"tint":
 			if a.form=="mini" and is_finite(color.r) and is_finite(color.g) and is_finite(color.b):
 				a.dress("mini",Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)))
