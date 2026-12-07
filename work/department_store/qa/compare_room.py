@@ -49,7 +49,15 @@ def review(where):
             assert len(scores[0])==1 and scores[0]==scores[1]==scores[2]
             s=scores[0][0]
             assert all(0<=v["points"]<=100 for v in s["lines"])
-            assert all(2 in rows(log,"ink",number) for log in logs)
+            if players[0].get("body_paint_only"):
+                painters={str(peer) for log in logs for peer in rows(log,"body_ink",number)}
+                skins=[rows(log,"skins",number) for log in logs]
+                assert len(skins[0])==1 and skins[0]==skins[1]==skins[2]
+                assert set(skins[0][0])==painters
+                assert all(v[:2]==["mini",1] for v in skins[0][0].values())
+                result["verified_body_ink_peers"]=len(painters)
+            else:
+                assert all(2 in rows(log,"ink",number) for log in logs)
             seeker=next(v for v in s["lines"] if v["hunter"])
             hiders=[v for v in s["lines"] if not v["hunter"]]
             if number in (1,4):

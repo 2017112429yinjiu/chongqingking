@@ -2,6 +2,7 @@
 import math
 from disguise_stock import shelf_bay
 from market_articles import printed
+from store_surfaces import print_face
 
 
 def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
@@ -71,10 +72,8 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
                         rod((xx-.212,h+.32,z+side*.30),(xx+.212,h+.32,z+side*.30),.017,"bamboo")
                         box(xx,h+.087,z+side*.31,.376,.228,.074,"wares")
                         zz=z+side*.352
-                        box(xx,h+.255,zz,.26,.034,.008,mat)
-                        for col in (-.086,.086):
-                            for row in range(4):
-                                box(xx+col,h+.12+row*.024,zz,.127,.006,.008,"radio trim")
+                        print_face(mesh,5 if j%2 else 3,[(xx-side*.18,h+.092,zz),(xx+side*.18,h+.092,zz),
+                                   (xx+side*.18,h+.308,zz),(xx-side*.18,h+.308,zz)])
                     elif side>0:
                         folio(xx,h+.073,z+.30,.433,hh,mat)
                         if (j+level)%3==1:

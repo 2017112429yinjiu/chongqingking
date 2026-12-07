@@ -3,6 +3,7 @@ extends Control
 signal completed(points: PackedVector2Array)
 const PALETTE := [Color("#f3e6ca"),Color("#ad4439"),Color("#385c49"),Color("#355c88"),Color("#b9883f"),Color("#343632")]
 var pen := Color("#f3e6ca")
+var base := Color("#ede9dc")
 var path := PackedVector2Array()
 var strokes := []
 var dragging := false
@@ -32,6 +33,8 @@ func line(points: PackedVector2Array, color: Color) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO,size),Color("#807768"))
+	draw_rect(Rect2(Vector2.ZERO,size),base)
+	for fraction: float in [.25,.5,.75]:
+		draw_dashed_line(Vector2(size.x*fraction,0),Vector2(size.x*fraction,size.y),Color(0,0,0,.18),1,4)
 	for stroke in strokes: line(stroke[1],stroke[0])
 	line(path,pen)
