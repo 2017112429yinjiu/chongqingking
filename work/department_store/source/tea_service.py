@@ -112,6 +112,16 @@ def build(section, item, mesh, box, rod, turned, hit):
     block(0,2.39,0,4.23,.12,.78,"wood",True)
     block(0,2.48,.28,2.23,.32,.085,"frame",True)
     signs.append(("沱茶饼茶",point(0,2.52,.333),.40,0))
+    # A framed seasonal bill and three hanging order tags belong to the fixed
+    # sample cabinet. Keep the shelf itself and its hiding positions available.
+    from store_surfaces import print_face
+    block(-1.54,2.51,.12,.77,1.09,.065,"wood")
+    print_face(mesh,1,[point(u,h,.156) for u,h in [(-1.89,2.54),(-1.19,2.54),(-1.19,3.57),(-1.89,3.57)]])
+    for k,label in enumerate(["沱茶","花茶","毛尖"]):
+        x=1.22+k*.30
+        bar((x,2.36,.34),(x,2.54,.34),.012,"brass")
+        block(x,2.048,.34,.264,.32,.028,"wares")
+        signs.append((label,point(x,2.154,.358),.123,0))
 
     fixed("Copper kettle stove",-30.92,8.64,90)
     block(0,0,0,2.68,.13,1.07,"stone",True)

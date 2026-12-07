@@ -1,6 +1,7 @@
 """Real merchandise and the open positions beside it. Coordinates are Godot metres."""
 import math
 from market_articles import third_floor_article
+from store_surfaces import cooler,folded_carton
 
 def shelf_bay(name, kind, floor, rise, z, xs, approach):
     return (name, kind, floor, rise, [(x,z) for x in xs], (0,approach))
@@ -115,17 +116,10 @@ def build(section,item,mesh,box,rod,turned,hit,table,crate,basin,canister,bays):
             canister(x,y,z,"biscuit")
             body(.45,.299,.45)
         elif kind=="cooler":
-            b(0,0,0,.68,.43,.49,"wares")
-            b(0,.43,0,.70,.07,.51,"ink_blue")
-            for u in (-.25,.25): b(u,.33,.25,.066,.123,.025,"brass")
-            b(0,.50,0,.27,.04,.06,"frame")
+            cooler(mesh,box,rod,x,y,z)
             body(.70,.54,.525)
         elif kind=="carton":
-            b(0,0,0,.64,.48,.53,"carton")
-            b(0,.48,0,.084,.005,.53,"tape")
-            b(0,.33,.266,.084,.15,.006,"tape")
-            b(-.135,.14,.267,.18,.116,.006,"wares")
-            for k in range(6): b(-.208+k*.018,.16,.272,.006,.054,.003,"ink_blue")
+            folded_carton(mesh,box,x,y,z,.64,.48,.53)
             body(.64,.485,.544)
         elif kind=="plant":
             profile(0,0,0,[(0,.18),(.024,.224),(.048,.229),(.058,.204)],"terracotta")

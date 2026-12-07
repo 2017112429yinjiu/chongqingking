@@ -10,6 +10,7 @@ var marker_tool := Node3D.new()
 var pause := PanelContainer.new()
 var color_button := ColorPickerButton.new()
 var paint_tools := VBoxContainer.new()
+var brush_colour := ColorPickerButton.new()
 var pad := preload("res://paint_pad.gd").new()
 var paused := false
 var spirit := preload("res://spirit_view.gd").new()
@@ -39,9 +40,13 @@ func attach(owner_room: Node) -> void:
 	color_button.text = "伪装底色"
 	column.add_child(color_button)
 	color_button.color_changed.connect(func(c):
-		pad.pen=c
 		room.action("tint",yaw,pitch,c))
 	column.add_child(paint_tools)
+	brush_colour.text="画笔颜色"
+	brush_colour.color=pad.pen
+	brush_colour.edit_alpha=false
+	brush_colour.color_changed.connect(func(c): pad.pen=c)
+	paint_tools.add_child(brush_colour)
 	var colors := HBoxContainer.new()
 	paint_tools.add_child(colors)
 	for c in pad.PALETTE:
@@ -51,7 +56,7 @@ func attach(owner_room: Node) -> void:
 		tile.bg_color=c
 		for state in ["normal","hover","pressed"]: swatch.add_theme_stylebox_override(state,tile)
 		colors.add_child(swatch)
-		swatch.pressed.connect(func(): pad.pen=c)
+		swatch.pressed.connect(func(): pad.pen=c; brush_colour.color=c)
 	paint_tools.add_child(pad)
 	pad.custom_minimum_size=Vector2(260,127)
 	pad.completed.connect(func(points): room.paint(points,pad.pen))
@@ -83,8 +88,9 @@ func menu(open: bool) -> void:
 	paused = open
 	pause.visible = open
 	var a = room.actors.get(multiplayer.get_unique_id())
-	color_button.visible = a!=null and a.form=="mini"
-	paint_tools.visible = a!=null and not a.hunter and a.locked and a.hp>0
+	color_button.visible = a!=null and a.may_paint(room.job)
+	paint_tools.visible = color_button.visible
+	if open and color_button.visible: color_button.color=a.tint
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open or picking() else Input.MOUSE_MODE_CAPTURED
 
 
@@ -96,6 +102,7 @@ func reset_round(initial_yaw: float) -> void:
 	pitch = 0
 	menu(false)
 	pad.pen=pad.PALETTE[0]
+	brush_colour.color=pad.pen
 	room.ui.show_game(true,false)
 	marker_tool.hide()
 
@@ -159,7 +166,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				menu(not paused)
 				return
 			KEY_P:
-				if me and me.locked and not spirit.visible and me.hp>0: menu(not paused)
+				if me and me.may_paint(room.job) and not spirit.visible: menu(not paused)
 				return
 			KEY_1,KEY_2,KEY_3:
 				if picking() and not paused: room.request_pick(event.physical_keycode-KEY_1,false)
@@ -227,7 +234,8 @@ func _process(delta: float) -> void:
 	if paused and me:
 		pad.strokes = me.strokes
 		pad.queue_redraw()
-		brush_status.text="已用 %d / %d 笔" % [me.strokes.size(),48 if me.form=="mini" else 3]
+		pad.base=me.tint
+		brush_status.text="左侧　　正面　　右侧　　·　%d / 48 笔" % me.strokes.size()
 		if me.hp<=0: menu(false)
 	if spirit.visible and (not me or not me.locked or me.hp<spirit.body_hp): spirit.hide()
 	var spectating: bool = room.job=="观战" or (me and me.hp<=0)
@@ -293,7 +301,8 @@ func _process(delta: float) -> void:
 	elif spirit.visible:
 		room.ui.action_label.text = "WASD 飞行　空格上升　Ctrl 下降　Shift 加速\nTab 看下一人　Q 回到本体　·　本体仍可被贴标"
 	elif me and me.locked:
-		room.ui.action_label.text = "已落位　%s　｜　Q 灵魂出窍　P 补画　E 起身" % Actor.Catalog.ITEMS.get(me.form,{}).get("title","迷你伪装师")
+		var special := "　P 画身体" if me.may_paint(room.job) else ("　F 变身小人" if room.job=="伪装师" and not me.used else "")
+		room.ui.action_label.text = "已落位　%s　｜　Q 灵魂出窍%s　E 起身" % [Actor.Catalog.ITEMS.get(me.form,{}).get("title","五分之一小人"),special]
 	else:
 		var kind: String = me.form if me else room.own_form
 		var article: Dictionary = Actor.Catalog.ITEMS.get(kind,{})

@@ -4,7 +4,7 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_10"
+const VERSION := "department_store_lan_11"
 const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
 const PICK_TIME := 10.0
@@ -470,8 +470,9 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 		present[id] = true
 		var fresh := not actors.has(id)
 		var a: Actor = spawn_actor(id) if fresh else actors[id]
+		var entering_mini: bool=a.form!="mini" and data[5]=="mini"
 		a.dress(data[5],data[6])
-		if fresh and ink_cache.has(id): a.set_strokes(ink_cache[id])
+		if entering_mini and ink_cache.has(id): a.set_strokes(ink_cache[id])
 		a.target_position = data[1]
 		if fresh or a.position.distance_to(a.target_position)>3: a.position = a.target_position
 		a.rotation.y = data[2]
@@ -537,12 +538,12 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 			elif not a.hunter: note(id,"这里不能落稳，再挪一点")
 		"skill": use_skill(a)
 		"wipe":
-			if not a.hunter and a.locked: publish_ink(a,[])
+			if a.may_paint(a.job): publish_ink(a,[])
 		"undo":
-			if not a.hunter and a.locked and not a.strokes.is_empty():
+			if a.may_paint(a.job) and not a.strokes.is_empty():
 				publish_ink(a,a.strokes.slice(0,a.strokes.size()-1))
 		"tint":
-			if a.form=="mini" and is_finite(color.r) and is_finite(color.g) and is_finite(color.b):
+			if a.may_paint(a.job) and is_finite(color.r) and is_finite(color.g) and is_finite(color.b):
 				a.dress("mini",Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)))
 
 
@@ -558,11 +559,10 @@ func draw_stroke(epoch: int,points: PackedVector2Array,color: Color) -> void:
 
 func append_stroke(id: int,epoch: int,points: PackedVector2Array,color: Color) -> void:
 	var a: Actor = actors.get(id)
-	if not a or epoch!=serial or phase not in ["hide","seek","frenzy"] or a.hp<=0 or a.hunter or not a.locked: return
-	if points.is_empty() or points.size()>96 or a.strokes.size()>=(48 if a.form=="mini" else 3): return
+	if not a or epoch!=serial or phase not in ["hide","seek","frenzy"] or not a.may_paint(a.job): return
+	if points.is_empty() or points.size()>96 or a.strokes.size()>=48: return
 	for p in points:
 		if not p.is_finite() or p!=p.clamp(Vector2.ZERO,Vector2.ONE): return
-	if a.form!="mini" and color not in preload("res://paint_pad.gd").PALETTE: return
 	if not is_finite(color.r) or not is_finite(color.g) or not is_finite(color.b): return
 	var lines := a.strokes.duplicate()
 	lines.append([Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)),points])
@@ -606,9 +606,9 @@ func place_clear(a: Actor) -> bool:
 func use_skill(a: Actor) -> void:
 	if a.hunter or a.used: return
 	if a.job=="伪装师":
-		a.dress("mini",a.tint)
+		a.dress("mini",Actor.Figure.IVORY)
 		a.used = true
-		note(a.peer_id,"已缩至人形的十分之一，可调整伪装色")
+		note(a.peer_id,"已变成五分之一小人，落位后按 P 画身体")
 	else:
 		var viable := []
 		for spot: Vector3 in SAFE_SPOTS:

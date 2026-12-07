@@ -1,0 +1,14 @@
+{
+  "assets": [
+    "shop_poster_art.png",
+    "shop_prints_color.jpg",
+    "wall_scuffs.png"
+  ],
+  "author": "山城百货项目，插画使用 OpenAI ImageGen，图文排版与磨损贴图为项目自制。",
+  "source": "Project-generated, 2026-12-08. No third-party game artwork included.",
+  "original_sha256": "2531cb09c760c009f1caddc8f0c5001d305ea229ae51a857b3abab174bbf9ea1",
+  "prompt": "Original illustration asset sheet for a 1970s–1980s Chongqing neighborhood department store. One landscape canvas divided into exactly three equal-width vertical poster illustrations edge to edge, no gaps, no frames. Left panel: a jewel-red tabletop transistor radio with warm cream dial, a striped folded bolt of indigo fabric, fan-like rays of muted ochre on dusty vermilion; middle: a large ivory lidded gaiwan tea bowl, its distinctive angled lid with a wisp of steam, deep jade and teal tea terraces and a mountain stream; right: an ochre hard-sided suitcase with brass corners and a folded cobalt umbrella in the foreground of a pale blue Jialing River ferry and humorous simplified stepped hillside houses. Strong, deliberate flat shapes, hand-separated three-colour lithographic inks, subtle registration errors and fine printed halftone, period Chinese commercial illustration rather than photography. Each image has a clear big silhouette readable at game distance; fill every third vertically and horizontally. Absolutely no text, characters, lettering, numbers, stamps, borders, logos or writing; titles will be typeset separately in the game. Front-on perfectly flat printed art sheets without perspective or cast shadows. High quality collected commercial print ephemera.",
+  "adaptation": "shop_prints.py crops and typesets three original poster illustrations, two newspapers and one receiving note; fixed-seed noise provides the paper ageing and wall scuffs.",
+  "typeface": "Noto Sans CJK SC Bold, SIL Open Font License 1.1, distributed in Font-OFL.txt.",
+  "models": "Original miniature mannequin and uniform, created in build_staff.py. No imported character designs, models or game textures."
+}

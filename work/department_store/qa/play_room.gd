@@ -116,13 +116,18 @@ func play(delta: float) -> void:
 		ink_sent=false
 		skill_sent=false
 		last_action=-5
-		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,
+		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,"body_paint_only":true,
 			"seed":room.store.layout.round_seed,"store_plan":room.store.layout.arrangement_index(room.store.layout.round_seed),
 			"ground_stock":actual_layout("ground_stock"),"disguise_stock":actual_layout("disguise_stock"),"actual":actual_layout(),
 			"manifest":JSON.stringify(room.store.layout.placements).sha256_text()})
 	if room.phase=="result" and result_seen!=room.round_no:
 		result_seen=room.round_no
 		record("score",room.result_data)
+		var skins: Dictionary={}
+		for id in room.ink_cache:
+			var figure=room.actors[id]
+			skins[str(id)]=[figure.form,figure.strokes.size(),var_to_bytes(figure.strokes).hex_encode().sha256_text()]
+		record("skins",skins)
 		photo("score"+str(room.round_no))
 	if room.phase not in ["hide","seek","frenzy"]: return
 	if room.phase=="hide" and not room.own_cards.is_empty():
@@ -179,10 +184,15 @@ func play(delta: float) -> void:
 		if me.locked and not ink_sent:
 			room.paint(PackedVector2Array([Vector2(.18,.65),Vector2(.45,.44),Vector2(.80,.44)]),preload("res://paint_pad.gd").PALETTE[1])
 			ink_sent=true
-		if room.round_no==2 and room.phase=="hide" and me.locked and ink_sent and not skill_sent:
+		if room.round_no in [2,3] and room.phase=="hide" and me.locked and ink_sent and not skill_sent:
 			start_position=me.position
 			room.action("skill",room.view.yaw,room.view.pitch)
 			skill_sent=true
+		var body_key: String="painted_body_%d"%room.serial
+		if me.form=="mini" and me.locked and not captures.has(body_key):
+			captures[body_key]=true
+			room.paint(PackedVector2Array([Vector2(.16,.4),Vector2(.66,.55)]),Color("#388874"))
+			record("body_ink",me.peer_id)
 		return
 	if room.phase=="hide":
 		if not captures.has("locked_gun"+str(room.round_no)):

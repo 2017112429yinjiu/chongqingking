@@ -23,6 +23,7 @@ from paired_layout import new_pool, register
 from floor_stock import build as build_floor_stock
 from disguise_stock import build as build_disguises, shelf_bay
 from upper_market import furnish as build_market
+from store_surfaces import tiled_surface,tile_tone,prints,PITCH,cooler,folded_carton
 
 GAME = ROOT / "game"
 bpy.ops.object.select_all(action="SELECT")
@@ -112,6 +113,29 @@ finish("radio bezel",(.023,.024,.021),rough=.43)
 finish("tube glass",(.12,.185,.159),rough=.19,metal=.22)
 finish("stove glaze",(.16,.26,.23),rough=.43)
 finish("market_print",(.82,.75,.58),rough=.83)
+finish("shop_prints",(.82,.75,.58),rough=.87)
+finish("tile joint",(.23,.218,.184),rough=.90)
+finish("wall scuffs",(.34,.30,.24),rough=.90)
+scuff=materials["wall scuffs"]
+scuff.surface_render_method="BLENDED"
+scuff_tex=scuff.node_tree.nodes.new("ShaderNodeTexImage")
+scuff_tex.image=bpy.data.images.load(str(TEXTURES/"wall_scuffs.png"),check_existing=True)
+for out,sock in [("Color","Base Color"),("Alpha","Alpha")]:
+    scuff.node_tree.links.new(scuff_tex.outputs[out],scuff.node_tree.nodes.get("Principled BSDF").inputs[sock])
+tile=materials["floor"].copy()
+tile.name="terrazzo"
+materials["terrazzo"]=tile
+tree=tile.node_tree
+shader=tree.nodes.get("Principled BSDF")
+grain=shader.inputs["Base Color"].links[0].from_socket
+attribute=tree.nodes.new("ShaderNodeVertexColor")
+attribute.layer_name="KilnTone"
+mix=tree.nodes.new("ShaderNodeMixRGB")
+mix.blend_type="MULTIPLY"
+mix.inputs[0].default_value=1
+tree.links.new(grain,mix.inputs[1])
+tree.links.new(attribute.outputs["Color"],mix.inputs[2])
+tree.links.new(mix.outputs[0],shader.inputs["Base Color"])
 finish("public_signs",(.80,.74,.59),rough=.82)
 finish("kettle copper",(.50,.234,.083),rough=.31,metal=.70)
 finish("bamboo",(.43,.285,.125),rough=.57)
@@ -249,6 +273,12 @@ def rail(a, b, guard=True):
 
 
 def slab(x0,x1,z0,z1,top,thick,mat):
+    if mat=="floor":
+        corners=[(xx,yy,zz) for yy in (top-thick,top) for xx,zz in [(x0,z0),(x1,z0),(x1,z1),(x0,z1)]]
+        mesh(corners,[f for i,f in enumerate(CUBE) if i!=1],mat)
+        tiled_surface(mesh,x0,x1,z0,z1,top)
+        hit((x0+x1)/2,top-thick/2,(z0+z1)/2,x1-x0,thick,z1-z0)
+        return
     box((x0+x1)/2,top-thick,(z0+z1)/2,x1-x0,thick,z1-z0,mat,True)
 
 
@@ -571,7 +601,8 @@ for x,form in [(-14,"crate"),(-5,"tin"),(4,"basin")]:
                 canister(x+dx,h,-10.94,"tea_tin" if h==.93 else "biscuit")
                 hit(x+dx,h+.15,-10.94,.45,.30,.45)
             else:
-                box(x+dx,h,-10.94,.44,.35,.46,"carton",True)
+                folded_carton(mesh,box,x+dx,h,-10.94,.44,.35,.46)
+                hit(x+dx,h+.175,-10.94,.44,.35,.46)
 
 section("05 Receiving room and passage")
 item("Receiving partitions with interior openings")
@@ -595,12 +626,8 @@ for i,(first,second) in enumerate(carton_poses):
     item("Receiving carton stack %02d" % i)
     register(floor_stock,label,0,first,second)
     for layer in range(1+i%3):
-        box(x,layer*.56,z,.89,.555,.72,"carton",True)
-        box(x,layer*.56+.551,z,.11,.008,.72,"tape")
-        box(x,layer*.56+.40,z-.363,.11,.15,.007,"tape")
-        box(x+.23,layer*.56+.17,z-.363,.19,.10,.006,"wares")
-        for tick in range(7):
-            box(x+.158+tick*.021,layer*.56+.19,z-.367,.007,.057,.005,"ink_blue")
+        folded_carton(mesh,box,x,layer*.56,z,.89,.555,.72)
+        hit(x,layer*.56+.2775,z,.89,.555,.72)
 item("Receiving platform trolley")
 movable("trolley",20,0,2.35,[(15.1,0,9.65),(19.8,0,4.7)],True)
 box(20,.18,2.35,1,.15,1.55,"wood",True)
@@ -801,11 +828,9 @@ for x,z,name in [(28.5,9.1,"Incoming parcels"),(16.6,-8.8,"Transit reserves")]:
 # Low benches with folded newspapers occupy wall bays outside the stair mouths.
 for i,(x,z) in enumerate([(29.0,6.7),(29.9,6.7),(29.0,7.35),(29.9,7.35)]):
     item("Receiving cooler %02d" % i)
-    box(x,0,z,.68,.43,.49,"wares",True)
-    box(x,.43,z,.70,.07,.51,"ink_blue",True)
-    for dx in (-.25,.25):
-        box(x+dx,.33,z+.25,.066,.123,.025,"brass")
-    box(x,.50,z,.27,.04,.06,"frame")
+    cooler(mesh,box,rod,x,0,z)
+    hit(x,.215,z,.68,.43,.49)
+    hit(x,.465,z,.70,.07,.51)
     inventory[label]=1
 
 for x,z,base in [(-30.6,.20,0),(-18.5,-11.28,0),(27.9,-10.8,4.2),(27.9,8.8,4.2)]:
@@ -982,10 +1007,20 @@ def write_meshes():
         palette=list(dict.fromkeys(slots))
         for mat in palette:
             data.materials.append(materials[mat])
+        shades=data.color_attributes.new(name="KilnTone",type="BYTE_COLOR",domain="CORNER") if "terrazzo" in palette else None
         uv = data.uv_layers.new(name="MetreUV")
+        if shades:
+            shades=data.color_attributes["KilnTone"]
+            data.color_attributes.active_color=shades
         for poly,mat,explicit in zip(data.polygons,slots,face_uvs):
             poly.material_index=palette.index(mat)
             nx,ny,nz=poly.normal
+            if shades:
+                color=(1,1,1,1)
+                if mat=="terrazzo":
+                    cx,cy,cz=poly.center+origin
+                    color=tile_tone(math.floor(cx/PITCH),math.floor(-cy/PITCH),round(cz/4.2))
+                for loop in poly.loop_indices: shades.data[loop].color=color
             repeat=REPEAT.get(mat,1.0)
             rotate_grain=False
             if mat=="wood":
@@ -1042,6 +1077,7 @@ for pool in layout_pools.values():
     if "density" in pool:
         pool["approach"]=approaches[pool["members"][0]["name"]]
 (ROOT/"qa/disguise_bays.json").write_text(json.dumps(rehearsal,indent=2)+"\n",encoding="utf-8")
+prints(section,item,mesh,box)
 write_meshes()
 font=bpy.data.fonts.load(str(ROOT.parent / "assets_incoming/r20_noto/NotoSansCJKsc-Bold.otf"))
 building_signs=[
@@ -1087,7 +1123,8 @@ for area in bpy.context.screen.areas:
 GAME.mkdir(exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"source/store.blend"),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(GAME/"store.glb"),export_format="GLB",export_apply=True,
-                          export_yup=True,export_cameras=False,export_lights=False)
+                          export_yup=True,export_cameras=False,export_lights=False,
+                          export_vertex_color="ACTIVE",export_all_vertex_colors=False)
 (GAME/"collision.json").write_text(json.dumps(collisions,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 (GAME/"fixtures.json").write_text(json.dumps(fixtures,separators=(",",":")),encoding="utf-8")
 (GAME/"layout_slots.json").write_text(json.dumps(layout_pools,indent=2)+"\n",encoding="utf-8")

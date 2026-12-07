@@ -1,5 +1,6 @@
 """The three playable third-floor articles and the original printed panels they use."""
 import math
+from store_surfaces import rounded_case
 
 
 def printed(mesh, tile, corners):
@@ -14,15 +15,30 @@ def third_floor_article(kind,x,y,z,mesh,box,rod,turned,hit):
         for dx in (-.28,.28):
             for dz in (-.115,.115):
                 box(x+dx,y,z+dz,.071,.027,.053,"radio bezel")
-        box(x,y+.027,z,w,h,d,"stove glaze")
+        rounded_case(mesh,x,y,z,[(.027,.70,.27,.055),(.049,.752,.328,.075),
+                     (.087,w,d,.082),(.48,w,d,.082),(.521,.755,.326,.075),(.547,.70,.27,.055)],"stove glaze")
         for dx in (-.246,.246):
-            box(x+dx,y+.026,z,.041,h+.008,d+.014,"wood")
+            # Leather follows all four faces, including the sloped shoulders.
+            profile=[(.026,.137),(.049,.166),(.087,.173),(.48,.173),(.521,.166),(.55,.137)]
+            belt=[(zz,hh) for hh,zz in profile]+[(-zz,hh) for hh,zz in reversed(profile)]
+            for n,(za,ha) in enumerate(belt):
+                zb,hb=belt[(n+1)%len(belt)]
+                mesh([(x+dx-.021,y+ha,z+za),(x+dx+.021,y+ha,z+za),
+                      (x+dx+.021,y+hb,z+zb),(x+dx-.021,y+hb,z+zb)],[(0,1,2,3)],"wood")
             box(x+dx,y+.27,z+.183,.067,.086,.020,"brass")
             box(x+dx,y+.295,z+.196,.041,.031,.009,"radio bezel")
-        for dx in (-1,1):
-            for hh in (.032,.478):
-                box(x+dx*.352,y+hh,z,.072,.063,.348,"radio trim")
-        box(x,y+.368,z-.002,w+.003,.013,d+.008,"radio trim")
+        for sx in (-1,1):
+            for sz in (-1,1):
+                for rim in [[(.032,.716,.287,.061),(.052,.76,.335,.076),(.088,.775,.346,.082)],
+                            [(.48,.775,.346,.082),(.522,.76,.332,.075),(.548,.706,.277,.055)]]:
+                    cap=[]
+                    for ht,width,depth,r in rim:
+                        for k in range(7):
+                            angle=k*math.pi/12
+                            cap.append((x+sx*(width/2-r+r*math.cos(angle)),y+ht,
+                                        z+sz*(depth/2-r+r*math.sin(angle))))
+                    mesh(cap,[(i,i+1,i+8,i+7) for i in range(14) if i%7!=6],"brass")
+        rounded_case(mesh,x,y,z,[(.357,.772,.344,.081),(.369,.772,.344,.081)],"radio trim")
         for dx in (-.103,.103):
             rod((x+dx,y+.551,z),(x+dx,y+.634,z),.019,"brass",12)
         rod((x-.105,y+.636,z),(x+.105,y+.636,z),.024,"wood",16)

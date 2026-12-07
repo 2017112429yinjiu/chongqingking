@@ -99,14 +99,14 @@ func run() -> void:
 	check("body settled",me.locked)
 	var origin: Vector3=me.position
 	await tap(KEY_P)
+	check("ordinary settled merchandise has no drawing UI",not room.view.paused)
+	var raw:=PackedVector2Array([Vector2(.2,.4),Vector2(.8,.4)])
+	var prior_tint: Color=me.tint
+	room.paint(raw,Color.RED)
+	for verb in ["tint","wipe","undo"]: room.accept_action(1,room.serial,verb,0,0,Color.RED)
+	check("ordinary merchandise paint and edit requests rejected",me.tint==prior_tint and me.strokes.is_empty() and not room.ink_cache.has(1))
 	var stamp=room.view.paint_tools.find_children("*","Button",true,false).filter(func(b): return b.text=="画价签框")[0]
 	var undo=room.view.paint_tools.find_children("*","Button",true,false).filter(func(b): return b.text=="撤销一笔")[0]
-	await click(stamp)
-	check("stamp uses one stroke",me.strokes.size()==1)
-	await photo("paint")
-	await click(undo)
-	check("undo refunds stroke",me.strokes.is_empty())
-	await tap(KEY_P)
 	await tap(KEY_Q)
 	var spirit=room.view.spirit
 	check("settled body can detach",spirit.visible)
@@ -146,6 +146,32 @@ func run() -> void:
 	var third: String=room.own_cards.cards[2]
 	await click(picker.models[2].get_viewport().get_parent())
 	check("mouse selects actual model",room.own_cards.is_empty() and room.actors[1].form==third)
+	for attempt in 16:
+		if room.job=="伪装师": break
+		room.lobby_all("QA")
+		room.ui.practice_role.select(2)
+		room.start_match()
+		await frames(5)
+		room.request_pick(0,false)
+	me=room.actors[1]
+	check("painter drawn in regular room",room.job=="伪装师")
+	me.position=origin
+	await frames(6)
+	await tap(KEY_F)
+	check("F gives 34.4 cm miniature and retains 60 HP",me.form=="mini" and is_equal_approx(me.collider.shape.height,.344) and is_equal_approx(me.collider.shape.radius,.064) and me.hp==60)
+	room.paint(raw,Color.RED)
+	await tap(KEY_P)
+	check("free miniature cannot paint",me.strokes.is_empty() and not room.view.paused)
+	await tap(KEY_E)
+	await tap(KEY_P)
+	check("settled painter opens body tools",me.locked and room.view.paused and room.view.paint_tools.visible)
+	room.accept_action(1,room.serial,"tint",0,0,Color.AQUA)
+	await click(stamp)
+	check("stamp reaches body skin and network cache",me.strokes.size()==1 and room.ink_cache.get(1,[]).size()==1 and me.figure.skin.albedo_texture!=null and me.tint==Color.AQUA)
+	await photo("paint")
+	await click(undo)
+	check("undo restores miniature base colour",me.strokes.is_empty() and me.figure.skin.albedo_texture==null and me.figure.skin.albedo_color==Color.AQUA)
+	await tap(KEY_P)
 	room.lobby_all("QA")
 	room.ui.practice_role.select(2)
 	room.start_match()
@@ -160,6 +186,9 @@ func run() -> void:
 	room.start_match()
 	await frames(5)
 	await tap(KEY_Q)
+	await tap(KEY_P)
+	room.paint(raw,Color.RED)
+	check("hunter has no painting tools",not room.view.paused and not room.ink_cache.has(1))
 	check("hunter has no draft or spirit",room.own_cards.is_empty() and not picker.visible and not spirit.visible and room.ui.veil.visible)
 	var file:=FileAccess.open(out.path_join("controls.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify(evidence,"  "))
