@@ -1,0 +1,167 @@
+extends SceneTree
+
+var room
+var out: String
+var evidence := {}
+var failed := false
+
+
+func _initialize() -> void:
+	call_deferred("run")
+
+
+func check(key: String,ok: bool) -> void:
+	evidence[key]=ok
+	if not ok:
+		failed=true
+		push_error(key)
+
+
+func frames(count: int) -> void:
+	for i in count: await physics_frame
+
+
+func key(code: Key,down := true) -> void:
+	var event := InputEventKey.new()
+	event.keycode=code
+	event.physical_keycode=code
+	event.pressed=down
+	Input.parse_input_event(event)
+	await frames(2)
+
+
+func tap(code: Key) -> void:
+	await key(code)
+	await key(code,false)
+
+
+func click(button: Control) -> void:
+	var e := InputEventMouseButton.new()
+	e.position=button.get_global_rect().get_center()
+	e.button_index=MOUSE_BUTTON_LEFT
+	e.pressed=true
+	root.push_input(e,true)
+	e=e.duplicate()
+	e.pressed=false
+	root.push_input(e,true)
+	await frames(2)
+
+
+func photo(name: String) -> void:
+	if DisplayServer.get_name()=="headless": return
+	for i in 3: await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_jpg(out.path_join(name+".jpg"),.92)
+
+
+func run() -> void:
+	out=OS.get_cmdline_user_args()[0]
+	DirAccess.make_dir_recursive_absolute(out)
+	change_scene_to_file("res://private_room.tscn")
+	await scene_changed
+	room=current_scene
+	room.room_port=int(OS.get_cmdline_user_args()[1])
+	room.ui.host_button.pressed.emit()
+	room.ui.add_bot_button.pressed.emit()
+	room.ui.practice_role.select(2)
+	room.store.layout.start_round(1205)
+	seed(2211)
+	room.ui.start_button.pressed.emit()
+	await frames(5)
+	var me=room.actors[1]
+	var picker=room.ui.picker
+	check("private cards shown to hider",picker.visible and room.own_cards.size()==2)
+	var seen: Array=room.own_cards.cards.duplicate()
+	await photo("choose")
+	for i in 3:
+		var before: Dictionary=room.own_cards.duplicate(true)
+		await click(picker.redraws[i])
+		var fresh: String=room.own_cards.cards[i]
+		check("fresh card %d"%i,fresh not in seen and room.own_cards.spent[i] and picker.redraws[i].disabled)
+		seen.append(fresh)
+		for j in 3:
+			if j!=i: check("only slot %d changes with %d stable"%[i,j],before.cards[j]==room.own_cards.cards[j] and before.spent[j]==room.own_cards.spent[j])
+		room.accept_pick(1,room.serial,i,fresh,true)
+		check("one redraw %d"%i,fresh==room.own_cards.cards[i])
+	room.accept_pick(1,room.serial-1,1,seen[4],false)
+	room.accept_pick(1,room.serial,1,seen[1],false)
+	check("expired and stale choices ignored",not room.own_cards.is_empty())
+	await tap(KEY_2)
+	check("shortcut confirms new second article",room.own_cards.is_empty() and not picker.visible and me.form==seen[4])
+	await tap(KEY_Q)
+	check("free body cannot detach",not room.view.spirit.visible)
+	await frames(10)
+	room.view.yaw=0
+	Input.action_press("walk_back")
+	await frames(26)
+	Input.action_release("walk_back")
+	await frames(6)
+	await tap(KEY_E)
+	check("body settled",me.locked)
+	var origin: Vector3=me.position
+	await tap(KEY_P)
+	var stamp=room.view.paint_tools.find_children("*","Button",true,false).filter(func(b): return b.text=="画价签框")[0]
+	var undo=room.view.paint_tools.find_children("*","Button",true,false).filter(func(b): return b.text=="撤销一笔")[0]
+	await click(stamp)
+	check("stamp uses one stroke",me.strokes.size()==1)
+	await photo("paint")
+	await click(undo)
+	check("undo refunds stroke",me.strokes.is_empty())
+	await tap(KEY_P)
+	await tap(KEY_Q)
+	var spirit=room.view.spirit
+	check("settled body can detach",spirit.visible)
+	await tap(KEY_TAB)
+	check("visits hunter first",spirit.visited==1)
+	await photo("spirit")
+	await tap(KEY_TAB)
+	check("can inspect another participant",spirit.visited==2)
+	await key(KEY_SPACE)
+	await frames(140)
+	await key(KEY_SPACE,false)
+	check("free flight reaches third floor inside",room.view.eye.position.y>8.4 and room.view.eye.position.y<=spirit.HIGH.y)
+	await tap(KEY_E)
+	await tap(KEY_F)
+	check("flight leaves body in place and skills unused",me.locked and me.position.distance_to(origin)<.025 and not me.used)
+	await tap(KEY_Q)
+	check("manual return stays settled",not spirit.visible and me.locked and room.view.eye.position.distance_to(origin)<3.4)
+	await tap(KEY_Q)
+	# Controlled shot fixture: the normal tagger, body collider and damage path.
+	var hunter=room.actors.values().filter(func(a): return a.hunter)[0]
+	room.set_phase("seek",150)
+	hunter.position=origin+Vector3(0,0,1.3)
+	await frames(1)
+	var d: Vector3=(me.position+Vector3.UP*me.extent.y*.5-hunter.position-Vector3.UP*1.63).normalized()
+	room.accept_action(hunter.peer_id,room.serial,"shot",atan2(-d.x,-d.z),asin(d.y))
+	await frames(4)
+	check("tag hits body and recalls camera",me.hp==30 and not spirit.visible)
+	await tap(KEY_Q)
+	room.finish_round(false,"时间到")
+	await frames(4)
+	check("reveal clears spirit and opens scoreboard",not spirit.visible and room.ui.score.visible and not room.ui.controls_panel.visible)
+	room.lobby_all("QA")
+	room.ui.practice_role.select(2)
+	room.start_match()
+	await frames(5)
+	check("new deal restores all redraws",room.own_cards.spent==[false,false,false])
+	var third: String=room.own_cards.cards[2]
+	await click(picker.models[2].get_viewport().get_parent())
+	check("mouse selects actual model",room.own_cards.is_empty() and room.actors[1].form==third)
+	room.lobby_all("QA")
+	room.ui.practice_role.select(2)
+	room.start_match()
+	await frames(5)
+	var first: String=room.own_cards.cards[0]
+	room.request_pick(0,true)
+	var fallback: String=room.own_cards.cards[0]
+	await frames(610)
+	check("timeout uses current first card",first!=fallback and room.own_cards.is_empty() and room.actors[1].form==fallback)
+	room.lobby_all("QA")
+	room.ui.practice_role.select(1)
+	room.start_match()
+	await frames(5)
+	await tap(KEY_Q)
+	check("hunter has no draft or spirit",room.own_cards.is_empty() and not picker.visible and not spirit.visible and room.ui.veil.visible)
+	var file:=FileAccess.open(out.path_join("controls.json"),FileAccess.WRITE)
+	file.store_string(JSON.stringify(evidence,"  "))
+	file.close()
+	quit(1 if failed else 0)

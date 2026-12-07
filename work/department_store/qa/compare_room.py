@@ -18,12 +18,32 @@ def review(where):
             break
         assert all(len(v)==1 for v in deals)
         players=[v[0] for v in deals]
+        picks=[rows(log,"pick",number) for log in logs]
+        for deal,pick in zip(players,picks):
+            if not pick:
+                continue
+            assert not deal["hunter"] and len(pick)==1
+            original,after=pick[0]["initial"],pick[0]["after"]
+            assert len(set(original))==len(set(after))==3 and after[1] not in original
+            assert original[::2]==after[::2] and after[1]==pick[0]["chosen"]
+            deal["form"]=pick[0]["chosen"]
         assert sum(v["hunter"] for v in players)==1
         assert len({v["actual"] for v in players})==len({v["manifest"] for v in players})==1
         if rounds:
             assert players[0]["actual"]!=rounds[-1]["transform_sha256"]
         result={"round":number,"seed":players[0]["seed"],"transform_sha256":players[0]["actual"],
                 "assignments":[[p["job"],p["form"]] for p in players]}
+        eyes=[entry for log in logs for entry in rows(log,"eyes",number)]
+        if eyes:
+            assert len(eyes)==2 and all(eye["detached"] and eye["distance"]>1 for eye in eyes)
+            bodies=eyes[0]["bodies"]
+            assert len(bodies)==2 and eyes[1]["bodies"]==bodies
+            assert all(rows(log,"opened",number)==[bodies] for log in logs)
+            for log in logs:
+                snapshots=rows(log,"eyes",number)
+                if snapshots:
+                    assert rows(log,"pick",number)[0]["chosen"]==bodies[snapshots[0]["id"]][0]
+            result["settled_bodies_from_three_peers"]=bodies
         scores=[rows(log,"score",number) for log in logs]
         if any(scores):
             assert len(scores[0])==1 and scores[0]==scores[1]==scores[2]

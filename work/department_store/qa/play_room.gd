@@ -16,6 +16,8 @@ var use_graphics := false
 var ink_sent := false
 var skill_sent := false
 var start_position := Vector3.ZERO
+var opening_cards := {}
+var confirmed_pick := 0
 
 
 func _initialize() -> void:
@@ -73,6 +75,26 @@ func click_fire() -> void:
 	Input.parse_input_event(release)
 
 
+func press_key(code: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode=code
+	event.physical_keycode=code
+	event.pressed=true
+	root.push_input(event,true)
+	event=event.duplicate()
+	event.pressed=false
+	root.push_input(event,true)
+
+
+func settled_articles() -> Dictionary:
+	var found := {}
+	for a in room.actors.values():
+		if a.hunter or not a.locked: continue
+		var p: Vector3=a.position if room.hosted else a.target_position
+		found[str(a.peer_id)]=[a.form,snappedf(p.x,.01),snappedf(p.y,.01),snappedf(p.z,.01)]
+	return found
+
+
 func actual_layout(pool: String = "") -> String:
 	var transforms := []
 	for entry in room.store.layout.placements:
@@ -103,8 +125,32 @@ func play(delta: float) -> void:
 		record("score",room.result_data)
 		photo("score"+str(room.round_no))
 	if room.phase not in ["hide","seek","frenzy"]: return
+	if room.phase=="hide" and not room.own_cards.is_empty():
+		if not opening_cards.has(room.serial):
+			opening_cards[room.serial]=room.own_cards.cards.duplicate()
+			room.request_pick(1,true)
+		elif room.own_cards.spent[1] and confirmed_pick!=room.serial:
+			confirmed_pick=room.serial
+			record("pick",{"initial":opening_cards[room.serial],"after":room.own_cards.cards.duplicate(),"chosen":room.own_cards.cards[1]})
+			room.request_pick(1,false)
+		return
 	var me=room.actors.get(room.multiplayer.get_unique_id())
 	if not me: return
+	if room.round_no==1 and room.phase=="hide" and me.locked:
+		if room.remaining<23 and not captures.has("detach"):
+			press_key(KEY_Q)
+			press_key(KEY_TAB)
+			captures.detach=true
+		if room.remaining<17 and not captures.has("eyes"):
+			captures.eyes=true
+			record("eyes",{"id":str(me.peer_id),"detached":room.view.spirit.visible,
+				"distance":me.position.distance_to(room.view.eye.position),"bodies":settled_articles()})
+			press_key(KEY_Q)
+	if room.round_no==1 and room.phase=="seek" and not captures.has("opened"):
+		var bodies:=settled_articles()
+		if bodies.size()==2:
+			captures.opened=true
+			record("opened",bodies)
 	var ink_count := 0
 	for stroke_set in room.ink_cache.values(): ink_count+=stroke_set.size()
 	var ink_key := "ink_%d_%d" % [room.round_no,ink_count]
