@@ -25,6 +25,7 @@ def check(path):
                           strides=(view.get("byteStride",count*dtype.itemsize),dtype.itemsize))
 
     result = {}
+    all_uv = set()
     for mesh in doc["meshes"]:
         for piece in mesh["primitives"]:
             material = doc["materials"][piece["material"]]
@@ -47,14 +48,21 @@ def check(path):
                 # must keep the same tone and matching linear texture directions.
                 xy = pos[tri][:,[0,2]]
                 jac = np.linalg.solve(xy[1:]-xy[0],uv[tri[1:]]-uv[tri[0]])
+                offset = uv[tri[0]]-(xy[0]-np.array(key)*.64) @ jac
                 if key in mapping:
-                    old_colour,old_jac = mapping[key]
+                    old_colour,old_jac,old_offset = mapping[key]
                     assert old_colour==tuple(col[tri[0]]) and np.allclose(jac,old_jac,atol=.0005)
+                    assert np.allclose(offset,old_offset,atol=.0005)
                 else:
-                    mapping[key] = tuple(col[tri[0]]),jac
+                    mapping[key] = tuple(col[tri[0]]),jac,offset
             transforms = {tuple(np.round(v[1].ravel(),3)) for v in mapping.values()}
+            uv_maps = {tuple(np.round(np.r_[jac.ravel(),offset],5)) for _,jac,offset in mapping.values()}
+            assert len(uv_maps)==len(mapping) and uv_maps.isdisjoint(all_uv)
+            all_uv.update(uv_maps)
             assert len(tones)>300 and len(mapping)>3000 and len(transforms)>len(mapping)*.85
-            result[mesh["name"]] = {"tiles":len(mapping),"distinct_rgb":len(tones),"distinct_uv_transforms_rounded":len(transforms)}
+            result[mesh["name"]] = {"tiles":len(mapping),"distinct_rgb":len(tones),
+                                     "distinct_uv_maps_including_offset":len(uv_maps),
+                                     "distinct_uv_transforms_rounded":len(transforms)}
     assert len(result)==3
     return result
 
