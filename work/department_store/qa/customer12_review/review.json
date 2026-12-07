@@ -1,0 +1,142 @@
+{
+  "before": {
+    "large": {
+      "frames": 140,
+      "physics_hz": 60,
+      "resolution": "(2560, 1370)",
+      "unchanged_layout": true,
+      "stationary_frames": 70,
+      "travel_m": 4.783,
+      "step_cm_p95": 6.83,
+      "interval_ms_p50_p95": [
+        8.29,
+        9.26
+      ],
+      "gpu_ms_p50_p95": [
+        6.62,
+        7.44
+      ]
+    },
+    "720p": {
+      "frames": 140,
+      "physics_hz": 60,
+      "resolution": "(1280, 720)",
+      "unchanged_layout": true,
+      "stationary_frames": 70,
+      "travel_m": 4.783,
+      "step_cm_p95": 6.83,
+      "interval_ms_p50_p95": [
+        8.35,
+        8.92
+      ],
+      "gpu_ms_p50_p95": [
+        2.41,
+        2.51
+      ]
+    },
+    "floor": {
+      "beam": {
+        "points": 48,
+        "swing_p50_p95": [
+          4.0,
+          42.4
+        ],
+        "swing_over_20": 4
+      },
+      "partition": {
+        "points": 48,
+        "swing_p50_p95": [
+          46.0,
+          52.0
+        ],
+        "swing_over_20": 48
+      },
+      "beam_control": {
+        "points": 48,
+        "swing_p50_p95": [
+          4.0,
+          37.4
+        ],
+        "swing_over_20": 4
+      },
+      "partition_control": {
+        "points": 48,
+        "swing_p50_p95": [
+          4.0,
+          8.6
+        ],
+        "swing_over_20": 1
+      }
+    }
+  },
+  "after": {
+    "large": {
+      "frames": 140,
+      "physics_hz": 60,
+      "resolution": "(2560, 1370)",
+      "unchanged_layout": true,
+      "stationary_frames": 0,
+      "travel_m": 4.783,
+      "step_cm_p95": 3.42,
+      "interval_ms_p50_p95": [
+        8.36,
+        8.97
+      ],
+      "gpu_ms_p50_p95": [
+        6.65,
+        6.95
+      ]
+    },
+    "720p": {
+      "frames": 140,
+      "physics_hz": 60,
+      "resolution": "(1280, 720)",
+      "unchanged_layout": true,
+      "stationary_frames": 0,
+      "travel_m": 4.783,
+      "step_cm_p95": 3.42,
+      "interval_ms_p50_p95": [
+        8.28,
+        9.31
+      ],
+      "gpu_ms_p50_p95": [
+        2.65,
+        2.72
+      ]
+    },
+    "floor": {
+      "beam": {
+        "points": 48,
+        "swing_p50_p95": [
+          4.0,
+          8.0
+        ],
+        "swing_over_20": 0
+      },
+      "partition": {
+        "points": 48,
+        "swing_p50_p95": [
+          5.0,
+          9.3
+        ],
+        "swing_over_20": 0
+      },
+      "beam_control": {
+        "points": 48,
+        "swing_p50_p95": [
+          4.0,
+          9.0
+        ],
+        "swing_over_20": 0
+      },
+      "partition_control": {
+        "points": 48,
+        "swing_p50_p95": [
+          4.0,
+          8.0
+        ],
+        "swing_over_20": 1
+      }
+    }
+  }
+}

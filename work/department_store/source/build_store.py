@@ -24,6 +24,7 @@ from floor_stock import build as build_floor_stock
 from disguise_stock import build as build_disguises, shelf_bay
 from upper_market import furnish as build_market
 from store_surfaces import tiled_surface,tile_tone,prints,PITCH,cooler,folded_carton
+from counter_goods import folded_paper,bench
 
 GAME = ROOT / "game"
 bpy.ops.object.select_all(action="SELECT")
@@ -140,6 +141,12 @@ finish("public_signs",(.80,.74,.59),rough=.82)
 finish("kettle copper",(.50,.234,.083),rough=.31,metal=.70)
 finish("bamboo",(.43,.285,.125),rough=.57)
 finish("pastry",(.67,.40,.17),rough=.88)
+finish("counter_print",(.82,.76,.65),rough=.9)
+finish("tea_paper_plain",(.77,.69,.52),rough=.95)
+for name,tone in [("honey crust",(.55,.243,.054)),("toasted rim",(.39,.133,.029)),
+                  ("sesame",(.88,.70,.40)),("mung cake",(.47,.51,.235)),("mung crest",(.35,.41,.154)),
+                  ("locker sage",(.247,.337,.261)),("locker teal",(.106,.219,.192))]:
+    finish(name,tone,rough=.76 if not name.startswith("locker") else .51)
 for name in ("tea_paper_red","tea_paper_green"):
     if not (TEXTURES/f"{name}_color.jpg").is_file():
         raise FileNotFoundError(TEXTURES/f"{name}_color.jpg")
@@ -351,7 +358,7 @@ for x in (-16,-8,0,8):
         box(x,4.2,z,.515,1.05,.515,"dado")
         box(x,8.4,z,.515,1.05,.515,"dado")
 for x in range(-28,32,8):
-    box(x,7.96,0,.28,.44,23.85)
+    box(x,7.96,0,.28,.19,23.85)
     box(x,12.16,0,.28,.44,23.85)
 box(-5,3.59,1.78,30,.36,.46)
 
@@ -640,9 +647,9 @@ hit(20,.64,2.96,.84,.96,.10)
 
 section("06 Tea room and hot water")
 item("Tea room and wash room partitions")
-cut_wall_x(13,[(3.8,7.0),(9.5,12)],4.2,4.2)
-box(17.7,4.2,3.8,9.6,4.2,.18,"plaster",True)
-cut_wall_x(22.4,[(3.8,12)],4.2,4.2)
+cut_wall_x(13,[(3.8,7.0),(9.5,12)],4.2,3.95)
+box(17.7,4.2,3.8,9.6,3.95,.18,"plaster",True)
+cut_wall_x(22.4,[(3.8,12)],4.2,3.95)
 item("Tea room glazed screen along gallery")
 for xa,xb in ((-18.5,-6.45),(-1.75,4.85),(8.0,10.1)):
     w=xb-xa
@@ -835,15 +842,10 @@ for i,(x,z) in enumerate([(29.0,6.7),(29.9,6.7),(29.0,7.35),(29.9,7.35)]):
 
 for x,z,base in [(-30.6,.20,0),(-18.5,-11.28,0),(27.9,-10.8,4.2),(27.9,8.8,4.2)]:
     item("Waiting bench %.1f %.1f" % (x,z))
-    table(x,base,z,2.7,.63,.49)
-    for dx in (-1.08,1.08):
-        box(x+dx,base+.48,z-.26,.08,.48,.08,"frame")
-    box(x,base+.65,z-.25,2.65,.25,.075,"wood")
+    bench(mesh,rod,hit,x,base,z,2.7,.63,.49)
     for i in range(3):
-        xx=x-.92+i*.33
-        box(xx,base+.49,z,.28,.028,.36,"wares")
-        for line in range(4):
-            box(xx,base+.5185,z-.08+line*.034,.21,.001,.009,"ink_blue")
+        xx=x-.94+i*.342
+        folded_paper(mesh,xx,base+.49,z+(i%2)*.025,.30,.38,(-.115,.074,-.043)[i],(2,0,1)[i])
     inventory[label]=3
 
 # Floor merchandise makes a plausible neighbour for a player-sized disguise.

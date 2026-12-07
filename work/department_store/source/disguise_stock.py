@@ -2,6 +2,7 @@
 import math
 from market_articles import third_floor_article
 from store_surfaces import cooler,folded_carton
+from counter_goods import open_ledger,folded_paper
 
 def shelf_bay(name, kind, floor, rise, z, xs, approach):
     return (name, kind, floor, rise, [(x,z) for x in xs], (0,approach))
@@ -53,8 +54,7 @@ def build(section,item,mesh,box,rod,turned,hit,table,crate,basin,canister,bays):
         box(3.31+i*.012,.83+i*.009,11.23,.63,.009,.38,"carton")
     rod((3.81,.918,11.11),(3.81,.918,11.47),.087,"weave",24)
     for dx in (-.17,.17):
-        box(3.45+dx,.869,11.20,.17,.008,.24,"wares")
-        for j in range(5): box(3.45+dx,.878,11.13+j*.026,.12,.002,.006,"ink_blue")
+        folded_paper(mesh,3.45+dx,.869,11.20,.17,.24,dx*.5,4)
 
     item("Store fitting - Entrance plant care")
     turned(-18.90,0,11.24,[(0,.12),(.06,.159),(.264,.152),(.281,.122)],"stove glaze")
@@ -79,9 +79,7 @@ def build(section,item,mesh,box,rod,turned,hit,table,crate,basin,canister,bays):
 
     item("Store fitting - Upper delivery tally desk")
     table(29.50,4.2,-3.0,1.65,.73,.81)
-    for j in range(3):
-        box(29.22,5.01+j*.034,-3.0,.46,.034,.32,"wood" if j==0 else "wares")
-    for k in range(6): box(29.22,5.112,-3.1+k*.031,.31,.002,.005,"ink_blue")
+    open_ledger(mesh,rod,29.22,5.01,-3.0)
     box(29.99,5.01,-3.01,.16,.063,.14,"radio bezel")
     turned(29.99,5.073,-3.01,[(0,.035),(.056,.029),(.079,.043)],"wood")
     box(29.24,5.01,-3.27,.41,.31,.028,"wood")

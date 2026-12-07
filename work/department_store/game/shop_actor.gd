@@ -26,6 +26,8 @@ var visual := Node3D.new()
 var collider := CollisionShape3D.new()
 var samples: Dictionary
 var target_position := Vector3.ZERO
+var step_end := Vector3.ZERO
+var step_motion := Vector3.ZERO
 var strokes: Array = []
 const Figure=preload("res://staff_figure.gd")
 var figure: Figure
@@ -141,6 +143,15 @@ func simulate(delta: float, allowed: bool) -> void:
 				move_and_collide(stride)
 				move_and_collide(-lift)
 	rotation.y = yaw if hunter else facing
+	step_end=position
+	step_motion=position-previous
+
+
+func smooth_host_pose(fraction: float) -> void:
+	var offset:=Vector3.ZERO
+	if position.is_equal_approx(step_end):
+		offset=step_motion*(fraction-1.0)
+	visual.position=basis.inverse()*offset
 
 
 func snapshot() -> Array:
