@@ -1,9 +1,20 @@
 extends Node3D
 
 var layout := preload("res://round_layout.gd").new()
+var return_to_menu := Button.new()
 
 
 func _ready() -> void:
+	$HUD.add_child(return_to_menu)
+	return_to_menu.theme=preload("res://ui/store_theme.gd").make_theme()
+	return_to_menu.text="返回主菜单"
+	return_to_menu.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	return_to_menu.grow_horizontal=Control.GROW_DIRECTION_BEGIN
+	return_to_menu.offset_right=-20
+	return_to_menu.offset_top=18
+	return_to_menu.hide()
+	return_to_menu.pressed.connect(func(): get_tree().change_scene_to_file("res://private_room.tscn"))
+	$Walker.look_capture_changed.connect(func(captured): return_to_menu.visible=not captured)
 	layout.name = "RoundLayout"
 	add_child(layout)
 	layout.bind($Whitebox)

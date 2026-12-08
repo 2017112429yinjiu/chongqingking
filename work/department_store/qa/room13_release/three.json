@@ -1,0 +1,641 @@
+[
+  {
+    "data": [
+      "lobby",
+      0.0
+    ],
+    "event": "phase",
+    "round": 0
+  },
+  {
+    "data": [
+      "sync",
+      15.0
+    ],
+    "event": "phase",
+    "round": 1
+  },
+  {
+    "data": {
+      "actual": "f51dea6a78259574319288aaf5b220c294e2870b87cde323e47e1c627024dacf",
+      "body_paint_only": true,
+      "disguise_stock": "0049d555e9f64af430be7d09b69f9132cbc9bd13ec8eabfd27e17773b62cd31e",
+      "form": "flask",
+      "ground_stock": "236a2ee222b109e1bc41bbbfb78f03d9a1ecaaea8daed02275cd55e14dde2d3d",
+      "hunter": false,
+      "job": "逃生专家",
+      "manifest": "ea7178a66be815ec9060905c1dc419ee9e152c24498a808b8d82cf510bbcd94c",
+      "seed": 912436171,
+      "store_plan": 0
+    },
+    "event": "deal",
+    "round": 1
+  },
+  {
+    "data": [
+      "hide",
+      35.0
+    ],
+    "event": "phase",
+    "round": 1
+  },
+  {
+    "data": {
+      "after": [
+        "flask",
+        "plant",
+        "cooler"
+      ],
+      "chosen": "plant",
+      "initial": [
+        "flask",
+        "periodical",
+        "cooler"
+      ]
+    },
+    "event": "pick",
+    "round": 1
+  },
+  {
+    "data": 60,
+    "event": "hp",
+    "round": 1
+  },
+  {
+    "data": "(-19.03636, 0.000156, 8.558882)",
+    "event": "settled",
+    "round": 1
+  },
+  {
+    "data": {
+      "bodies": {
+        "1269672961": [
+          "basket",
+          -19.86,
+          0.0,
+          8.33
+        ],
+        "1578288521": [
+          "plant",
+          -18.93,
+          0.0,
+          8.64
+        ]
+      },
+      "detached": true,
+      "distance": 6.31419467926025,
+      "id": "1578288521"
+    },
+    "event": "eyes",
+    "round": 1
+  },
+  {
+    "data": [
+      "seek",
+      150.0
+    ],
+    "event": "phase",
+    "round": 1
+  },
+  {
+    "data": {
+      "1269672961": [
+        "basket",
+        -19.86,
+        0.0,
+        8.33
+      ],
+      "1578288521": [
+        "plant",
+        -18.93,
+        0.0,
+        8.64
+      ]
+    },
+    "event": "opened",
+    "round": 1
+  },
+  {
+    "data": 30,
+    "event": "hp",
+    "round": 1
+  },
+  {
+    "data": [
+      "result",
+      9.97595127272727
+    ],
+    "event": "phase",
+    "round": 1
+  },
+  {
+    "data": {
+      "hunter_win": true,
+      "lines": [
+        {
+          "bonus": 40,
+          "hp": 90,
+          "hunter": true,
+          "id": 1,
+          "job": "杀意感知",
+          "name": "阿渝",
+          "performance": 60.0,
+          "points": 100.0,
+          "total": 100.0
+        },
+        {
+          "bonus": 0,
+          "hp": 0,
+          "hunter": false,
+          "id": 1269672961,
+          "job": "逃生专家",
+          "name": "小林",
+          "performance": 0.0,
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "bonus": 0,
+          "hp": 0,
+          "hunter": false,
+          "id": 1578288521,
+          "job": "逃生专家",
+          "name": "阿青",
+          "performance": 0.0,
+          "points": 0.0,
+          "total": 0.0
+        }
+      ],
+      "reason": "全部藏方已被抓获",
+      "reveal": {
+        "direction": "(0.965717, -0.246473, 0.081498)",
+        "eye": "(-23.19, 1.630156, 8.28)",
+        "facing": 0.0,
+        "form": "plant",
+        "id": 1578288521,
+        "observed": true,
+        "position": "(-18.93157, 0.000156, 8.639374)",
+        "strokes": [],
+        "tint": "(0.3333, 0.4745, 0.4196, 1.0)"
+      },
+      "round": 1
+    },
+    "event": "score",
+    "round": 1
+  },
+  {
+    "data": {
+
+    },
+    "event": "skins",
+    "round": 1
+  },
+  {
+    "data": [
+      "sync",
+      15.0
+    ],
+    "event": "phase",
+    "round": 2
+  },
+  {
+    "data": {
+      "actual": "048a5343f8a18fcc4ecf58e8069dbf2afbd5b4f2551195255af0bd5bb7a95739",
+      "body_paint_only": true,
+      "disguise_stock": "09adcae10f230546cfc1694b5c01bf2a6a49b39224a8e2711b857ec638796b7c",
+      "form": "hunter",
+      "ground_stock": "b62c651d3d5bbaa5f8c87ce3b4fd40bf3303c9b2cf5351f7e5bf1ca8f153606a",
+      "hunter": true,
+      "job": "杀意感知",
+      "manifest": "3cf75cde9e11b577d6dd94324268e519760fdc42329a84b1d9b424d7ed43244a",
+      "seed": 144179324,
+      "store_plan": 1
+    },
+    "event": "deal",
+    "round": 2
+  },
+  {
+    "data": [
+      "hide",
+      35.0
+    ],
+    "event": "phase",
+    "round": 2
+  },
+  {
+    "data": 100,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": [
+      "seek",
+      150.0
+    ],
+    "event": "phase",
+    "round": 2
+  },
+  {
+    "data": 90,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 80,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 70,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 60,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 50,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 40,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 30,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 20,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": 10,
+    "event": "hp",
+    "round": 2
+  },
+  {
+    "data": [
+      "result",
+      9.975
+    ],
+    "event": "phase",
+    "round": 2
+  },
+  {
+    "data": {
+      "hunter_win": false,
+      "lines": [
+        {
+          "bonus": 40,
+          "hp": 60,
+          "hunter": false,
+          "id": 1,
+          "job": "逃生专家",
+          "name": "阿渝",
+          "performance": 60.0,
+          "points": 100.0,
+          "total": 200.0
+        },
+        {
+          "bonus": 40,
+          "hp": 60,
+          "hunter": false,
+          "id": 1269672961,
+          "job": "逃生专家",
+          "name": "小林",
+          "performance": 60.0,
+          "points": 100.0,
+          "total": 100.0
+        },
+        {
+          "bonus": 0,
+          "hp": 0,
+          "hunter": true,
+          "id": 1578288521,
+          "job": "杀意感知",
+          "name": "阿青",
+          "performance": 0.0,
+          "points": 0.0,
+          "total": 0.0
+        }
+      ],
+      "reason": "抓捕者全部出局",
+      "reveal": {
+        "direction": "(0.0, 0.0, 0.0)",
+        "eye": "(30.4, 1.631191, 0.2)",
+        "facing": 0.0,
+        "form": "board",
+        "id": 1269672961,
+        "observed": false,
+        "position": "(29.0, 0.001191, -1.4)",
+        "strokes": [],
+        "tint": "(0.3333, 0.4745, 0.4196, 1.0)"
+      },
+      "round": 2
+    },
+    "event": "score",
+    "round": 2
+  },
+  {
+    "data": {
+
+    },
+    "event": "skins",
+    "round": 2
+  },
+  {
+    "data": [
+      "sync",
+      15.0
+    ],
+    "event": "phase",
+    "round": 3
+  },
+  {
+    "data": {
+      "actual": "883bf2145e5435f16b84518e9642a7a133914ff019fab701efdc9df54a1114aa",
+      "body_paint_only": true,
+      "disguise_stock": "7199e215ed0d38ca2292a34e0ab91982c2e784a12f9e8501352342f2a3386efb",
+      "form": "basin",
+      "ground_stock": "236a2ee222b109e1bc41bbbfb78f03d9a1ecaaea8daed02275cd55e14dde2d3d",
+      "hunter": false,
+      "job": "逃生专家",
+      "manifest": "d39a76437b75be2851af0496375c7e3eca18bde4db1778629cf42ad68522c647",
+      "seed": 2866131843,
+      "store_plan": 0
+    },
+    "event": "deal",
+    "round": 3
+  },
+  {
+    "data": [
+      "hide",
+      35.0
+    ],
+    "event": "phase",
+    "round": 3
+  },
+  {
+    "data": {
+      "after": [
+        "basin",
+        "crate",
+        "suitcase"
+      ],
+      "chosen": "crate",
+      "initial": [
+        "basin",
+        "tin",
+        "suitcase"
+      ]
+    },
+    "event": "pick",
+    "round": 3
+  },
+  {
+    "data": 60,
+    "event": "hp",
+    "round": 3
+  },
+  {
+    "data": "(-18.85894, 0.000156, 8.612212)",
+    "event": "settled",
+    "round": 3
+  },
+  {
+    "data": [
+      "逃生专家",
+      "crate",
+      "(-18.85894, 0.000156, 8.612212)",
+      "(29.0, 0.001191, -1.4)"
+    ],
+    "event": "skill",
+    "round": 3
+  },
+  {
+    "data": [
+      "seek",
+      150.0
+    ],
+    "event": "phase",
+    "round": 3
+  },
+  {
+    "data": [
+      "frenzy",
+      30.0
+    ],
+    "event": "phase",
+    "round": 3
+  },
+  {
+    "data": [
+      "result",
+      9.97727272727273
+    ],
+    "event": "phase",
+    "round": 3
+  },
+  {
+    "data": {
+      "hunter_win": false,
+      "lines": [
+        {
+          "bonus": 0,
+          "hp": 100,
+          "hunter": true,
+          "id": 1,
+          "job": "杀意感知",
+          "name": "阿渝",
+          "performance": 0.0,
+          "points": 0.0,
+          "total": 200.0
+        },
+        {
+          "bonus": 40,
+          "hp": 60,
+          "hunter": false,
+          "id": 1269672961,
+          "job": "逃生专家",
+          "name": "小林",
+          "performance": 60.0,
+          "points": 100.0,
+          "total": 200.0
+        },
+        {
+          "bonus": 40,
+          "hp": 60,
+          "hunter": false,
+          "id": 1578288521,
+          "job": "逃生专家",
+          "name": "阿青",
+          "performance": 60.0,
+          "points": 100.0,
+          "total": 100.0
+        }
+      ],
+      "reason": "时间到",
+      "reveal": {
+        "direction": "(0.0, 0.0, 0.0)",
+        "eye": "(30.4, 1.631191, 0.2)",
+        "facing": 0.0,
+        "form": "crate",
+        "id": 1578288521,
+        "observed": false,
+        "position": "(29.0, 0.001191, -1.4)",
+        "strokes": [],
+        "tint": "(0.3333, 0.4745, 0.4196, 1.0)"
+      },
+      "round": 3
+    },
+    "event": "score",
+    "round": 3
+  },
+  {
+    "data": {
+
+    },
+    "event": "skins",
+    "round": 3
+  },
+  {
+    "data": [
+      "sync",
+      15.0
+    ],
+    "event": "phase",
+    "round": 4
+  },
+  {
+    "data": {
+      "actual": "d7c06f6334a4b78fe0779ef5d932038af1a6199e731107cc64efa54a3bb55373",
+      "body_paint_only": true,
+      "disguise_stock": "fa5faed8fe15ce48fc229c990adbc37fe368b0e613f39ab2417162c29e4a3796",
+      "form": "hunter",
+      "ground_stock": "b62c651d3d5bbaa5f8c87ce3b4fd40bf3303c9b2cf5351f7e5bf1ca8f153606a",
+      "hunter": true,
+      "job": "杀意感知",
+      "manifest": "eb7f31c0705f8b1d3357f84c0000b6598355b5a1623dd9647f59dace3c0274cd",
+      "seed": 1495356570,
+      "store_plan": 1
+    },
+    "event": "deal",
+    "round": 4
+  },
+  {
+    "data": [
+      "hide",
+      34.95
+    ],
+    "event": "phase",
+    "round": 4
+  },
+  {
+    "data": 100,
+    "event": "hp",
+    "round": 4
+  },
+  {
+    "data": [
+      "seek",
+      149.95
+    ],
+    "event": "phase",
+    "round": 4
+  },
+  {
+    "data": 90,
+    "event": "hp",
+    "round": 4
+  },
+  {
+    "data": [
+      "result",
+      9.97727272727273
+    ],
+    "event": "phase",
+    "round": 4
+  },
+  {
+    "data": {
+      "hunter_win": true,
+      "lines": [
+        {
+          "bonus": 40,
+          "hp": 90,
+          "hunter": true,
+          "id": 1578288521,
+          "job": "杀意感知",
+          "name": "阿青",
+          "performance": 60.0,
+          "points": 100.0,
+          "total": 200.0
+        },
+        {
+          "bonus": 0,
+          "hp": 0,
+          "hunter": false,
+          "id": 1,
+          "job": "逃生专家",
+          "name": "阿渝",
+          "performance": 0.0,
+          "points": 0.0,
+          "total": 200.0
+        },
+        {
+          "bonus": 0,
+          "hp": 0,
+          "hunter": false,
+          "id": 1269672961,
+          "job": "逃生专家",
+          "name": "小林",
+          "performance": 0.0,
+          "points": 0.0,
+          "total": 200.0
+        }
+      ],
+      "reason": "全部藏方已被抓获",
+      "reveal": {
+        "direction": "(0.92289, -0.380466, 0.05933)",
+        "eye": "(-23.19, 1.630156, 8.28)",
+        "facing": 0.0,
+        "form": "basket",
+        "id": 1269672961,
+        "observed": true,
+        "position": "(-19.8113, 0.000156, 8.497208)",
+        "strokes": [],
+        "tint": "(0.3333, 0.4745, 0.4196, 1.0)"
+      },
+      "round": 4
+    },
+    "event": "score",
+    "round": 4
+  },
+  {
+    "data": {
+
+    },
+    "event": "skins",
+    "round": 4
+  },
+  {
+    "data": [
+      "lobby",
+      0.0179034545454399
+    ],
+    "event": "phase",
+    "round": 4
+  },
+  {
+    "data": true,
+    "event": "complete",
+    "round": 4
+  }
+]

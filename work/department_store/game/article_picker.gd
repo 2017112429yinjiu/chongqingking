@@ -2,6 +2,8 @@ extends PanelContainer
 
 signal requested(slot: int, redraw: bool)
 const Catalog = preload("res://disguise_catalog.gd")
+const Art = preload("res://ui/store_theme.gd")
+var assignment := Label.new()
 var deadline := Label.new()
 var cards := HBoxContainer.new()
 var models: Array[MeshInstance3D]=[]
@@ -20,9 +22,12 @@ func _ready() -> void:
 	content.add_theme_constant_override("separation",12)
 	add_child(content)
 	var header := HBoxContainer.new()
+	content.add_child(assignment)
+	assignment.add_theme_color_override("font_color",Art.GOLD)
 	content.add_child(header)
 	var title := Label.new()
-	title.text="选择本轮伪装"
+	title.text="选一件货品藏起来"
+	title.add_theme_font_override("font",Art.font(["STZhongsong","SimSun","Noto Serif CJK SC"],700))
 	title.add_theme_font_size_override("font_size",29)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	header.add_child(title)
@@ -37,8 +42,8 @@ func _ready() -> void:
 func make_card(slot: int) -> void:
 	var panel := PanelContainer.new()
 	var paper := StyleBoxFlat.new()
-	paper.bg_color=Color("#e6decc")
-	paper.border_color=Color("#a34738")
+	paper.bg_color=Art.PAPER
+	paper.border_color=[Art.RED,Color("#77957c"),Art.GOLD][slot]
 	paper.border_width_top=4
 	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]: paper.set_content_margin(side,12)
 	panel.add_theme_stylebox_override("panel",paper)
@@ -46,6 +51,8 @@ func make_card(slot: int) -> void:
 	var col := VBoxContainer.new()
 	col.custom_minimum_size.x=210
 	panel.add_child(col)
+	Art.label(col,"货样  %02d　/　按 %d 选用" % [slot+1,slot+1],15,Art.INK)
+	Art.rule(col,Color("#c6b89b"))
 	var surface := SubViewportContainer.new()
 	surface.mouse_filter=Control.MOUSE_FILTER_STOP
 	surface.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
@@ -111,7 +118,7 @@ func display(offer: Dictionary,library: Dictionary,seconds: float) -> void:
 		if not opening and kind==kinds[i]: continue
 		kinds[i]=kind
 		var entry: Dictionary=Catalog.ITEMS[kind]
-		titles[i].text="%d　%s" % [i+1,entry.title]
+		titles[i].text="选用　"+str(entry.title)
 		locations[i].text=entry.hint
 		var sample: MeshInstance3D=library[kind]
 		var model := models[i]

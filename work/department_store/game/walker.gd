@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal look_capture_changed(captured: bool)
+
 const WALK_SPEED := 4.1
 const FAST_SPEED := 6.2
 
@@ -17,6 +19,7 @@ func _ready() -> void:
 		"walk_forward": KEY_W, "walk_back": KEY_S, "walk_fast": KEY_SHIFT,
 	}
 	for action: String in keys:
+		if InputMap.has_action(action): continue
 		InputMap.add_action(action)
 		var key := InputEventKey.new()
 		key.physical_keycode = keys[action]
@@ -30,8 +33,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		eye.rotation.x = clampf(eye.rotation.x - event.relative.y * 0.0024, -1.35, 1.35)
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		look_capture_changed.emit(false)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		look_capture_changed.emit(true)
 
 
 func _physics_process(delta: float) -> void:
