@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "method": "First 1.1 seconds of Godot master output compared with the original MP3 decoded by Blender aud; normalized mono waveform correlation at 6 kHz then refined at the source sample rate, using 0.35 to 0.85 seconds of each capture.",
+  "cues": [
+    {
+      "track": "final_four_note_dash",
+      "target_source_seconds": 22,
+      "source_seconds_at_capture_start": 21.988,
+      "correlation": 1.0,
+      "coarse_6khz_correlation": 0.7452,
+      "mixer_hz": 48000
+    },
+    {
+      "track": "final_four_note_dash_alt",
+      "target_source_seconds": 80,
+      "source_seconds_at_capture_start": 79.956,
+      "correlation": 1.0,
+      "coarse_6khz_correlation": 0.8818,
+      "mixer_hz": 48000
+    },
+    {
+      "track": "victory_shop_motif",
+      "target_source_seconds": 0,
+      "source_seconds_at_capture_start": -0.0014,
+      "correlation": 1.0,
+      "coarse_6khz_correlation": 0.8512,
+      "mixer_hz": 48000
+    },
+    {
+      "track": "victory_wink",
+      "target_source_seconds": 0,
+      "source_seconds_at_capture_start": -0.0014,
+      "correlation": 1.0,
+      "coarse_6khz_correlation": 0.9922,
+      "mixer_hz": 48000
+    }
+  ]
+}

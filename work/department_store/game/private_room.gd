@@ -15,6 +15,7 @@ const SILENT_STEP := preload("res://music/silent_step.mp3")
 const DASH_TRACKS := [preload("res://music/final_four_note_dash.mp3"), preload("res://music/final_four_note_dash_alt.mp3")]
 const DASH_STARTS := [22.0, 80.0]
 const VICTORY_WINK := preload("res://music/victory_wink.mp3")
+const VICTORY_SHOP_MOTIF := preload("res://music/victory_shop_motif.mp3")
 const SAFE_SPOTS := [Vector3(-29,.03,-1.4),Vector3(29,.03,-1.4),Vector3(-29,4.23,-1.5),Vector3(29,4.23,-1.5),
 	Vector3(-28,.03,8.28),Vector3(27,4.23,6.0),Vector3(-29,8.43,-1.5),Vector3(29,8.43,-1.5)]
 
@@ -422,7 +423,7 @@ func change_phase(epoch: int, stage: String, seconds: float, variant: int) -> vo
 	if phase=="seek": flash("值班室开门，开始搜捕")
 
 
-func enter_phase(stage: String, seconds := 0.0, hiders_won := false) -> void:
+func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = null) -> void:
 	phase = stage
 	remaining = seconds
 	var track: AudioStreamMP3
@@ -439,7 +440,7 @@ func enter_phase(stage: String, seconds := 0.0, hiders_won := false) -> void:
 			offset = DASH_STARTS[dash_variant]+maxf(0,FRENZY-seconds)
 		"result":
 			offset = maxf(0,REVEAL-seconds)
-			if hiders_won and offset<VICTORY_WINK.get_length(): track = VICTORY_WINK
+			if victory_track and offset<victory_track.get_length(): track = victory_track
 	# Staying on the same track preserves the hide-to-seek downbeat and does
 	# not replay a finished victory sting on a repeated phase notification.
 	if music.stream==track: return
@@ -767,7 +768,7 @@ func reveal_data(a: Actor,eye_position: Vector3,direction: Vector3,observed: boo
 @rpc("authority","reliable")
 func receive_result(epoch: int,data: Dictionary, seconds := REVEAL) -> void:
 	if epoch!=serial: return
-	enter_phase("result",seconds,not data.hunter_win)
+	enter_phase("result",seconds,VICTORY_SHOP_MOTIF if data.hunter_win else VICTORY_WINK)
 	result_data = data
 	last_summary = data.duplicate(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

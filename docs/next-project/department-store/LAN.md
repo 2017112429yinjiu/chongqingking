@@ -1,8 +1,16 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 15](../../../outputs/山城百货-局域网试玩-15.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 16](../../../outputs/山城百货-局域网试玩-16.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 16 · 双方胜利结算
+
+结算小票出现时，抓捕方胜利播放《Victory Shop Motif》，躲藏方胜利播放《Victory Wink》，房间内双方听到相同的曲目。胜利音乐从曲首播放，最迟在 10 秒结算结束时停止。主菜单待配曲，当前开局 35 秒与普通搜捕共用《Silent Step》。[五份原曲的来源及指纹](../../../work/department_store/source/music_credits.json)
+
+打开解压包后，用一个房主和两个客户端连续检查三轮，其中一人中途加入火力全开。三端记录到相同的曲目与胜负，两次火力全开之间有一轮提前结算。另从游戏主混音输出录取每次换曲后的 1.1 秒，与原件解码波形逐样本对齐，核对 00:22、01:20 以及双方胜利的开头。[房主记录](../../../work/department_store/qa/music16_release/host.json) · [中途加入的客户端](../../../work/department_store/qa/music16_release/three.json) · [音轨波形对照](../../../work/department_store/qa/music16_release/decoded_music.json)
 
 ## 试玩 15 · 回合配乐
+
+[Windows x64 试玩 15 归档](../../../outputs/山城百货-局域网试玩-15.zip)
 
 《Silent Step》从 35 秒躲藏准备开始，在开门搜捕时接着播，播到曲尾循环。每场首次进入最后 30 秒的「火力全开」时，房主随机选择一版《Final Four-Note Dash》。原版从 00:22 起播，文件名带 `(1)` 的版本从 01:20 起播。后续每次真正进入火力全开都换一版，提前结束的轮次保留下一次的选择。中途进房会跟到房主当前播放的段落。
 

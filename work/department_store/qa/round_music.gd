@@ -49,7 +49,7 @@ func sample() -> void:
 				check(room.remaining<28,"mid-finale join")
 				mark("third_heard_finale")
 		"result":
-			if room.result_data.hunter_win: check(track=="" and not player.playing,"hunter result stops music")
+			if room.result_data.hunter_win: check(track=="victory_shop_motif.mp3" and player.playing,"hunter result plays shop motif")
 			else: check(track=="victory_wink.mp3" and player.playing,"hider result plays victory")
 		"lobby","offline":
 			check(track=="" and not player.playing,"room music stops in menu")
