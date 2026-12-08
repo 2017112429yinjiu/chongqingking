@@ -1,13 +1,14 @@
 extends SceneTree
 
-# Two players start with an AI. A third client joins during the first finale.
+# Two players start with an AI. A third joins during preparation and rejoins during the finale.
 var room
 var label: String
 var out: String
 var rows := []
 var first_dash := -1
-var quiet_playback: AudioStreamPlayback
 var loop_test := false
+var late_opening_heard := false
+var opening_completed := false
 var failed := false
 
 func _initialize() -> void:
@@ -33,11 +34,14 @@ func sample() -> void:
 		"remaining":room.remaining,"master_peak_db":AudioServer.get_bus_peak_volume_left_db(0,0)})
 	match stage:
 		"hide":
-			check(track=="silent_step.mp3" and pos<2.0,"opening track")
-			quiet_playback = player.get_stream_playback()
-			if room.round_no==1: player.seek(player.stream.get_length()-.25)
+			check(track=="door_almost_open.mp3" and player.playing,"opening track")
+			if label=="three" and room.round_no==1:
+				check(pos>5.0 and absf(pos-(35.0-room.remaining))<.7,"mid-preparation join position")
+				late_opening_heard=true
+			else: check(pos<2.0,"new round starts the opening from its beginning")
 		"seek":
-			check(track=="silent_step.mp3" and player.get_stream_playback()==quiet_playback,"hide-to-seek continuity")
+			check(track=="silent_step.mp3" and player.playing and pos<2.0,"new search track starts from zero")
+			if room.round_no==1: player.seek(player.stream.get_length()-.25)
 		"frenzy":
 			var variant: int = room.dash_variant
 			var expected_track := ["final_four_note_dash.mp3","final_four_note_dash_alt.mp3"]
@@ -52,7 +56,7 @@ func sample() -> void:
 			if room.result_data.hunter_win: check(track=="victory_shop_motif.mp3" and player.playing,"hunter result plays shop motif")
 			else: check(track=="victory_wink.mp3" and player.playing,"hider result plays victory")
 		"lobby","offline":
-			check(track=="" and not player.playing,"room music stops in menu")
+			check(track=="department_store_hunt.mp3" and player.playing,"menu theme in title and lobby")
 	FileAccess.open(out.path_join(label+".json"),FileAccess.WRITE).store_string(JSON.stringify(rows,"  "))
 
 func direct_host(age: float) -> void:
@@ -63,11 +67,13 @@ func direct_host(age: float) -> void:
 				room.start_match()
 				room.controllers.clear()
 		"hide":
-			if age>2.2:
+			if room.round_no==1:
+				if age>6.0 and not FileAccess.file_exists(marker("opening")): mark("opening")
+			elif age>2.2:
 				room.controllers.clear()
 				room.remaining=.01
 		"seek":
-			if age>1.3:
+			if age>2.0:
 				if room.round_no==2: room.finish_round(false,"抓捕者全部出局")
 				else: room.remaining=.01
 		"frenzy":
@@ -87,16 +93,25 @@ func run() -> void:
 	await scene_changed
 	room=current_scene
 	room.room_port=int(args[2])
+	await create_timer(.4).timeout
+	sample()
+	room.music.seek(room.music.stream.get_length()-.25)
+	await create_timer(.85).timeout
+	check(room.music.playing and room.music.get_playback_position()<2,"title loops at the end")
+	var menu_playback: AudioStreamPlayback=room.music.get_stream_playback()
 	if label=="host": room.create_room()
 	if label=="two": room.join_room()
+	check(room.music.get_stream_playback()==menu_playback,"entering lobby preserves menu playback")
 	var key := ""
 	var since := 0
 	var sampled := false
 	var victory_finished := false
-	var deadline := Time.get_ticks_msec()+60000
+	var deadline := Time.get_ticks_msec()+100000
 	while Time.get_ticks_msec()<deadline:
 		await physics_frame
-		if label=="three" and not room.online and FileAccess.file_exists(marker("admit_third")): room.join_room()
+		if label=="three" and not room.online:
+			var invite: String="admit_third" if late_opening_heard else "opening"
+			if FileAccess.file_exists(marker(invite)): room.join_room()
 		var now := Time.get_ticks_msec()
 		var current := "%d/%s"%[room.round_no,room.phase]
 		if current!=key:
@@ -107,18 +122,35 @@ func run() -> void:
 		if not sampled and age>.32:
 			sample()
 			sampled=true
-		if room.round_no==1 and room.phase=="hide" and age>1.4 and not loop_test:
+		if room.round_no==1 and room.phase=="hide":
+			if label=="three" and late_opening_heard and age>1:
+				room.leave_room("重连测试")
+			elif age>34.0 and not opening_completed:
+				check(room.music.playing and room.music.stream.resource_path.ends_with("door_almost_open.mp3") and room.remaining<1.3,"opening holds until the door opens")
+				rows.append({"phase":"opening_end","round":1,"remaining":room.remaining,"position":room.music.get_playback_position()})
+				opening_completed=true
+		if room.round_no==1 and room.phase=="seek" and age>1.4 and not loop_test:
 			check(room.music.playing and room.music.get_playback_position()<3,"natural loop across the MP3 end")
-			# The explicit seek above creates a new stream playback in Godot.
-			quiet_playback=room.music.get_stream_playback()
 			loop_test=true
 		if room.round_no==2 and room.phase=="result" and age>9.5 and not victory_finished:
 			check(not room.music.playing,"victory jingle finishes once")
 			victory_finished=true
 		if room.round_no==3 and room.phase=="lobby" and age>(1.5 if label=="host" else .7):
 			check(first_dash>=0 and victory_finished and (loop_test or label=="three"),"completed music sequence")
-			var summary := {"passed":not failed,"loop_checked":loop_test,"victory_finished_once":victory_finished}
+			check(late_opening_heard if label=="three" else opening_completed,"opening reached its checkpoint")
+			var summary := {"passed":not failed,"search_loop_checked":loop_test,"victory_finished_once":victory_finished,
+				"full_preparation":opening_completed,"late_preparation_join":late_opening_heard}
 			FileAccess.open(out.path_join(label+"_checks.json"),FileAccess.WRITE).store_string(JSON.stringify(summary,"  "))
+			# Close from the host after both clients finish their lobby sample.
+			if label=="host":
+				while not (FileAccess.file_exists(out.path_join("two_checks.json")) and FileAccess.file_exists(out.path_join("three_checks.json"))):
+					if Time.get_ticks_msec()>deadline: quit(1); return
+					await physics_frame
+				room.leave_room("走查结束")
+			else:
+				while room.online:
+					if Time.get_ticks_msec()>deadline: quit(1); return
+					await physics_frame
 			quit(1 if failed else 0)
 			return
 		if label=="host": direct_host(age)

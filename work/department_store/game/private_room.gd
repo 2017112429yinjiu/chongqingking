@@ -11,6 +11,8 @@ const PICK_TIME := 10.0
 const SEARCH := 150.0
 const FRENZY := 30.0
 const REVEAL := 10.0
+const LOBBY_MUSIC := preload("res://music/department_store_hunt.mp3")
+const OPENING_MUSIC := preload("res://music/door_almost_open.mp3")
 const SILENT_STEP := preload("res://music/silent_step.mp3")
 const DASH_TRACKS := [preload("res://music/final_four_note_dash.mp3"), preload("res://music/final_four_note_dash_alt.mp3")]
 const DASH_STARTS := [22.0, 80.0]
@@ -78,6 +80,7 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(func(): register.rpc_id(1,ui.name_field.text,version_key()))
 	multiplayer.connection_failed.connect(func(): leave_room("连接失败，请核对房主地址与端口"))
 	multiplayer.server_disconnected.connect(func(): leave_room("房主已关闭房间"))
+	enter_phase("offline")
 	refresh_menu()
 
 
@@ -430,10 +433,16 @@ func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = 
 	var offset := 0.0
 	var gain := -10.0
 	match stage:
-		"hide","seek":
+		"offline","lobby":
+			track = LOBBY_MUSIC
+			gain = -14.0
+		"hide":
+			track = OPENING_MUSIC
+			offset = maxf(0,HIDING-seconds)
+			gain = -14.0
+		"seek":
 			track = SILENT_STEP
-			var elapsed := HIDING-seconds if stage=="hide" else HIDING+SEARCH-seconds
-			offset = fposmod(maxf(0,elapsed),track.get_length())
+			offset = fposmod(maxf(0,SEARCH-seconds),track.get_length())
 			gain = -14.0
 		"frenzy":
 			track = DASH_TRACKS[dash_variant]
@@ -441,8 +450,7 @@ func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = 
 		"result":
 			offset = maxf(0,REVEAL-seconds)
 			if victory_track and offset<victory_track.get_length(): track = victory_track
-	# Staying on the same track preserves the hide-to-seek downbeat and does
-	# not replay a finished victory sting on a repeated phase notification.
+	# Preserve the playhead between the title and lobby and on repeated phase updates.
 	if music.stream==track: return
 	music.stop()
 	music.stream = track

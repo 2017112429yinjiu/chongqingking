@@ -35,10 +35,11 @@ start "" "%~dp0Godot_v4.6.3-stable_win64.exe" --main-pack "%~dp0DepartmentStore.
 落位后按 Q 灵魂出窍。WASD 飞行，空格 / Ctrl 升降，Shift 加速，Tab 依次查看在场玩家。再按 Q 回到本体，本体受击也会立即回身。
 抽到伪装师后，按 F 变成原身高五分之一的小人。小人落位时按 P 画身体，可以改底色、画色带或价签框、撤销一笔。身体绘画是伪装师专属能力。
 WASD 移动，鼠标环顾。躲藏者按 R 转向、空格跳、E 落位或起身、F 发动职业技能。抓捕者用鼠标左键贴标。Esc 打开菜单。
-《Silent Step》从躲藏准备连播到普通搜捕。最后 30 秒的「火力全开」会轮换两版《Final Four-Note Dash》。躲藏方获胜时播放《Victory Wink》，抓捕方获胜时播放《Victory Shop Motif》。
+主菜单和房间大厅循环播放《Department Store Hunt》。每轮 35 秒躲藏准备播放《Door Almost Open》，开门搜捕时切换到《Silent Step》。最后 30 秒的「火力全开」会轮换两版《Final Four-Note Dash》。躲藏方获胜时播放《Victory Wink》，抓捕方获胜时播放《Victory Shop Motif》。
 本包使用随附的 Godot 4.6.3 官方 Windows x64 程序运行已导入的游戏包。纹理及字体来源见随附署名文件。
 '@ | Set-Content -LiteralPath "$stage/试玩说明.txt" -Encoding utf8BOM
-& $engine --headless --main-pack "$stage/DepartmentStore.pck" --quit-after 12 --log-file "$stage/smoke.log"
+# Exercise the Windows game's audio driver even when the smoke run has no window.
+& $engine --headless --audio-driver WASAPI --main-pack "$stage/DepartmentStore.pck" --max-fps 60 --quit-after 120 --log-file "$stage/smoke.log"
 if($LASTEXITCODE -or (Select-String -Path "$stage/smoke.log" -Pattern 'ERROR')){throw "Inspect $stage/smoke.log"}
 $files=Get-ChildItem -LiteralPath $stage -File | Where-Object Name -ne 'smoke.log'
 Compress-Archive -LiteralPath $files.FullName -DestinationPath $archive -CompressionLevel Fastest
