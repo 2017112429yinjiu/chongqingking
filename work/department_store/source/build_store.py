@@ -23,6 +23,7 @@ from paired_layout import new_pool, register
 from floor_stock import build as build_floor_stock
 from disguise_stock import build as build_disguises, shelf_bay
 from upper_market import furnish as build_market
+from shop_rooms import furnish as build_rooms
 from store_surfaces import tiled_surface,tile_tone,prints,PITCH,cooler,folded_carton
 from counter_goods import folded_paper,bench
 
@@ -1065,6 +1066,7 @@ tea_signs,layout_pools["tea_service"]=build_tea_service(section,item,mesh,box,ro
 build_floor_stock(section,item,mesh,box,rod,turned,hit,floor_stock)
 layout_pools["ground_stock"]=floor_stock
 market_signs=build_market(section,item,mesh,box,rod,turned,table,hit,hide_bays)
+room_signs=build_rooms(section,item,mesh,box,rod,turned,table,hit,hide_bays)
 disguise_pools,rehearsal=build_disguises(section,item,mesh,box,rod,turned,hit,
     table,basket,enamel_basin,canister,hide_bays)
 layout_pools.update(disguise_pools)
@@ -1086,7 +1088,7 @@ building_signs=[
     ("山城百货",(-17,6.92,12.375),3.12,0),("日杂",(-10,1.98,-10.51),.78,0),
     ("收货验货",(17.5,2.54,11.74),.91,math.pi),("茶座",(-11,6.3,-11.58),.82,0),
     ("开水间",(17.5,6.64,3.69),.84,math.pi)]
-for name,at,size,facing in building_signs+furniture_signs+tea_signs+market_signs:
+for name,at,size,facing in building_signs+furniture_signs+tea_signs+market_signs+room_signs:
     tea_sign=(name,at,size,facing) in tea_signs
     market_sign=(name,at,size,facing) in market_signs
     furniture=tea_sign or market_sign or (name,at,size,facing) in furniture_signs
@@ -1104,6 +1106,9 @@ for name,at,size,facing in building_signs+furniture_signs+tea_signs+market_signs
         collection="12 Tea shop and window service"
     if market_sign:
         collection="15 Stationery, travel and clock department"
+    if (name,at,size,facing) in room_signs:
+        collection="18 Service rooms"
+        furniture=True
     bpy.data.collections[collection].objects.link(obj)
     obj.location=vector(at)
     obj.rotation_euler=(math.pi/2,0,facing)

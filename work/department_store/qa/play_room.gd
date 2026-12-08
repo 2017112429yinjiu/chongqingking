@@ -18,6 +18,7 @@ var skill_sent := false
 var start_position := Vector3.ZERO
 var opening_cards := {}
 var confirmed_pick := 0
+var observed_fx := {}
 
 
 func _initialize() -> void:
@@ -106,6 +107,9 @@ func actual_layout(pool: String = "") -> String:
 
 func play(delta: float) -> void:
 	clock+=delta
+	for kind in ["sense","capture"]:
+		var active: bool=room.view.feedback.sense_left>0 if kind=="sense" else room.view.feedback.hit_left>0 and room.view.hit_chime.playing
+		if active: record_fx(kind)
 	var key: String = str(room.serial)+"/"+room.phase
 	if key!=stage_key:
 		stage_key=key
@@ -116,7 +120,7 @@ func play(delta: float) -> void:
 		ink_sent=false
 		skill_sent=false
 		last_action=-5
-		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,"body_paint_only":true,
+		record("deal",{"hunter":room.own_hunter,"job":room.job,"form":room.own_form,"body_paint_only":true,"hunt_feedback":true,
 			"seed":room.store.layout.round_seed,"store_plan":room.store.layout.arrangement_index(room.store.layout.round_seed),
 			"ground_stock":actual_layout("ground_stock"),"disguise_stock":actual_layout("disguise_stock"),"actual":actual_layout(),
 			"manifest":JSON.stringify(room.store.layout.placements).sha256_text()})
@@ -224,6 +228,17 @@ func play(delta: float) -> void:
 	last_action=clock
 
 
+func record_fx(kind: String) -> void:
+	var key: String = "%d/%s" % [room.serial,kind]
+	if observed_fx.has(key): return
+	observed_fx[key]=true
+	record("hunt_fx",kind)
+
+
+func spatial_source(p: AudioStreamPlayer3D) -> void:
+	if is_instance_valid(p) and p.stream: record_fx(p.stream.resource_path.get_file())
+
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	output=args[0]
@@ -234,6 +249,8 @@ func run() -> void:
 	change_scene_to_file("res://private_room.tscn")
 	await scene_changed
 	room=current_scene
+	room.view.child_entered_tree.connect(func(n):
+		if n is AudioStreamPlayer3D: spatial_source.call_deferred(n))
 	room.room_port=int(args[2])
 	room.ui.name_field.text={"host":"阿渝","two":"小林","three":"阿青"}[label_name]
 	if label_name=="host": room.ui.host_button.pressed.emit()

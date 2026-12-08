@@ -4,7 +4,7 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_15"
+const VERSION := "department_store_lan_18b"
 const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
 const PICK_TIME := 10.0
@@ -414,6 +414,8 @@ func loaded(epoch: int) -> void:
 func set_phase(stage: String, seconds: float) -> void:
 	if stage=="frenzy" and phase!="frenzy":
 		dash_variant = randi_range(0,1) if dash_variant<0 else 1-dash_variant
+		for a: Actor in actors.values():
+			if a.hunter: a.cooldown *= .5
 	change_phase.rpc(serial,stage,seconds,dash_variant)
 	change_phase(serial,stage,seconds,dash_variant)
 
@@ -424,6 +426,7 @@ func change_phase(epoch: int, stage: String, seconds: float, variant: int) -> vo
 	dash_variant = variant
 	enter_phase(stage,seconds)
 	if phase=="seek": flash("值班室开门，开始搜捕")
+	if phase=="frenzy": view.feedback.finale()
 
 
 func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = null) -> void:
@@ -442,7 +445,7 @@ func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = 
 			gain = -14.0
 		"seek":
 			track = SILENT_STEP
-			offset = fposmod(maxf(0,SEARCH-seconds),track.get_length())
+			offset = fposmod(maxf(0,SEARCH+FRENZY-seconds),track.get_length())
 			gain = -14.0
 		"frenzy":
 			track = DASH_TRACKS[dash_variant]
@@ -475,18 +478,17 @@ func _physics_process(delta: float) -> void:
 	remaining = maxf(0,remaining-delta)
 	if phase=="hide" and remaining<=HIDING-PICK_TIME:
 		for id: int in offers.keys(): finish_pick(id,0)
-	if remaining<=.0001:
-		match phase:
-			"hide": set_phase("seek",SEARCH)
-			"seek":
-				set_phase("frenzy",FRENZY)
-				var living := actors.values().filter(func(a): return not a.hunter and a.hp>0)
-				if not living.is_empty():
-					var storey := clampi(floori((living.pick_random().position.y+.2)/4.2),0,2)
-					broadcast_note("火力全开！一名躲藏者在%s" % ["一楼","二楼","三楼"][storey])
-			"frenzy":
-				finish_round(false,"时间到")
-				return
+	if phase=="hide" and remaining<=.0001:
+		set_phase("seek",SEARCH+FRENZY)
+	elif phase=="seek" and remaining<=FRENZY+.0001:
+		set_phase("frenzy",minf(FRENZY,remaining))
+		var living := actors.values().filter(func(a): return not a.hunter and a.hp>0)
+		if not living.is_empty():
+			var storey := clampi(floori((living.pick_random().position.y+.2)/4.2),0,2)
+			broadcast_note("火力全开！一名躲藏者在%s" % ["一楼","二楼","三楼"][storey])
+	elif phase=="frenzy" and remaining<=.0001:
+		finish_round(false,"时间到")
+		return
 	for actor: Actor in actors.values():
 		if actor.hp<=0: continue
 		if controllers.has(actor.peer_id):
@@ -496,6 +498,14 @@ func _physics_process(delta: float) -> void:
 			controllers[actor.peer_id].tick(self,actor,bot_map,delta)
 			if phase=="result": return
 		actor.simulate(delta,(phase!="hide" or not actor.hunter) and not offers.has(actor.peer_id))
+		if actor.hunter and actor.is_on_floor() and phase in ["seek","frenzy"]:
+			actor.stride_distance += Vector2(actor.step_motion.x,actor.step_motion.z).length()
+			if actor.stride_distance>=1.60:
+				actor.stride_distance -= 1.60
+				actor.left_foot = not actor.left_foot
+				play_hunter_sound(actor,1 if actor.left_foot else 2)
+				for id: int in controllers:
+					controllers[id].hear_footstep(self,actors[id],actor.position)
 		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
 		if phase=="frenzy" and actor.hunter and actor.held: shoot(actor)
 		if phase=="result": return
@@ -538,6 +548,7 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 		a.pitch = data[4]
 		a.hunter = a.form=="hunter"
 		a.hp = data[7]
+		a.collision_layer = 2 if a.hp>0 else 0
 		a.locked = data[8]
 		if id==multiplayer.get_unique_id(): a.used=skill_used
 		a.visible = a.hp>0
@@ -547,24 +558,26 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 			actors.erase(id)
 
 
-func submit_move(direction: Vector2,yaw: float,pitch: float,held: bool) -> void:
-	if hosted: accept_move(1,serial,direction,yaw,pitch,held)
-	else: movement.rpc_id(1,serial,direction,yaw,pitch,held)
+func submit_move(direction: Vector2,yaw: float,pitch: float,held: bool,sprint := false) -> void:
+	if hosted: accept_move(1,serial,direction,yaw,pitch,held,sprint)
+	else: movement.rpc_id(1,serial,direction,yaw,pitch,held,sprint)
 
 
 @rpc("any_peer","call_remote","unreliable_ordered",2)
-func movement(epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool) -> void:
-	if hosted: accept_move(multiplayer.get_remote_sender_id(),epoch,direction,yaw,pitch,held)
+func movement(epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool,sprint: bool) -> void:
+	if hosted: accept_move(multiplayer.get_remote_sender_id(),epoch,direction,yaw,pitch,held,sprint)
 
 
-func accept_move(id: int,epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool) -> void:
+func accept_move(id: int,epoch: int,direction: Vector2,yaw: float,pitch: float,held: bool,sprint := false) -> void:
 	if offers.has(id): return
 	if epoch!=serial or not actors.has(id) or not direction.is_finite() or not is_finite(yaw) or not is_finite(pitch): return
 	var a: Actor = actors[id]
+	if a.hp<=0: return
 	a.move_input = direction.limit_length(1)
 	a.yaw = wrapf(yaw,-PI,PI)
 	a.pitch = clampf(pitch,-1.45,1.45)
 	a.held = held
+	a.sprinting = sprint
 	a.last_input = 0
 
 
@@ -696,36 +709,69 @@ func sense(seeker: Actor) -> void:
 		if controllers.has(seeker.peer_id):
 			var direction: Vector3={"右方":Vector3.RIGHT,"左方":Vector3.LEFT,"前方":Vector3.FORWARD,"后方":Vector3.BACK}[side]
 			controllers[seeker.peer_id].sense_direction=direction.rotated(Vector3.UP,seeker.yaw)
-	note(seeker.peer_id,"杀意感知　"+side)
+	hunter_feedback(seeker.peer_id,"sense",side)
+
+
+func hunter_feedback(id: int, kind: String, message: String) -> void:
+	if id==1: show_feedback(serial,kind,message)
+	elif id>1: show_feedback.rpc_id(id,serial,kind,message)
+
+
+@rpc("authority","reliable")
+func show_feedback(epoch: int, kind: String, message: String) -> void:
+	if epoch!=serial or not own_hunter: return
+	if kind=="sense": view.feedback.sense(message)
+	elif kind=="hit":
+		if hint_text.begins_with("空击"): hint_time=0
+		view.feedback.confirm(message)
+		view.hit_chime.play()
+
+
+func play_hunter_sound(a: Actor, cue: int) -> void:
+	var at := a.position+Vector3.UP*(1.42 if cue==0 else .18)
+	if cue==0:
+		shot_sound.rpc(serial,a.peer_id,at)
+	else:
+		hunter_sound.rpc(serial,a.peer_id,at,cue)
+	hunter_sound(serial,a.peer_id,at,cue)
+
+
+@rpc("authority","reliable")
+func shot_sound(epoch: int, id: int, at: Vector3) -> void:
+	hunter_sound(epoch,id,at,0)
+
+
+@rpc("authority","call_remote","unreliable",3)
+func hunter_sound(epoch: int, id: int, at: Vector3, cue: int) -> void:
+	if epoch==serial and phase in ["seek","frenzy","result"]:
+		view.sound(at,cue,id==multiplayer.get_unique_id())
 
 
 func shoot(a: Actor) -> void:
 	if not a.hunter or a.hp<=0 or a.cooldown>.0001 or phase not in ["seek","frenzy"]: return
 	a.cooldown = .5 if phase=="frenzy" else 1.0
+	play_hunter_sound(a,0)
 	var origin := a.position+Vector3.UP*1.63
 	var direction := Vector3.FORWARD.rotated(Vector3.RIGHT,a.pitch).rotated(Vector3.UP,a.yaw)
 	var to := origin+direction*15
 	var query := PhysicsRayQueryParameters3D.create(origin,to,3,[a.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var victim: Actor = hit.get("collider") as Actor
-	if not hit.is_empty():
+	if not hit.is_empty() and not victim:
 		tag_at.rpc(serial,hit.position,hit.normal)
 		tag_at(serial,hit.position,hit.normal)
 	if victim and not victim.hunter and victim.hp>0:
 		last_sighting = reveal_data(victim,origin,direction,true)
-		victim.hp = maxi(0,victim.hp-30)
-		a.points += 10
-		victim.hit_by[a.peer_id] = true
-		note(victim.peer_id,"被贴标！剩余 %d 生命" % victim.hp)
-		note(a.peer_id,"命中伪装物" if victim.hp else "已抓获一名躲藏者")
-		if victim.hp==0:
-			a.captures += 1
-			for id in victim.hit_by:
-				if actors.has(id): actors[id].points += 10.0/victim.hit_by.size()
-			eliminate(victim)
+		victim.hp = 0
+		a.points += 30
+		a.captures += 1
+		note(victim.peer_id,"你已被抓获，本轮进入观战")
+		hunter_feedback(a.peer_id,"hit","已抓获　"+str(names.get(victim.peer_id,"躲藏者")))
+		eliminate(victim)
 	else:
-		if phase=="seek": a.hp = maxi(0,a.hp-10)
-		note(a.peer_id,"空击　生命 %d" % a.hp)
+		if phase=="seek":
+			a.hp = maxi(0,a.hp-5)
+			note(a.peer_id,"空击 −5　生命 %d" % a.hp)
 		if a.hp==0: eliminate(a)
 	check_victory()
 

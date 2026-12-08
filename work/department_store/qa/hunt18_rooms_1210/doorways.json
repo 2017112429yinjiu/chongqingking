@@ -1,0 +1,67 @@
+[
+  {
+    "check": "alterations doorway both ways",
+    "details": {
+      "in": true,
+      "out": true
+    },
+    "ok": true
+  },
+  {
+    "check": "alterations wall blocks eye-level sight",
+    "details": "(-31.45, 1.5, -2.73)",
+    "ok": true
+  },
+  {
+    "check": "tea doorway both ways",
+    "details": {
+      "in": true,
+      "out": false
+    },
+    "ok": false
+  },
+  {
+    "check": "tea wall blocks eye-level sight",
+    "details": "(-8.52, 5.7, -6.37)",
+    "ok": true
+  },
+  {
+    "check": "reading doorway both ways",
+    "details": {
+      "in": true,
+      "out": true
+    },
+    "ok": true
+  },
+  {
+    "check": "reading wall blocks eye-level sight",
+    "details": "(-27.37, 9.9, 0.45)",
+    "ok": true
+  },
+  {
+    "check": "travel doorway both ways",
+    "details": {
+      "in": true,
+      "out": true
+    },
+    "ok": true
+  },
+  {
+    "check": "travel wall blocks eye-level sight",
+    "details": "(28.14, 9.9, -2.45)",
+    "ok": true
+  },
+  {
+    "check": "clock doorway both ways",
+    "details": {
+      "in": true,
+      "out": true
+    },
+    "ok": true
+  },
+  {
+    "check": "clock wall blocks eye-level sight",
+    "details": "(-19.09, 9.9, -8.27)",
+    "ok": true
+  }
+]

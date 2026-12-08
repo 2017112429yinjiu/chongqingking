@@ -1,6 +1,16 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 17](../../../outputs/山城百货-局域网试玩-17.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 18](../../../outputs/山城百货-局域网试玩-18.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 18 · 搜捕与百货隔间
+
+主钟从 3:35 连续倒数。3:00 开门，剩余 0:30 切入火力全开，0:00 结算。正常空击扣 5 生命，命中立即抓获。出局者本轮只能观战。射手看到准星金色交叉和玩家名字，并听见确认铃。末段按住左键无限连贴，发射间隔由 1 秒缩短至 0.5 秒，空击免扣。双方按住 Shift 以 1.5 倍速度奔跑。抓捕者每 10 秒看到一次红色方位弧和中央文字。[规则实测](../../../work/department_store/qa/hunt18_rules/final.json) · [感知实机画面](../../../work/department_store/qa/hunt18_interface/seek.jpg)
+
+贴标器有纸卷、送纸轮、握把和吐出的价签。两只脚的落地声交替从抓捕者脚下发出，开枪用玩具发射器的实录，确认铃只在射手端播放。三类音效使用 CC0 素材，原文件名与哈希随包附上。首次单独核对客户端声音时，一名玩家漏记了末段的一次发射。后续版本用可靠消息发送发射声，与阶段切换保持顺序，脚步仍按位置实时发送。[音效来源](../../../work/department_store/source/sfx_credits.json) · [Windows 试玩包音频输出测量](../../../work/department_store/qa/hunt18_windows_audio/audio.json) · [抓获画面](../../../work/department_store/qa/hunt18_windows_audio/hit.jpg)
+
+一楼窗边新增量衣室，二楼品茗间围合了原有茶桌。三楼分出报刊阅览室、钟表工作间和箱包整备间。中央增加三层报刊转架，阅览桌和箱包矮台使用每轮共用的货位清单。首轮走查发现钟表隔墙占了横向通道、茶间侧墙碰到货篮位，已调整。两个预览种子分别通过原有 48 项行走和陈设检查。五个新隔间各自走过门洞往返，并验证眼高墙面遮挡。[种子 1205 动线](../../../work/department_store/qa/hunt18_final_1205/walk/walk.json) · [种子 1210 动线](../../../work/department_store/qa/hunt18_final_1210/walk/walk.json) · [成包门洞走查](../../../work/department_store/qa/hunt18_ship_1210/doorways.json)
+
+同一台 Windows 电脑从成包打开三个独立客户端，四轮都核对了身份、场景陈设、提示归属和结算。第三轮打满时间，三个客户端都在余下约 30 秒时进入火力全开，抓捕者空击后仍为 100 生命。三个客户端都收到开枪声，只有当轮射手收到命中反馈。另在 Windows 试玩包实测 54 项界面操作。[四轮对照](../../../work/department_store/qa/hunt18_windows_enet/comparison.json) · [界面检查](../../../work/department_store/qa/hunt18_ship_ui/controls.json)
 
 ## 试玩 17 · 大厅和开门前的 35 秒
 

@@ -17,6 +17,7 @@ if($LASTEXITCODE){throw 'Engine credits export failed'}
 Copy-Item -LiteralPath "$PSScriptRoot/source/finishes/sources.json" -Destination "$stage/Surface-credits.json"
 Copy-Item -LiteralPath "$PSScriptRoot/source/finishes/shop_art_sources.json" -Destination "$stage/Shop-art-credits.json"
 Copy-Item -LiteralPath "$PSScriptRoot/source/music_credits.json" -Destination "$stage/Music-credits.json"
+Copy-Item -LiteralPath "$PSScriptRoot/source/sfx_credits.json" -Destination "$stage/Sound-credits.json"
 Copy-Item -LiteralPath "$PSScriptRoot/../assets_incoming/r20_noto/LICENSE.txt" -Destination "$stage/Font-OFL.txt"
 @'
 @echo off
@@ -34,7 +35,7 @@ start "" "%~dp0Godot_v4.6.3-stable_win64.exe" --main-pack "%~dp0DepartmentStore.
 藏方每轮从三张货品卡中选一件。点击卡上的物品名或按 1 / 2 / 3 确认，每格可单独重抽一次。选物占用 35 秒准备期的头 10 秒，到时自动选当前第一格。卡面显示实物和适合的货区。靠近同款货品，转好朝向，按 E 落位。
 落位后按 Q 灵魂出窍。WASD 飞行，空格 / Ctrl 升降，Shift 加速，Tab 依次查看在场玩家。再按 Q 回到本体，本体受击也会立即回身。
 抽到伪装师后，按 F 变成原身高五分之一的小人。小人落位时按 P 画身体，可以改底色、画色带或价签框、撤销一笔。身体绘画是伪装师专属能力。
-WASD 移动，鼠标环顾。躲藏者按 R 转向、空格跳、E 落位或起身、F 发动职业技能。抓捕者用鼠标左键贴标。Esc 打开菜单。
+WASD 移动，按住 Shift 奔跑，鼠标环顾。躲藏者按 R 转向、空格跳、E 落位或起身、F 发动职业技能。抓捕者用鼠标左键贴标。命中一枪抓获，空击扣 5 生命。最后 30 秒按住左键以双倍射速无限连发，空击免扣。Esc 打开菜单。
 主菜单和房间大厅循环播放《Department Store Hunt》。每轮 35 秒躲藏准备播放《Door Almost Open》，开门搜捕时切换到《Silent Step》。最后 30 秒的「火力全开」会轮换两版《Final Four-Note Dash》。躲藏方获胜时播放《Victory Wink》，抓捕方获胜时播放《Victory Shop Motif》。
 本包使用随附的 Godot 4.6.3 官方 Windows x64 程序运行已导入的游戏包。纹理及字体来源见随附署名文件。
 '@ | Set-Content -LiteralPath "$stage/试玩说明.txt" -Encoding utf8BOM

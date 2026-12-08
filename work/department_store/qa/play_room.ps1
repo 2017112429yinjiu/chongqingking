@@ -1,5 +1,5 @@
 param([Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Run,[int]$Port=24735,
-      [ValidateSet('short','full','drop','patrol','articles','music')][string]$Mode='short',[int]$Speed=1,[switch]$Graphics,[string]$PackageDir)
+      [ValidateSet('short','full','drop','patrol','articles','music')][string]$Mode='short',[int]$Speed=1,[switch]$Graphics,[string]$PackageDir,[switch]$Audio)
 $ErrorActionPreference='Stop'
 $path=Join-Path $PSScriptRoot $Run
 if (Test-Path -LiteralPath $path) {throw 'Choose a fresh run name'}
@@ -20,7 +20,7 @@ try {
         $pi.UseShellExecute=$false
         $pi.CreateNoWindow=$true
         [string[]]$opts=if($Graphics -and $Mode -eq 'articles'){@('--resolution','1280x720','--disable-vsync','--max-fps','40')}elseif($Graphics){@('--resolution','960x600','--disable-vsync','--max-fps','40')}else{@('--headless')}
-        if($Mode -eq 'music'){ $opts+=@('--audio-driver','WASAPI') }
+        if($Mode -eq 'music' -or $Audio){ $opts+=@('--audio-driver','WASAPI') }
         foreach ($s in ($opts+$source+@('--time-scale',"$Speed",'--log-file',"$out/$name.log",
                    '--script',"$PSScriptRoot/$runner",'--',$out,$name,"$Port",$Mode,"$deadline"))) {$pi.ArgumentList.Add($s)}
         $children+=[Diagnostics.Process]::Start($pi)

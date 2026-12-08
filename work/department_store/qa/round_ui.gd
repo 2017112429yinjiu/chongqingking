@@ -82,7 +82,7 @@ func run() -> void:
 	var me=room.actors[1]
 	var picker=room.ui.picker
 	check("private cards shown to hider",picker.visible and room.own_cards.size()==2)
-	check("hider sees the stage clock and full round clock",room.ui.clock_label.text=="00:35" and room.ui.situation.text.contains("3:35"))
+	check("hider sees the round clock and preparation time",room.ui.clock_label.text=="03:35" and room.ui.situation.text.contains("35 秒"))
 	var seen: Array=room.own_cards.cards.duplicate()
 	await photo("choose")
 	for i in 3:
@@ -147,7 +147,7 @@ func run() -> void:
 	var d: Vector3=(me.position+Vector3.UP*me.extent.y*.5-hunter.position-Vector3.UP*1.63).normalized()
 	room.accept_action(hunter.peer_id,room.serial,"shot",atan2(-d.x,-d.z),asin(d.y))
 	await frames(4)
-	check("tag hits body and recalls camera",me.hp==30 and not spirit.visible)
+	check("tag eliminates body and enters spectator view",me.hp==0 and not spirit.visible and room.ui.role_label.text=="观战")
 	await tap(KEY_Q)
 	room.finish_round(false,"时间到")
 	await frames(4)
@@ -207,10 +207,11 @@ func run() -> void:
 	check("hunter has no painting tools",not room.view.paused and not room.ink_cache.has(1))
 	check("hunter has no draft or spirit",room.own_cards.is_empty() and not picker.visible and not spirit.visible and room.ui.veil.visible)
 	await photo("waiting")
-	room.set_phase("seek",room.SEARCH)
+	room.set_phase("seek",room.SEARCH+room.FRENZY)
 	await frames(4)
-	check("hunter sees the seek phase and miss cost",room.ui.reticle.visible and room.ui.phase_label.text=="搜捕倒计时" and room.ui.action_label.text.contains("扣 10"))
-	check("regular search also shows time through the finale",room.ui.situation.text.contains("3:00"))
+	check("hunter sees the seek phase and miss cost",room.ui.reticle.visible and room.ui.phase_label.text=="搜捕倒计时" and room.ui.action_label.text.contains("扣 5"))
+	check("regular search also shows time through the finale",room.ui.clock_label.text=="03:00")
+	room.sense(room.actors[1])
 	await photo("seek")
 	room.set_phase("frenzy",room.FRENZY)
 	await frames(4)

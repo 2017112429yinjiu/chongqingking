@@ -75,7 +75,7 @@ func direct_host(age: float) -> void:
 		"seek":
 			if age>2.0:
 				if room.round_no==2: room.finish_round(false,"抓捕者全部出局")
-				else: room.remaining=.01
+				else: room.remaining=room.FRENZY+.01
 		"frenzy":
 			if room.round_no==1 and age>3:
 				if not FileAccess.file_exists(marker("admit_third")): mark("admit_third")

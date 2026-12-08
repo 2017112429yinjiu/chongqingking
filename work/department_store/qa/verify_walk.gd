@@ -218,7 +218,7 @@ func verify_placement() -> void:
 	current_scene.add_child(supports)
 	for node in current_scene.get_node("Whitebox").find_children("*","MeshInstance3D",true,false):
 		var is_shelf := str(node.name).begins_with("Wall shelves ") or str(node.name).begins_with("Store fitting - High pallet rack") or str(node.name).begins_with("Disguise display - ") or str(node.name).begins_with("Market - ") or node.name=="Third floor with stair wells"
-		if is_shelf or str(node.name).begins_with("Display counter") or str(node.name).begins_with("Tea table ") or node.name in ["Ground floor","Upper slab with atrium and stair wells","Soap and household paper aisle","Tea and bakery aisle","Enamel and sundries aisle","Receiving sorted dispatch","Upper tea service sideboard","Tea room spare linen","High entrance gift counter"]:
+		if is_shelf or str(node.name).begins_with("Display counter") or str(node.name).begins_with("Tea table ") or node.name in ["Ground floor","Upper slab with atrium and stair wells","Soap and household paper aisle","Tea and bakery aisle","Enamel and sundries aisle","Receiving sorted dispatch","Upper tea service sideboard","Tea room spare linen","High entrance gift counter","Reading room newspaper desk","Travel room sample plinth"]:
 			var shape := CollisionShape3D.new()
 			shape.shape = node.mesh.create_trimesh_shape()
 			supports.add_child(shape)
@@ -286,6 +286,51 @@ func preview_keys() -> void:
 		check("preview eye position "+OS.get_keycode_string(key),player.position.distance_to(expected)<.09,str(player.position))
 
 
+func service_rooms(photos: bool) -> void:
+	# Begin on the public side. Cross each opening with the real walker and return.
+	for door: Array in [
+		["alterations",Vector3(-30.08,0,-3.48),-1,Vector3(-30.4,.95,-8.75)],
+		["tea",Vector3(-7.15,4.2,-7.12),-1,Vector3(-7,4.97,-9)],
+		["reading",Vector3(-26,8.4,1.20),1,Vector3(-28.0,9.64,5.91)],
+		["travel",Vector3(29.51,8.4,-3.20),-1,Vector3(30.03,9.02,-9.68)],
+		["clock",Vector3(-17.72,8.4,-9.02),-1,Vector3(-15.7,9.84,-10.92)]]:
+		var opening: Vector3 = door[1]
+		var inside_dir := Vector3.BACK*float(door[2])
+		var outside := opening-inside_dir*1.15
+		var approach := outside
+		if door[0]=="tea":
+			outside.z=-6.65
+			approach=Vector3(-12,4.2,-6.65)
+		player.position = approach+Vector3.UP*.02
+		player.velocity = Vector3.ZERO
+		player.reset_physics_interpolation()
+		for tick in 6: await physics_frame
+		var entered_aisle: bool = await walk_to(outside)
+		var inward: bool = await walk_to(opening+inside_dir*.79)
+		var eye: Camera3D = player.get_node("Eye")
+		if photos:
+			eye.look_at(door[3])
+			for frame in 5: RenderingServer.force_draw()
+			root.get_texture().get_image().save_jpg(output.path_join(door[0]+".jpg"),.93)
+			eye.rotation=Vector3.ZERO
+		var outward: bool = await walk_to(outside)
+		var left_aisle: bool = await walk_to(approach)
+		check(door[0]+" doorway both ways",entered_aisle and inward and outward and left_aisle,{"in":inward,"out":outward,"end":str(player.position)})
+		var wall_start:=opening+Vector3.LEFT*1.37-inside_dir*.75+Vector3.UP*1.5
+		check(door[0]+" wall blocks eye-level sight",not ray(wall_start,wall_start+inside_dir*1.4).is_empty(),str(wall_start))
+	if photos:
+		# Look across the retail floor at the freestanding magazine display.
+		player.position=Vector3(10.3,8.43,3.95)
+		player.velocity=Vector3.ZERO
+		for i in 8: await physics_frame
+		var eye: Camera3D=player.get_node("Eye")
+		eye.look_at(Vector3(8.04,9.53,5.93))
+		await process_frame
+		eye.force_update_transform()
+		for frame in 5: RenderingServer.force_draw()
+		root.get_texture().get_image().save_jpg(output.path_join("stationery.jpg"),.93)
+
+
 func run() -> void:
 	output = OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(output)
@@ -299,6 +344,12 @@ func run() -> void:
 		current_scene.get_node("HUD").hide()
 	for i in range(8):
 		await physics_frame
+	if "--service-rooms" in OS.get_cmdline_user_args():
+		await service_rooms(take_photos)
+		var report:=FileAccess.open(output.path_join("doorways.json"),FileAccess.WRITE)
+		report.store_string(JSON.stringify(checks,"  "))
+		quit(1 if failed else 0)
+		return
 	check("spawn indoors on ground", inside(player.position) and player.is_on_floor(), str(player.position))
 	var route := [
 		Vector3(-22,0,10.1), Vector3(-22,0,8.28), Vector3(-26.5,0,8.28),
