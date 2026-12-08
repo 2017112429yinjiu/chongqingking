@@ -1,8 +1,16 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 13](../../../outputs/山城百货-局域网试玩-13.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 14](../../../outputs/山城百货-局域网试玩-14.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 14 · 茶桌上的伪装师
+
+主菜单改用二楼茶庄的游戏内取景。茶桌上摆着红底梅花暖瓶和一份《山城晚报》。伪装师缩到五分之一身高，照着瓶身画了金边和白花，藏在提手旁。远处是正经过茶柜的巡场员。这张静帧用种子 1205 的实物陈设摆拍，标题、按钮和输入框继续在窗口内实时排版。[主菜单实机](../../../work/department_store/qa/title14_release/main.jpg) · [无界面的原图](../../../work/department_store/game/ui/tea_counter.jpg) · [Godot 摄影脚本](../../../work/department_store/source/photograph_menu.gd)
+
+首轮试拍里，巡场员和暖瓶的轮廓重叠，小人也几乎被提手盖住。定稿时把巡场员挪到了后方过道，小人从提手旁露出半边身体。已在本机打开解压包的 Windows 程序，使用同一包的游戏资源在 1280 × 720 和 960 × 540 各通过 54 项输入与界面检查。[最初的取景](../../../work/department_store/qa/title14_scout/tea_counter.jpg) · [720p 检查](../../../work/department_store/qa/title14_release/controls.json) · [540p 检查](../../../work/department_store/qa/title14_release_540/controls.json)
 
 ## 试玩 13 · 打烊时分的主菜单与局内界面
+
+[Windows x64 试玩 13 归档](../../../outputs/山城百货-局域网试玩-13.zip)
 
 主菜单的「单人练习」直接和两名 AI 开局。「创建房间」保留人数和首轮身份选择，「加入房间」单独填写房主地址。「自由漫游」里按 Esc 可以返回主菜单。夕照百货插画由本项目使用内置 ImageGen 生成，中文标题和按钮在游戏内实时排版。[主菜单实机](../../../work/department_store/qa/menu13_release/main.jpg) · [原创插画](../../../work/department_store/game/ui/closing_time.png) · [完整生成提示词及来源](../../../work/department_store/source/finishes/shop_art_sources.json)
 

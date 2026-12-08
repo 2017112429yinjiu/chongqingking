@@ -11,7 +11,7 @@ signal remove_bot_pressed
 signal pick_requested(slot: int, redraw: bool)
 
 const Art := preload("res://ui/store_theme.gd")
-const Poster := preload("res://ui/closing_time.png")
+const TeaRoomPhoto := preload("res://ui/tea_counter.jpg")
 
 var menu := PanelContainer.new()
 var backdrop := Control.new()
@@ -104,7 +104,7 @@ func _ready() -> void:
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var image := TextureRect.new()
-	image.texture = Poster
+	image.texture = TeaRoomPhoto
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.add_child(image)
@@ -112,7 +112,7 @@ func _ready() -> void:
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fade := GradientTexture2D.new()
 	fade.gradient = Gradient.new()
-	fade.gradient.offsets = PackedFloat32Array([0,.26,.48,.78,1])
+	fade.gradient.offsets = PackedFloat32Array([0,.26,.43,.61,1])
 	fade.gradient.colors = PackedColorArray([Color("#0c2421fc"),Color("#0c2421f1"),Color("#0c24217e"),Color("#0c242100"),Color("#0c242100")])
 	var tint := TextureRect.new()
 	tint.texture = fade
