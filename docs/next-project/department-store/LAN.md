@@ -1,8 +1,20 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 12](../../../outputs/山城百货-局域网试玩-12.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 13](../../../outputs/山城百货-局域网试玩-13.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 13 · 打烊时分的主菜单与局内界面
+
+主菜单的「单人练习」直接和两名 AI 开局。「创建房间」保留人数和首轮身份选择，「加入房间」单独填写房主地址。「自由漫游」里按 Esc 可以返回主菜单。夕照百货插画由本项目使用内置 ImageGen 生成，中文标题和按钮在游戏内实时排版。[主菜单实机](../../../work/department_store/qa/menu13_release/main.jpg) · [原创插画](../../../work/department_store/game/ui/closing_time.png) · [完整生成提示词及来源](../../../work/department_store/source/finishes/shop_art_sources.json)
+
+上方显示当前阶段和本轮剩余时间，左下显示身份、职业与生命，右下按当前状态列出可用操作及代价。三张选物卡显示真实模型和适合的藏点，每格可单独重抽一次。抓捕者准备时看到值班室等候画面，开门后才看见卖场。结算小票逐人列出表现分、胜方奖励、本轮得分和累计分，并放出本轮伪装与抓捕视角。满房时表格可以滚动。[选物](../../../work/department_store/qa/menu13_release/choose.jpg) · [抓捕](../../../work/department_store/qa/menu13_release/seek.jpg) · [结算](../../../work/department_store/qa/menu13_release/score.jpg)
+
+早期候选只显示了阶段时间，复核 spec 后补回同时可见的全轮倒计时。最终解压包在 1280 × 720 和 960 × 540 各通过 54 项 Godot 输入与界面检查，覆盖连房地址错误、两名 AI 起局、选物重抽、灵魂出窍、作画权限、火力全开、16 人成绩滚动与漫游返回。[初版计时问题](../../../work/department_store/qa/menu13_ship/controls.json) · [720p 实测](../../../work/department_store/qa/menu13_release/controls.json) · [540p 实测](../../../work/department_store/qa/menu13_release_540/controls.json)
+
+同一份解压包在本机运行一个房主和两个独立客户端，连续四轮都核对了陈设、身份和计分。四轮依次以藏方全部被抓、抓捕者全部出局、时间耗尽和藏方全部被抓结束。[三端四轮对照](../../../work/department_store/qa/room13_release/comparison.json)
 
 ## 试玩 12 · 长椅上的报纸、三楼白线和行走抖动
+
+[Windows x64 试玩 12 归档](../../../outputs/山城百货-局域网试玩-12.zip)
 
 本轮按玩家七张截图里的种子 `2540399280` 回到柜台前。一楼寄存柜的 21 扇门有编号、门锁、百叶通风口和冲压边，两格敞开的门后能看到寄存物。二楼茶点柜陈列菊花饼、小麻花、绿豆糕和芝麻薄脆。阅报栏的四张纸有不同刊头和正文，等候椅上能看到折页和夹在下方的纸边。收货台的摊开账簿印着货名、数量和复核章。三楼修配柜的料匣有取件号、掏手缺口和拉开的抽屉，台上的钟面朝顾客。旅行用品部的样品箱有弧形箱肩和随箱体收折的束带。[七张原始反馈](../../../work/department_store/qa/customer12_reports) · [柜台实机对照](../../../work/department_store/qa/customer12_final/counters.jpg) · [交接簿、修配柜与三楼地面对照](../../../work/department_store/qa/customer12_final/service.jpg)
 

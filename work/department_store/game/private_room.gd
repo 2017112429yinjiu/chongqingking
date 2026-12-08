@@ -4,7 +4,7 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_12"
+const VERSION := "department_store_lan_13"
 const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
 const PICK_TIME := 10.0
@@ -18,6 +18,7 @@ const SAFE_SPOTS := [Vector3(-29,.03,-1.4),Vector3(29,.03,-1.4),Vector3(-29,4.23
 @onready var ui = $Interface
 @onready var view = $View
 var hosted := false
+var practice_only := false
 var online := false
 var room_port := PORT
 var phase := "offline"
@@ -65,6 +66,7 @@ func _ready() -> void:
 	ui.remove_bot_pressed.connect(remove_bot)
 	ui.leave_pressed.connect(func(): leave_room("已离开房间"))
 	ui.solo_pressed.connect(func(): get_tree().change_scene_to_file("res://walk.tscn"))
+	ui.practice_pressed.connect(start_practice)
 	multiplayer.peer_disconnected.connect(peer_left)
 	multiplayer.connected_to_server.connect(func(): register.rpc_id(1,ui.name_field.text,version_key()))
 	multiplayer.connection_failed.connect(func(): leave_room("连接失败，请核对房主地址与端口"))
@@ -72,18 +74,28 @@ func _ready() -> void:
 	refresh_menu()
 
 
-func create_room() -> void:
+func create_room(practice := false) -> void:
 	if online: return
 	var peer := ENetMultiplayerPeer.new()
-	if peer.create_server(room_port,15)!=OK:
-		ui.status.text = "开房失败，端口 %d 已被占用" % room_port
+	if practice: peer.set_bind_ip("127.0.0.1")
+	if peer.create_server(0 if practice else room_port,15)!=OK:
+		ui.status.text = "未能创建本机练习房" if practice else "开房失败，请检查端口 %d 是否被占用" % room_port
 		return
 	multiplayer.multiplayer_peer = peer
+	practice_only=practice
 	hosted = true
 	online = true
 	phase = "lobby"
 	names[1] = nickname(ui.name_field.text,1)
 	refresh_menu()
+
+
+func start_practice() -> void:
+	if online: return
+	create_room(true)
+	if not hosted: return
+	add_bots()
+	start_match()
 
 
 func join_room() -> void:
@@ -164,16 +176,16 @@ func refresh_menu() -> void:
 	if phase not in ["offline","lobby"]: return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var message := room_message
-	if hosted:
+	if hosted and not practice_only:
 		var addresses := PackedStringArray()
 		for ip in IP.get_local_addresses():
 			if ip.contains(".") and not ip.begins_with("127.") and not ip.begins_with("169.254."):
 				addresses.append(ip)
 		message += "\n房主地址  %s    UDP %d" % [" / ".join(addresses) if not addresses.is_empty() else "127.0.0.1",room_port]
-	if hosted: message += "\n一个人也能测试。用 AI 补足 3 人后即可开局。"
-	elif online: message += "\n满 3 人后由房主开局。"
-	else: message += "\n朋友在同一局域网内加入，3–16 人开局。"
-	ui.roster.text = "在房间内  %d / 16\n%s" % [names.size(),"  ·  ".join(names.values())]
+	if practice_only: message += "\n本机 AI 练习房"
+	if online and not hosted: message += "\n等待房主开始对局。"
+	if not online: message += "\n3–16 人　/　每场 4 轮　/　每轮重抽身份"
+	ui.update_roster(names,multiplayer.get_unique_id() if online and not names.is_empty() else 0)
 	var bots := names.keys().filter(func(id): return id<0).size()
 	ui.show_lobby(online,hosted,names.size(),message.strip_edges(),bots)
 	view.lobby_camera()
@@ -193,6 +205,7 @@ func clear_actors() -> void:
 func leave_room(message: String) -> void:
 	view.clear_reveal()
 	hosted = false
+	practice_only = false
 	online = false
 	var peer := multiplayer.multiplayer_peer
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
@@ -723,11 +736,7 @@ func receive_result(epoch: int,data: Dictionary) -> void:
 	result_data = data
 	last_summary = data.duplicate(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var lines := PackedStringArray(["第 %d 轮　%s胜利" % [round_no,"抓捕方" if data.hunter_win else "躲藏方"],data.reason,""])
-	for row: Dictionary in data.lines:
-		lines.append("%s　%s　表现 %s + 胜方 %d　累计 %s" % [row.name,row.job,str(row.performance),row.bonus,str(row.total)])
-	lines.append("\n10 秒后"+("返回房间" if round_no==4 else "重抽身份和职业"))
-	ui.show_result("\n".join(lines))
+	ui.show_result(data,multiplayer.get_unique_id())
 	view.show_reveal(data.reveal)
 
 

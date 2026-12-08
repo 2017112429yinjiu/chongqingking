@@ -1,6 +1,7 @@
 extends Node3D
 
 const Actor = preload("res://shop_actor.gd")
+const Art = preload("res://ui/store_theme.gd")
 var room
 var eye := Camera3D.new()
 var yaw := 0.0
@@ -15,6 +16,7 @@ var pad := preload("res://paint_pad.gd").new()
 var paused := false
 var spirit := preload("res://spirit_view.gd").new()
 var brush_status := Label.new()
+var pause_title := Label.new()
 
 
 func attach(owner_room: Node) -> void:
@@ -32,21 +34,32 @@ func attach(owner_room: Node) -> void:
 	room.ui.add_child(spirit)
 	spirit.theme=room.ui.menu.theme
 	pause.theme=room.ui.menu.theme
-	pause.position = Vector2(28,190)
+	Art.center(pause,Control.PRESET_CENTER)
 	pause.add_theme_stylebox_override("panel",room.ui.panel_style())
 	var column := VBoxContainer.new()
 	pause.add_child(column)
+	column.add_child(pause_title)
+	room.ui.style_label(pause_title,29,Art.PAPER,room.ui.display_font)
 	room.ui.button(column,"继续游戏",func(): menu(false))
-	color_button.text = "伪装底色"
-	column.add_child(color_button)
+	column.add_child(paint_tools)
+	var inks := GridContainer.new()
+	inks.columns=4
+	inks.add_theme_constant_override("h_separation",9)
+	paint_tools.add_child(inks)
+	Art.label(inks,"身体底色",15,Art.MUTED)
+	inks.add_child(color_button)
+	color_button.custom_minimum_size=Vector2(65,34)
+	color_button.edit_alpha=false
+	color_button.tooltip_text="选择身体底色"
 	color_button.color_changed.connect(func(c):
 		room.action("tint",yaw,pitch,c))
-	column.add_child(paint_tools)
-	brush_colour.text="画笔颜色"
+	Art.label(inks,"画笔颜色",15,Art.MUTED)
+	brush_colour.tooltip_text="选择画笔颜色"
+	brush_colour.custom_minimum_size=Vector2(65,34)
 	brush_colour.color=pad.pen
 	brush_colour.edit_alpha=false
 	brush_colour.color_changed.connect(func(c): pad.pen=c)
-	paint_tools.add_child(brush_colour)
+	inks.add_child(brush_colour)
 	var colors := HBoxContainer.new()
 	paint_tools.add_child(colors)
 	for c in pad.PALETTE:
@@ -90,6 +103,7 @@ func menu(open: bool) -> void:
 	var a = room.actors.get(multiplayer.get_unique_id())
 	color_button.visible = a!=null and a.may_paint(room.job)
 	paint_tools.visible = color_button.visible
+	pause_title.text="身体画板" if color_button.visible else "房间菜单"
 	if open and color_button.visible: color_button.color=a.tint
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open or picking() else Input.MOUSE_MODE_CAPTURED
 
@@ -134,12 +148,12 @@ func show_reveal(data: Dictionary) -> void:
 		caption.text = "本轮伪装" if i==0 else ("抓捕者命中时的视角" if data.observed else "藏点附近参考视角")
 		column.add_child(caption)
 		var pane := SubViewportContainer.new()
-		pane.custom_minimum_size=Vector2(208,117)
+		pane.custom_minimum_size=Vector2(290,150)
 		pane.stretch=true
 		pane.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		column.add_child(pane)
 		var vp := SubViewport.new()
-		vp.size=Vector2i(208,117)
+		vp.size=Vector2i(290,150)
 		vp.world_3d=get_world_3d()
 		pane.add_child(vp)
 		var cam:=Camera3D.new()
@@ -214,6 +228,9 @@ func picking() -> bool:
 func _process(delta: float) -> void:
 	if not room: return
 	if room.phase in ["lobby","offline","result"]:
+		if room.phase=="result":
+			if not room.hosted: room.remaining=maxf(0,room.remaining-delta)
+			room.ui.next_round.text="%d 秒后%s" % [maxi(0,ceili(room.remaining)),"返回房间" if room.round_no==4 else "重抽身份和职业"]
 		pause.hide()
 		marker_tool.hide()
 		return
@@ -241,7 +258,7 @@ func _process(delta: float) -> void:
 	var spectating: bool = room.job=="观战" or (me and me.hp<=0)
 	var blind: bool = room.phase=="sync" or ((room.own_hunter or spectating) and room.phase=="hide")
 	var aiming: bool = room.own_hunter and not spectating and not blind
-	room.ui.show_game(blind,aiming)
+	room.ui.show_game(blind,aiming,paused)
 	marker_tool.visible = aiming
 	var follow := me
 	if spectating:
@@ -268,52 +285,73 @@ func _process(delta: float) -> void:
 			var hit := get_world_3d().direct_space_state.intersect_ray(q)
 			eye.position = dest if hit.is_empty() else pivot.lerp(hit.position,.88)
 			eye.look_at(pivot-eye.basis.z*.28)
-	var seconds := ceili(room.remaining)
-	if room.phase=="hide": seconds+=180
-	if room.phase=="seek": seconds+=30
-	var stages := {"sync":"同步货位","hide":"布置","seek":"搜捕","frenzy":"火力全开"}
-	room.ui.clock_label.text = "第 %d / 4 轮　%s　%d:%02d" % [room.round_no,stages.get(room.phase,""),seconds/60,seconds%60]
-	var status: String
+	var ui = room.ui
+	var seconds := maxi(0,ceili(room.remaining))
+	ui.round_label.text = "第 %d / 4 轮" % room.round_no
+	ui.clock_label.text = "%02d:%02d" % [seconds/60,seconds%60]
+	ui.phase_label.text = {"sync":"货位同步","hide":"躲藏准备","seek":"搜捕倒计时","frenzy":"火力全开"}.get(room.phase,"")
+	ui.phase_label.self_modulate = Color("#ffac8a") if room.phase=="frenzy" else Color.WHITE
+	var stage: int = ["hide","seek","frenzy"].find(room.phase)
+	for i in ui.phase_marks.size():
+		ui.phase_marks[i].color = (Art.RED if i==2 else Art.GOLD) if i==stage else Art.GREEN
 	if spirit.visible:
-		status="灵魂出窍　·　镜头在 %d 楼" % clampi(floori(eye.position.y/4.2)+1,1,3)
-	elif room.phase=="hide": status="距值班室开门　%d 秒" % ceili(room.remaining)
-	elif room.phase=="sync": status="正在同步本轮货位"
+		ui.situation.text = "灵魂出窍　·　镜头在 %d 楼" % clampi(floori(eye.position.y/4.2)+1,1,3)
+	elif room.phase=="hide": ui.situation.text = "倒计时结束，抓捕者出发"
+	elif room.phase=="sync": ui.situation.text = "正在核对每个人的陈设"
 	else:
 		var hunters := 0
 		var hiders := 0
-		for a: Actor in room.actors.values():
-			if a.hp>0:
-				if a.hunter: hunters+=1
+		for actor: Actor in room.actors.values():
+			if actor.hp>0:
+				if actor.hunter: hunters+=1
 				else: hiders+=1
-		status="场上存活　抓捕 %d　·　躲藏 %d" % [hunters,hiders]
-	room.ui.situation.text=status
-	var role := "观战" if spectating else ("抓捕者" if room.own_hunter else "躲藏者")
-	var skill_status := " · 已使用" if me and me.used else ""
-	room.ui.role_label.text = "%s　%s%s　%s" % [role,room.job,skill_status,"生命 %d" % me.hp if me else ""]
-	room.ui.vitality.visible=me!=null and not spectating
-	if me:
-		room.ui.vitality.max_value=100 if me.hunter else 60
-		room.ui.vitality.value=me.hp
-	if blind:
-		room.ui.action_label.text = "值班室待命，搜捕开始时开门" if room.own_hunter else "等待场景同步或开放观战"
-	elif spectating:
-		room.ui.action_label.text = "观战巡场员　Esc 房间菜单"
-	elif aiming:
-		room.ui.action_label.text = ("按住左键连贴　·　空击不扣血" if room.phase=="frenzy" else "左键贴标　·　空击扣 10 生命")+"　｜　射程 15 米　Esc 菜单"
-	elif spirit.visible:
-		room.ui.action_label.text = "WASD 飞行　空格上升　Ctrl 下降　Shift 加速\nTab 看下一人　Q 回到本体　·　本体仍可被贴标"
-	elif me and me.locked:
-		var special := "　P 画身体" if me.may_paint(room.job) else ("　F 变身小人" if room.job=="伪装师" and not me.used else "")
-		room.ui.action_label.text = "已落位　%s　｜　Q 灵魂出窍%s　E 起身" % [Actor.Catalog.ITEMS.get(me.form,{}).get("title","五分之一小人"),special]
-	else:
-		var kind: String = me.form if me else room.own_form
-		var article: Dictionary = Actor.Catalog.ITEMS.get(kind,{})
-		room.ui.action_label.text = "%s　｜　WASD 移动　空格跳　R 转向　E 落位　F %s" % [
-			article.get("title","迷你伪装师" if kind=="mini" else "物品"),"缩小" if room.job=="伪装师" else "安全瞬移"]
-		if room.phase=="hide" and not article.is_empty() and not (me and me.locked):
-			room.ui.action_label.text += "\n常见摆放　"+str(article.hint)
+		ui.situation.text = "场上存活　抓捕 %d　/　躲藏 %d" % [hunters,hiders]
+	if room.phase!="sync":
+		var round_seconds := seconds
+		if room.phase=="hide": round_seconds+=ceili(room.SEARCH+room.FRENZY)
+		elif room.phase=="seek": round_seconds+=ceili(room.FRENZY)
+		ui.situation.text+="　｜　本轮剩余 %d:%02d" % [round_seconds/60,round_seconds%60]
+	ui.wait_title.text = "货位同步中" if room.phase=="sync" else ("等待观战" if spectating else "值班室待命")
+	ui.wait_message.text = "所有人就绪后开始本轮" if room.phase=="sync" else ("值班室开门后开放观战" if spectating else "开门后用贴标器找出混在真货里的玩家")
+	ui.role_label.text = "观战" if spectating else ("抓捕者" if room.own_hunter else "躲藏者")
+	ui.health_label.visible = me!=null and not spectating
+	ui.vitality.visible = ui.health_label.visible
+	if ui.health_label.visible:
+		ui.vitality.max_value = 100 if me.hunter else 60
+		ui.vitality.value = me.hp
+		ui.health_label.text = "生命 %d / %d" % [me.hp,int(ui.vitality.max_value)]
+	if spectating: ui.occupation.text = "跟随巡场员"
+	elif room.own_hunter: ui.occupation.text = "杀意感知　·　每 10 秒提示方位"
+	else: ui.occupation.text = room.job + ("　·　已使用" if me and me.used else "　·　本轮可用 1 次")
+	if picking():
+		ui.picker.assignment.text = "躲藏者　/　" + str(room.job)
+	if not blind and not picking() and not paused:
+		update_actions(me,spectating,aiming)
 	room.ui.hint.text = room.hint_text if room.hint_time>0 else ""
 	room.ui.hint.visible=not room.ui.hint.text.is_empty()
+
+
+func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
+	var ui = room.ui
+	if spectating:
+		ui.actions(["Esc","房间菜单"],"正在观战")
+		return
+	if aiming:
+		var frenzy: bool = room.phase=="frenzy"
+		ui.actions(["左键","按住连贴" if frenzy else "贴标","Esc","菜单"],"射程 15 米　·　空击免扣生命" if frenzy else "射程 15 米　·　每次空击扣 10 生命")
+		return
+	if spirit.visible:
+		ui.actions(["WASD","飞行","空格 / Ctrl","升降","Tab","看下一人","Q","回到本体"],"Shift 加速　·　本体留在原处，受击时自动回身")
+		return
+	if not me: return
+	var article: Dictionary = Actor.Catalog.ITEMS.get(me.form,{})
+	var form: String = article.get("title","五分之一小人")
+	var keys := ["E","起身","Q","灵魂出窍"] if me.locked else ["E","落位","R","转向","空格","跳"]
+	if me.may_paint(room.job): keys.append_array(["P","画身体"])
+	elif not me.used: keys.append_array(["F","缩小" if room.job=="伪装师" else "安全瞬移"])
+	var note := form+"　·　已落位" if me.locked else form+"　·　WASD 移动"
+	if not me.locked and room.phase=="hide" and not article.is_empty(): note+="\n"+str(article.hint)
+	ui.actions(keys,note)
 
 
 func price_tag(at: Vector3,normal: Vector3) -> void:
