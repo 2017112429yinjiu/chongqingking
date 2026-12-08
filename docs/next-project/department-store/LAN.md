@@ -1,8 +1,16 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 16](../../../outputs/山城百货-局域网试玩-16.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 17](../../../outputs/山城百货-局域网试玩-17.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 17 · 大厅和开门前的 35 秒
+
+《Department Store Hunt》从进入主菜单开始循环播放。创建房间、加入房间和等队友时接着播。每轮躲藏准备开始时，《Door Almost Open》从曲首起播，覆盖选物、找藏点和落位的 35 秒。抓捕者开门时，普通搜捕音乐《Silent Step》从头开始。中途加入准备或搜捕阶段的玩家按房主的剩余时间对齐音乐。火力全开和双方胜利沿用各自的曲目。[原曲署名与文件指纹](../../../work/department_store/source/music_credits.json)
+
+本机打开解压包，在 Windows 音频驱动 WASAPI 上用三个进程走过三轮。首轮按实际时长运行准备阶段。房主在还剩 0.98 秒时播放到原曲 34.02 秒，中途加入的客户端在还剩 28.60 秒时播放到 6.40 秒。结束后，三端都切回大厅曲。另复测了 54 项 UI 操作。早期无声驱动的播放时钟偏慢，结算短乐的结束检查曾失败，保留了该次记录。[房主各阶段的播放位置](../../../work/department_store/qa/music17_windows/host.json) · [中途加入记录](../../../work/department_store/qa/music17_windows/three.json) · [界面检查](../../../work/department_store/qa/music17_windows_ui/controls.json) · [无声驱动的首次检查](../../../work/department_store/qa/music17_release/host.json)
 
 ## 试玩 16 · 双方胜利结算
+
+[Windows x64 试玩 16 归档](../../../outputs/山城百货-局域网试玩-16.zip)
 
 结算小票出现时，抓捕方胜利播放《Victory Shop Motif》，躲藏方胜利播放《Victory Wink》，房间内双方听到相同的曲目。胜利音乐从曲首播放，最迟在 10 秒结算结束时停止。主菜单待配曲，当前开局 35 秒与普通搜捕共用《Silent Step》。[五份原曲的来源及指纹](../../../work/department_store/source/music_credits.json)
 

@@ -20,6 +20,7 @@ try {
         $pi.UseShellExecute=$false
         $pi.CreateNoWindow=$true
         [string[]]$opts=if($Graphics -and $Mode -eq 'articles'){@('--resolution','1280x720','--disable-vsync','--max-fps','40')}elseif($Graphics){@('--resolution','960x600','--disable-vsync','--max-fps','40')}else{@('--headless')}
+        if($Mode -eq 'music'){ $opts+=@('--audio-driver','WASAPI') }
         foreach ($s in ($opts+$source+@('--time-scale',"$Speed",'--log-file',"$out/$name.log",
                    '--script',"$PSScriptRoot/$runner",'--',$out,$name,"$Port",$Mode,"$deadline"))) {$pi.ArgumentList.Add($s)}
         $children+=[Diagnostics.Process]::Start($pi)
