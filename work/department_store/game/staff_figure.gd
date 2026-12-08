@@ -22,6 +22,10 @@ func build(mini: bool) -> void:
 		if not uniform and mini: part.material_override=skin
 		if str(part.name).begins_with("Arm") or str(part.name).begins_with("Leg") or str(part.name).begins_with("Shoe"):
 			limbs.append(part)
+		if not mini and part.name==&"ArmRight":
+			var tool := preload("res://labeler.glb").instantiate() as Node3D
+			part.add_child(tool)
+			tool.position = Vector3(.067,-.397,-.145)
 	previous=global_position
 
 
@@ -36,6 +40,8 @@ func _process(delta: float) -> void:
 		var sign_x:=1 if str(part.name).ends_with("Left") else -1
 		if str(part.name).begins_with("Arm"): sign_x=-sign_x
 		part.rotation.x=sin(phase)*swing*.37*sign_x
+		if part.name==&"ArmRight" and part.get_child_count()>0:
+			part.rotation.x = .70+sin(phase)*swing*.12
 
 
 func paint(colour: Color, strokes: Array) -> void:

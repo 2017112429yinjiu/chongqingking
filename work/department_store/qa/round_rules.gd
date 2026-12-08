@@ -45,10 +45,11 @@ func run() -> void:
 	checks["no_far_pad_retains_charge"]={"pass":not escaper.used}
 	escaper.position=Vector3(-21,0,8.28)
 	seeker.position=Vector3(-26,0,8.28)
-	escaper.peer_id=2
+	escaper.peer_id=-2
 	seeker.peer_id=1
+	room.own_hunter=true
 	room.sense(seeker)
-	checks["nearest_direction_only"]={"text":room.hint_text,"pass":room.hint_text=="杀意感知　右方"}
+	checks["nearest_direction_only"]={"direction":room.view.feedback.direction,"pass":room.view.feedback.direction=="右方" and room.view.feedback.sense_left>0}
 	# The scale bench side of the green wall is within range but occluded.
 	seeker.position=Vector3(11,0,3.1)
 	escaper.position=Vector3(15,0,3.1)
@@ -60,17 +61,46 @@ func run() -> void:
 	seeker.yaw=atan2(-direction.x,-direction.z)
 	seeker.pitch=asin(direction.y)
 	room.shoot(seeker)
-	checks["wall_blocks_tag"]={"hunter_hp":seeker.hp,"hider_hp":escaper.hp,"pass":seeker.hp==90 and escaper.hp==60}
+	checks["wall_blocks_tag"]={"hunter_hp":seeker.hp,"hider_hp":escaper.hp,"pass":seeker.hp==95 and escaper.hp==60}
 	room.shoot(seeker)
-	checks["cooldown_spends_once"]={"pass":seeker.hp==90}
+	checks["cooldown_spends_once"]={"pass":seeker.hp==95}
 	room.phase="hide"
 	seeker.cooldown=0
 	room.shoot(seeker)
-	checks["closed_booth_gun_locked"]={"pass":seeker.hp==90 and seeker.cooldown==0}
+	checks["closed_booth_gun_locked"]={"pass":seeker.hp==95 and seeker.cooldown==0}
+	room.phase="seek"
+	room.remaining=30.01
+	room._physics_process(.02)
+	checks["continuous_finale"]={"time":room.remaining,"pass":room.phase=="frenzy" and absf(room.remaining-29.99)<.001}
+	seeker.pitch=1.4
+	room.shoot(seeker)
+	checks["free_rapid_fire"]={"pass":seeker.hp==95 and is_equal_approx(seeker.cooldown,.5)}
+	seeker.position=Vector3(-17,0,-1.5)
+	escaper.position=Vector3(-17,0,-3.4)
+	await physics_frame
+	await physics_frame
+	direction=(escaper.position+Vector3.UP*escaper.extent.y*.5-seeker.position-Vector3.UP*1.63).normalized()
+	seeker.yaw=atan2(-direction.x,-direction.z)
+	seeker.pitch=asin(direction.y)
+	seeker.cooldown=0
+	room.shoot(seeker)
+	checks["first_hit_capture"]={"hp":escaper.hp,"pass":escaper.hp==0 and escaper.collision_layer==0 and seeker.captures==1 and room.view.feedback.hit_left>0 and room.view.hit_chime.playing}
+	for actor in [seeker,friend]:
+		actor.position=Vector3(-12,0,-1.55)
+		actor.move_input=Vector2.RIGHT
+		actor.sprinting=false
+		actor.simulate(.016,true)
+		var walk: float=actor.velocity.x if not actor.hunter else Vector2(actor.velocity.x,actor.velocity.z).length()
+		actor.sprinting=true
+		actor.simulate(.016,true)
+		var run_speed:=Vector2(actor.velocity.x,actor.velocity.z).length()
+		checks["sprint_"+actor.form]={"pass":is_equal_approx(run_speed,walk*1.5),"walk":walk,"run":run_speed}
 	var file:=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)
 	file.store_string(JSON.stringify(checks,"  "))
 	file.close()
 	var success:=true
 	for entry in checks.values(): success=success and entry["pass"]
 	print("Round rules: ",success)
+	room.leave_room("QA")
+	await create_timer(.8).timeout
 	quit(0 if success else 1)

@@ -13,11 +13,10 @@ var scan_delay := .45
 var inspect_delay := 4.0
 var linger := 0.0
 var last_seen := {}
-var confirmed_at := Vector3.INF
 var tagged_stock := {}
 var patrol_count := 0
 var sense_direction := Vector3.ZERO
-var tried_skill_at := -1
+var next_reaction := 0.0
 
 
 func choose_bay(a: Actor, map: ShopMap) -> void:
@@ -138,7 +137,7 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 		var point := other.position+Vector3.UP*other.extent.y*.53
 		if not visible(room,a,point,other): continue
 		observed[other.peer_id]=point
-		if (last_seen.has(other.peer_id) and last_seen[other.peer_id].distance_to(point)>.22) or point.distance_to(confirmed_at)<.7:
+		if last_seen.has(other.peer_id) and last_seen[other.peer_id].distance_to(point)>.22:
 			moving.append(point)
 		else: suspects.append(point)
 	last_seen=observed
@@ -158,7 +157,6 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 	var d := (target-a.position-Vector3.UP*1.63).normalized()
 	var previous_points := a.points
 	room.accept_action(a.peer_id,room.serial,"shot",atan2(-d.x,-d.z),asin(clampf(d.y,-1,1)))
-	confirmed_at=target if a.points>previous_points else Vector3.INF
 	if a.points==previous_points:
 		for item in map.stock:
 			if Vector2(item.point.x-target.x,item.point.z-target.z).length()<.12: tagged_stock[item.point]=true
@@ -166,15 +164,20 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 	linger=.55
 
 
+func hear_footstep(room, a: Actor, at: Vector3) -> void:
+	if a.hunter or a.hp<=0 or a.used or next_reaction>0: return
+	if absf(a.position.y-at.y)>2 or a.position.distance_squared_to(at)>36: return
+	next_reaction=3
+	room.accept_action(a.peer_id,room.serial,"skill",a.yaw,0)
+	if a.used:
+		if room.bot_map and not bay.is_empty(): room.bot_map.reserved.erase(bay.point)
+		bay={}
+		reset_route()
+
+
 func tick(room, a: Actor, map: ShopMap, delta: float) -> void:
 	if a.hunter and room.phase=="hide": return
-	if not a.hunter and a.hp<60 and a.hp!=tried_skill_at and not a.used:
-		tried_skill_at=a.hp
-		room.accept_action(a.peer_id,room.serial,"skill",a.yaw,0)
-		if a.used and a.job=="逃生专家":
-			map.reserved.erase(bay.get("point",Vector3.INF))
-			bay={}
-			reset_route()
+	next_reaction=maxf(0,next_reaction-delta)
 	jump_delay-=delta
 	linger-=delta
 	if linger<=0: walk(room,a,map,delta)

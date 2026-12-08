@@ -60,8 +60,22 @@ def review(where):
                 assert all(2 in rows(log,"ink",number) for log in logs)
             seeker=next(v for v in s["lines"] if v["hunter"])
             hiders=[v for v in s["lines"] if not v["hunter"]]
+            if players[0].get("hunt_feedback"):
+                for player,log in zip(players,logs):
+                    effects=rows(log,"hunt_fx",number)
+                    assert "tag.wav" in effects
+                    if not player["hunter"]:
+                        assert "capture" not in effects and "sense" not in effects
+                    elif number in (1,4):
+                        assert "capture" in effects
+                    elif number==3:
+                        assert "sense" in effects
+                result["feedback_privacy_verified"]=True
             if number in (1,4):
-                assert s["hunter_win"] and seeker["hp"]==90 and seeker["points"]==100
+                # Older captures record the 150-second stage clock and a ten-HP miss.
+                full_clock=any(stage=="seek" and seconds>151 for log in logs
+                               for stage,seconds in rows(log,"phase",number))
+                assert s["hunter_win"] and seeker["hp"]==(95 if full_clock else 90) and seeker["points"]==100
                 assert all(v["hp"]==0 for v in hiders)
             elif number==2:
                 assert not s["hunter_win"] and seeker["hp"]==0

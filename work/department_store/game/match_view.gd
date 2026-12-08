@@ -8,6 +8,11 @@ var yaw := 0.0
 var pitch := 0.0
 var send_clock := 0.0
 var marker_tool := Node3D.new()
+var feedback := preload("res://ui/hunt_feedback.gd").new()
+const TAGGER := preload("res://labeler.glb")
+const SOUNDS := [preload("res://sfx/tag.wav"),preload("res://sfx/step_l.ogg"),preload("res://sfx/step_r.ogg")]
+var hit_chime := AudioStreamPlayer.new()
+var recoil := 0.0
 var pause := PanelContainer.new()
 var color_button := ColorPickerButton.new()
 var paint_tools := VBoxContainer.new()
@@ -27,9 +32,11 @@ func attach(owner_room: Node) -> void:
 	eye.fov = 72
 	eye.add_child(marker_tool)
 	marker_tool.position = Vector3(.22,-.18,-.42)
-	Actor.block(marker_tool,Vector3.ZERO,Vector3(.13,.115,.24),Color("#a74939"))
-	Actor.block(marker_tool,Vector3(0,-.08,.05),Vector3(.08,.13,.09),Color("#29423c"))
-	Actor.block(marker_tool,Vector3(0,.046,-.09),Vector3(.093,.045,.09),Color("#e7d7ab"))
+	marker_tool.add_child(TAGGER.instantiate())
+	room.ui.add_child(feedback)
+	add_child(hit_chime)
+	hit_chime.stream = preload("res://sfx/hit.ogg")
+	hit_chime.volume_db = -5
 	room.ui.add_child(pause)
 	room.ui.add_child(spirit)
 	spirit.theme=room.ui.menu.theme
@@ -87,6 +94,7 @@ func attach(owner_room: Node) -> void:
 
 
 func lobby_camera() -> void:
+	feedback.reset()
 	spirit.clear()
 	paused = false
 	pause.hide()
@@ -109,6 +117,8 @@ func menu(open: bool) -> void:
 
 
 func reset_round(initial_yaw: float) -> void:
+	feedback.reset()
+	recoil = 0
 	spirit.clear()
 	room.ui.picker.hide()
 	clear_reveal()
@@ -218,7 +228,7 @@ func _physics_process(delta: float) -> void:
 	if send_clock>=.032:
 		send_clock = 0
 		var axis := Vector2.ZERO if paused else Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
-		room.submit_move(axis,yaw,pitch,not paused and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+		room.submit_move(axis,yaw,pitch,not paused and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT),not paused and Input.is_action_pressed("walk_fast"))
 
 
 func picking() -> bool:
@@ -260,6 +270,9 @@ func _process(delta: float) -> void:
 	var aiming: bool = room.own_hunter and not spectating and not blind
 	room.ui.show_game(blind,aiming,paused)
 	marker_tool.visible = aiming
+	recoil = move_toward(recoil,0,delta*7)
+	marker_tool.position.z = -.42+.038*recoil
+	marker_tool.rotation = Vector3(.12*recoil,.10,-.065)
 	var follow := me
 	if spectating:
 		follow = null
@@ -288,7 +301,8 @@ func _process(delta: float) -> void:
 	var ui = room.ui
 	var seconds := maxi(0,ceili(room.remaining))
 	ui.round_label.text = "第 %d / 4 轮" % room.round_no
-	ui.clock_label.text = "%02d:%02d" % [seconds/60,seconds%60]
+	var round_seconds := seconds + (ceili(room.SEARCH+room.FRENZY) if room.phase=="hide" else 0)
+	ui.clock_label.text = "%02d:%02d" % [round_seconds/60,round_seconds%60]
 	ui.phase_label.text = {"sync":"货位同步","hide":"躲藏准备","seek":"搜捕倒计时","frenzy":"火力全开"}.get(room.phase,"")
 	ui.phase_label.self_modulate = Color("#ffac8a") if room.phase=="frenzy" else Color.WHITE
 	var stage: int = ["hide","seek","frenzy"].find(room.phase)
@@ -296,7 +310,7 @@ func _process(delta: float) -> void:
 		ui.phase_marks[i].color = (Art.RED if i==2 else Art.GOLD) if i==stage else Art.GREEN
 	if spirit.visible:
 		ui.situation.text = "灵魂出窍　·　镜头在 %d 楼" % clampi(floori(eye.position.y/4.2)+1,1,3)
-	elif room.phase=="hide": ui.situation.text = "倒计时结束，抓捕者出发"
+	elif room.phase=="hide": ui.situation.text = "%d 秒后开门搜捕" % seconds
 	elif room.phase=="sync": ui.situation.text = "正在核对每个人的陈设"
 	else:
 		var hunters := 0
@@ -306,11 +320,7 @@ func _process(delta: float) -> void:
 				if actor.hunter: hunters+=1
 				else: hiders+=1
 		ui.situation.text = "场上存活　抓捕 %d　/　躲藏 %d" % [hunters,hiders]
-	if room.phase!="sync":
-		var round_seconds := seconds
-		if room.phase=="hide": round_seconds+=ceili(room.SEARCH+room.FRENZY)
-		elif room.phase=="seek": round_seconds+=ceili(room.FRENZY)
-		ui.situation.text+="　｜　本轮剩余 %d:%02d" % [round_seconds/60,round_seconds%60]
+	if room.phase=="seek": ui.situation.text+="　｜　最后 30 秒火力全开"
 	ui.wait_title.text = "货位同步中" if room.phase=="sync" else ("等待观战" if spectating else "值班室待命")
 	ui.wait_message.text = "所有人就绪后开始本轮" if room.phase=="sync" else ("值班室开门后开放观战" if spectating else "开门后用贴标器找出混在真货里的玩家")
 	ui.role_label.text = "观战" if spectating else ("抓捕者" if room.own_hunter else "躲藏者")
@@ -338,7 +348,7 @@ func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
 		return
 	if aiming:
 		var frenzy: bool = room.phase=="frenzy"
-		ui.actions(["左键","按住连贴" if frenzy else "贴标","Esc","菜单"],"射程 15 米　·　空击免扣生命" if frenzy else "射程 15 米　·　每次空击扣 10 生命")
+		ui.actions(["左键","按住连贴" if frenzy else "贴标","Shift","奔跑","Esc","菜单"],"无限弹药　·　空击免扣　·　射速 ×2" if frenzy else "射程 15 米　·　空击扣 5 生命")
 		return
 	if spirit.visible:
 		ui.actions(["WASD","飞行","空格 / Ctrl","升降","Tab","看下一人","Q","回到本体"],"Shift 加速　·　本体留在原处，受击时自动回身")
@@ -349,9 +359,23 @@ func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
 	var keys := ["E","起身","Q","灵魂出窍"] if me.locked else ["E","落位","R","转向","空格","跳"]
 	if me.may_paint(room.job): keys.append_array(["P","画身体"])
 	elif not me.used: keys.append_array(["F","缩小" if room.job=="伪装师" else "安全瞬移"])
-	var note := form+"　·　已落位" if me.locked else form+"　·　WASD 移动"
+	var note := form+"　·　已落位" if me.locked else form+"　·　WASD 移动　·　Shift 奔跑"
 	if not me.locked and room.phase=="hide" and not article.is_empty(): note+="\n"+str(article.hint)
 	ui.actions(keys,note)
+
+
+func sound(at: Vector3, cue: int, local: bool) -> void:
+	if cue<0 or cue>=SOUNDS.size(): return
+	if local and cue==0: recoil = 1
+	var player := AudioStreamPlayer3D.new()
+	add_child(player)
+	player.global_position = at
+	player.stream = SOUNDS[cue]
+	player.unit_size = 3.0 if cue==0 else 2.0
+	player.max_distance = 26 if cue==0 else 16
+	player.volume_db = -1 if cue==0 else -5
+	player.finished.connect(player.queue_free)
+	player.play()
 
 
 func price_tag(at: Vector3,normal: Vector3) -> void:

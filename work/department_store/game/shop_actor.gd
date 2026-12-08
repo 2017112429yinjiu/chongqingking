@@ -8,7 +8,6 @@ var hunter := false
 var hp := 60
 var points := 0.0
 var survival := 0.0
-var hit_by := {}
 var captures := 0
 var used := false
 var locked := false
@@ -18,6 +17,9 @@ var pitch := 0.0
 var move_input := Vector2.ZERO
 var jump := false
 var held := false
+var sprinting := false
+var stride_distance := 0.0
+var left_foot := false
 var last_input := 0.0
 var cooldown := 0.0
 var tint := Color("#547866")
@@ -117,8 +119,10 @@ func simulate(delta: float, allowed: bool) -> void:
 	if last_input>.65:
 		move_input = Vector2.ZERO
 		held = false
+	if not allowed or last_input>.65: sprinting = false
 	var axis := Vector3(move_input.x,0,move_input.y).rotated(Vector3.UP,yaw)
 	var speed := 4.1 if hunter else 3.55
+	if sprinting: speed *= 1.5
 	if locked:
 		speed = 0
 	velocity.x = axis.x*speed
