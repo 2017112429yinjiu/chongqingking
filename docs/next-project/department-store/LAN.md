@@ -1,8 +1,16 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 14](../../../outputs/山城百货-局域网试玩-14.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 15](../../../outputs/山城百货-局域网试玩-15.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 15 · 回合配乐
+
+《Silent Step》从 35 秒躲藏准备开始，在开门搜捕时接着播，播到曲尾循环。每场首次进入最后 30 秒的「火力全开」时，房主随机选择一版《Final Four-Note Dash》。原版从 00:22 起播，文件名带 `(1)` 的版本从 01:20 起播。后续每次真正进入火力全开都换一版，提前结束的轮次保留下一次的选择。中途进房会跟到房主当前播放的段落。
+
+躲藏方胜利时，全员随结算小票听到《Victory Wink》。曲子从头播一遍，提前离房会停播。四份 MP3 均保留了原始文件内容和内嵌署名。[音乐来源与原件指纹](../../../work/department_store/source/music_credits.json)
 
 ## 试玩 14 · 茶桌上的伪装师
+
+[Windows x64 试玩 14 归档](../../../outputs/山城百货-局域网试玩-14.zip)
 
 主菜单改用二楼茶庄的游戏内取景。茶桌上摆着红底梅花暖瓶和一份《山城晚报》。伪装师缩到五分之一身高，照着瓶身画了金边和白花，藏在提手旁。远处是正经过茶柜的巡场员。这张静帧用种子 1205 的实物陈设摆拍，标题、按钮和输入框继续在窗口内实时排版。[主菜单实机](../../../work/department_store/qa/title14_release/main.jpg) · [无界面的原图](../../../work/department_store/game/ui/tea_counter.jpg) · [Godot 摄影脚本](../../../work/department_store/source/photograph_menu.gd)
 
