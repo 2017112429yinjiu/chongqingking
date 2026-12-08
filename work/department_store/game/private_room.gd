@@ -4,19 +4,25 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_13"
+const VERSION := "department_store_lan_15"
 const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
 const PICK_TIME := 10.0
 const SEARCH := 150.0
 const FRENZY := 30.0
 const REVEAL := 10.0
+const SILENT_STEP := preload("res://music/silent_step.mp3")
+const DASH_TRACKS := [preload("res://music/final_four_note_dash.mp3"), preload("res://music/final_four_note_dash_alt.mp3")]
+const DASH_STARTS := [22.0, 80.0]
+const VICTORY_WINK := preload("res://music/victory_wink.mp3")
 const SAFE_SPOTS := [Vector3(-29,.03,-1.4),Vector3(29,.03,-1.4),Vector3(-29,4.23,-1.5),Vector3(29,4.23,-1.5),
 	Vector3(-28,.03,8.28),Vector3(27,4.23,6.0),Vector3(-29,8.43,-1.5),Vector3(29,8.43,-1.5)]
 
 @onready var store = $Store
 @onready var ui = $Interface
 @onready var view = $View
+@onready var music: AudioStreamPlayer = $RoundMusic
+var dash_variant := -1
 var hosted := false
 var practice_only := false
 var online := false
@@ -85,7 +91,7 @@ func create_room(practice := false) -> void:
 	practice_only=practice
 	hosted = true
 	online = true
-	phase = "lobby"
+	enter_phase("lobby")
 	names[1] = nickname(ui.name_field.text,1)
 	refresh_menu()
 
@@ -107,7 +113,7 @@ func join_room() -> void:
 		return
 	multiplayer.multiplayer_peer = peer
 	online = true
-	phase = "lobby"
+	enter_phase("lobby")
 	room_message = "正在连接房主…"
 	refresh_menu()
 
@@ -135,7 +141,7 @@ func register(raw: String, version: String) -> void:
 		send_setup(id)
 		for a: Actor in actors.values():
 			if not a.strokes.is_empty(): ink_update.rpc_id(id,serial,a.peer_id,a.strokes)
-		if phase=="result": receive_result.rpc_id(id,serial,result_data)
+		if phase=="result": receive_result.rpc_id(id,serial,result_data,remaining)
 
 
 @rpc("authority","reliable")
@@ -214,7 +220,7 @@ func leave_room(message: String) -> void:
 	totals.clear()
 	waiting.clear()
 	clear_actors()
-	phase = "offline"
+	enter_phase("offline")
 	serial = 0
 	room_message = message
 	refresh_menu()
@@ -246,7 +252,7 @@ func return_lobby(message: String) -> void:
 	view.clear_reveal()
 	clear_actors()
 	waiting.clear()
-	phase = "lobby"
+	enter_phase("lobby")
 	job = ""
 	room_message = message
 	refresh_menu()
@@ -255,6 +261,7 @@ func return_lobby(message: String) -> void:
 func start_match() -> void:
 	if not hosted or phase!="lobby" or names.size()<3: return
 	round_no = 0
+	dash_variant = -1
 	totals.clear()
 	begin_round()
 
@@ -304,8 +311,7 @@ func begin_round() -> void:
 		actor.yaw = -PI/2
 		if id<0: controllers[id]=Bot.new()
 		totals[id] = totals.get(id,0.0)
-	phase = "sync"
-	remaining = 15
+	enter_phase("sync",15)
 	sense_clock = 0
 	result_data = {}
 	last_sighting = {}
@@ -320,7 +326,7 @@ func begin_round() -> void:
 func send_setup(id: int) -> void:
 	var actor: Actor = actors.get(id)
 	var data := {"serial":serial,"round":round_no,"layout":store.layout.manifest(),
-		"phase":phase,"time":remaining,"job":actor.job if actor else "观战",
+		"phase":phase,"time":remaining,"dash_variant":dash_variant,"job":actor.job if actor else "观战",
 		"hunter":actor.hunter if actor else false,"form":actor.form if actor else "",
 		"yaw":actor.yaw if actor else 0.0,"offer":public_offer(id)}
 	if id==1: receive_setup(data)
@@ -335,8 +341,8 @@ func receive_setup(data: Dictionary) -> void:
 		store.layout.apply_placements(data.layout.seed,data.layout.items)
 	serial = data.serial
 	round_no = data.round
-	phase = data.phase
-	remaining = data.time
+	dash_variant = data.dash_variant
+	enter_phase(data.phase,data.time)
 	job = data.job
 	own_hunter = data.hunter
 	own_form = data.form
@@ -402,16 +408,46 @@ func loaded(epoch: int) -> void:
 
 
 func set_phase(stage: String, seconds: float) -> void:
-	change_phase.rpc(serial,stage,seconds)
-	change_phase(serial,stage,seconds)
+	if stage=="frenzy" and phase!="frenzy":
+		dash_variant = randi_range(0,1) if dash_variant<0 else 1-dash_variant
+	change_phase.rpc(serial,stage,seconds,dash_variant)
+	change_phase(serial,stage,seconds,dash_variant)
 
 
 @rpc("authority","reliable")
-func change_phase(epoch: int, stage: String, seconds: float) -> void:
+func change_phase(epoch: int, stage: String, seconds: float, variant: int) -> void:
 	if epoch!=serial: return
+	dash_variant = variant
+	enter_phase(stage,seconds)
+	if phase=="seek": flash("值班室开门，开始搜捕")
+
+
+func enter_phase(stage: String, seconds := 0.0, hiders_won := false) -> void:
 	phase = stage
 	remaining = seconds
-	if phase=="seek": flash("值班室开门，开始搜捕")
+	var track: AudioStreamMP3
+	var offset := 0.0
+	var gain := -10.0
+	match stage:
+		"hide","seek":
+			track = SILENT_STEP
+			var elapsed := HIDING-seconds if stage=="hide" else HIDING+SEARCH-seconds
+			offset = fposmod(maxf(0,elapsed),track.get_length())
+			gain = -14.0
+		"frenzy":
+			track = DASH_TRACKS[dash_variant]
+			offset = DASH_STARTS[dash_variant]+maxf(0,FRENZY-seconds)
+		"result":
+			offset = maxf(0,REVEAL-seconds)
+			if hiders_won and offset<VICTORY_WINK.get_length(): track = VICTORY_WINK
+	# Staying on the same track preserves the hide-to-seek downbeat and does
+	# not replay a finished victory sting on a repeated phase notification.
+	if music.stream==track: return
+	music.stop()
+	music.stream = track
+	if track:
+		music.volume_db = gain
+		music.play(offset)
 
 
 func _physics_process(delta: float) -> void:
@@ -729,10 +765,9 @@ func reveal_data(a: Actor,eye_position: Vector3,direction: Vector3,observed: boo
 
 
 @rpc("authority","reliable")
-func receive_result(epoch: int,data: Dictionary) -> void:
+func receive_result(epoch: int,data: Dictionary, seconds := REVEAL) -> void:
 	if epoch!=serial: return
-	phase = "result"
-	remaining = REVEAL
+	enter_phase("result",seconds,not data.hunter_win)
 	result_data = data
 	last_summary = data.duplicate(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
