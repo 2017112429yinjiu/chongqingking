@@ -47,7 +47,8 @@ def audit():
     reserved=[(f"aisle {i}",bounds(((a+c)/2,f+.86,(b+d)/2),
                (abs(c-a)+.64,1.72,abs(d-b)+.64))) for i,(a,b,c,d,f) in enumerate(lanes)]
     failures=[]
-    fittings={name for name,_,_,_,_,_,_,_ in solids if name.startswith(("Store fitting - ","Market - "))}
+    fittings={name for name,_,_,_,_,_,_,_ in solids
+              if name.startswith(("Store fitting - ","Market - ","Shop goods - "))}
     for name,shape in fixed:
         if name in fittings:
             for other,volume in fixed+reserved:

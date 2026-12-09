@@ -4,6 +4,7 @@ import math
 from counter_goods import bench, folded_paper, print_patch
 from disguise_stock import shelf_bay
 from market_articles import printed, third_floor_article
+from sales_rooms import furnish as furnish_sales_rooms
 
 
 def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
@@ -146,4 +147,5 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     entry("钟表工作间",-20.23,-11.49,-17.72,-9.02,f,"stove glaze",2.15)
     for xx in (-20.23,-11.49):
         screen("Watchmaker side "+str(xx),xx,-11.75,xx,-9.09,f,"stove glaze")
+    signs.extend(furnish_sales_rooms(item,mesh,box,rod,turned,table,hit))
     return signs

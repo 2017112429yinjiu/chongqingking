@@ -104,18 +104,19 @@ func patrol(n: int) -> void:
 		station(-23.875,floor_y+4.20,-1.60)
 	var f:=8.4
 	station(-15.8,f,-1.6,"Watch repair collection table",Vector3(-15,f+1,-5.3))
-	for x: float in [-6.75,1.95]:
-		station(x-.65,f,-1.6,"Reading table "+("west" if x<0 else "east"),Vector3(x,f+.84,.7))
-	station(10.3,f,-1.6)
-	station(10.3,f,4.25)
-	for x: float in [1.95,-6.75]:
+	station(-2.25,f,-1.6)
+	station(-2.25,f,4.25)
+	for x: float in [-5.18,2.70]:
+		station(x-.65,f,4.25,"Reading table "+("west" if x<0 else "east"),Vector3(x,f+.84,1.43))
+	for x: float in [2.70,-5.18]:
 		station(x-.4,f,4.45,"Reading stools "+("west" if x<0 else "east"),Vector3(x,f+.33,2.56))
 	station(-10.6,f,4.45)
 	station(-10.6,f,9.25)
 	station(-3.6,f,8.45,"Bookshop window plants",Vector3(-3.6,f+.48,11))
 	station(15.1,f,8.9,"Travel window plants",Vector3(15.1,f+.48,11))
 	station(20.6,f,9.1)
-	station(20.6,f,5.96)
+	station(20.6,f,4.25)
+	station(25.25,f,4.25)
 	station(26.6,f,5.96,"Travel packing table",Vector3(27.6,f+.9,4.20))
 
 func stage_hiders() -> void:
@@ -152,6 +153,9 @@ func stage_hiders() -> void:
 	for a in room.actors.values():
 		if a.hunter: continue
 		var choice: Array=chosen.pop_back()
+		if room.offers.has(a.peer_id):
+			# Close the card picker before placing this scripted disguise among its peers.
+			room.finish_pick(a.peer_id,0)
 		a.dress(choice[0].kind,a.tint)
 		if articles:
 			var slot: Vector3=choice[1]
@@ -333,6 +337,9 @@ func run() -> void:
 			if room.hosted: save("answer.json",answer)
 			await create_timer(1.2).timeout
 			if not sightings.is_empty(): save(peer_label+"_views.json",sightings)
+			room.leave_room("")
+			await process_frame
+			await process_frame
 			quit()
 			return
 	push_error("Patrol timed out at %s %d" % [room.phase,step])

@@ -205,7 +205,7 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     for x,z,w,name,heading in [
         (-5.8,-10.83,5.8,"School supplies","学生用品"),(4.2,-10.82,6.1,"Art materials","绘图纸品"),
         (-6.1,-4.75,4.88,"Book island west","文学书刊"),(4.75,-4.81,4.08,"Book island east","连环画"),
-        (-7.36,6.64,4.7,"Window magazine island","画报杂志"),(3.48,6.67,4.12,"Exercise books","练习本"),
+        (-7.20,6.64,4.7,"Window magazine island","画报杂志"),(3.48,6.67,4.12,"Exercise books","练习本"),
         (9.55,-8.36,3.48,"Ground haberdashery cards","日用针线"),(19.42,1.70,3.62,"Tea room newspaper stand","报刊阅览")]:
         level=0 if name.startswith("Ground") else 4.2 if name.startswith("Tea room") else floor
         bookstand(x,level,z,w,name,heading)
@@ -245,16 +245,16 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     title("山城明信片",x,floor+1.76,z,1.02,.28)
 
     fixture("Reading commons")
-    for x in (-6.75,1.95):
-        table(x,floor,.67,4.15,1.31,.72)
+    for x in (-5.18,2.70):
+        table(x,floor,1.25,4.15,1.31,.72)
         for j in range(3):
-            box(x-1.70+j*.17,floor+.72+j*.024,.68,.55,.024,.39,"ink_blue" if j%2 else "weave")
+            box(x-1.70+j*.17,floor+.72+j*.024,1.26,.55,.024,.39,"ink_blue" if j%2 else "weave")
         for dx in (-1.75,1.75):
-            turned(x+dx,floor+.72,.23,[(0,.073),(.16,.073)],"brass")
+            turned(x+dx,floor+.72,.81,[(0,.073),(.16,.073)],"brass")
             for k in range(4):
-                rod((x+dx+.018*k-.032,floor+.85,.23),(x+dx+k*.035-.06,floor+1.04,.23),.007,"wood")
+                rod((x+dx+.018*k-.032,floor+.85,.81),(x+dx+k*.035-.06,floor+1.04,.81),.007,"wood")
         side="west" if x<0 else "east"
-        bays.append(shelf_bay("Reading table "+side,"basket",floor,.72,.85,[x-.51,x+.25,x+1.03],-1))
+        bays.append(shelf_bay("Reading table "+side,"basket",floor,.72,1.43,[x-.51,x+.25,x+1.03],-1))
         bays.append(shelf_bay("Reading stools "+side,"stool",floor,0,2.56,[x-1.44,x-.50,x+.53,x+1.48],1))
 
     luggage_island(15.32,-5.07,"Stepped suitcase island")
@@ -408,6 +408,6 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         bays.append(shelf_bay(zone,kind,floor,rise,z,xs,side))
     for x,heading in [(-24.0,"三楼　钟表文具"),(24.6,"三楼　旅行用品")]:
         fixture("Landing sign west" if x<0 else "Landing sign east")
-        for dx in (-1.55,1.55): rod((x+dx,floor+2.81,-.08),(x+dx,12.34,-.08),.018,"frame")
-        title(heading,x,floor+2.47,-.08,3.64,.37)
+        for dx in (-1.55,1.55): rod((x+dx,floor+2.81,-3.35),(x+dx,12.34,-3.35),.018,"frame")
+        title(heading,x,floor+2.47,-3.35,3.64,.37)
     return signs

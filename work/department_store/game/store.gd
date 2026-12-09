@@ -52,7 +52,7 @@ func _ready() -> void:
 		light.spot_attenuation = 1.12
 		# Contact shadows from a small number of working fixtures follow moved
 		# stock. Window light and the other practicals fill the surrounding bays.
-		light.shadow_enabled = point[2] != -.65 and int(point[0]) in [-28,-12,4,20]
+		light.shadow_enabled = absf(light.position.z) > 2.0 and int(point[0]) in [-28,-12,4,20]
 		light.shadow_bias = .035
 		add_child(light)
 	# Broad sky patches through the two street facades. Keep the emitters
