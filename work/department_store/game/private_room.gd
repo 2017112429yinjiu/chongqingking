@@ -4,7 +4,10 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_18b"
+const VERSION := "department_store_lan_20"
+const HUNTER_JOBS := ["杀意感知","验货员","火力大师"]
+const HIDER_JOBS := ["伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]
+const MASTER_FRENZY := 45.0
 const Catalog = preload("res://disguise_catalog.gd")
 const HIDING := 35.0
 const PICK_TIME := 10.0
@@ -26,6 +29,10 @@ const SAFE_SPOTS := [Vector3(-29,.03,-1.4),Vector3(29,.03,-1.4),Vector3(-29,4.23
 @onready var view = $View
 @onready var music: AudioStreamPlayer = $RoundMusic
 var dash_variant := -1
+var early_started := false
+var copies := {}
+var stock_check := preload("res://stock_check.gd").new()
+var article_sizes := {}
 var hosted := false
 var practice_only := false
 var online := false
@@ -65,7 +72,9 @@ func _ready() -> void:
 	for kind: String in Catalog.ITEMS:
 		var sample := store.find_child("Disguise sample - "+kind,true,false) as MeshInstance3D
 		assert(sample!=null,"Missing real article for "+kind)
-		if sample: library[kind]=sample
+		if sample:
+			library[kind]=sample
+			article_sizes[kind]=(Transform3D(sample.basis.orthonormalized(),Vector3.ZERO)*sample.mesh.get_aabb()).size
 	view.attach(self)
 	ui.pick_requested.connect(request_pick)
 	ui.host_pressed.connect(create_room)
@@ -202,6 +211,7 @@ func refresh_menu() -> void:
 
 
 func clear_actors() -> void:
+	for key in copies.keys(): erase_copy(key)
 	offers.clear()
 	own_cards={}
 	controllers.clear()
@@ -232,6 +242,7 @@ func leave_room(message: String) -> void:
 
 func peer_left(id: int) -> void:
 	if not hosted: return
+	clear_player_copies(id)
 	offers.erase(id)
 	names.erase(id)
 	waiting.erase(id)
@@ -281,23 +292,30 @@ func spawn_actor(id: int) -> Actor:
 
 func begin_round() -> void:
 	clear_actors()
+	early_started=false
 	round_no += 1
 	serial += 1
 	store.layout.next_round()
+	stock_check.bind(store.layout)
 	var ids := names.keys()
 	ids.shuffle()
 	var hunters := maxi(1,floori(ids.size()/4.0))
+	var practice_job: String=""
 	if round_no==1 and ui.practice_role.visible and ui.practice_role.selected!=0:
+		var choice: int=ui.practice_role.selected
+		if choice>=3: practice_job=ui.practice_role.get_item_metadata(choice)
 		ids.erase(1)
-		ids.insert(randi_range(0,hunters-1) if ui.practice_role.selected==1 else randi_range(hunters,ids.size()),1)
+		ids.insert(randi_range(0,hunters-1) if choice==1 or practice_job in HUNTER_JOBS else randi_range(hunters,ids.size()),1)
 	for i in ids.size():
 		var id: int = ids[i]
 		var actor := spawn_actor(id)
 		actor.hunter = i<hunters
-		actor.job = "杀意感知" if actor.hunter else ["伪装师","逃生专家"].pick_random()
-		actor.hp = 100 if actor.hunter else 60
-		actor.dress("hunter" if actor.hunter else library.keys().pick_random(),Color("#55796b"))
-		if not actor.hunter:
+		actor.job = HUNTER_JOBS.pick_random() if actor.hunter else HIDER_JOBS.pick_random()
+		if id==1 and not practice_job.is_empty(): actor.job=practice_job
+		var cat:=actor.job=="躲猫猫专家"
+		actor.hp = 100 if actor.hunter else (120 if cat else 60)
+		actor.dress("hunter" if actor.hunter else ("cat" if cat else library.keys().pick_random()),Color("#55796b"))
+		if not actor.hunter and not cat:
 			# A private deck keeps redraws distinct without changing the layout or role RNG.
 			var deck := library.keys()
 			deck.erase(actor.form)
@@ -330,11 +348,15 @@ func begin_round() -> void:
 func send_setup(id: int) -> void:
 	var actor: Actor = actors.get(id)
 	var data := {"serial":serial,"round":round_no,"layout":store.layout.manifest(),
-		"phase":phase,"time":remaining,"dash_variant":dash_variant,"job":actor.job if actor else "观战",
+		"phase":phase,"time":remaining,"dash_variant":dash_variant,"early":early_started,"job":actor.job if actor else "观战",
 		"hunter":actor.hunter if actor else false,"form":actor.form if actor else "",
 		"yaw":actor.yaw if actor else 0.0,"offer":public_offer(id)}
 	if id==1: receive_setup(data)
-	else: receive_setup.rpc_id(id,data)
+	else:
+		receive_setup.rpc_id(id,data)
+		for key: String in copies:
+			var copy: Actor=copies[key]
+			display_copy.rpc_id(id,serial,key,copy.form,copy.position,copy.facing)
 
 
 @rpc("authority","reliable")
@@ -343,12 +365,14 @@ func receive_setup(data: Dictionary) -> void:
 	if not hosted:
 		clear_actors()
 		store.layout.apply_placements(data.layout.seed,data.layout.items)
+		stock_check.bind(store.layout)
 	serial = data.serial
 	round_no = data.round
 	dash_variant = data.dash_variant
-	enter_phase(data.phase,data.time)
+	early_started=data.early
 	job = data.job
 	own_hunter = data.hunter
+	enter_phase(data.phase,data.time)
 	own_form = data.form
 	own_cards=data.offer
 	hint_text = ""
@@ -413,9 +437,9 @@ func loaded(epoch: int) -> void:
 
 func set_phase(stage: String, seconds: float) -> void:
 	if stage=="frenzy" and phase!="frenzy":
-		dash_variant = randi_range(0,1) if dash_variant<0 else 1-dash_variant
+		if not early_started: draw_dash()
 		for a: Actor in actors.values():
-			if a.hunter: a.cooldown *= .5
+			if a.hunter and not (early_started and a.job=="火力大师"): a.cooldown *= .5
 	change_phase.rpc(serial,stage,seconds,dash_variant)
 	change_phase(serial,stage,seconds,dash_variant)
 
@@ -426,7 +450,25 @@ func change_phase(epoch: int, stage: String, seconds: float, variant: int) -> vo
 	dash_variant = variant
 	enter_phase(stage,seconds)
 	if phase=="seek": flash("值班室开门，开始搜捕")
-	if phase=="frenzy": view.feedback.finale()
+	if phase=="frenzy" and not (early_started and job=="火力大师"): view.feedback.finale()
+
+
+func draw_dash() -> void:
+	dash_variant=randi_range(0,1) if dash_variant<0 else 1-dash_variant
+
+
+func in_frenzy(role: String) -> bool:
+	return phase=="frenzy" or (phase=="seek" and early_started and role=="火力大师")
+
+
+@rpc("authority","reliable")
+func start_early_dash(epoch: int, variant: int, seconds: float) -> void:
+	if epoch!=serial or phase!="seek": return
+	early_started=true
+	dash_variant=variant
+	if job=="火力大师":
+		enter_phase("seek",seconds)
+		view.feedback.finale()
 
 
 func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = null) -> void:
@@ -444,12 +486,17 @@ func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = 
 			offset = maxf(0,HIDING-seconds)
 			gain = -14.0
 		"seek":
-			track = SILENT_STEP
-			offset = fposmod(maxf(0,SEARCH+FRENZY-seconds),track.get_length())
-			gain = -14.0
+			if in_frenzy(job):
+				track=DASH_TRACKS[dash_variant]
+				offset=DASH_STARTS[dash_variant]+maxf(0,MASTER_FRENZY-seconds)
+			else:
+				track = SILENT_STEP
+				offset = fposmod(maxf(0,SEARCH+FRENZY-seconds),track.get_length())
+				gain = -14.0
 		"frenzy":
 			track = DASH_TRACKS[dash_variant]
-			offset = DASH_STARTS[dash_variant]+maxf(0,FRENZY-seconds)
+			var duration:=MASTER_FRENZY if early_started and job=="火力大师" else FRENZY
+			offset = DASH_STARTS[dash_variant]+maxf(0,duration-seconds)
 		"result":
 			offset = maxf(0,REVEAL-seconds)
 			if victory_track and offset<victory_track.get_length(): track = victory_track
@@ -476,6 +523,13 @@ func _physics_process(delta: float) -> void:
 		if remaining<=0: lobby_all("场景同步超时，本轮作废")
 		return
 	remaining = maxf(0,remaining-delta)
+	if phase=="seek" and not early_started and remaining<=MASTER_FRENZY+.0001:
+		var masters:=actors.values().filter(func(a): return a.job=="火力大师" and a.hp>0)
+		if not masters.is_empty():
+			draw_dash()
+			for master: Actor in masters: master.cooldown*=.5
+			start_early_dash.rpc(serial,dash_variant,remaining)
+			start_early_dash(serial,dash_variant,remaining)
 	if phase=="hide" and remaining<=HIDING-PICK_TIME:
 		for id: int in offers.keys(): finish_pick(id,0)
 	if phase=="hide" and remaining<=.0001:
@@ -507,14 +561,15 @@ func _physics_process(delta: float) -> void:
 				for id: int in controllers:
 					controllers[id].hear_footstep(self,actors[id],actor.position)
 		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
-		if phase=="frenzy" and actor.hunter and actor.held: shoot(actor)
+		if actor.audit_left>0: tick_audit(actor,delta)
+		if actor.hunter and in_frenzy(actor.job) and actor.held: shoot(actor)
 		if phase=="result": return
 	if phase in ["seek","frenzy"]:
 		sense_clock += delta
 		if sense_clock>=10.0:
 			sense_clock -= 10.0
 			for actor: Actor in actors.values():
-				if actor.hunter and actor.hp>0: sense(actor)
+				if actor.job=="杀意感知" and actor.hp>0: sense(actor)
 	sync_clock += delta
 	if sync_clock>=.05:
 		sync_clock = 0
@@ -525,11 +580,11 @@ func _physics_process(delta: float) -> void:
 				for a: Actor in actors.values():
 					if phase=="hide" and (not recipient or recipient.hunter) and not a.hunter: continue
 					frame.append(a.snapshot())
-				receive_frame.rpc_id(id,serial,phase,remaining,frame,recipient.used if recipient else false)
+				receive_frame.rpc_id(id,serial,phase,remaining,frame,recipient.used if recipient else false,recipient.copy_count if recipient else 0)
 
 
 @rpc("authority","call_remote","unreliable_ordered",1)
-func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill_used: bool) -> void:
+func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill_used: bool,copy_count:=0) -> void:
 	if epoch!=serial or stage!=phase: return
 	remaining = seconds
 	var present := {}
@@ -550,7 +605,11 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 		a.hp = data[7]
 		a.collision_layer = 2 if a.hp>0 else 0
 		a.locked = data[8]
-		if id==multiplayer.get_unique_id(): a.used=skill_used
+		a.audit_left=data[9]
+		if id==multiplayer.get_unique_id():
+			a.used=skill_used
+			a.copy_count=copy_count
+			a.job=job
 		a.visible = a.hp>0
 	for id in actors.keys():
 		if not present.has(id):
@@ -608,6 +667,7 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 				a.locked = not a.locked
 			elif not a.hunter: note(id,"这里不能落稳，再挪一点")
 		"skill": use_skill(a)
+		"release_skill": a.audit_left=0
 		"wipe":
 			if a.may_paint(a.job): publish_ink(a,[])
 		"undo":
@@ -658,7 +718,7 @@ func place_clear(a: Actor) -> bool:
 	query.shape = a.collider.shape
 	query.transform = a.collider.global_transform
 	query.transform.origin += Vector3.UP*.009
-	query.collision_mask = 3
+	query.collision_mask = 7
 	query.exclude = [a.get_rid()]
 	var space := get_world_3d().direct_space_state
 	if not space.intersect_shape(query,1).is_empty(): return false
@@ -675,12 +735,56 @@ func place_clear(a: Actor) -> bool:
 
 
 func use_skill(a: Actor) -> void:
-	if a.hunter or a.used: return
+	if a.used: return
+	match a.job:
+		"验货员":
+			if a.audit_left>0: return
+			var batch:=stock_check.examine(self,a,a.yaw,a.pitch)
+			if batch.is_empty():
+				note(a.peer_id,"对准 6 米内同柜的 2–4 件同款货")
+			else:
+				a.audit_left=1.5
+				a.audit_keys=batch["keys"]
+				note(a.peer_id,"抽检中　请稳住准星")
+			return
+		"躲猫猫专家","火力大师","杀意感知": return
+		"复制专家":
+			if not a.is_on_floor() or not place_clear(a):
+				note(a.peer_id,"请站在能落稳的空位上")
+				return
+			a.copy_count+=1
+			a.used=a.copy_count>=2
+			a.locked=false
+			var key:="%d_%d"%[a.peer_id,a.copy_count]
+			display_copy.rpc(serial,key,a.form,a.position,a.facing)
+			display_copy(serial,key,a.form,a.position,a.facing)
+			note(a.peer_id,"已留下复制体　剩余 %d 次"%(2-a.copy_count))
+			return
+		"模型专家":
+			var kinds:=library.keys()
+			kinds.erase(a.form)
+			kinds.shuffle()
+			var query:=PhysicsShapeQueryParameters3D.new()
+			var box:=BoxShape3D.new()
+			query.shape=box
+			query.collision_mask=7
+			query.exclude=[a.get_rid()]
+			for kind: String in kinds:
+				box.size=article_sizes[kind]
+				query.transform=Transform3D(a.basis,a.position+Vector3.UP*(box.size.y*.5+.003))
+				if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty(): continue
+				a.dress(kind,a.tint)
+				a.locked=false
+				a.used=true
+				note(a.peer_id,"随机变形　"+str(Catalog.ITEMS[kind].title))
+				return
+			note(a.peer_id,"空间不足，换装次数保留")
+			return
 	if a.job=="伪装师":
 		a.dress("mini",Actor.Figure.IVORY)
 		a.used = true
 		note(a.peer_id,"已变成五分之一小人，落位后按 P 画身体")
-	else:
+	elif a.job=="逃生专家":
 		var viable := []
 		for spot: Vector3 in SAFE_SPOTS:
 			var safe := true
@@ -694,6 +798,58 @@ func use_skill(a: Actor) -> void:
 			a.locked = false
 			a.used = true
 			note(a.peer_id,"已传送到安全货区")
+
+
+func tick_audit(a: Actor, delta: float) -> void:
+	var batch:=stock_check.examine(self,a,a.yaw,a.pitch)
+	if batch.is_empty() or batch["keys"]!=a.audit_keys:
+		a.audit_left=0
+		note(a.peer_id,"货组已离开准星，抽检次数保留")
+		return
+	a.audit_left=maxf(0,a.audit_left-delta)
+	if a.audit_left==0:
+		a.used=true
+		note(a.peer_id,"抽检完成　"+("有货对不上" if batch.suspect else "全是真货"))
+		if controllers.has(a.peer_id) and batch.suspect:
+			controllers[a.peer_id].audited_stock=batch.points
+
+
+@rpc("authority","reliable")
+func display_copy(epoch: int,key: String,kind: String,at: Vector3,angle: float) -> void:
+	if epoch!=serial or copies.has(key): return
+	var copy:=Actor.new()
+	copy.name="Copy_"+key
+	$Players.add_child(copy)
+	copy.setup(int(key.get_slice("_",0)),library)
+	copy.dress(kind,Color.WHITE)
+	copy.position=at
+	copy.facing=angle
+	copy.rotation.y=angle
+	copy.collision_layer=4
+	copy.collision_mask=0
+	copy.locked=true
+	copies[key]=copy
+
+
+func erase_copy(key: String) -> void:
+	var copy: Actor=copies.get(key)
+	if not copy: return
+	copies.erase(key)
+	copy.collision_layer=0
+	$Players.remove_child(copy)
+	copy.queue_free()
+
+
+@rpc("authority","reliable")
+func remove_copy(epoch: int,key: String) -> void:
+	if epoch==serial: erase_copy(key)
+
+
+func clear_player_copies(id: int) -> void:
+	for key: String in copies.keys():
+		if copies[key].peer_id==id:
+			remove_copy.rpc(serial,key)
+			erase_copy(key)
 
 
 func sense(seeker: Actor) -> void:
@@ -721,9 +877,10 @@ func hunter_feedback(id: int, kind: String, message: String) -> void:
 func show_feedback(epoch: int, kind: String, message: String) -> void:
 	if epoch!=serial or not own_hunter: return
 	if kind=="sense": view.feedback.sense(message)
-	elif kind=="hit":
+	elif kind in ["hit","resist"]:
 		if hint_text.begins_with("空击"): hint_time=0
 		view.feedback.confirm(message)
+		view.hit_chime.stream=preload("res://sfx/resist.ogg") if kind=="resist" else preload("res://sfx/hit.ogg")
 		view.hit_chime.play()
 
 
@@ -749,18 +906,37 @@ func hunter_sound(epoch: int, id: int, at: Vector3, cue: int) -> void:
 
 func shoot(a: Actor) -> void:
 	if not a.hunter or a.hp<=0 or a.cooldown>.0001 or phase not in ["seek","frenzy"]: return
-	a.cooldown = .5 if phase=="frenzy" else 1.0
+	var full:=in_frenzy(a.job)
+	a.cooldown = (.5 if full else 1.0)*(.5 if a.job=="火力大师" else 1.0)
 	play_hunter_sound(a,0)
 	var origin := a.position+Vector3.UP*1.63
 	var direction := Vector3.FORWARD.rotated(Vector3.RIGHT,a.pitch).rotated(Vector3.UP,a.yaw)
 	var to := origin+direction*15
-	var query := PhysicsRayQueryParameters3D.create(origin,to,3,[a.get_rid()])
+	var query := PhysicsRayQueryParameters3D.create(origin,to,7,[a.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var victim: Actor = hit.get("collider") as Actor
-	if not hit.is_empty() and not victim:
+	if victim and victim.collision_layer==4:
+		var copy:=victim
+		var owner_actor: Actor=actors.get(copy.peer_id)
+		victim=null
+		if owner_actor and owner_actor.form==copy.form:
+			query.collision_mask=3
+			var behind:=get_world_3d().direct_space_state.intersect_ray(query)
+			if behind.get("collider")==owner_actor and hit.position.distance_to(behind.position)<.005:
+				victim=owner_actor
+		if not victim:
+			var key: String=copies.find_key(copy)
+			remove_copy.rpc(serial,key)
+			erase_copy(key)
+	if not hit.is_empty() and not victim and not (hit.get("collider") is Actor):
 		tag_at.rpc(serial,hit.position,hit.normal)
 		tag_at(serial,hit.position,hit.normal)
 	if victim and not victim.hunter and victim.hp>0:
+		if victim.form=="cat" and victim.hp>60:
+			victim.hp=60
+			note(victim.peer_id,"抵挡已用　再中一枪将出局")
+			hunter_feedback(a.peer_id,"resist","命中小猫　·　抵挡已破")
+			return
 		last_sighting = reveal_data(victim,origin,direction,true)
 		victim.hp = 0
 		a.points += 30
@@ -769,7 +945,7 @@ func shoot(a: Actor) -> void:
 		hunter_feedback(a.peer_id,"hit","已抓获　"+str(names.get(victim.peer_id,"躲藏者")))
 		eliminate(victim)
 	else:
-		if phase=="seek":
+		if not full:
 			a.hp = maxi(0,a.hp-5)
 			note(a.peer_id,"空击 −5　生命 %d" % a.hp)
 		if a.hp==0: eliminate(a)
@@ -777,6 +953,8 @@ func shoot(a: Actor) -> void:
 
 
 func eliminate(a: Actor) -> void:
+	a.audit_left=0
+	clear_player_copies(a.peer_id)
 	a.visible = false
 	a.collision_layer = 0
 
@@ -822,6 +1000,7 @@ func reveal_data(a: Actor,eye_position: Vector3,direction: Vector3,observed: boo
 @rpc("authority","reliable")
 func receive_result(epoch: int,data: Dictionary, seconds := REVEAL) -> void:
 	if epoch!=serial: return
+	for key in copies.keys(): erase_copy(key)
 	enter_phase("result",seconds,VICTORY_SHOP_MOTIF if data.hunter_win else VICTORY_WINK)
 	result_data = data
 	last_summary = data.duplicate(true)

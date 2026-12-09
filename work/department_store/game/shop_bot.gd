@@ -14,6 +14,7 @@ var inspect_delay := 4.0
 var linger := 0.0
 var last_seen := {}
 var tagged_stock := {}
+var audited_stock := PackedVector3Array()
 var patrol_count := 0
 var sense_direction := Vector3.ZERO
 var next_reaction := 0.0
@@ -69,7 +70,7 @@ func walk(room, a: Actor, map: ShopMap, delta: float) -> void:
 	a.last_input=0
 	if a.locked: return
 	if path.is_empty():
-		if a.hunter: choose_patrol(a,map)
+		if a.hunter or a.form=="cat": choose_patrol(a,map)
 		else: choose_bay(a,map)
 		if path.is_empty():
 			if not a.hunter and a.is_on_floor():
@@ -78,7 +79,7 @@ func walk(room, a: Actor, map: ShopMap, delta: float) -> void:
 	var goal := path[step]
 	var d := goal-a.position
 	var distance := Vector2(d.x,d.z).length()
-	var merch_step := not a.hunter and step>=path.size()-(2 if bay.step else 1)
+	var merch_step := not a.hunter and not bay.is_empty() and step>=path.size()-(2 if bay.step else 1)
 	var final := step==path.size()-1
 	var tolerance := .075 if merch_step else .20
 	if distance<tolerance and absf(d.y)<(.10 if merch_step else .36):
@@ -88,7 +89,7 @@ func walk(room, a: Actor, map: ShopMap, delta: float) -> void:
 				a.yaw+=randf_range(-1.6,1.6)
 			elif a.is_on_floor():
 				room.accept_action(a.peer_id,room.serial,"settle",a.yaw,0)
-				if not a.locked:
+				if not a.locked and not bay.is_empty():
 					rejected[bay.point]=true
 					map.reserved.erase(bay.point)
 					bay={}
@@ -116,6 +117,7 @@ func walk(room, a: Actor, map: ShopMap, delta: float) -> void:
 	if distance>tolerance:
 		a.yaw=atan2(-d.x,-d.z)
 		a.move_input=Vector2.UP*clampf(distance*3,.16,1)
+		a.sprinting=a.form=="cat" and next_reaction>0
 
 
 func visible(room, a: Actor, point: Vector3, body: Object=null) -> bool:
@@ -123,7 +125,7 @@ func visible(room, a: Actor, point: Vector3, body: Object=null) -> bool:
 	var d := point-eye
 	if d.length_squared()>14.5*14.5: return false
 	if Vector3.FORWARD.rotated(Vector3.UP,a.yaw).dot(Vector3(d.x,0,d.z).normalized())<.5: return false
-	var ray := PhysicsRayQueryParameters3D.create(eye,point,3,[a.get_rid()])
+	var ray := PhysicsRayQueryParameters3D.create(eye,point,7,[a.get_rid()])
 	var hit: Dictionary=room.get_world_3d().direct_space_state.intersect_ray(ray)
 	return hit.is_empty() or hit.collider==body
 
@@ -144,6 +146,9 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 	if a.cooldown>0 or (moving.is_empty() and inspect_delay>0): return
 	var target: Vector3
 	if moving.is_empty():
+		for copy: Actor in room.copies.values():
+			var look:=copy.position+Vector3.UP*copy.extent.y*.5
+			if visible(room,a,look,copy): suspects.append(look)
 		for item in map.stock:
 			var p: Vector3=item.point
 			if tagged_stock.has(p) or a.position.distance_squared_to(p)>200: continue
@@ -153,6 +158,13 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 			if visible(room,a,point,item.body): suspects.append(point)
 		if suspects.is_empty(): return
 		target=suspects.pick_random()
+		if not audited_stock.is_empty():
+			var group:=suspects.filter(func(p):
+				for center in audited_stock:
+					if center.distance_squared_to(p)<.04: return true
+				return false)
+			if not group.is_empty(): target=group.pick_random()
+			audited_stock.clear()
 	else: target=moving.pick_random()
 	var d := (target-a.position-Vector3.UP*1.63).normalized()
 	var previous_points := a.points
@@ -160,7 +172,7 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 	if a.points==previous_points:
 		for item in map.stock:
 			if Vector2(item.point.x-target.x,item.point.z-target.z).length()<.12: tagged_stock[item.point]=true
-	inspect_delay=randf_range(9,17) if room.phase!="frenzy" else randf_range(.5,1.5)
+	inspect_delay=randf_range(9,17) if not room.in_frenzy(a.job) else randf_range(.5,1.5)
 	linger=.55
 
 
@@ -168,15 +180,27 @@ func hear_footstep(room, a: Actor, at: Vector3) -> void:
 	if a.hunter or a.hp<=0 or a.used or next_reaction>0: return
 	if absf(a.position.y-at.y)>2 or a.position.distance_squared_to(at)>36: return
 	next_reaction=3
+	if a.form=="cat":
+		a.locked=false
+		reset_route()
+		a.jump=a.is_on_floor()
+		return
+	var before:=a.copy_count
 	room.accept_action(a.peer_id,room.serial,"skill",a.yaw,0)
-	if a.used:
-		if room.bot_map and not bay.is_empty(): room.bot_map.reserved.erase(bay.point)
+	if a.used or a.copy_count>before:
+		if room.bot_map and not bay.is_empty():
+			rejected[bay.point]=true
+			room.bot_map.reserved.erase(bay.point)
 		bay={}
 		reset_route()
 
 
 func tick(room, a: Actor, map: ShopMap, delta: float) -> void:
 	if a.hunter and room.phase=="hide": return
+	if a.audit_left>0:
+		a.move_input=Vector2.ZERO
+		a.last_input=0
+		return
 	next_reaction=maxf(0,next_reaction-delta)
 	jump_delay-=delta
 	linger-=delta
@@ -187,4 +211,7 @@ func tick(room, a: Actor, map: ShopMap, delta: float) -> void:
 	inspect_delay-=delta
 	if scan_delay<=0:
 		scan_delay=.45
+		if a.job=="验货员" and not a.used and not room.stock_check.examine(room,a,a.yaw,a.pitch).is_empty():
+			room.use_skill(a)
+			return
 		inspect(room,a,map)

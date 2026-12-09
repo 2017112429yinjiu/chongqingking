@@ -10,6 +10,9 @@ var points := 0.0
 var survival := 0.0
 var captures := 0
 var used := false
+var copy_count := 0
+var audit_left := 0.0
+var audit_keys := PackedStringArray()
 var locked := false
 var facing := 0.0
 var yaw := 0.0
@@ -33,6 +36,7 @@ var step_motion := Vector3.ZERO
 var strokes: Array = []
 const Figure=preload("res://staff_figure.gd")
 var figure: Figure
+var audit_lamp: OmniLight3D
 
 
 func setup(id: int, library: Dictionary) -> void:
@@ -77,12 +81,26 @@ func dress(kind: String, color: Color) -> void:
 		figure=Figure.new()
 		visual.add_child(figure)
 		figure.build(kind=="mini")
+		if kind=="hunter":
+			audit_lamp=OmniLight3D.new()
+			visual.add_child(audit_lamp)
+			audit_lamp.position=Vector3(.23,1.32,-.38)
+			audit_lamp.light_color=Color("#ffd987")
+			audit_lamp.omni_range=2.8
+			audit_lamp.light_energy=1.7
+			audit_lamp.hide()
 		var factor := Figure.MINI_SCALE if kind=="mini" else 1.0
 		var capsule := CapsuleShape3D.new()
 		capsule.radius = .32*factor
 		capsule.height = 1.72*factor
 		collider.shape = capsule
 		extent = Vector3(.64,1.72,.64)*factor
+	elif kind=="cat":
+		visual.add_child(preload("res://shop_cat.gd").new())
+		extent=Vector3(.35,.62,.68)
+		var shape:=BoxShape3D.new()
+		shape.size=extent
+		collider.shape=shape
 	else:
 		var original: MeshInstance3D = samples[kind]
 		var prop := MeshInstance3D.new()
@@ -122,13 +140,14 @@ func simulate(delta: float, allowed: bool) -> void:
 	if not allowed or last_input>.65: sprinting = false
 	var axis := Vector3(move_input.x,0,move_input.y).rotated(Vector3.UP,yaw)
 	var speed := 4.1 if hunter else 3.55
+	if form=="cat": speed *= 1.3
 	if sprinting: speed *= 1.5
 	if locked:
 		speed = 0
 	velocity.x = axis.x*speed
 	velocity.z = axis.z*speed
 	if jump and is_on_floor() and not locked and allowed:
-		velocity.y = 5.4
+		velocity.y = 5.4*sqrt(1.5) if form=="cat" else 5.4
 	else:
 		velocity.y = minf(velocity.y,0) if is_on_floor() else velocity.y-16*delta
 	jump = false
@@ -146,6 +165,8 @@ func simulate(delta: float, allowed: bool) -> void:
 				move_and_collide(lift)
 				move_and_collide(stride)
 				move_and_collide(-lift)
+	if form=="cat" and axis.length_squared()>.01 and not locked:
+		facing=lerp_angle(facing,atan2(-axis.x,-axis.z),minf(1,delta*16))
 	rotation.y = yaw if hunter else facing
 	step_end=position
 	step_motion=position-previous
@@ -159,4 +180,4 @@ func smooth_host_pose(fraction: float) -> void:
 
 
 func snapshot() -> Array:
-	return [peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked]
+	return [peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left]

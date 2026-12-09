@@ -39,10 +39,11 @@ def review(where):
             bodies=eyes[0]["bodies"]
             assert len(bodies)==2 and eyes[1]["bodies"]==bodies
             assert all(rows(log,"opened",number)==[bodies] for log in logs)
-            for log in logs:
+            for player,log in zip(players,logs):
                 snapshots=rows(log,"eyes",number)
                 if snapshots:
-                    assert rows(log,"pick",number)[0]["chosen"]==bodies[snapshots[0]["id"]][0]
+                    chosen="cat" if player["job"]=="躲猫猫专家" else rows(log,"pick",number)[0]["chosen"]
+                    assert chosen==bodies[snapshots[0]["id"]][0]
             result["settled_bodies_from_three_peers"]=bodies
         scores=[rows(log,"score",number) for log in logs]
         if any(scores):
@@ -69,7 +70,7 @@ def review(where):
                     elif number in (1,4):
                         assert "capture" in effects
                     elif number==3:
-                        assert "sense" in effects
+                        assert ("sense" in effects)==(player["job"]=="杀意感知")
                 result["feedback_privacy_verified"]=True
             if number in (1,4):
                 # Older captures record the 150-second stage clock and a ten-HP miss.
