@@ -1,8 +1,20 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 22](../../../outputs/山城百货-局域网试玩-22.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 23](../../../outputs/山城百货-局域网试玩-23.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 23 · 茶庄迎客与霰弹搜捕
+
+二楼西茶庄的茶柜、样品架、供水台、卡座和随局移动的货品一起转过 180°。从主楼梯上来可以看到茶柜的陈列面，绕到柜台另一侧仍能进入卡座。三楼钟表工作间进深从 2.73 米增加到 8.03 米，正门宽 2.35 米，两侧保留横穿通道。已在两种陈设下分别从楼梯走进茶庄，穿过工作间，并走完两次全楼巡检。[楼梯口看茶庄](../../../work/department_store/qa/hunt23_floor_1210/tea-landing.jpg) · [工作间入口](../../../work/department_store/qa/hunt23_floor_1205/workshop-door.jpg) · [分桌路线](../../../work/department_store/qa/hunt23_floor_1205/whole-building.json) · [拼桌路线](../../../work/department_store/qa/hunt23_floor_1210/whole-building.json)
+
+每轮先准备 45 秒，开门后搜捕 4 分钟。用左键发射霰弹。抓捕者起始有 12 发，每发 8 丸，按命中位置和丸数扣藏方生命。弹尽自动换拳，个人火力全开时立即换回无限弹。空击不扣生命，Shift 奔跑速度为 7.5 米/秒。技能徽章、血条、剩余弹壳和末段屏幕边缘的速度线可在实机图中对照。[抓捕视角](../../../work/department_store/qa/hunt23_controls/shotgun.jpg) · [末段火力](../../../work/department_store/qa/hunt23_controls/frenzy.jpg)
+
+双方按空格起跳，空中再按一次可以二段跳，落地恢复。小猫的外形和碰撞缩小 30%。存活藏方按 T 从本体发出定位口哨，成功一次另得 5 分，冷却 20 秒。成包检查中，一摞画报从二楼地面跳上 1.75 米高的茶点柜，落稳后发出口哨。[柜上藏点](../../../work/department_store/qa/hunt23_controls/hider-perch.jpg) · [霰弹分区、二段跳、口哨与结算](../../../work/department_store/qa/hunt23_controls/rules.json)
+
+同机三个独立 ENet 进程跑完整轮，游戏时钟按四倍速推进。房主和两位客机核对了相同陈设种子及所有陈列物的位置、朝向、可见性与碰撞状态，均观察到小猫二段跳、远端口哨声源和抓方弹尽换拳。火力大师在剩余 45 秒恢复武器，全场在剩余 30 秒进入末段。结算时两次有效口哨另加 10 分。[主机记录](../../../work/department_store/qa/hunt23_lan_final/host.json) · [藏方客机](../../../work/department_store/qa/hunt23_lan_final/two.json) · [抓方客机](../../../work/department_store/qa/hunt23_lan_final/three.json)
 
 ## 试玩 22 · Fripouille
+
+[Windows x64 试玩 22 归档](../../../outputs/山城百货-局域网试玩-22.zip)
 
 躲猫猫专家现在使用 Guillaume Bolis 照着自家猫制作的 Fripouille。游戏沿用原作的脸型、橘白被毛、眼睛、胡须和蒙皮权重。作者以 CC BY 4.0 发布，原作链接、下载指纹和适配说明随包附在 Cat-credits.json。首次导入时，眼球和胡须偏离面部。重新对齐三个部件的绑定坐标，并按实际爪底校准了站立高度。[实机近景](../../../work/department_store/qa/cat22_release/portrait.jpg) · [实机跑跳](../../../work/department_store/qa/cat22_release/cat-motion.mp4) · [模型来源与署名](../../../work/department_store/source/cat22/credits.json)
 

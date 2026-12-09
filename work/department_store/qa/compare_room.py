@@ -49,7 +49,7 @@ def review(where):
         if any(scores):
             assert len(scores[0])==1 and scores[0]==scores[1]==scores[2]
             s=scores[0][0]
-            assert all(0<=v["points"]<=100 for v in s["lines"])
+            assert all(0<=v["points"]-v.get("whistle",0)<=100 for v in s["lines"])
             if players[0].get("body_paint_only"):
                 painters={str(peer) for log in logs for peer in rows(log,"body_ink",number)}
                 skins=[rows(log,"skins",number) for log in logs]
@@ -72,14 +72,15 @@ def review(where):
                     elif number==3:
                         assert ("sense" in effects)==(player["job"]=="杀意感知")
                 result["feedback_privacy_verified"]=True
+            shotgun="whistle" in seeker
             if number in (1,4):
                 # Older captures record the 150-second stage clock and a ten-HP miss.
                 full_clock=any(stage=="seek" and seconds>151 for log in logs
                                for stage,seconds in rows(log,"phase",number))
-                assert s["hunter_win"] and seeker["hp"]==(95 if full_clock else 90) and seeker["points"]==100
+                assert s["hunter_win"] and seeker["hp"]==(100 if shotgun else (95 if full_clock else 90)) and seeker["points"]==100
                 assert all(v["hp"]==0 for v in hiders)
             elif number==2:
-                assert not s["hunter_win"] and seeker["hp"]==0
+                assert not s["hunter_win"] and seeker["hp"]==(100 if shotgun else 0)
                 assert all(v["points"]==100 for v in hiders)
             elif number==3:
                 assert s["reason"]=="时间到" and seeker["hp"]==100

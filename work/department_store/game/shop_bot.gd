@@ -17,6 +17,7 @@ var tagged_stock := {}
 var audited_stock := PackedVector3Array()
 var patrol_count := 0
 var sense_direction := Vector3.ZERO
+var whistle_target := Vector3.INF
 var next_reaction := 0.0
 
 
@@ -45,6 +46,10 @@ func choose_patrol(a: Actor, map: ShopMap) -> void:
 	var floor_no := clampi(roundi(a.position.y/4.2),0,2)
 	if patrol_count%3==2: floor_no=(floor_no+randi_range(1,2))%3
 	patrol_count+=1
+	if whistle_target!=Vector3.INF:
+		path=map.route(a.position,whistle_target)
+		whistle_target=Vector3.INF
+		if not path.is_empty(): return
 	var options := map.patrol.duplicate()
 	options.shuffle()
 	if sense_direction!=Vector3.ZERO:
@@ -167,6 +172,13 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 			audited_stock.clear()
 	else: target=moving.pick_random()
 	var d := (target-a.position-Vector3.UP*1.63).normalized()
+	if a.ammo==0 and not room.in_frenzy(a.job) and (a.position+Vector3.UP*1.63).distance_to(target)>2:
+		var approach:=map.route(a.position,target)
+		if not approach.is_empty():
+			reset_route()
+			path=approach
+			inspect_delay=clampf(a.position.distance_to(target)/5.0,1.0,3.0)
+		return
 	var previous_points := a.points
 	room.accept_action(a.peer_id,room.serial,"shot",atan2(-d.x,-d.z),asin(clampf(d.y,-1,1)))
 	if a.points==previous_points:
@@ -174,6 +186,12 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 			if Vector2(item.point.x-target.x,item.point.z-target.z).length()<.12: tagged_stock[item.point]=true
 	inspect_delay=randf_range(9,17) if not room.in_frenzy(a.job) else randf_range(.5,1.5)
 	linger=.55
+
+
+func heard_whistle(a: Actor,at: Vector3) -> void:
+	reset_route()
+	whistle_target=Vector3(at.x,a.position.y,at.z) if absf(at.y-a.position.y)<2 else at
+	linger=0
 
 
 func hear_footstep(room, a: Actor, at: Vector3) -> void:

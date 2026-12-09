@@ -3,6 +3,7 @@ extends Node3D
 const MODEL=preload("res://shop_staff.glb")
 const MINI_SCALE:=.2
 const IVORY:=Color("#ede9dc")
+var weapon: Node3D
 var skin:=StandardMaterial3D.new()
 var limbs: Array[MeshInstance3D]=[]
 var swing:=0.0
@@ -23,9 +24,9 @@ func build(mini: bool) -> void:
 		if str(part.name).begins_with("Arm") or str(part.name).begins_with("Leg") or str(part.name).begins_with("Shoe"):
 			limbs.append(part)
 		if not mini and part.name==&"ArmRight":
-			var tool := preload("res://labeler.glb").instantiate() as Node3D
-			part.add_child(tool)
-			tool.position = Vector3(.067,-.397,-.145)
+			weapon = preload("res://scattergun.glb").instantiate() as Node3D
+			part.add_child(weapon)
+			weapon.position = Vector3(.067,-.397,-.145)
 	previous=global_position
 
 

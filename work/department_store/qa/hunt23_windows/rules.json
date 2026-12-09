@@ -1,0 +1,136 @@
+[
+  {
+    "check": "45 seconds preparation and 12 shells",
+    "observed": [
+      45.0,
+      12
+    ],
+    "ok": true
+  },
+  {
+    "check": "opening score covers preparation",
+    "observed": 85.2135009765625,
+    "ok": true
+  },
+  {
+    "check": "whistle cannot score before search",
+    "observed": null,
+    "ok": true
+  },
+  {
+    "check": "cat artwork and collision are both seventy percent",
+    "observed": "(0.245, 0.434, 0.476)",
+    "ok": true
+  },
+  {
+    "check": "four minute search opens",
+    "observed": 239.966666666667,
+    "ok": true
+  },
+  {
+    "check": "second whistle waits twenty seconds",
+    "observed": [
+      5,
+      20.0
+    ],
+    "ok": true
+  },
+  {
+    "check": "air jump gains height; third press cannot boost; landing restores",
+    "observed": [
+      1.36093330383301,
+      2.78327465057373,
+      6.08028841018677,
+      5.54695463180542
+    ],
+    "ok": true
+  },
+  {
+    "check": "hunter walks five and sprints seven and a half",
+    "observed": [
+      5.0,
+      7.5
+    ],
+    "ok": true
+  },
+  {
+    "check": "lower body and upper object damage per pellet",
+    "observed": [
+      5,
+      8,
+      12
+    ],
+    "ok": true
+  },
+  {
+    "check": "cat forward head bonus",
+    "observed": 12,
+    "ok": true
+  },
+  {
+    "check": "physical spread deals different totals at three heights",
+    "observed": [
+      55,
+      72,
+      96
+    ],
+    "ok": true
+  },
+  {
+    "check": "fringe lands fewer pellets than central shot",
+    "observed": 40,
+    "ok": true
+  },
+  {
+    "check": "empty shells switch to fist and misses cost no health",
+    "observed": [
+      100,
+      8
+    ],
+    "ok": true
+  },
+  {
+    "check": "fist cannot reach a distant target",
+    "observed": null,
+    "ok": true
+  },
+  {
+    "check": "nearby fist deals twenty damage",
+    "observed": 40,
+    "ok": true
+  },
+  {
+    "check": "master switches straight from fists to infinite at 45",
+    "observed": 44.9366666666667,
+    "ok": true
+  },
+  {
+    "check": "master keeps infinite shells and quarter-second cadence",
+    "observed": [
+      0,
+      0.25
+    ],
+    "ok": true
+  },
+  {
+    "check": "global frenzy starts inside search",
+    "observed": 29.9533333333333,
+    "ok": true
+  },
+  {
+    "check": "timeout and whistle bonus survive settlement",
+    "observed": {
+      "bonus": 40,
+      "hp": 120,
+      "hunter": false,
+      "id": -2,
+      "job": "躲猫猫专家",
+      "name": "AI 店员 02",
+      "performance": 0.0,
+      "points": 50.0,
+      "total": 50.0,
+      "whistle": 10
+    },
+    "ok": true
+  }
+]
