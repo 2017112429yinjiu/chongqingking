@@ -18,6 +18,7 @@ Copy-Item -LiteralPath "$PSScriptRoot/source/finishes/sources.json" -Destination
 Copy-Item -LiteralPath "$PSScriptRoot/source/finishes/shop_art_sources.json" -Destination "$stage/Shop-art-credits.json"
 Copy-Item -LiteralPath "$PSScriptRoot/source/music_credits.json" -Destination "$stage/Music-credits.json"
 Copy-Item -LiteralPath "$PSScriptRoot/source/sfx_credits.json" -Destination "$stage/Sound-credits.json"
+Copy-Item -LiteralPath "$PSScriptRoot/source/cat21/credits.json" -Destination "$stage/Cat-credits.json"
 Copy-Item -LiteralPath "$PSScriptRoot/../assets_incoming/r20_noto/LICENSE.txt" -Destination "$stage/Font-OFL.txt"
 @'
 @echo off

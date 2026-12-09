@@ -36,6 +36,8 @@ var step_motion := Vector3.ZERO
 var strokes: Array = []
 const Figure=preload("res://staff_figure.gd")
 var figure: Figure
+const ShopCat=preload("res://shop_cat.gd")
+var cat: ShopCat
 var audit_lamp: OmniLight3D
 
 
@@ -73,6 +75,7 @@ func dress(kind: String, color: Color) -> void:
 	form = kind
 	tint = color
 	figure=null
+	cat=null
 	strokes=[]
 	for child in visual.get_children():
 		visual.remove_child(child)
@@ -96,7 +99,8 @@ func dress(kind: String, color: Color) -> void:
 		collider.shape = capsule
 		extent = Vector3(.64,1.72,.64)*factor
 	elif kind=="cat":
-		visual.add_child(preload("res://shop_cat.gd").new())
+		cat=ShopCat.new()
+		visual.add_child(cat)
 		extent=Vector3(.35,.62,.68)
 		var shape:=BoxShape3D.new()
 		shape.size=extent
@@ -170,6 +174,8 @@ func simulate(delta: float, allowed: bool) -> void:
 	rotation.y = yaw if hunter else facing
 	step_end=position
 	step_motion=position-previous
+	if cat:
+		cat.set_motion(Vector2(step_motion.x,step_motion.z).length()/delta,velocity.y,is_on_floor())
 
 
 func smooth_host_pose(fraction: float) -> void:
@@ -180,4 +186,6 @@ func smooth_host_pose(fraction: float) -> void:
 
 
 func snapshot() -> Array:
-	return [peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left]
+	var frame: Array=[peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left]
+	if cat: frame.append(cat.motion)
+	return frame
