@@ -1,8 +1,18 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 20](../../../outputs/山城百货-局域网试玩-20.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 21](../../../outputs/山城百货-局域网试玩-21.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 21 · 百货店里的短毛猫
+
+在「创建房间」用 AI 补到三人，展开首轮身份选择框，点「首轮职业 · 躲猫猫专家」。WASD 移动，Shift 疾跑，空格跳。小猫仍能抵挡第一枪。新模型按短毛家猫的比例制作，保留虎斑、白爪和胡须。身体和眼睛随柔性骨骼变形，步态按实际速度切换。腾空时先收爪，下落时前爪前伸，接触柜面后四肢屈曲承重。[实机跑跳短片](../../../work/department_store/qa/cat21_release/cat-motion.mp4) · [店内近景](../../../work/department_store/qa/cat21_release/portrait.jpg)
+
+模型和原始绑定来自 Paweł Wałasiewicz 的《Domestic cat, rigged》，按 BlenderKit Royalty Free 许可用于这款游戏。项目保留了可编辑的 Blender 源，重调被毛和虹膜，补做鼻镜和胡须，并制作待机、慢走、小跑、疾跑、起跳、收腿、下落伸爪和落地八段动作。[模型来源及授权](../../../work/department_store/source/cat21/credits.json) · [编辑源文件](../../../work/department_store/source/store_cat.blend)
+
+解压后的试玩包在一楼使用实际移动和碰撞，从过道跳进玻璃柜的空货位。脚底最高约 1.42 米，落稳在 0.94 米高的柜面。同机三个独立 ENet 进程中，客机操控小猫，房主和抓捕者均看见起跑、收腿、伸爪及落地。职业回归检查的 30 项均通过。[柜台落点与逐帧爪位](../../../work/department_store/qa/cat21_release/motion.json) · [抓捕者客户端记录](../../../work/department_store/qa/cat21_windows_network/three.json) · [职业检查](../../../work/department_store/qa/cat21_windows_roles/roles.json)
 
 ## 试玩 20 · 职业进场
+
+[Windows x64 试玩 20 归档](../../../outputs/山城百货-局域网试玩-20.zip)
 
 多人房每轮抽取五种藏方职业、三种抓捕职业中的一种。想单独试指定职业，可创建房间，用 AI 补到三人，在「首轮身份」下拉框选择职业后开始对局。真人队友加入后，一起随机抽签。
 

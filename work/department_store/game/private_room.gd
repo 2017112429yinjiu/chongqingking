@@ -4,7 +4,7 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_20"
+const VERSION := "department_store_lan_21"
 const HUNTER_JOBS := ["杀意感知","验货员","火力大师"]
 const HIDER_JOBS := ["伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]
 const MASTER_FRENZY := 45.0
@@ -606,6 +606,9 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 		a.collision_layer = 2 if a.hp>0 else 0
 		a.locked = data[8]
 		a.audit_left=data[9]
+		if a.cat:
+			var motion: Vector3=data[10]
+			a.cat.set_motion(motion.x,motion.y,motion.z>0)
 		if id==multiplayer.get_unique_id():
 			a.used=skill_used
 			a.copy_count=copy_count

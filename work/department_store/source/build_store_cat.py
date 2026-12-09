@@ -1,144 +1,275 @@
-"""Sculpted ginger shop cat, in metres. Blender +Y faces Godot -Z."""
+"""Build the department store cat in Blender 4.3.2. See cat21/credits.json."""
 from pathlib import Path
-import math
+from math import cos, sin, pi, tau
+import hashlib
+import json
 import bpy
-from mathutils import Vector
+import bmesh
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
 
 root = Path(__file__).resolve().parents[1]
-bpy.ops.wm.read_factory_settings(use_empty=True)
+credits = json.loads((root / "source/cat21/credits.json").read_text(encoding="utf8"))
+donor = root / "source/cat21" / credits["original"]
+assert hashlib.sha256(donor.read_bytes()).hexdigest() == credits["original_sha256"]
+bpy.ops.wm.open_mainfile(filepath=str(donor), load_ui=False, use_scripts=False)
 bpy.context.preferences.filepaths.save_version = 0
+scene = bpy.context.scene
+scene.render.fps = 60
+rig = bpy.data.objects["Armature.001"]
+coat = bpy.data.objects["sculpt.001"]
+eyes = bpy.data.objects["Eye1"]
+rig.name, coat.name, eyes.name = "ShopCatRig", "TabbyCoat", "Eyes"
 
-def material(name, rgb, roughness):
+# Offline hair particles and refractive corneas do not travel well to a game.
+# The photographed coat and iris keep the author's UVs and actual short hairs.
+bpy.context.view_layer.objects.active = coat
+while coat.particle_systems:
+    bpy.ops.object.particle_system_remove()
+for obj in (coat, eyes):
+    for mod in list(obj.modifiers):
+        if mod.type != "ARMATURE":
+            obj.modifiers.remove(mod)
+    obj.animation_data_clear()
+bm = bmesh.new()
+bm.from_mesh(eyes.data)
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 1], context='FACES')
+bm.to_mesh(eyes.data)
+bm.free()
+eyes.data.materials.pop(index=1)
+
+def coat_material(obj, image, name, roughness, size, ginger=False):
     mat = bpy.data.materials.new(name)
-    mat.diffuse_color = (*rgb, 1)
     mat.use_nodes = True
-    p = mat.node_tree.nodes["Principled BSDF"]
-    p.inputs["Base Color"].default_value = (*rgb, 1)
-    p.inputs["Roughness"].default_value = roughness
-    return mat
-
-fur = material("Burnished ginger", (.60,.252,.075), .82)
-stripe = material("Cinnamon stripes", (.245,.079,.024), .85)
-cream = material("Porcelain cream", (.94,.805,.57), .78)
-rose = material("Warm shell", (.58,.246,.18), .78)
-ink = material("Lacquer ink", (.021,.025,.020), .36)
-jade = material("Celadon iris", (.39,.63,.38), .31)
-green = material("Bottle green cotton", (.041,.168,.112), .78)
-brass = material("Stamped brass", (.70,.45,.13), .38)
-groups = {}
-
-def mesh(group, points, faces, mats, indices=None):
-    data = bpy.data.meshes.new(group)
-    data.from_pydata(points, [], faces)
-    for mat in mats: data.materials.append(mat)
-    data.update()
-    for p in data.polygons:
-        p.use_smooth=True
-        if indices: p.material_index=indices[p.index]
-    obj=bpy.data.objects.new(group,data)
-    bpy.context.collection.objects.link(obj)
-    groups.setdefault(group,[]).append(obj)
-
-def egg(group, center, scale, mat, tilt=0):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=16,location=center)
-    obj=bpy.context.object
-    obj.scale=scale
-    obj.rotation_euler.y=tilt
+    tree = mat.node_tree
+    surface = tree.nodes.get("Principled BSDF")
+    tex = tree.nodes.new("ShaderNodeTexImage")
+    tex.image = image
+    image.scale(size, size)
+    if ginger:
+        # Keep the photographed hair, mackerel markings and white bib/socks.
+        # Map the luminance of the original silver coat to warm guard hairs.
+        pixels = np.empty(size*size*4, dtype=np.float32)
+        image.pixels.foreach_get(pixels)
+        rgb = pixels.reshape(-1,4)[:,:3]
+        light = np.sqrt(rgb @ np.array([.213,.715,.072],dtype=np.float32))
+        levels = [0,.08,.20,.34,.47,.60,.76,1]
+        colors = np.array([[.06,.045,.033],[.23,.16,.108],[.44,.32,.22],
+                           [.65,.49,.34],[.79,.65,.48],[.86,.76,.64],
+                           [.94,.90,.83],[.99,.97,.93]])
+        for ch in range(3):
+            rgb[:,ch] = np.interp(light,levels,colors[:,ch])**2.2
+        image.pixels.foreach_set(pixels)
+        image.update()
+        image.name = "Shop tabby ginger"
+    else:
+        # The original bright green iris reads as a luminous dot under shop
+        # lights. Keep the photographed pupil and fibres in a hazel-green iris.
+        pixels = np.empty(size*size*4,dtype=np.float32)
+        image.pixels.foreach_get(pixels)
+        rgb = pixels.reshape(-1,4)[:,:3]
+        green = (rgb[:,1]>rgb[:,0]*1.15) & (rgb[:,1]>rgb[:,2]*1.12)
+        luminance = rgb[green] @ np.array([.213,.715,.072])
+        rgb[green] = luminance[:,None]*np.array([.96,.87,.49])
+        image.pixels.foreach_set(pixels)
+        image.update()
+    image.file_format = "JPEG"
+    image.pack()
+    tree.links.new(tex.outputs["Color"], surface.inputs["Base Color"])
+    surface.inputs["Roughness"].default_value = roughness
+    obj.data.materials.clear()
     obj.data.materials.append(mat)
-    for p in obj.data.polygons: p.use_smooth=True
-    groups.setdefault(group,[]).append(obj)
 
-def rings(group, rows, mats, colour=lambda j,i:0, n=40):
-    # (height, x, y, width radius, depth radius)
-    pts=[(x+w*math.cos(i*math.tau/n),y+d*math.sin(i*math.tau/n),z)
-         for z,x,y,w,d in rows for i in range(n)]
-    faces=[]; ids=[]
-    for j in range(len(rows)-1):
-        for i in range(n):
-            k=j*n+i; l=j*n+(i+1)%n
-            faces.append((k,l,l+n,k+n)); ids.append(colour(j,i))
-    faces.extend((tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))))
-    mesh(group,pts,faces,mats,ids+[0,0])
+coat_material(coat, bpy.data.images["CAT_TEX_C.002"], "Mackerel tabby short coat", .88, 2048, ginger=True)
+coat_material(eyes, bpy.data.images["EyeV2_C"], "Iris under moist cornea", .22, 512)
+# Shape the lid opening and globe together within the orbital rim.
+for obj in (coat, eyes):
+    inverse = obj.matrix_world.inverted()
+    for v in obj.data.vertices:
+        w = obj.matrix_world @ v.co
+        distance = ((abs(w.x)-.0143)/.015)**2 + ((w.y+.235)/.017)**2 + ((w.z-.2476)/.014)**2
+        if distance<1.8:
+            influence = max(0,1-distance/1.8)
+            w.z += influence*(-.22*(w.z-.2476)+.085*(abs(w.x)-.0143))
+            v.co = inverse @ w
+rig.animation_data_clear()
+for a in list(bpy.data.actions):
+    bpy.data.actions.remove(a)
+for bone in rig.pose.bones:
+    bone.matrix_basis = Matrix.Identity(4)
+    # Keep the four functioning IK chains and their knee/elbow pole targets.
+    for constraint in list(bone.constraints):
+        if constraint.type == "IK" and not constraint.target:
+            bone.constraints.remove(constraint)
 
-def cord(group, path, radii, paints, band=lambda t:0, n=12):
-    pts=[]; faces=[]; ids=[]
-    for j,point in enumerate(path):
-        axis=(Vector(path[min(j+1,len(path)-1)])-Vector(path[max(0,j-1)])).normalized()
-        ref=Vector((1,0,0)) if abs(axis.x)<.9 else Vector((0,1,0))
-        u=axis.cross(ref).normalized(); v=axis.cross(u)
-        for i in range(n):
-            a=i*math.tau/n
-            pts.append(Vector(point)+radii[j]*(math.cos(a)*u+math.sin(a)*v))
-        if j:
-            for i in range(n):
-                k=(j-1)*n+i; l=(j-1)*n+(i+1)%n
-                faces.append((k,l,l+n,k+n)); ids.append(band(j))
-    faces.extend((tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))))
-    mesh(group,pts,faces,paints,ids+[0,band(len(path)-1)])
+# Tapered whiskers follow actual muzzle roots and the same weighted head bone.
+verts, faces = [], []
+for side in (-1, 1):
+    for i in range(5):
+        start = Vector((side*(.010+i*.0019), -.251+i*.0012, .224+i*.0017))
+        for j in range(8):
+            t = j/7
+            p = start+Vector((side*(.035+.002*i)*t, .013*t*t-.008*t,
+                              (.006+.001*i)*sin(pi*t)+(.003*i-.008)*t*t))
+            rad = .00049*(1-t*.93)
+            for k in range(4):
+                verts.append(p+Vector((0,rad*cos(k*pi/2),rad*sin(k*pi/2))))
+            if j:
+                base = len(verts)-8
+                for k in range(4):
+                    faces.append((base+k,base+(k+1)%4,base+4+(k+1)%4,base+4+k))
+mesh = bpy.data.meshes.new("Whiskers")
+mesh.from_pydata(verts, [], faces)
+whiskers = bpy.data.objects.new("Whiskers", mesh)
+scene.collection.objects.link(whiskers)
+mat = bpy.data.materials.new("Pale whisker")
+mat.diffuse_color = (.56,.48,.38,1)
+mesh.materials.append(mat)
+whiskers.parent = rig
+whiskers.matrix_world = Matrix.Identity(4)
+whiskers.vertex_groups.new(name="Bone.004").add(list(range(len(verts))), 1, 'REPLACE')
+whiskers.modifiers.new("Follow muzzle", "ARMATURE").object = rig
 
-body="CatCoat"
-rings(body,[(.152,0,-.045,.060,.12),(.170,0,-.04,.111,.193),(.21,0,-.03,.139,.245),
-    (.29,0,-.035,.153,.267),(.36,0,-.053,.149,.244),(.401,0,-.088,.127,.20),
-    (.432,0,-.108,.083,.14),(.439,0,-.117,.028,.05)],[fur,cream],
-    lambda j,i:int(j<3 and 6<=i<=14))
-head="CatHead"
-rings(head,[(.314,0,.196,.061,.062),(.34,0,.207,.115,.103),(.385,0,.205,.157,.128),
-    (.438,0,.196,.175,.141),(.49,0,.18,.158,.130),(.536,0,.167,.115,.10),
-    (.554,0,.16,.062,.065),(.557,0,.16,.014,.022)],[fur,cream],
-    lambda j,i:int(j<=1 and 5<=i<=15))
-for side in (-1,1):
-    x=side*.11
-    rings(head,[(.472,x,.160,.060,.055),(.51,x,.161,.059,.050),
-        (.563,side*.126,.158,.041,.031),(.606,side*.144,.151,.018,.015),
-        (.624,side*.146,.147,.003,.004)],[fur])
-    mesh(head,[(side*.092,.205,.52),(side*.151,.189,.521),(side*.145,.162,.598)],
-        [(0,1,2),(2,1,0)],[rose])
-    egg(head,(side*.072,.309,.447),(.051,.023,.044),ink,side*-.18)
-    egg(head,(side*.072,.325,.448),(.041,.013,.034),jade,side*-.18)
-    egg(head,(side*.070,.338,.447),(.013,.006,.028),ink)
-    egg(head,(side*.077,.343,.460),(.007,.003,.006),cream)
-    egg(head,(side*.033,.319,.390),(.047,.028,.033),cream)
-    for j in range(2):
-        cord(head,[(side*.05,.337,.393-j*.010),(side*.111,.355,.398-j*.014),
-            (side*.177,.351,.409-j*.022)],[.0026,.0018,.0006],[cream],n=6)
-    for j in range(2):
-        cord(head,[(side*(.023+j*.032),.281-j*.011,.511),
-            (side*(.030+j*.034),.302-j*.012,.492),(side*(.036+j*.036),.312-j*.014,.477)],
-            [.005,.008,.002],[stripe])
-egg(head,(0,.342,.405),(.020,.011,.013),rose)
-rings(body,[(.320,0,.18,.107,.079),(.329,0,.18,.114,.090),(.350,0,.18,.112,.091),
-    (.355,0,.18,.105,.081)],[green])
-egg(body,(0,.275,.314),(.021,.006,.023),brass)
-egg(body,(0,.282,.317),(.007,.002,.007),green)
-pivots={head:(0,.17,.355)}
-for s in (-1,1):
-    for front in (False,True):
-        y=.127 if front else -.195
-        x=s*(.09 if front else .104)
-        part=("Fore" if front else "Hind")+("Left" if s<0 else "Right")
-        pivots[part]=(x,y,.276)
-        rings(part,[(.024,x,y+.012,.043,.049),(.052,x,y+.002,.040,.049),
-            (.099,x,y-.009,.030,.036),(.154,x,y-.014,.036,.040),
-            (.208,x,y+(.006 if front else -.026),.051,.061),
-            (.269,x,y,.061,.073),(.305,x,y+.012,.047,.053)],[fur,cream,stripe],
-            lambda j,i:1 if j<2 else 2 if j==3 else 0)
-        egg(part,(x,y+.027,.030),(.047,.061,.030),cream)
-path=[]; radii=[]
-for i in range(35):
-    t=i/34
-    path.append((-.048*math.sin(t*math.pi*1.35),-.247-.126*math.sin(t*math.pi*.98),
-        .32+.24*t+.051*math.sin(t*math.pi)))
-    radii.append(.040*(1-.28*t)*min(1,(1-t)*12+.07))
-cord("RingTail",path,radii,[fur,stripe,cream],lambda j:2 if j>=32 else int(j%9<4),18)
-pivots["RingTail"]=path[0]
-for name,objs in groups.items():
-    bpy.ops.object.select_all(action="DESELECT")
-    for obj in objs: obj.select_set(True)
-    bpy.context.view_layer.objects.active=objs[0]
-    if len(objs)>1: bpy.ops.object.join()
-    obj=bpy.context.object
-    obj.name=name
-    bpy.context.scene.cursor.location=pivots.get(name,(0,0,0))
-    bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
-bpy.ops.wm.save_as_mainfile(filepath=str(root/"source/store_cat.blend"),compress=True)
-bpy.ops.export_scene.gltf(filepath=str(root/"game/store_cat.glb"),export_format="GLB",export_yup=True)
+# Fit a small leathery nose to the actual front surface of the muzzle.
+# Narrow lower rows form the philtrum and the broad upper wings carry the nares.
+surface = BVHTree.FromPolygons([coat.matrix_world@v.co for v in coat.data.vertices],
+                              [list(f.vertices) for f in coat.data.polygons])
+rows = [(.2308,.0011),(.2321,.0031),(.2340,.0057),(.2359,.0076),
+        (.2374,.0078),(.2383,.0061),(.2386,.0027)]
+points, quads, pigment = [], [], []
+for j,(z,width) in enumerate(rows):
+    for i in range(17):
+        s = (i-8)/8
+        x = s*width
+        height = z+(.00055*s*s)
+        p = surface.ray_cast(Vector((x,-.31,height)),Vector((0,1,0)))[0]
+        p.y -= .00035+.0017*(1-s*s)*sin(pi*j/(len(rows)-1))
+        points.append(p)
+        if j and i:
+            v = j*17+i
+            quads.append((v-18,v-17,v,v-1))
+            pigment.append(int(j in (3,4) and 4<=abs(i-8.5)<=6.5))
+nose_mesh = bpy.data.meshes.new("Nose leather")
+nose_mesh.from_pydata(points,[],quads)
+nose = bpy.data.objects.new("Nose leather",nose_mesh)
+scene.collection.objects.link(nose)
+for name,color in (("Rose umber",(.24,.075,.055,1)), ("Nostril",(.034,.015,.011,1))):
+    leather=bpy.data.materials.new(name)
+    leather.diffuse_color=color
+    leather.roughness=.60
+    nose_mesh.materials.append(leather)
+for face,index in zip(nose_mesh.polygons,pigment):
+    face.material_index=index
+    face.use_smooth=True
+nose.parent=rig
+nose.matrix_world=Matrix.Identity(4)
+nose.vertex_groups.new(name="Bone.004").add(list(range(len(points))),1,'REPLACE')
+nose.modifiers.new("Follow muzzle","ARMATURE").object=rig
+
+def local_basis(bone):
+    return (rig.matrix_world @ bone.bone.matrix_local).to_quaternion()
+
+def move(name, y, z, frame):
+    b = rig.pose.bones[name]
+    b.location = local_basis(b).inverted() @ Vector((0,y,z))
+    b.keyframe_insert("location", frame=frame, group=name)
+
+def turn(name, pitch, yaw, frame):
+    b = rig.pose.bones[name]
+    axis = local_basis(b)
+    rot = Quaternion((0,0,1),yaw) @ Quaternion((1,0,0),pitch)
+    b.rotation_mode = 'QUATERNION'
+    b.rotation_quaternion = axis.inverted() @ rot @ axis
+    b.keyframe_insert("rotation_quaternion", frame=frame, group=name)
+
+def stance_track(phase, plant, step, lift):
+    # The stance portion travels backwards linearly. The return arc lifts
+    # the paw and brings it forward before the next contact.
+    if phase < plant:
+        return step*(phase/plant-.5), 0.0
+    u = (phase-plant)/(1-plant)
+    return .5*step*cos(pi*u), lift*sin(pi*u)**1.35
+
+# Air clips do not translate the root. The authoritative character body
+# supplies the ballistic path; these values describe its changing silhouette.
+air_poses = {
+    # chest height, body pitch, front paw Y/Z offsets, hind paw Y/Z offsets
+    "Launch": [(-.028,.06,-.015,0,.015,0),(-.009,-.20,-.038,.049,.046,.002),
+               (-.023,-.11,-.045,.067,.043,.026)],
+    "Flight": [(-.023,-.11,-.045,.067,.043,.026),(-.027,-.055,-.025,.065,-.033,.080),
+               (-.026,.025,-.048,.041,-.038,.068)],
+    "Reach": [(-.026,.025,-.048,.041,-.038,.068),(-.023,.13,-.065,.014,-.030,.047),
+              (-.020,.10,-.045,.002,-.015,.032)],
+    "Land": [(-.020,.10,-.045,.002,-.015,.032),(-.052,.13,-.028,0,-.025,.008),
+             (-.018,0,0,0,0,0)]
+}
+
+def action(name, frames):
+    pose = rig.pose.bones
+    for b in pose:
+        b.matrix_basis = Matrix.Identity(4)
+    clip = bpy.data.actions.new(name)
+    clip.use_fake_user = True
+    rig.animation_data_create().action = clip
+    for f in range(frames+1):
+        t = f/frames
+        wave = sin(tau*t)
+        y, z, pitch = 0, -.018, 0
+        if name == "Idle":
+            z += .0014*wave
+        elif name in ("Walk","Trot","Run"):
+            running = name == "Run"
+            z += (.009 if running else .0035)*cos((tau if running else 2*tau)*t)
+            pitch = (.14 if running else .020)*wave
+            if running: z -= .014
+        else:
+            keys = air_poses[name]
+            k = min(int(t*2),1)
+            u = (t*2-k)
+            u = u*u*(3-2*u)
+            z,pitch,fy,fz,hy,hz = (a+(b-a)*u for a,b in zip(keys[k], keys[k+1]))
+        move("CONTROLLER",y,z,f)
+        turn("pelvis",pitch,0,f)
+        flex = .11*wave if name=="Run" else 0
+        turn("Bone.001",-flex,0,f)
+        turn("Bone.002",.13-.60*pitch+flex*.55,0,f)
+        turn("Bone.004",-.11-.18*pitch, .035*wave if name=="Idle" else 0,f)
+        for i in range(1,6):
+            bend = (.14 if i<=3 else -.12) if name=="Idle" else (.022 if i<=3 else .035)
+            turn("tail"+str(i),bend+.026*sin(tau*t-i*.46),.045*sin(tau*t-i*.6),f)
+        for fore in (True,False):
+            for left in (True,False):
+                index = (0 if fore else 2)+(0 if left else 1)
+                if name == "Idle":
+                    dy,dz = 0,0
+                elif name in ("Walk","Trot","Run"):
+                    offsets,plant,step,lift = {
+                        "Walk": ((.23,.73,0,.5),.50,.150,.025),
+                        "Trot": ((0,.5,.52,.02),.22,.165,.039),
+                        "Run": ((.39,.51,.88,0),.19,.158,.061)
+                    }[name]
+                    dy,dz = stance_track((t+offsets[index])%1,plant,step,lift)
+                else:
+                    dy,dz = (fy,fz) if fore else (hy,hz)
+                ctrl = ("paw_control_" if fore else "leg3_control_")+("L" if left else "R")
+                move(ctrl,dy,dz,f)
+                turn(ctrl, min(.23,dz*2.8) if fore else -dz*2.6,0,f)
+    for fc in clip.fcurves:
+        for key in fc.keyframe_points: key.interpolation='LINEAR'
+    return clip
+
+clips = [action(n, 2*length) for n,length in
+         (("Idle",90),("Walk",25),("Trot",16),("Run",11),("Launch",4),("Flight",7),("Reach",7),("Land",6))]
+rig.animation_data.action = clips[0]
+scene.frame_start,scene.frame_end = 0,180
+scene.frame_set(0)
+# Pack the editable, textured rig. Remove unreferenced donor particle caches.
+bpy.ops.outliner.orphans_purge(do_recursive=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root/"source/store_cat.blend"), compress=True)
+for o in scene.objects: o.select_set(False)
+for o in (coat, eyes, whiskers, nose, rig): o.select_set(True)
+bpy.ops.export_scene.gltf(filepath=str(root/"game/store_cat.glb"), export_format="GLB",
+    use_selection=True, export_animation_mode='ACTIONS', export_anim_single_armature=True,
+    export_force_sampling=True, export_optimize_animation_size=False,
+    export_image_format='JPEG', export_jpeg_quality=92, export_yup=True)

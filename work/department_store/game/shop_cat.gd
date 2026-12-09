@@ -1,32 +1,85 @@
 extends Node3D
 
 const MODEL := preload("res://store_cat.glb")
-var legs: Array[Node3D] = []
-var tail: Node3D
-var head: Node3D
-var previous := Vector3.ZERO
-var stride := 0.0
-var gait := 0.0
-var idle := 0.0
+const LOOPING := [&"Idle", &"Walk", &"Trot", &"Run"]
+
+var player: AnimationPlayer
+var airborne := false
+var observed := false
+var motion := Vector3(0,0,1)
+var rig: Skeleton3D
+var foot_bones := PackedInt32Array()
+var contacts: Array[Decal] = []
+
 
 func _ready() -> void:
-	var model := MODEL.instantiate()
+	var model := MODEL.instantiate() as Node3D
 	add_child(model)
-	for part in ["ForeLeft","HindRight","ForeRight","HindLeft"]:
-		legs.append(model.find_child(part,true,false))
-	tail=model.find_child("RingTail",true,false)
-	head=model.find_child("CatHead",true,false)
-	previous=global_position
+	# The source faces Blender -Y. Put the trunk, not the tail, in the hitbox.
+	model.rotation.y = PI
+	model.scale = Vector3.ONE * 1.85
+	model.position.z = .145
+	player = model.find_child("AnimationPlayer",true,false) as AnimationPlayer
+	rig = model.find_child("Skeleton3D", true, false) as Skeleton3D
+	for name_ in [&"paw3_L",&"paw3_R",&"feet_L",&"feet_R"]:
+		foot_bones.append(rig.find_bone(name_))
+		contacts.append(make_contact(Vector3(.12,.055,.15)))
+	contacts.append(make_contact(Vector3(.38,.055,.76)))
+	contacts.back().modulate.a = .57
+	for clip in LOOPING:
+		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	player.play(&"Idle")
 
-func _process(delta: float) -> void:
-	var travel:=global_position-previous
-	previous=global_position
-	var distance:=Vector2(travel.x,travel.z).length()
-	var moving:=distance>.001 and distance<.85
-	gait=move_toward(gait,1.0 if moving else 0.0,delta*10)
-	if moving: stride=fmod(stride+distance*11,TAU)
-	idle=fmod(idle+delta*2.2,TAU)
-	for i in legs.size():
-		legs[i].rotation.x=sin(stride)*gait*(.48 if i<2 else -.48)
-	tail.rotation.z=.14*sin(idle)+.12*gait*sin(stride)
-	head.rotation.x=.048*gait*cos(stride*2)+.014*sin(idle)
+
+func make_contact(volume: Vector3) -> Decal:
+	var patch := Decal.new()
+	patch.texture_albedo = preload("res://cat_contact.tres")
+	patch.size = volume
+	patch.normal_fade = .8
+	patch.upper_fade = .15
+	patch.lower_fade = .15
+	add_child(patch)
+	return patch
+
+
+func _process(_delta: float) -> void:
+	# Small contact projections make weight legible in the shop's diffuse light.
+	# Each paw only darkens the supporting surface while it is planted.
+	for i in contacts.size():
+		var patch := contacts[i]
+		patch.visible = not airborne
+		if airborne or i>=foot_bones.size(): continue
+		var foot := to_local(rig.to_global(rig.get_bone_global_pose(foot_bones[i]).origin))
+		patch.position = Vector3(foot.x,0,foot.z-.019)
+		patch.modulate.a = clampf(1-(foot.y-.032)*17,0,1)
+
+
+func set_motion(speed: float, vertical: float, grounded: bool) -> void:
+	motion = Vector3(speed, vertical, 1 if grounded else 0)
+	var clip: StringName
+	var rate := 1.0
+	if not grounded:
+		if vertical > 4.8: clip = &"Launch"
+		elif vertical > -1.1: clip = &"Flight"
+		else: clip = &"Reach"
+	elif observed and airborne:
+		clip = &"Land"
+	elif player.current_animation == &"Land" and player.current_animation_position < .17:
+		clip = &"Land"
+	elif speed < .12:
+		clip = &"Idle"
+	elif speed < 1.55:
+		clip = &"Walk"
+		rate = clampf(speed / .666, .25, 2.35)
+	elif speed < 5.5:
+		clip = &"Trot"
+		rate = speed / 2.60
+	else:
+		clip = &"Run"
+		rate = speed / 4.20
+	# A completed reach holds its last pose until the body contacts a surface.
+	if player.assigned_animation != clip:
+		player.play(clip, .035 if clip in [&"Launch",&"Land"] else .065)
+	player.speed_scale = rate
+	observed = true
+	airborne = not grounded
