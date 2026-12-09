@@ -15,6 +15,7 @@ var checks := {}
 var filmed := false
 var closeup := false
 var counter_camera := Vector3.ZERO
+var showcase:=false
 
 func _initialize() -> void: call_deferred("run")
 
@@ -36,9 +37,9 @@ func step(axis: Vector2, sprint: bool=false) -> void:
 
 func update_camera() -> void:
 	if counter_camera!=Vector3.ZERO and not closeup:
-		camera.position=counter_camera+Vector3(2.45,1.16,1.0)
-		camera.look_at(counter_camera+Vector3(0,1.01,.82))
-		camera.fov=46
+		camera.position=counter_camera+(Vector3(2.95,1.53,1.37) if showcase else Vector3(2.45,1.16,1.0))
+		camera.look_at(counter_camera+Vector3(0,1.51 if showcase else 1.01,.82))
+		camera.fov=56 if showcase else 46
 		return
 	var focus: Vector3=actor.position+Vector3.UP*.29
 	camera.position=actor.position+(Vector3(.40,.51,-1.14).rotated(Vector3.UP,actor.facing) if closeup else Vector3(.69,.47,1.12))
@@ -51,6 +52,7 @@ func still(name_: String) -> void:
 func run() -> void:
 	var args:=OS.get_cmdline_user_args()
 	output=args[0]
+	showcase="--showcase" in args
 	frames=args[1]
 	DirAccess.make_dir_recursive_absolute(output)
 	DirAccess.make_dir_recursive_absolute(frames)
@@ -103,6 +105,14 @@ func run() -> void:
 	for i in 40: await step(Vector2.RIGHT)
 	for i in 34: await step(Vector2.RIGHT,true)
 	checks["floor locomotion travelled metres"]=actor.position.x>land_at.x-.8
+	if showcase:
+		var peak_bank:=0.0
+		for i in 60:
+			var axis:=Vector2.RIGHT.rotated(PI*clampf(float(i)/34,0,1))
+			await step(axis,true)
+			peak_bank=maxf(peak_bank,absf(actor.cat.expression.bank))
+		checks["bank and tail react to a running turn"]=peak_bank>.055
+		for i in 24: await step(Vector2.ZERO)
 	filmed=false
 	actor.position=Vector3(land_at.x,.01,6.35)
 	actor.facing=PI*.71
@@ -118,14 +128,16 @@ func run() -> void:
 	for i in 14: await step(Vector2.ZERO)
 	room.action("jump",0,0)
 	var peak:=0.0
-	for i in 82:
+	for i in (120 if showcase else 82):
+		if showcase and i==19: room.action("jump",0,0)
 		var toward_counter:=Vector2.UP if actor.position.z>land_at.z+.04 else Vector2.ZERO
 		await step(toward_counter)
 		peak=maxf(peak,actor.position.y)
 		if i==17: still("airborne")
-		if i==65: still("counter")
+		if i==(110 if showcase else 65): still("counter")
 	checks["cleared counter and landed"]=actor.is_on_floor() and absf(actor.position.y-land_at.y)<.035 and absf(actor.position.z-land_at.z)<.18
 	checks["jump above 1.3m"]=peak>1.3
+	if showcase: checks["second jump cleared 2.4 metres"]=peak>2.4
 	for clip in ["Idle","Walk","Trot","Run","Launch","Flight","Reach","Land"]:
 		checks[clip]=stages.has(clip)
 	var file:=FileAccess.open(output.path_join("motion.json"),FileAccess.WRITE)

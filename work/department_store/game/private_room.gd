@@ -4,7 +4,7 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_23"
+const VERSION := "department_store_lan_24"
 const HUNTER_JOBS := ["杀意感知","验货员","火力大师"]
 const HIDER_JOBS := ["伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]
 const MASTER_FRENZY := 45.0
@@ -555,6 +555,8 @@ func _physics_process(delta: float) -> void:
 			controllers[actor.peer_id].tick(self,actor,bot_map,delta)
 			if phase=="result": return
 		actor.simulate(delta,(phase!="hide" or not actor.hunter) and not offers.has(actor.peer_id))
+		if actor.cat:
+			actor.cat.set_attention(cat_clock(),actor.peer_id,actor.facing,actor.yaw,actor.pitch,delta)
 		if actor.hunter and actor.is_on_floor() and phase in ["seek","frenzy"]:
 			actor.stride_distance += Vector2(actor.step_motion.x,actor.step_motion.z).length()
 			if actor.stride_distance>=1.60:
@@ -588,6 +590,10 @@ func _physics_process(delta: float) -> void:
 				receive_frame.rpc_id(id,serial,phase,remaining,frame,recipient.used if recipient else false,recipient.copy_count if recipient else 0)
 
 
+func cat_clock() -> float:
+	return HIDING-remaining if phase=="hide" else HIDING+SEARCH+FRENZY-remaining
+
+
 @rpc("authority","call_remote","unreliable_ordered",1)
 func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill_used: bool,copy_count:=0) -> void:
 	if epoch!=serial or stage!=phase: return
@@ -619,6 +625,7 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 		if a.cat:
 			var motion: Vector3=data[15]
 			a.cat.set_motion(motion.x,motion.y,motion.z>0)
+			a.cat.set_attention(cat_clock(),id,a.rotation.y,a.yaw,a.pitch,.05)
 		if id==multiplayer.get_unique_id():
 			a.used=skill_used
 			a.copy_count=copy_count

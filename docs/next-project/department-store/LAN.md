@@ -1,8 +1,18 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 23](../../../outputs/山城百货-局域网试玩-23.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 24](../../../outputs/山城百货-局域网试玩-24.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 24 · 小猫的眼神和步态
+
+在大厅选「创建房间」，点「用 AI 补到 3 人」，将首轮职业选为「躲猫猫专家」。站定后缓慢向两侧转动视角，可以看见眼球先转、头颈随后跟上。两耳有轻微错开的转动，闭眼时上下眼睑与眼眶周围的毛皮一起运动。眼睛沿用 Fripouille 原来的虹膜纹理，角膜在店内灯光下可见高光。[实机短片](../../../work/department_store/qa/cat24_release/cat-in-store.mp4) · [旧版同机位](../../../work/department_store/qa/cat24_before/portrait.jpg) · [新版同机位](../../../work/department_store/qa/cat24_release/cat_expression/portrait.jpg)
+
+慢走时左右交替移重，疾跑时肩胛前送、脊背屈伸，急转时尾巴滞后摆动。步频按当前 70% 体型计算。用 Blender 重开两版源文件，在直线匀速、每只爪着地中段取样。脚掌后移速度与角色前进速度之间的相对误差，中位数从三种步态各约 30% 降到各低于 0.1%。[试玩 23 脚掌测量](../../../work/department_store/qa/cat24_before/pads.json) · [试玩 24 脚掌测量](../../../work/department_store/qa/cat24_release/pads.json)
+
+Windows 成包内用正常职业入场，从过道加速、折返、二段跳，落到 0.94 米高的玻璃柜面。同机三个独立联机进程中，由藏方客机控制小猫，房主和抓捕者都观察到了两个方向的视线、完整闭眼和起跳至落地。第一版眼睑沿用眼窝的法线纹理，闭眼时出现亮条。换成毛皮色后，补了眼眶收拢，消除了固定的圆边。[转弯与落柜记录](../../../work/department_store/qa/cat24_release/turn-and-leap/motion.json) · [抓捕者观察记录](../../../work/department_store/qa/cat24_release_network/three.json) · [眼睑初稿](../../../work/department_store/qa/cat24_lid_study/socket-texture.jpg) · [成包闭眼近景](../../../work/department_store/qa/cat24_release/cat_expression/blink.jpg)
 
 ## 试玩 23 · 茶庄迎客与霰弹搜捕
+
+[Windows x64 试玩 23 归档](../../../outputs/山城百货-局域网试玩-23.zip)
 
 二楼西茶庄的茶柜、样品架、供水台、卡座和随局移动的货品一起转过 180°。从主楼梯上来可以看到茶柜的陈列面，绕到柜台另一侧仍能进入卡座。三楼钟表工作间进深从 2.73 米增加到 8.03 米，正门宽 2.35 米，两侧保留横穿通道。已在两种陈设下分别从楼梯走进茶庄，穿过工作间，并走完两次全楼巡检。[楼梯口看茶庄](../../../work/department_store/qa/hunt23_floor_1210/tea-landing.jpg) · [工作间入口](../../../work/department_store/qa/hunt23_floor_1205/workshop-door.jpg) · [分桌路线](../../../work/department_store/qa/hunt23_floor_1205/whole-building.json) · [拼桌路线](../../../work/department_store/qa/hunt23_floor_1210/whole-building.json)
 
