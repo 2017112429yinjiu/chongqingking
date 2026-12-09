@@ -926,8 +926,9 @@ for dx,dy in ((-.31,.22),(.43,.12)):
 fixtures = []
 for level in (0,4.2,8.4):
     item("Strip lights "+str(level))
-    for x in range(-28,32,8):
-        for z in (-7.8,-.65,6.0):
+    for grid_x in range(-28,32,8):
+        for z in (-7.8,-1.78 if level==8.4 else -.65,6.0):
+            x={-12:-13.3,12:13.1}.get(grid_x,grid_x) if level==8.4 and z==6.0 else grid_x
             if not level and -20<x<10 and z>2:
                 continue
             y=level+3.63

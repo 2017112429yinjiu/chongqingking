@@ -331,6 +331,68 @@ func service_rooms(photos: bool) -> void:
 		root.get_texture().get_image().save_jpg(output.path_join("stationery.jpg"),.93)
 
 
+func shop_photo(label: String, target: Vector3) -> void:
+	var eye: Camera3D=player.get_node("Eye")
+	var saved:=eye.transform
+	eye.look_at(target)
+	await process_frame
+	eye.force_update_transform()
+	for i in 4: RenderingServer.force_draw()
+	if root.get_texture().get_image().save_jpg(output.path_join(label+".jpg"),.93) != OK:
+		failed=true
+	eye.transform=saved
+
+
+func sales_floor(photos: bool, reference: bool) -> void:
+	var f:=8.4
+	for west in [true,false]:
+		var x: float=-25 if west else 24
+		player.position=Vector3(x-1.125,4.225,-1.6)
+		player.velocity=Vector3.ZERO
+		player.reset_physics_interpolation()
+		for tick in 6: await physics_frame
+		await traverse("ascend "+("main" if west else "service")+" stair",[
+			Vector3(x-1.125,6.3,-7.94),Vector3(x+1.125,6.3,-7.94),Vector3(x+1.125,f,-1.6)])
+		if photos:
+			await shop_photo("west-landing" if west else "east-landing",
+				Vector3(-17.1,10.30,1.1) if west else Vector3(17.5,10.30,.2))
+		if west:
+			await traverse("clock shop from main stair",[
+				Vector3(-20.72,f,-1.6),Vector3(-20.72,f,2.38),Vector3(-20.72,f,4.25),Vector3(-16.80,f,4.25)])
+			if photos: await shop_photo("clock-counter",Vector3(-12.26,10.03,6.80))
+			await traverse("clock shop side exit",[Vector3(-10.75,f,4.25),Vector3(-10.75,f,-1.69)])
+			if photos: await shop_photo("bookshop-front",Vector3(-2.55,10.35,.9))
+			await traverse("bookshop entrance and side exit",[Vector3(-2.25,f,-1.69),
+				Vector3(-2.25,f,2.54),Vector3(-2.25,f,4.25),Vector3(10.32,f,4.25)])
+			if photos: await shop_photo("retail-cross-aisle",Vector3(3.2,9.8,4.67))
+			await traverse("stationery entrance and drafting counter",[Vector3(10.32,f,-1.69),
+				Vector3(.95,f,-1.69),Vector3(.95,f,-6.99),Vector3(.95,f,-7.25),Vector3(4.20,f,-7.25)])
+			if photos: await shop_photo("drafting-counter",Vector3(5.60,9.36,-8.86))
+			await traverse("stationery side exit",[Vector3(10.32,f,-7.25)])
+		else:
+			await traverse("travel shop from service stair",[
+				Vector3(20.30,f,-1.60),Vector3(20.30,f,2.43)])
+			if photos: await shop_photo("travel-counter",Vector3(17.22,9.55,6.33))
+			await traverse("travel shop side exit",[Vector3(20.30,f,4.25),Vector3(10.32,f,4.25)])
+	if reference: return
+	var bot_map:=preload("res://bot_map.gd").new()
+	bot_map.build(player.get_world_3d().direct_space_state,current_scene.get_node("RoundLayout"))
+	for start: Vector3 in [Vector3(-23.875,f,-1.60),Vector3(25.125,f,-1.60)]:
+		for counter: Vector3 in [Vector3(-16.8,f,4.25),Vector3(-2.25,f,4.25),
+				Vector3(20.3,f,4.25),Vector3(4.2,f,-7.25)]:
+			var path:=bot_map.route(start,counter)
+			check("AI from stair to shop counter",path.size()>1 and path[-1].distance_to(counter)<1.1,
+				{"stair":str(start),"counter":str(counter),"waypoints":path.size()})
+	# At standing height a merchandise aisle and its neighbour must be
+	# separated by masonry, including sections previously clear across the hall.
+	for shot in [[-13.0,-1.8,-13.0,2.1],[-3.9,-1.8,-3.9,2.1],[13.2,-1.8,13.2,2.1],
+			[2.95,-1.8,2.95,-4.0],[-13.4,2.30,-10.7,2.30],[8.5,1.80,10.4,1.80]]:
+		var a:=Vector3(shot[0],f+1.63,shot[1])
+		var b:=Vector3(shot[2],f+1.63,shot[3])
+		var surface:=ray(a,b)
+		check("eye-level shop wall "+str(shot),not surface.is_empty(),str(surface.get("position")))
+
+
 func run() -> void:
 	output = OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(output)
@@ -344,6 +406,12 @@ func run() -> void:
 		current_scene.get_node("HUD").hide()
 	for i in range(8):
 		await physics_frame
+	if "--sales-floor" in OS.get_cmdline_user_args():
+		await sales_floor(take_photos,"--reference" in OS.get_cmdline_user_args())
+		var report:=FileAccess.open(output.path_join("sales-floor.json"),FileAccess.WRITE)
+		report.store_string(JSON.stringify(checks,"  "))
+		quit(1 if failed else 0)
+		return
 	if "--service-rooms" in OS.get_cmdline_user_args():
 		await service_rooms(take_photos)
 		var report:=FileAccess.open(output.path_join("doorways.json"),FileAccess.WRITE)

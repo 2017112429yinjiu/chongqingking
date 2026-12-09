@@ -1,8 +1,20 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 18](../../../outputs/山城百货-局域网试玩-18.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 19](../../../outputs/山城百货-局域网试玩-19.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 19 · 三楼营业街
+
+从主楼梯上来，挂钟标出渝州钟表行的入口。后勤楼梯口的红色店招通向旅行箱包部。中段是隔着走廊的山城书社和文化用品部。四间店的墙都接到顶，正门朝向走廊，侧门连接店内横道。楼梯之间可以一直沿走廊走，也可以穿店从窗边绕行。原有阅览室、修表工作间和箱包整备间仍能进入。[两座楼梯改造前后的同视角](../../../work/department_store/qa/shops19_windows_1205/landings.jpg)
+
+钟表行的玻璃柜和挂钟墙围着维修柜台，书社在书岛间摆了双面新刊台。箱包部的软包、草帽和挎包架分布在展台两侧，文化用品部的绘图桌陈列纸卷和铅笔。首次核对发现书刊架嵌墙、阅览桌碰柱，已挪开。调整后复查 3,300 个候选陈设姿态，未检出超过 4 毫米的重叠冲突。[店内钟表柜](../../../work/department_store/qa/shops19_windows_1205/clock-counter.jpg) · [绘图柜](../../../work/department_store/qa/shops19_windows_1205/drafting-counter.jpg) · [货位检查](../../../work/department_store/qa/shops19_clearance/slots.json)
+
+解压后的 Windows 包分别以种子 1205、1210 从两座楼梯上楼，用实际行走控制进出四店，并检查六处视线遮挡。两个楼梯口到四家店柜台的八条 AI 路径均能连通。同一台电脑的三个独立联机客户端完成四轮，每轮核对了各端的实际陈设和结算。[1205 成包记录](../../../work/department_store/qa/shops19_windows_1205/sales-floor.json) · [1210 成包记录](../../../work/department_store/qa/shops19_windows_1210/sales-floor.json) · [四轮三端对照](../../../work/department_store/qa/shops19_windows_lan/comparison.json)
+
+另用成包的抓捕者走过两轮。第二轮从一楼走主楼梯上三楼，依次查看修表台、书社阅览桌、窗边盆栽和东侧打包台。两名藏方按测试指定的货位就位，一人扮盆栽，旁边有两盆真货，另一人扮矮凳，旁边有三张真凳。这次检查覆盖通行与陈设同步，辨认难度还要靠真人对局判断。[抓捕者逐站记录](../../../work/department_store/qa/shops19_hunter_windows/three_views.json) · [藏方货位](../../../work/department_store/qa/shops19_hunter_windows/answer.json)
 
 ## 试玩 18 · 搜捕与百货隔间
+
+[Windows x64 试玩 18 归档](../../../outputs/山城百货-局域网试玩-18.zip)
 
 主钟从 3:35 连续倒数。3:00 开门，剩余 0:30 切入火力全开，0:00 结算。正常空击扣 5 生命，命中立即抓获。出局者本轮只能观战。射手看到准星金色交叉和玩家名字，并听见确认铃。末段按住左键无限连贴，发射间隔由 1 秒缩短至 0.5 秒，空击免扣。双方按住 Shift 以 1.5 倍速度奔跑。抓捕者每 10 秒看到一次红色方位弧和中央文字。[规则实测](../../../work/department_store/qa/hunt18_rules/final.json) · [感知实机画面](../../../work/department_store/qa/hunt18_interface/seek.jpg)
 
