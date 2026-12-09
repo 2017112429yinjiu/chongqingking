@@ -53,6 +53,11 @@ func photo(name: String) -> void:
 	root.get_texture().get_image().save_jpg(out.path_join(name+".jpg"),.92)
 
 
+func select_job(job: String) -> void:
+	for i in room.ui.practice_role.item_count:
+		if room.ui.practice_role.get_item_metadata(i)==job: room.ui.practice_role.select(i)
+
+
 func run() -> void:
 	out=OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(out)
@@ -74,7 +79,7 @@ func run() -> void:
 	await click(room.ui.add_bot_button)
 	check("three seats unlock start",room.names.size()==3 and not room.ui.start_button.disabled and room.ui.practice_role.visible)
 	await photo("lobby")
-	room.ui.practice_role.select(2)
+	select_job("模型专家")
 	room.store.layout.start_round(1205)
 	seed(2211)
 	room.ui.start_button.pressed.emit()
@@ -82,7 +87,7 @@ func run() -> void:
 	var me=room.actors[1]
 	var picker=room.ui.picker
 	check("private cards shown to hider",picker.visible and room.own_cards.size()==2)
-	check("hider sees the round clock and preparation time",room.ui.clock_label.text=="03:35" and room.ui.situation.text.contains("35 秒"))
+	check("hider sees the round clock and preparation time",room.ui.clock_label.text=="04:45" and room.ui.situation.text.contains("45 秒"))
 	var seen: Array=room.own_cards.cards.duplicate()
 	await photo("choose")
 	for i in 3:
@@ -152,23 +157,21 @@ func run() -> void:
 	room.finish_round(false,"时间到")
 	await frames(4)
 	check("reveal clears spirit and opens scoreboard",not spirit.visible and room.ui.score.visible and not room.ui.controls_panel.visible)
-	check("score rows correspond to the three participants",room.ui.score_table.get_child_count()==24 and room.ui.next_round.text.contains("秒后"))
+	check("score rows correspond to the three participants",room.ui.score_table.get_child_count()==28 and room.ui.next_round.text.contains("秒后"))
 	await photo("score")
 	room.lobby_all("QA")
-	room.ui.practice_role.select(2)
+	select_job("模型专家")
 	room.start_match()
 	await frames(5)
 	check("new deal restores all redraws",room.own_cards.spent==[false,false,false])
 	var third: String=room.own_cards.cards[2]
 	await click(picker.models[2].get_viewport().get_parent())
 	check("mouse selects actual model",room.own_cards.is_empty() and room.actors[1].form==third)
-	for attempt in 16:
-		if room.job=="伪装师": break
-		room.lobby_all("QA")
-		room.ui.practice_role.select(2)
-		room.start_match()
-		await frames(5)
-		room.request_pick(0,false)
+	room.lobby_all("QA")
+	select_job("伪装师")
+	room.start_match()
+	await frames(5)
+	room.request_pick(0,false)
 	me=room.actors[1]
 	check("painter drawn in regular room",room.job=="伪装师")
 	me.position=origin
@@ -189,7 +192,7 @@ func run() -> void:
 	check("undo restores miniature base colour",me.strokes.is_empty() and me.figure.skin.albedo_texture==null and me.figure.skin.albedo_color==Color.AQUA)
 	await tap(KEY_P)
 	room.lobby_all("QA")
-	room.ui.practice_role.select(2)
+	select_job("模型专家")
 	room.start_match()
 	await frames(5)
 	var first: String=room.own_cards.cards[0]
@@ -209,13 +212,13 @@ func run() -> void:
 	await photo("waiting")
 	room.set_phase("seek",room.SEARCH+room.FRENZY)
 	await frames(4)
-	check("hunter sees the seek phase and miss cost",room.ui.reticle.visible and room.ui.phase_label.text=="搜捕倒计时" and room.ui.action_label.text.contains("扣 5"))
-	check("regular search also shows time through the finale",room.ui.clock_label.text=="03:00")
+	check("hunter sees the search reticle and shell supply",room.ui.reticle.visible and room.ui.phase_label.text=="搜捕倒计时" and room.ui.shells.visible and room.ui.equipment.text=="12 / 12")
+	check("regular search also shows time through the finale",room.ui.clock_label.text=="04:00")
 	room.sense(room.actors[1])
 	await photo("seek")
 	room.set_phase("frenzy",room.FRENZY)
 	await frames(4)
-	check("frenzy switches the shot instructions",room.ui.phase_label.text=="火力全开" and room.ui.action_label.text.contains("免扣"))
+	check("frenzy switches the shot instructions",room.ui.phase_label.text=="火力全开" and room.ui.shells.infinite and room.ui.reticle.frenzy)
 	await photo("frenzy")
 	await tap(KEY_ESCAPE)
 	check("menu covers shooting controls",room.view.paused and not room.ui.reticle.visible and not room.ui.controls_panel.visible)
@@ -235,7 +238,7 @@ func run() -> void:
 	var table_scroll: ScrollContainer=room.ui.score_table.get_parent()
 	table_scroll.scroll_vertical=1000
 	await frames(2)
-	check("all sixteen results are accessible",room.ui.score_table.get_child_count()==102 and table_scroll.scroll_vertical>0)
+	check("all sixteen results are accessible",room.ui.score_table.get_child_count()==119 and table_scroll.scroll_vertical>0)
 	await photo("full_score")
 	await click(room.ui.score_exit)
 	await click(room.ui.solo_button)

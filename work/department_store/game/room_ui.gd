@@ -60,7 +60,11 @@ var occupation := Label.new()
 var action_keys := HBoxContainer.new()
 var action_label := Label.new()
 var hint := Label.new()
-var reticle := Label.new()
+var reticle := preload("res://ui/scatter_sight.gd").new()
+var badge := preload("res://ui/occupation_badge.gd").new()
+var shells := preload("res://ui/shell_strip.gd").new()
+var equipment := Label.new()
+var health_fill := Art.box(Art.GOLD,Color.TRANSPARENT,0,0,0)
 var score := PanelContainer.new()
 var score_title := Label.new()
 var score_reason := Label.new()
@@ -269,7 +273,11 @@ func make_hud() -> void:
 	identity.offset_bottom = -20
 	identity.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var stats := VBoxContainer.new()
-	identity.add_child(stats)
+	var strip:=HBoxContainer.new()
+	identity.add_child(strip)
+	strip.add_theme_constant_override("separation",12)
+	strip.add_child(badge)
+	strip.add_child(stats)
 	var role_row := HBoxContainer.new()
 	stats.add_child(role_row)
 	role_row.add_theme_constant_override("separation",14)
@@ -281,9 +289,14 @@ func make_hud() -> void:
 	style_label(occupation,15,Art.MUTED)
 	stats.add_child(vitality)
 	vitality.show_percentage = false
-	vitality.custom_minimum_size = Vector2(178,6)
+	vitality.custom_minimum_size = Vector2(174,10)
 	vitality.add_theme_stylebox_override("background",Art.box(Color("#3e5248"),Color.TRANSPARENT,0,0,0))
-	vitality.add_theme_stylebox_override("fill",Art.box(Art.GOLD,Art.GOLD,0,0,0))
+	vitality.add_theme_stylebox_override("fill",health_fill)
+	var loadout:=HBoxContainer.new()
+	stats.add_child(loadout)
+	loadout.add_child(shells)
+	loadout.add_child(equipment)
+	style_label(equipment,14,Art.PAPER)
 	panel(controls_panel,Art.box(Art.PANEL,Color("#64796c"),14,9))
 	controls_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	controls_panel.offset_right = -24
@@ -298,11 +311,6 @@ func make_hud() -> void:
 	style_label(hint,17,Art.GOLD)
 	style_label(action_label,15,Art.MUTED)
 	add_child(reticle)
-	reticle.text="＋"
-	Art.center(reticle,Control.PRESET_CENTER)
-	style_label(reticle,20,Color.WHITE)
-	reticle.add_theme_constant_override("outline_size",3)
-	reticle.mouse_filter=Control.MOUSE_FILTER_IGNORE
 
 func actions(keys: Array, note: String) -> void:
 	action_label.text = note
@@ -340,7 +348,7 @@ func make_score() -> void:
 	col.add_child(scroll)
 	scroll.add_child(score_table)
 	score_table.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	score_table.columns=6
+	score_table.columns=7
 	score_table.add_theme_constant_override("h_separation",10)
 	score_table.add_theme_constant_override("v_separation",6)
 	reveals.add_theme_constant_override("separation",16)
@@ -397,7 +405,7 @@ func show_result(data: Dictionary, local_id: int) -> void:
 		c.queue_free()
 	var scroll := score_table.get_parent() as ScrollContainer
 	scroll.custom_minimum_size.y = clampf(30+data.lines.size()*30,60,182)
-	for h in ["玩家","职业","表现","胜方奖励","本轮","累计"]:
+	for h in ["玩家","职业","表现","口哨","胜方奖励","本轮","累计"]:
 		var heading := Art.label(score_table,h,15,Art.MUTED)
 		if h not in ["玩家","职业"]:
 			heading.custom_minimum_size.x=50
@@ -410,7 +418,7 @@ func show_result(data: Dictionary, local_id: int) -> void:
 		who.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		who.tooltip_text=row.name
 		Art.label(score_table,row.job,16,tint)
-		for value in [str(int(row.performance)),"+"+str(int(row.bonus)),str(int(row.points)),str(int(row.total))]:
+		for value in [str(int(row.performance)),"+"+str(int(row.get("whistle",0))),"+"+str(int(row.bonus)),str(int(row.points)),str(int(row.total))]:
 			var cell := Art.label(score_table,value,17,tint)
 			cell.add_theme_font_override("font",digits)
 			cell.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT

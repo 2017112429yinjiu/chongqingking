@@ -1,0 +1,63 @@
+[
+  {
+    "check": "up the public stair to tea",
+    "details": 3,
+    "ok": true
+  },
+  {
+    "check": "from landing to tea entry",
+    "details": 2,
+    "ok": true
+  },
+  {
+    "check": "counter to kettle and west seats outbound",
+    "details": {
+      "stopped": "(-31.05072, 4.199941, 5.880211)",
+      "wanted": "(-31.1, 4.2, 8.3)"
+    },
+    "ok": false
+  },
+  {
+    "check": "counter to kettle and west seats return",
+    "details": {
+      "stopped": "(-24.24594, 4.200944, 1.912117)",
+      "wanted": "(-21.15, 4.2, 1.1)"
+    },
+    "ok": false
+  },
+  {
+    "check": "tea tables joined or dispersed",
+    "details": {
+      "centres_m": [
+        4.63789844512939,
+        4.70038366317749
+      ],
+      "joined": false
+    },
+    "ok": true
+  },
+  {
+    "check": "eight bamboo chairs face their tea table",
+    "details": {
+      "Tea service - Counter chair 1": 1.0,
+      "Tea service - Counter chair 2": 1.0,
+      "Tea service - West booth chair 1": 1.0,
+      "Tea service - West booth chair 2": 1.0,
+      "Tea service - Window east chair 1": 1.0,
+      "Tea service - Window east chair 2": 1.0,
+      "Tea service - Window west chair 1": 1.0,
+      "Tea service - Window west chair 2": 1.0
+    },
+    "ok": true
+  },
+  {
+    "check": "through enlarged workshop to rear clock cases",
+    "details": 5,
+    "ok": true
+  },
+  {
+    "check": "both side openings",
+    "details": 3,
+    "ok": true
+  }
+]

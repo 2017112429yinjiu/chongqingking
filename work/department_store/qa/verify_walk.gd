@@ -188,11 +188,11 @@ func walk_tea_service(west: bool, origin: Vector3) -> void:
 	var joined: bool = current_scene.layout.arrangement_index(current_scene.layout.round_seed)==1
 	var route: Array
 	if west:
-		route=[Vector3(-21.15,4.2,1.1),Vector3(-23.18,4.2,1.38),Vector3(-27.4,4.2,1.38),
-			Vector3(-21.15,4.2,1.1),Vector3(-21.6,4.2,5.6),Vector3(-25.78,4.2,5.6),
-			Vector3(-25.78,4.2,5.34),Vector3(-25.78,4.2,5.6),Vector3(-29.25,4.2,5.60),
-			Vector3(-29.66,4.2,7.52),Vector3(-29.66,4.2,8.65),Vector3(-29.2,4.2,10.65),
-			Vector3(-22.35,4.2,10.65),Vector3(-22.68,4.2,8.50),Vector3(-21.6,4.2,5.6),Vector3(-21.15,4.2,1.1)]
+		route=[Vector3(-21.15,4.2,1.1),Vector3(-21.82,4.2,-1.42),Vector3(-25.55,4.2,-1.42),
+			Vector3(-25.55,4.2,4.08),Vector3(-29.25,4.2,4.08),Vector3(-31.10,4.2,4.08),
+			Vector3(-21.72,4.2,4.08),Vector3(-21.72,4.2,8.30),Vector3(-31.10,4.2,8.30),
+			Vector3(-21.72,4.2,8.30),Vector3(-21.72,4.2,4.08),Vector3(-21.72,4.2,1.10),
+			Vector3(-21.82,4.2,-1.42),Vector3(-21.15,4.2,1.1)]
 	else:
 		route=[Vector3(11.5,4.2,-2.12),Vector3(16.15,4.2,-2.12),Vector3(19.99,4.2,-2.12),
 			Vector3(19.99,4.2,-4.43)]
@@ -293,7 +293,7 @@ func service_rooms(photos: bool) -> void:
 		["tea",Vector3(-7.15,4.2,-7.12),-1,Vector3(-7,4.97,-9)],
 		["reading",Vector3(-26,8.4,1.20),1,Vector3(-28.0,9.64,5.91)],
 		["travel",Vector3(29.51,8.4,-3.20),-1,Vector3(30.03,9.02,-9.68)],
-		["clock",Vector3(-17.72,8.4,-9.02),-1,Vector3(-15.7,9.84,-10.92)]]:
+		["clock",Vector3(-17.72,8.4,-3.72),-1,Vector3(-15.7,9.84,-10.92)]]:
 		var opening: Vector3 = door[1]
 		var inside_dir := Vector3.BACK*float(door[2])
 		var outside := opening-inside_dir*1.15
@@ -406,6 +406,26 @@ func run() -> void:
 		current_scene.get_node("HUD").hide()
 	for i in range(8):
 		await physics_frame
+	if "--tea-workroom" in OS.get_cmdline_user_args():
+		player.position=Vector3(-26.125,.02,-1.6)
+		player.velocity=Vector3.ZERO
+		for n in 8: await physics_frame
+		await traverse("up the public stair to tea",[Vector3(-26.125,2.10,-7.94),Vector3(-23.875,2.10,-7.94),Vector3(-23.875,4.2,-1.60)])
+		if take_photos: await shop_photo("tea-landing",Vector3(-28.9,5.36,7.23))
+		var entrance:=Vector3(-21.15,4.2,1.10)
+		await traverse("from landing to tea entry",[Vector3(-21.82,4.2,-1.42),entrance])
+		await walk_tea_service(true,entrance)
+		inspect_tea_seats()
+		player.position=Vector3(-17.72,8.42,-2.38)
+		for n in 8: await physics_frame
+		if take_photos: await shop_photo("workshop-door",Vector3(-16.2,9.7,-9.5))
+		await traverse("through enlarged workshop to rear clock cases",[Vector3(-17.72,8.4,-4.24),Vector3(-19.55,8.4,-4.24),Vector3(-19.55,8.4,-7.25),Vector3(-17.72,8.4,-7.25),Vector3(-17.72,8.4,-9.65)])
+		if take_photos: await shop_photo("workshop-interior",Vector3(-15.48,9.7,-4.0))
+		await traverse("both side openings",[Vector3(-17.72,8.4,-7.25),Vector3(-20.85,8.4,-7.25),Vector3(-10.85,8.4,-7.25)])
+		var report:=FileAccess.open(output.path_join("walk.json"),FileAccess.WRITE)
+		report.store_string(JSON.stringify(checks,"  "))
+		quit(1 if failed else 0)
+		return
 	if "--sales-floor" in OS.get_cmdline_user_args():
 		await sales_floor(take_photos,"--reference" in OS.get_cmdline_user_args())
 		var report:=FileAccess.open(output.path_join("sales-floor.json"),FileAccess.WRITE)
@@ -453,9 +473,7 @@ func run() -> void:
 				market.reverse()
 				await traverse("third floor circuit in reverse",market)
 				await walk_tea_service(true,target)
-				await traverse("tea bar and west booth loop", [Vector3(-21.15,4.2,1.1),
-					Vector3(-21.6,4.2,5.6),Vector3(-29.2,4.2,5.6),Vector3(-29.2,4.2,10.65),
-					Vector3(-22.35,4.2,10.65),Vector3(-21.6,4.2,5.6),Vector3(-21.15,4.2,1.1),target])
+
 			if layout_checks and side=="forward" and reached==19:
 				await walk_tea_service(false,target)
 				await traverse("window booth loop and service stair approach", [Vector3(11.5,4.2,-6.6),

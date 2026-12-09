@@ -9,8 +9,9 @@ var pitch := 0.0
 var send_clock := 0.0
 var marker_tool := Node3D.new()
 var feedback := preload("res://ui/hunt_feedback.gd").new()
-const TAGGER := preload("res://labeler.glb")
-const SOUNDS := [preload("res://sfx/tag.wav"),preload("res://sfx/step_l.ogg"),preload("res://sfx/step_r.ogg")]
+var gun:=preload("res://scattergun.glb").instantiate() as Node3D
+var mitt:=preload("res://sparring_mitt.glb").instantiate() as Node3D
+const SOUNDS := [preload("res://sfx/tag.wav"),preload("res://sfx/step_l.ogg"),preload("res://sfx/step_r.ogg"),preload("res://sfx/whistle.mp3"),preload("res://sfx/resist.ogg")]
 var hit_chime := AudioStreamPlayer.new()
 var recoil := 0.0
 var pause := PanelContainer.new()
@@ -48,7 +49,10 @@ func attach(owner_room: Node) -> void:
 	eye.fov = 72
 	eye.add_child(marker_tool)
 	marker_tool.position = Vector3(.22,-.18,-.42)
-	marker_tool.add_child(TAGGER.instantiate())
+	marker_tool.add_child(gun)
+	marker_tool.add_child(mitt)
+	mitt.position=Vector3(-.015,-.012,.14)
+	mitt.hide()
 	room.ui.add_child(feedback)
 	room.ui.add_child(audit_overlay)
 	audit_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -222,6 +226,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if paused: return
 	if picking(): return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode==KEY_T:
+			room.action("whistle",yaw,pitch)
+			return
 		if event.physical_keycode==KEY_Q:
 			if spirit.visible: spirit.hide()
 			else: spirit.enter(eye,me)
@@ -263,6 +270,7 @@ func _process(delta: float) -> void:
 	if not room: return
 	if room.phase in ["lobby","offline","result"]:
 		audit_overlay.hide()
+		room.ui.reticle.update_sight(false,false,false)
 		if room.phase=="result":
 			if not room.hosted: room.remaining=maxf(0,room.remaining-delta)
 			room.ui.next_round.text="%d 秒后%s" % [maxi(0,ceili(room.remaining)),"返回房间" if room.round_no==4 else "重抽身份和职业"]
@@ -301,9 +309,14 @@ func _process(delta: float) -> void:
 			preview_clock=.10
 		audit_overlay.queue_redraw()
 	room.ui.show_game(blind,aiming,paused)
-	marker_tool.visible = aiming
+	var infinite:bool=aiming and room.in_frenzy(room.job)
+	var punching:bool=aiming and me!=null and me.ammo==0 and not infinite
+	room.ui.reticle.update_sight(aiming and not paused,infinite,punching)
+	gun.visible=not punching
+	mitt.visible=punching
+	marker_tool.visible = aiming and not paused
 	recoil = move_toward(recoil,0,delta*7)
-	marker_tool.position.z = -.42+.038*recoil
+	marker_tool.position.z = -.42+(-.15 if punching else .055)*recoil
 	marker_tool.rotation = Vector3(.12*recoil,.10,-.065)
 	var follow := me
 	if spectating:
@@ -313,6 +326,7 @@ func _process(delta: float) -> void:
 				follow=other
 				break
 	for a: Actor in room.actors.values():
+		if a.hunter and a.figure and a.figure.weapon: a.figure.weapon.visible=a.gun_out
 		if is_instance_valid(a.audit_lamp): a.audit_lamp.visible=a.hp>0 and a.audit_left>0
 		if room.hosted: a.smooth_host_pose(Engine.get_physics_interpolation_fraction())
 		a.visual.visible = not (a==follow and a.hunter)
@@ -356,20 +370,33 @@ func _process(delta: float) -> void:
 		ui.situation.text = "场上存活　抓捕 %d　/　躲藏 %d" % [hunters,hiders]
 	if room.phase=="seek" and not room.in_frenzy(room.job): ui.situation.text+="　｜　最后 45 秒个人火力全开" if room.job=="火力大师" else "　｜　最后 30 秒火力全开"
 	ui.wait_title.text = "货位同步中" if room.phase=="sync" else ("等待观战" if spectating else "值班室待命")
-	ui.wait_message.text = "所有人就绪后开始本轮" if room.phase=="sync" else ("值班室开门后开放观战" if spectating else "开门后用贴标器找出混在真货里的玩家")
+	ui.wait_message.text = "所有人就绪后开始本轮" if room.phase=="sync" else ("值班室开门后开放观战" if spectating else "开门后用霰弹枪搜捕混在货物中的玩家")
 	ui.role_label.text = "观战" if spectating else ("抓捕者" if room.own_hunter else "躲藏者")
 	ui.health_label.visible = me!=null and not spectating
 	ui.vitality.visible = ui.health_label.visible
 	if ui.health_label.visible:
 		ui.vitality.max_value = 100 if me.hunter else (120 if me.form=="cat" else 60)
 		ui.vitality.value = me.hp
-		ui.health_label.text = "生命 %d / %d" % [me.hp,int(ui.vitality.max_value)]
+		ui.health_fill.bg_color=Art.RED if me.hp<=ui.vitality.max_value*.34 else Color("#82c5a3")
+		ui.health_label.text = "♥  %d / %d" % [me.hp,int(ui.vitality.max_value)]
 	if spectating: ui.occupation.text = "跟随巡场员"
 	elif room.job=="杀意感知": ui.occupation.text = "杀意感知　·　每 10 秒提示方位"
 	elif room.job=="火力大师": ui.occupation.text = "火力大师　·　双倍射速"
 	elif room.job=="躲猫猫专家": ui.occupation.text = "躲猫猫专家　·　"+("可抵挡一枪" if me and me.hp>60 else "抵挡已用")
 	elif room.job=="复制专家": ui.occupation.text = "复制专家　·　剩余 %d / 2"% (2-me.copy_count if me else 2)
 	else: ui.occupation.text = room.job + ("　·　已使用" if me and me.used else "　·　本轮可用 1 次")
+	ui.badge.visible=me!=null and not spectating
+	if ui.badge.visible:
+		var passive:bool=room.job in ["杀意感知","躲猫猫专家","火力大师"]
+		var charges:=2-me.copy_count if room.job=="复制专家" else int(not me.used)
+		ui.badge.display(room.job,-1 if passive else charges,passive or charges>0)
+	ui.shells.visible=aiming
+	ui.equipment.visible=aiming or (me!=null and not spectating and room.phase in ["seek","frenzy"])
+	if aiming and me:
+		ui.shells.display(me.ammo,infinite)
+		ui.equipment.text="∞" if infinite else ("拳套" if punching else "%d / %d"%[me.ammo,Actor.SHELLS])
+	elif ui.equipment.visible and me:
+		ui.equipment.text="♪  %d 秒"%ceili(me.whistle_left) if me.whistle_left>0 else "♪  T  口哨  +5"
 	if picking():
 		ui.picker.assignment.text = "躲藏者　/　" + str(room.job)
 	if not blind and not picking() and not paused:
@@ -385,8 +412,8 @@ func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
 		return
 	if aiming:
 		var frenzy: bool = room.in_frenzy(room.job)
-		var keys:=["左键","按住连贴" if frenzy else "贴标","Shift","奔跑","Esc","菜单"]
-		var caption:="无限弹药　·　空击免扣　·　射速 ×%d"%(4 if room.job=="火力大师" else 2) if frenzy else "射程 15 米　·　空击扣 5 生命"
+		var keys:=["左键","连发" if frenzy else ("出拳" if me and me.ammo==0 else "开火"),"Shift","奔跑","Esc","菜单"]
+		var caption:="无限弹药　·　射速 ×%d"%(4 if room.job=="火力大师" else 2) if frenzy else ("拳击距离 2 米" if me and me.ammo==0 else "霰弹枪　·　8 丸散射")
 		if room.job=="验货员" and me and not me.used:
 			keys.append_array(["按住 F","抽检"])
 			caption="核对货单　%.1f 秒"%me.audit_left if me.audit_left>0 else "对准 6 米内同柜的 2–4 件同款货"
@@ -398,7 +425,7 @@ func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
 	if not me: return
 	var article: Dictionary = Actor.Catalog.ITEMS.get(me.form,{})
 	var form: String = article.get("title","百货小猫" if me.form=="cat" else "五分之一小人")
-	var keys := ["E","起身","Q","灵魂出窍"] if me.locked else ["E","落位","R","转向","空格","跳"]
+	var keys := ["E","起身","Q","灵魂出窍"] if me.locked else ["E","落位","R","转向","空格","二段跳"]
 	if me.may_paint(room.job): keys.append_array(["P","画身体"])
 	elif not me.used:
 		var skill: String={"伪装师":"缩小","逃生专家":"安全瞬移","复制专家":"原地复制","模型专家":"随机变形"}.get(room.job,"")
@@ -410,13 +437,13 @@ func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
 
 func sound(at: Vector3, cue: int, local: bool) -> void:
 	if cue<0 or cue>=SOUNDS.size(): return
-	if local and cue==0: recoil = 1
+	if local and cue in [0,4]: recoil = 1
 	var player := AudioStreamPlayer3D.new()
 	add_child(player)
 	player.global_position = at
 	player.stream = SOUNDS[cue]
-	player.unit_size = 3.0 if cue==0 else 2.0
-	player.max_distance = 26 if cue==0 else 16
+	player.unit_size = 7.0 if cue==3 else (3.0 if cue==0 else 2.0)
+	player.max_distance = 28 if cue==3 else (26 if cue==0 else 16)
 	player.volume_db = -1 if cue==0 else -5
 	player.finished.connect(player.queue_free)
 	player.play()

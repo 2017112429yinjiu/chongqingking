@@ -215,7 +215,7 @@ func play(delta: float) -> void:
 			click_fire()
 			record("late_miss",me.hp)
 		return
-	if me.hp==100 or room.round_no==2:
+	if me.ammo==me.SHELLS or room.round_no==2:
 		room.view.pitch=1.25
 		click_fire()
 	else:

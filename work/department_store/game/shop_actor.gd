@@ -5,6 +5,13 @@ var peer_id: int
 var form := ""
 var job := ""
 var hunter := false
+const SHELLS := 12
+const CAT_SIZE := .70
+var ammo := SHELLS
+var whistle_left := 0.0
+var whistle_points := 0
+var air_jump := false
+var gun_out := true
 var hp := 60
 var points := 0.0
 var survival := 0.0
@@ -100,8 +107,9 @@ func dress(kind: String, color: Color) -> void:
 		extent = Vector3(.64,1.72,.64)*factor
 	elif kind=="cat":
 		cat=ShopCat.new()
+		cat.scale=Vector3.ONE*CAT_SIZE
 		visual.add_child(cat)
-		extent=Vector3(.35,.62,.68)
+		extent=Vector3(.35,.62,.68)*CAT_SIZE
 		var shape:=BoxShape3D.new()
 		shape.size=extent
 		collider.shape=shape
@@ -133,6 +141,7 @@ func set_strokes(lines: Array) -> void:
 
 func simulate(delta: float, allowed: bool) -> void:
 	cooldown = maxf(0,cooldown-delta)
+	whistle_left=maxf(0,whistle_left-delta)
 	last_input += delta
 	if not allowed or hp<=0:
 		move_input = Vector2.ZERO
@@ -143,14 +152,16 @@ func simulate(delta: float, allowed: bool) -> void:
 		held = false
 	if not allowed or last_input>.65: sprinting = false
 	var axis := Vector3(move_input.x,0,move_input.y).rotated(Vector3.UP,yaw)
-	var speed := 4.1 if hunter else 3.55
+	var speed := 5.0 if hunter else 3.55
 	if form=="cat": speed *= 1.3
 	if sprinting: speed *= 1.5
 	if locked:
 		speed = 0
 	velocity.x = axis.x*speed
 	velocity.z = axis.z*speed
-	if jump and is_on_floor() and not locked and allowed:
+	if is_on_floor(): air_jump=true
+	if jump and (is_on_floor() or air_jump) and not locked and allowed:
+		if not is_on_floor(): air_jump=false
 		velocity.y = 5.4*sqrt(1.5) if form=="cat" else 5.4
 	else:
 		velocity.y = minf(velocity.y,0) if is_on_floor() else velocity.y-16*delta
@@ -186,6 +197,6 @@ func smooth_host_pose(fraction: float) -> void:
 
 
 func snapshot() -> Array:
-	var frame: Array=[peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left]
+	var frame: Array=[peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left,ammo,air_jump,whistle_left,whistle_points,gun_out]
 	if cat: frame.append(cat.motion)
 	return frame

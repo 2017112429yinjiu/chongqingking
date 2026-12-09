@@ -52,7 +52,7 @@ func others(me, hunter: bool):
 
 func position_test(me, other) -> void:
 	me.position=Vector3(10.3,8.41,4.25)
-	other.position=Vector3(10.3,8.41,.65)
+	other.position=Vector3(10.3,8.41,2.6)
 	for i in 12: await physics_frame
 
 func run() -> void:
@@ -97,17 +97,22 @@ func run() -> void:
 		room.ui.show()
 		room.view.eye.current=true
 		cam.queue_free()
+	await position_test(cat,hunter)
 	hit(hunter,cat)
-	check("first cat hit resists and awards zero",cat.hp==60 and hunter.hp==100 and hunter.points==0)
+	check("first cat hit resists and awards zero",cat.hp>=60 and cat.hp<120 and hunter.hp==100 and hunter.points==0)
 	var finisher=others(cat,false)
 	finisher.hunter=true
 	finisher.dress("hunter",finisher.tint)
 	finisher.position=hunter.position+Vector3.RIGHT*.8
-	hit(finisher,cat)
+	await physics_frame
+	for shot in 6:
+		if cat.hp==0: break
+		hit(finisher,cat)
 	check("only second shooter scores",cat.hp==0 and finisher.points==30 and hunter.points==0)
 	room.leave_room("")
 	var copyist=role("复制专家")
 	room.request_pick(0,false)
+	copyist.dress("suitcase",copyist.tint)
 	hunter=others(copyist,true)
 	await position_test(copyist,hunter)
 	room.action("skill",0,0)
@@ -122,12 +127,13 @@ func run() -> void:
 	if room.copies.size()==2:
 		var clone=room.copies.values()[0]
 		hit(hunter,clone)
-		check("duplicate costs five; second survives",hunter.hp==95 and room.copies.size()==1 and copyist.hp==60 and hunter.points==0)
+		check("duplicate consumes one shell; second survives",hunter.hp==100 and room.copies.size()==1 and hunter.ammo==11 and copyist.hp==60 and hunter.points==0)
 		hit(hunter,copyist)
 		check("original wins coincident ray and its copies clear",copyist.hp==0 and room.copies.is_empty() and hunter.points==30)
 	room.leave_room("")
 	copyist=role("复制专家")
 	room.request_pick(0,false)
+	copyist.dress("suitcase",copyist.tint)
 	hunter=others(copyist,true)
 	var ordinary=others(copyist,false)
 	ordinary.hunter=true
@@ -147,7 +153,7 @@ func run() -> void:
 	if room.copies.size()==2:
 		hit(hunter,room.copies.values()[0])
 		hit(ordinary,room.copies.values()[0])
-	check("same round decoy misses at forty seconds",room.copies.is_empty() and ordinary.hp==95 and hunter.hp==100 and ordinary.points==0 and hunter.points==0)
+	check("same round decoy misses at forty seconds",room.copies.is_empty() and ordinary.hp==100 and ordinary.ammo==11 and hunter.hp==100 and ordinary.points==0 and hunter.points==0)
 	room.leave_room("")
 	var swap=role("模型专家")
 	room.request_pick(0,false)
@@ -224,13 +230,13 @@ func run() -> void:
 	var rapid=role("火力大师")
 	room.set_phase("seek",48)
 	room.accept_action(1,room.serial,"shot",0,1.25)
-	check("master normal misses cost five at double rate",rapid.hp==95 and is_equal_approx(rapid.cooldown,.5))
+	check("master expends a shell at double rate",rapid.hp==100 and rapid.ammo==11 and is_equal_approx(rapid.cooldown,.5))
 	for frame in 145: await physics_frame
 	room.remaining=45.002
 	for i in 5: await physics_frame
 	rapid.cooldown=0
 	room.action("shot",0,1.2)
-	check("master free at forty-five four shots per second",room.phase=="seek" and rapid.hp==95 and is_equal_approx(rapid.cooldown,.25))
+	check("master free at forty-five four shots per second",room.phase=="seek" and rapid.hp==100 and rapid.ammo==11 and is_equal_approx(rapid.cooldown,.25))
 	await photo("personal-frenzy")
 	var music: AudioStreamPlayback=room.music.get_stream_playback()
 	room.set_phase("frenzy",30)

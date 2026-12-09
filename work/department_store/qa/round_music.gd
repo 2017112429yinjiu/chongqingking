@@ -36,7 +36,7 @@ func sample() -> void:
 		"hide":
 			check(track=="door_almost_open.mp3" and player.playing,"opening track")
 			if label=="three" and room.round_no==1:
-				check(pos>5.0 and absf(pos-(35.0-room.remaining))<.7,"mid-preparation join position")
+				check(pos>5.0 and absf(pos-(room.HIDING-room.remaining))<.7,"mid-preparation join position")
 				late_opening_heard=true
 			else: check(pos<2.0,"new round starts the opening from its beginning")
 		"seek":

@@ -4,15 +4,18 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_22"
+const VERSION := "department_store_lan_23"
 const HUNTER_JOBS := ["杀意感知","验货员","火力大师"]
 const HIDER_JOBS := ["伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]
 const MASTER_FRENZY := 45.0
 const Catalog = preload("res://disguise_catalog.gd")
-const HIDING := 35.0
+const HIDING := 45.0
 const PICK_TIME := 10.0
-const SEARCH := 150.0
+const SEARCH := 210.0
 const FRENZY := 30.0
+const WHISTLE_WAIT := 20.0
+const WHISTLE_BONUS := 5
+const PELLETS := 8
 const REVEAL := 10.0
 const LOBBY_MUSIC := preload("res://music/department_store_hunt.mp3")
 const OPENING_MUSIC := preload("res://music/door_almost_open.mp3")
@@ -562,7 +565,9 @@ func _physics_process(delta: float) -> void:
 					controllers[id].hear_footstep(self,actors[id],actor.position)
 		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
 		if actor.audit_left>0: tick_audit(actor,delta)
-		if actor.hunter and in_frenzy(actor.job) and actor.held: shoot(actor)
+		if actor.hunter:
+			actor.gun_out=actor.ammo>0 or in_frenzy(actor.job)
+			if in_frenzy(actor.job) and actor.held: shoot(actor)
 		if phase=="result": return
 	if phase in ["seek","frenzy"]:
 		sense_clock += delta
@@ -606,8 +611,13 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 		a.collision_layer = 2 if a.hp>0 else 0
 		a.locked = data[8]
 		a.audit_left=data[9]
+		a.ammo=data[10]
+		a.air_jump=data[11]
+		a.whistle_left=data[12]
+		a.whistle_points=data[13]
+		a.gun_out=data[14]
 		if a.cat:
-			var motion: Vector3=data[10]
+			var motion: Vector3=data[15]
 			a.cat.set_motion(motion.x,motion.y,motion.z>0)
 		if id==multiplayer.get_unique_id():
 			a.used=skill_used
@@ -663,6 +673,18 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 	match verb:
 		"shot": shoot(a)
 		"jump": a.jump = true
+		"whistle":
+			if a.hunter or phase=="hide" or a.whistle_left>0: return
+			a.whistle_left=WHISTLE_WAIT
+			a.whistle_points+=WHISTLE_BONUS
+			var at:=a.position+Vector3.UP*a.extent.y*.8
+			action_sound.rpc(serial,id,at,3)
+			action_sound(serial,id,at,3)
+			note(id,"口哨嘲讽  +%d"%WHISTLE_BONUS)
+			for bot_id: int in controllers:
+				var bot: Actor=actors[bot_id]
+				if bot.hunter and bot.hp>0 and bot.position.distance_to(at)<28:
+					controllers[bot_id].heard_whistle(bot,at)
 		"turn":
 			if not a.hunter and not a.locked: a.facing += PI/12
 		"settle":
@@ -907,51 +929,89 @@ func hunter_sound(epoch: int, id: int, at: Vector3, cue: int) -> void:
 		view.sound(at,cue,id==multiplayer.get_unique_id())
 
 
+@rpc("authority","reliable")
+func action_sound(epoch: int,id: int,at: Vector3,cue: int) -> void:
+	hunter_sound(epoch,id,at,cue)
+
+
+func pellet_damage(victim: Actor, at: Vector3) -> int:
+	var local:=victim.to_local(at)
+	var height:=local.y/victim.extent.y
+	if victim.form=="cat":
+		if -local.z>victim.extent.z*.23 and height>.53: return 12
+	elif height>=.75: return 12
+	return 5 if height<.30 else 8
+
+
 func shoot(a: Actor) -> void:
 	if not a.hunter or a.hp<=0 or a.cooldown>.0001 or phase not in ["seek","frenzy"]: return
 	var full:=in_frenzy(a.job)
-	a.cooldown = (.5 if full else 1.0)*(.5 if a.job=="火力大师" else 1.0)
-	play_hunter_sound(a,0)
-	var origin := a.position+Vector3.UP*1.63
-	var direction := Vector3.FORWARD.rotated(Vector3.RIGHT,a.pitch).rotated(Vector3.UP,a.yaw)
-	var to := origin+direction*15
-	var query := PhysicsRayQueryParameters3D.create(origin,to,7,[a.get_rid()])
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	var victim: Actor = hit.get("collider") as Actor
-	if victim and victim.collision_layer==4:
-		var copy:=victim
-		var owner_actor: Actor=actors.get(copy.peer_id)
-		victim=null
-		if owner_actor and owner_actor.form==copy.form:
-			query.collision_mask=3
-			var behind:=get_world_3d().direct_space_state.intersect_ray(query)
-			if behind.get("collider")==owner_actor and hit.position.distance_to(behind.position)<.005:
-				victim=owner_actor
-		if not victim:
-			var key: String=copies.find_key(copy)
-			remove_copy.rpc(serial,key)
-			erase_copy(key)
-	if not hit.is_empty() and not victim and not (hit.get("collider") is Actor):
-		tag_at.rpc(serial,hit.position,hit.normal)
-		tag_at(serial,hit.position,hit.normal)
-	if victim and not victim.hunter and victim.hp>0:
-		if victim.form=="cat" and victim.hp>60:
-			victim.hp=60
-			note(victim.peer_id,"抵挡已用　再中一枪将出局")
-			hunter_feedback(a.peer_id,"resist","命中小猫　·　抵挡已破")
-			return
-		last_sighting = reveal_data(victim,origin,direction,true)
-		victim.hp = 0
-		a.points += 30
-		a.captures += 1
-		note(victim.peer_id,"你已被抓获，本轮进入观战")
-		hunter_feedback(a.peer_id,"hit","已抓获　"+str(names.get(victim.peer_id,"躲藏者")))
-		eliminate(victim)
+	var melee:=a.ammo==0 and not full
+	var origin:=a.position+Vector3.UP*1.63
+	var aim:=Basis(Vector3.UP,a.yaw)*Basis(Vector3.RIGHT,a.pitch)
+	var direction:=aim*Vector3.FORWARD
+	var hits: Dictionary={}
+	var duplicates: Dictionary={}
+	if melee:
+		a.cooldown=.55
+		action_sound.rpc(serial,a.peer_id,origin,4)
+		action_sound(serial,a.peer_id,origin,4)
 	else:
-		if not full:
-			a.hp = maxi(0,a.hp-5)
-			note(a.peer_id,"空击 −5　生命 %d" % a.hp)
-		if a.hp==0: eliminate(a)
+		if not full: a.ammo-=1
+		a.cooldown=(.5 if full else 1.0)*(.5 if a.job=="火力大师" else 1.0)
+		play_hunter_sound(a,0)
+	a.gun_out=full or a.ammo>0
+	var space:=get_world_3d().direct_space_state
+	var twist:=randf()*TAU
+	for pellet in (1 if melee else PELLETS):
+		var ray:=direction
+		if pellet>0:
+			var angle:=twist+TAU*(pellet-1)/(PELLETS-1)
+			ray=aim*Vector3(.047*cos(angle),.047*sin(angle),-1).normalized()
+		var query:=PhysicsRayQueryParameters3D.create(origin,origin+ray*(2.05 if melee else 15.0),7,[a.get_rid()])
+		var hit:=space.intersect_ray(query)
+		if hit.is_empty(): continue
+		var victim:=hit.collider as Actor
+		if victim and victim.collision_layer==4:
+			var owner_actor: Actor=actors.get(victim.peer_id)
+			query.collision_mask=3
+			var behind:=space.intersect_ray(query)
+			if owner_actor and owner_actor.form==victim.form and behind.get("collider")==owner_actor and hit.position.distance_to(behind.position)<.005:
+				victim=owner_actor
+			else:
+				duplicates[copies.find_key(victim)]=true
+				continue
+		if victim and not victim.hunter and victim.hp>0:
+			var tally: Vector2i=hits.get(victim,Vector2i.ZERO)
+			hits[victim]=tally+Vector2i(1,20 if melee else pellet_damage(victim,hit.position))
+		elif pellet==0 and not victim and not melee:
+			tag_at.rpc(serial,hit.position,hit.normal)
+			tag_at(serial,hit.position,hit.normal)
+	for key: String in duplicates:
+		remove_copy.rpc(serial,key)
+		erase_copy(key)
+	var messages:=PackedStringArray()
+	var captured:=false
+	for victim: Actor in hits:
+		var tally: Vector2i=hits[victim]
+		var hp_before:=victim.hp
+		# Keep the cat's extra life: one shell cannot cross both health bands.
+		victim.hp=maxi(60 if victim.form=="cat" and hp_before>60 else 0,hp_before-tally.y)
+		var detail:="拳击" if melee else "%d 丸"%tally.x
+		messages.append("%s　%s %s  −%d"%["抓获" if victim.hp==0 else "命中",names.get(victim.peer_id,"躲藏者"),detail,hp_before-victim.hp])
+		if victim.hp>0:
+			note(victim.peer_id,"受击  −%d　剩余 %d"%[hp_before-victim.hp,victim.hp])
+			continue
+		last_sighting=reveal_data(victim,origin,direction,true)
+		a.points+=30
+		a.captures+=1
+		captured=true
+		note(victim.peer_id,"你已被抓获，本轮进入观战")
+		eliminate(victim)
+	if not messages.is_empty():
+		hunter_feedback(a.peer_id,"hit" if captured else "resist","　/　".join(messages))
+	elif not duplicates.is_empty(): note(a.peer_id,"击碎了复制体")
+	if not melee and not a.gun_out: note(a.peer_id,"弹药用尽　左键出拳")
 	check_victory()
 
 
@@ -981,9 +1041,10 @@ func finish_round(hunter_win: bool,reason: String) -> void:
 		if not a.hunter and a.hp>0 and reason=="抓捕者全部出局": performance=60
 		performance = clampf(performance,0,60)
 		var bonus := 40 if a.hunter==hunter_win else 0
-		totals[a.peer_id] += performance+bonus
+		var earned:=performance+bonus+a.whistle_points
+		totals[a.peer_id] += earned
 		lines.append({"id":a.peer_id,"name":names[a.peer_id],"hunter":a.hunter,"job":a.job,"hp":a.hp,
-			"performance":performance,"bonus":bonus,"points":performance+bonus,"total":totals[a.peer_id]})
+			"performance":performance,"bonus":bonus,"whistle":a.whistle_points,"points":earned,"total":totals[a.peer_id]})
 	lines.sort_custom(func(a,b): return a.total>b.total)
 	if last_sighting.is_empty():
 		for a: Actor in actors.values():

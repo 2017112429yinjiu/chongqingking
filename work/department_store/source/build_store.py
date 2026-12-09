@@ -1077,6 +1077,47 @@ for i in range(8):
     rehearsal.append(dict(zone="Glass counter %02d"%i,kind=("crate","basin","tin")[i%3],
         floor=0,rise=.94,approach=[0,1],footboard=True,slots=[[x,z] for x,y,z in pool["slots"]],
         members=[entry["name"] for entry in pool["members"]]))
+
+# Turn the entire west tea concession to greet the public stair. The layout
+# poses are relative to each mesh's home, so turn both home and slot together.
+def turn_tea_concession():
+    prefixes=("Store fitting - Gallery - tea merchant", "Store fitting - Window tea booth - West",
+              "Store fitting - Tea cake sample", "Store fitting - Copper kettle", "Window booth tea tray West",
+              "Tea service - Counter", "Tea service - West booth", "Tea service - Thermos",
+              "High entrance gift counter", "Disguise stock - High entrance gift", "Disguise stock - West tea")
+    def turn(x,z):
+        return round(-54.30-x,5),round(9.68-z,5)
+    for (_,name),(verts,_,_,_) in parts.items():
+        if name.startswith(prefixes):
+            for i,(x,minus_z,h) in enumerate(verts):
+                xx,zz=turn(x,-minus_z)
+                verts[i]=(xx,-zz,h)
+    for shape in collisions:
+        if shape[0].startswith(prefixes): shape[1],shape[3]=turn(shape[1],shape[3])
+    for pool in layout_pools.values():
+        moved_slots=set()
+        for i,member in enumerate(pool["members"]):
+            if not member["name"].startswith(prefixes): continue
+            home=member["home"]
+            home[0],home[2]=turn(home[0],home[2])
+            if "arrangements" in pool:
+                moved_slots.update(plan[i][0] for plan in pool["arrangements"])
+            else: moved_slots.update(range(len(pool["slots"])))
+        for i in moved_slots:
+            slot=pool["slots"][i]
+            slot[0],slot[2]=turn(slot[0],slot[2])
+    for bay in rehearsal:
+        if bay["members"][0].startswith(prefixes):
+            bay["slots"]=[list(turn(x,z)) for x,z in bay["slots"]]
+            bay["approach"]=[-v for v in bay["approach"]]
+    for signs in (tea_signs,furniture_signs):
+        for i,(name,(x,h,z),size,yaw) in enumerate(signs):
+            if -32<x<-22 and -1<z<11.5 and 4.2<h<8.4:
+                xx,zz=turn(x,z)
+                signs[i]=(name,(xx,h,zz),size,yaw+math.pi)
+
+turn_tea_concession()
+
 approaches={bay["members"][0]:bay["approach"] for bay in rehearsal}
 for pool in layout_pools.values():
     if "density" in pool:

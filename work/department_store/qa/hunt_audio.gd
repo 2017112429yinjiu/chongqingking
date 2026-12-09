@@ -61,7 +61,9 @@ func run() -> void:
 	report["shot"]={"peak":shot,"hp":actor.hp,"stream":events.back().stream if not events.is_empty() else ""}
 	await listen(.60)
 	var target=room.actors.values().filter(func(a): return not a.hunter)[0]
-	target.position=actor.position+Vector3.RIGHT*2
+	target.dress("suitcase",target.tint)
+	target.hp=60
+	target.position=actor.position+Vector3.RIGHT*1.5
 	await physics_frame
 	await physics_frame
 	var aim: Vector3=(target.position+Vector3.UP*target.extent.y*.5-actor.position-Vector3.UP*1.63).normalized()
@@ -73,7 +75,7 @@ func run() -> void:
 	await listen(.22)
 	var bell: float=await listen(.32)
 	report["capture"]={"bell_and_marker":personal,"bell_tail_peak":bell,"victim_hp":target.hp,"hunter_hp":actor.hp}
-	var ok: bool=report.footsteps.both_feet and feet>.005 and shot>.005 and report.shot.hp==95 and personal and bell>.001 and target.hp==0 and actor.hp==95
+	var ok: bool=report.footsteps.both_feet and feet>.005 and shot>.005 and report.shot.hp==100 and personal and bell>.001 and target.hp==0 and actor.hp==100
 	report["pass"]=ok
 	var file:=FileAccess.open(out.path_join("audio.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"  "))
