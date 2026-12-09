@@ -4,6 +4,7 @@ Run with Blender 4.3.2 in background mode. Provenance is in cat22/credits.json.
 import hashlib
 import json
 import struct
+import sys
 from math import cos, pi, sin, tau
 from pathlib import Path
 
@@ -12,6 +13,9 @@ import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / "source"))
+from cat_eyelids import EYE_X, EYE_Y, EYE_Z, build_lids
+
 credits = json.loads((root / "source/cat22/credits.json").read_text(encoding="utf-8-sig"))
 donor = root / "source/cat22" / credits["original"]
 raw = donor.read_bytes()
@@ -93,6 +97,13 @@ for foot,target in (("paw3_L","paw_control_L"),("paw3_R","paw_control_R"),
     handle.head,handle.tail=ankle.head.copy(),ankle.tail.copy()
     handle.roll=ankle.roll
     handle.use_deform=False
+for side,label in ((-1,"L"),(1,"R")):
+    for name,head,tail in (
+        ("Eye", (side*EYE_X,EYE_Y,EYE_Z),(side*EYE_X,EYE_Y-.021,EYE_Z)),
+        ("Ear", (side*.057,-.349,.502),(side*.080,-.376,.567))):
+        bone=arm.edit_bones.new(name+"_"+label)
+        bone.head, bone.tail = head, tail
+        bone.parent=arm.edit_bones["Head"]
 bpy.ops.object.mode_set(mode='OBJECT')
 for foot,target in (("paw3_L","paw_control_L"),("paw3_R","paw_control_R"),
                     ("feet_L","leg3_control_L"),("feet_R","leg3_control_R")):
@@ -145,18 +156,37 @@ for i,source in enumerate(gltf["meshes"]):
             if w: groups[j].add([v],float(w),'REPLACE')
     obj.modifiers.new("Original skin weights","ARMATURE").object=rig
     pieces.append(obj)
+# Preserve all donor weights except the parts newly articulated at the skull.
+for obj in pieces[:2]:
+    eye = obj==pieces[0]
+    controls = [obj.vertex_groups.new(name=("Eye_" if eye else "Ear_")+side) for side in ("L","R")]
+    for vert in obj.data.vertices:
+        x,y,z=vert.co
+        if eye:
+            weight=1.0
+        else:
+            tip=max(0,min(1,(z-.500)/.035))
+            outer=max(0,min(1,(abs(x)-.021)/.032))
+            rear=max(0,min(1,(y+.403)/.023))*max(0,min(1,(-.283-y)/.023))
+            weight=tip*tip*(3-2*tip)*outer*rear
+        if weight<=0: continue
+        for group_index, value in [(g.group,g.weight) for g in vert.groups]:
+            obj.vertex_groups[group_index].add([vert.index],value*(1-weight),'REPLACE')
+        controls[int(x>0)].add([vert.index],weight,'REPLACE')
+pieces.append(build_lids(rig,pieces[1]))
+
 def local_basis(bone):
     return (rig.matrix_world @ bone.bone.matrix_local).to_quaternion()
 
-def move(name, y, z, frame):
+def move(name, y, z, frame, x=0):
     b = rig.pose.bones[name]
-    b.location = local_basis(b).inverted() @ Vector((0,y,z))
+    b.location = local_basis(b).inverted() @ Vector((x,y,z))
     b.keyframe_insert("location", frame=frame, group=name)
 
-def turn(name, pitch, yaw, frame):
+def turn(name, pitch, yaw, frame, roll=0):
     b = rig.pose.bones[name]
     axis = local_basis(b)
-    rot = Quaternion((0,0,1),yaw) @ Quaternion((1,0,0),pitch)
+    rot = Quaternion((0,0,1),yaw) @ Quaternion((0,1,0),roll) @ Quaternion((1,0,0),pitch)
     b.rotation_mode = 'QUATERNION'
     b.rotation_quaternion = axis.inverted() @ rot @ axis
     b.keyframe_insert("rotation_quaternion", frame=frame, group=name)
@@ -172,75 +202,94 @@ def stance_track(phase, plant, step, lift):
 # Air clips do not translate the root. The authoritative character body
 # supplies the ballistic path; these values describe its changing silhouette.
 air_poses = {
-    # chest height, body pitch, front paw Y/Z offsets, hind paw Y/Z offsets
-    "Launch": [(-.028,.06,-.015,0,.015,0),(-.009,-.20,-.038,.049,.046,.002),
-               (-.023,-.11,-.045,.067,.043,.026)],
-    "Flight": [(-.023,-.11,-.045,.067,.043,.026),(-.027,-.055,-.025,.065,-.033,.080),
-               (-.026,.025,-.048,.041,-.038,.068)],
-    "Reach": [(-.026,.025,-.048,.041,-.038,.068),(-.023,.13,-.065,.014,-.030,.047),
-              (-.020,.10,-.045,.002,-.015,.032)],
-    "Land": [(-.020,.10,-.045,.002,-.015,.032),(-.052,.13,-.028,0,-.025,.008),
-             (-.015,0,0,0,0,0)]
+    "Launch": [(-.035,.04,-.020,.012,-.015,.015),(-.005,-.23,-.057,.095,.082,.004),
+               (-.016,-.18,-.075,.115,.115,.045)],
+    "Flight": [(-.016,-.18,-.075,.115,.115,.045),(-.035,-.07,-.033,.130,-.035,.125),
+               (-.026,.03,-.065,.085,-.089,.114)],
+    "Reach": [(-.026,.03,-.065,.085,-.089,.114),(-.014,.16,-.104,.025,-.065,.088),
+              (-.015,.12,-.086,.001,-.049,.063)],
+    "Land": [(-.015,.12,-.086,.001,-.049,.063),(-.070,.16,-.060,0,-.047,.023),
+             (-.019,.015,-.008,0,.009,0)]
+}
+
+# One cycle in model-space metres. Frequencies derive from stance distance,
+# contact fraction and the runtime scale. A gallop has separate leading feet.
+gaits = {
+    "Walk": ((.23,.73,0,.50),.58,.263,.053),
+    "Trot": ((0,.50,.52,.02),.20,.360,.095),
+    "Run":  ((.36,.51,.86,.99),.18,.401,.126)
 }
 
 def action(name, frames):
-    pose = rig.pose.bones
-    for b in pose:
-        b.matrix_basis = Matrix.Identity(4)
-    clip = bpy.data.actions.new(name)
-    clip.use_fake_user = True
-    rig.animation_data_create().action = clip
+    for bone in rig.pose.bones: bone.matrix_basis = Matrix.Identity(4)
+    clip=bpy.data.actions.new(name)
+    clip.use_fake_user=True
+    rig.animation_data_create().action=clip
     for f in range(frames+1):
-        t = f/frames
-        wave = sin(tau*t)
-        y, z, pitch = 0, -.015, 0
-        if name == "Idle":
-            z += .0014*wave
-        elif name in ("Walk","Trot","Run"):
-            running = name == "Run"
-            z += (.009 if running else .0035)*cos((tau if running else 2*tau)*t)
-            pitch = (.14 if running else .020)*wave
-            if running: z -= .014
+        t=f/frames
+        wave=sin(tau*t)
+        gallop=name=="Run"
+        z,pitch,roll,bend,spine=-.022,0,0,0,0
+        if name=="Idle":
+            z+=.0028*wave
+            roll=.010*cos(tau*t)
+            spine=.016*wave
+        elif name in gaits:
+            beat=cos(tau*t if gallop else 2*tau*t)
+            z+=(.022 if gallop else .008)*beat
+            pitch=(.19 if gallop else .034)*wave
+            spine=(.265 if gallop else .048)*sin(tau*t-.22)
+            roll=(.022 if gallop else .048)*wave
+            bend=(.024 if gallop else .05)*cos(tau*t)
+            if gallop: z-=.022
         else:
-            keys = air_poses[name]
-            k = min(int(t*2),1)
-            u = (t*2-k)
-            u = u*u*(3-2*u)
-            z,pitch,fy,fz,hy,hz = (a+(b-a)*u for a,b in zip(keys[k], keys[k+1]))
-        move("CONTROLLER",y,z,f)
-        turn("pelvis",pitch,0,f)
-        flex = .11*wave if name=="Run" else 0
-        turn("Spine",-flex,0,f)
-        turn("Neck",.13-.60*pitch+flex*.55,0,f)
-        turn("Head",-.11-.18*pitch, .035*wave if name=="Idle" else 0,f)
-        for i in range(1,6):
-            bend = (.14 if i<=3 else -.12) if name=="Idle" else (.022 if i<=3 else .035)
-            turn("tail"+str(i),bend+.026*sin(tau*t-i*.46),.045*sin(tau*t-i*.6),f)
+            keys=air_poses[name]
+            k=min(int(t*2),1)
+            u=t*2-k
+            u=u*u*(3-2*u)
+            z,pitch,fy,fz,hy,hz=(a+(b-a)*u for a,b in zip(keys[k],keys[k+1]))
+            spine=.09*sin(pi*t) if name in ("Flight","Land") else -.05*sin(pi*t)
+        move("CONTROLLER",0,z,f,.005*sin(tau*t) if name in gaits else .002*wave)
+        turn("pelvis",pitch,bend,f,roll)
+        turn("Spine",-spine,-bend*.75,f,-roll*.28)
+        turn("Chest",-.32*spine,-bend*.48,f,-roll*.45)
+        turn("Neck",.092-.56*pitch+.70*spine,0,f)
+        turn("Head",-.08-.24*pitch+.39*spine,.026*wave if name=="Idle" else 0,f)
+        for i in range(1,7):
+            base=(.21 if i<=3 else -.19) if name=="Idle" else (.025 if i<=3 else -.045)
+            trail=sin(tau*t-i*.48)
+            turn("tail"+str(i),base+(.062 if gallop else .034)*trail-.23*pitch,
+                 (.086 if name=="Idle" else .048)*sin(tau*t-i*.64),f)
         for fore in (True,False):
             for left in (True,False):
-                index = (0 if fore else 2)+(0 if left else 1)
-                if name == "Idle":
-                    dy,dz = 0,0
-                elif name in ("Walk","Trot","Run"):
-                    offsets,plant,step,lift = {
-                        "Walk": ((.23,.73,0,.5),.50,.275,.048),
-                        "Trot": ((0,.5,.52,.02),.22,.306,.074),
-                        "Run": ((.39,.51,.88,0),.19,.293,.108)
-                    }[name]
-                    dy,dz = stance_track((t+offsets[index])%1,plant,step,lift)
+                index=(0 if fore else 2)+(0 if left else 1)
+                side="L" if left else "R"
+                if name in gaits:
+                    offsets,plant,step,lift=gaits[name]
+                    phase=(t+offsets[index])%1
+                    dy,dz=stance_track(phase,plant,step,lift)
+                    toe=(.50 if fore else .62)*sin(tau*(phase-plant)/(1-plant)) if phase>plant else 0
+                elif name=="Idle":
+                    dy=(-.014 if left else .016) if fore else (.016 if left else -.011)
+                    dz,toe=0,0
                 else:
-                    dy,dz = (fy,fz) if fore else (hy,hz)
-                ctrl = ("paw_control_" if fore else "leg3_control_")+("L" if left else "R")
+                    dy,dz=(fy,fz) if fore else (hy,hz)
+                    dy+=.013*(1 if left else -1)
+                    toe=dz*(4.2 if fore else 3.2)
+                if fore:
+                    move("Shoulder_"+side,dy*(.25 if gallop else .16),dz*.11,f)
+                    turn("Shoulder_"+side,dy*.38,0,f)
+                ctrl=("paw_control_" if fore else "leg3_control_")+side
                 move(ctrl,dy,dz,f)
-                turn(ctrl, min(.23,dz*2.8) if fore else -dz*2.6,0,f)
+                turn(ctrl,toe,0,f)
     for fc in clip.fcurves:
         for key in fc.keyframe_points: key.interpolation='LINEAR'
     return clip
 
-clips = [action(n, 2*length) for n,length in
-         (("Idle",90),("Walk",25),("Trot",16),("Run",11),("Launch",4),("Flight",7),("Reach",7),("Land",6))]
+clips=[action(n,length) for n,length in
+       (("Idle",210),("Walk",52),("Trot",34),("Run",28),("Launch",10),("Flight",20),("Reach",22),("Land",16))]
 rig.animation_data.action = clips[0]
-scene.frame_start,scene.frame_end = 0,180
+scene.frame_start,scene.frame_end = 0,210
 scene.frame_set(0)
 # Pack the editable, textured rig. Remove the unused imported scene.
 bpy.ops.outliner.orphans_purge(do_recursive=True)

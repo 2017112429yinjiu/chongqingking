@@ -10,6 +10,9 @@ var jumped := false
 var sampled := false
 var previous := ""
 var sequence: Array=[]
+var max_blink:=0.0
+var gaze_left:=-1.0
+var gaze_right:=1.0
 
 func _initialize() -> void: call_deferred("run")
 
@@ -43,7 +46,7 @@ func run() -> void:
 	while Time.get_ticks_msec()<deadline:
 		await physics_frame
 		if label=="host" and room.phase=="lobby" and room.names.size()==3: fixture()
-		if label=="host" and room.phase=="hide" and room.remaining<34.25: room.set_phase("seek",180)
+		if label=="host" and room.phase=="hide" and room.remaining<44.25: room.set_phase("seek",room.SEARCH+room.FRENZY)
 		if room.phase!="seek": continue
 		if not started: started=Time.get_ticks_msec()
 		var age: float=(Time.get_ticks_msec()-started)*.001
@@ -51,7 +54,7 @@ func run() -> void:
 		var a=room.actors.get(id)
 		if not a or not a.cat: continue
 		if label=="two":
-			room.submit_move(Vector2.RIGHT if age>.65 and age<1.75 else Vector2.ZERO,0,0,false,true)
+			room.submit_move(Vector2.RIGHT if age>.65 and age<1.75 else Vector2.ZERO,-2.5 if age>3.7 else 0.0,0,false,true)
 			if age>1.19 and not jumped:
 				room.action("jump",0,0)
 				jumped=true
@@ -61,10 +64,14 @@ func run() -> void:
 			sequence.append(state)
 			previous=state
 		peak=maxf(peak,a.position.y)
-		if age>3 and not sampled:
-			var ok: bool=peak>1.30 and a.cat.rig.get_bone_count()==32 and a.hp==120
+		max_blink=maxf(max_blink,a.cat.lids.get_blend_shape_value(a.cat.closed_shape))
+		if age>2.2 and age<3.6: gaze_left=maxf(gaze_left,a.cat.expression.gaze.x)
+		if age>4.5: gaze_right=minf(gaze_right,a.cat.expression.gaze.x)
+		if age>8 and not sampled:
+			var ok: bool=peak>1.30 and a.cat.rig.find_bone("Eye_L")>=0 and a.cat.rig.find_bone("Ear_R")>=0 and a.hp==120
 			for key in ["Run","Launch","Flight","Reach","Land","Idle"]: ok=ok and observed.has(key)
-			var report={"ok":ok,"observer":label,"peer_cat":id,"sequence":sequence,"peak":peak,"health":a.hp}
+			ok=ok and max_blink>.65 and gaze_left>.05 and gaze_right<-.05
+			var report={"max_lid_closure":max_blink,"gaze":[gaze_left,gaze_right],"ok":ok,"observer":label,"peer_cat":id,"sequence":sequence,"peak":peak,"health":a.hp}
 			FileAccess.open(out.path_join(label+".json"),FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
 			sampled=true
 			if not ok: push_error(str(report)); quit(1); return
