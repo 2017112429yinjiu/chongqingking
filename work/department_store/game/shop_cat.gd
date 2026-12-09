@@ -15,10 +15,8 @@ var contacts: Array[Decal] = []
 func _ready() -> void:
 	var model := MODEL.instantiate() as Node3D
 	add_child(model)
-	# The source faces Blender -Y. Put the trunk, not the tail, in the hitbox.
+	# Fripouille is authored in metres, facing Blender -Y.
 	model.rotation.y = PI
-	model.scale = Vector3.ONE * 1.85
-	model.position.z = .145
 	player = model.find_child("AnimationPlayer",true,false) as AnimationPlayer
 	rig = model.find_child("Skeleton3D", true, false) as Skeleton3D
 	for name_ in [&"paw3_L",&"paw3_R",&"feet_L",&"feet_R"]:

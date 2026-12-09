@@ -41,7 +41,7 @@ func update_camera() -> void:
 		camera.fov=46
 		return
 	var focus: Vector3=actor.position+Vector3.UP*.29
-	camera.position=actor.position+(Vector3(.58,.46,-.98) if closeup else Vector3(.69,.47,1.12))
+	camera.position=actor.position+(Vector3(.40,.51,-1.14).rotated(Vector3.UP,actor.facing) if closeup else Vector3(.69,.47,1.12))
 	camera.look_at(focus)
 	camera.fov=38 if closeup else 47
 
@@ -75,6 +75,8 @@ func run() -> void:
 	camera.current=true
 	skeleton=actor.cat.find_child("Skeleton3D",true,false)
 	checks["weighted skeleton"]=skeleton!=null and skeleton.get_bone_count()>=24
+	var coat := actor.cat.find_child("Coat",true,false) as MeshInstance3D
+	checks["Fripouille coat and skin loaded"]=coat!=null and coat.skin!=null and coat.mesh.surface_get_material(0).resource_name=="SHD_frip"
 	checks["actual practice role"]=actor.job=="躲猫猫专家" and actor.form=="cat" and actor.hp==120
 	var land_at:=Vector3.ZERO
 	var area: String="counter_tops_02"
@@ -103,11 +105,12 @@ func run() -> void:
 	checks["floor locomotion travelled metres"]=actor.position.x>land_at.x-.8
 	filmed=false
 	actor.position=Vector3(land_at.x,.01,6.35)
-	actor.facing=0
+	actor.facing=PI*.71
 	closeup=true
 	for i in 18: await step(Vector2.ZERO)
 	update_camera()
 	still("portrait")
+	actor.facing=0
 	closeup=false
 	counter_camera=Vector3(land_at.x,0,land_at.z)
 	filmed=true

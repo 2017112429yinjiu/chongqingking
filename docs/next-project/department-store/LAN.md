@@ -1,12 +1,20 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 21](../../../outputs/山城百货-局域网试玩-21.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 22](../../../outputs/山城百货-局域网试玩-22.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 22 · Fripouille
+
+躲猫猫专家现在使用 Guillaume Bolis 照着自家猫制作的 Fripouille。游戏沿用原作的脸型、橘白被毛、眼睛、胡须和蒙皮权重。作者以 CC BY 4.0 发布，原作链接、下载指纹和适配说明随包附在 Cat-credits.json。首次导入时，眼球和胡须偏离面部。重新对齐三个部件的绑定坐标，并按实际爪底校准了站立高度。[实机近景](../../../work/department_store/qa/cat22_release/portrait.jpg) · [实机跑跳](../../../work/department_store/qa/cat22_release/cat-motion.mp4) · [模型来源与署名](../../../work/department_store/source/cat22/credits.json)
+
+解压版从大厅指定首轮职业后，检查了待机、慢走、小跑、疾跑、起跳、收腿、下落伸爪和落地八段动作。猫从一楼过道跳到 0.94 米高的柜面。同机三个 ENet 进程中，房主和抓捕者都看见客机小猫完整的跑跳过程。另用同一试玩包通过了 30 项职业检查，包括小猫第一枪存活、第二枪出局。[柜台落点](../../../work/department_store/qa/cat22_release/motion.json) · [抓捕者看到的动作](../../../work/department_store/qa/cat22_windows_network/three.json) · [职业回归](../../../work/department_store/qa/cat22_windows_roles/roles.json)
 
 ## 试玩 21 · 百货店里的短毛猫
 
+[Windows x64 试玩 21 归档](../../../outputs/山城百货-局域网试玩-21.zip)
+
 在「创建房间」用 AI 补到三人，展开首轮身份选择框，点「首轮职业 · 躲猫猫专家」。WASD 移动，Shift 疾跑，空格跳。小猫仍能抵挡第一枪。新模型按短毛家猫的比例制作，保留虎斑、白爪和胡须。身体和眼睛随柔性骨骼变形，步态按实际速度切换。腾空时先收爪，下落时前爪前伸，接触柜面后四肢屈曲承重。[实机跑跳短片](../../../work/department_store/qa/cat21_release/cat-motion.mp4) · [店内近景](../../../work/department_store/qa/cat21_release/portrait.jpg)
 
-模型和原始绑定来自 Paweł Wałasiewicz 的《Domestic cat, rigged》，按 BlenderKit Royalty Free 许可用于这款游戏。项目保留了可编辑的 Blender 源，重调被毛和虹膜，补做鼻镜和胡须，并制作待机、慢走、小跑、疾跑、起跳、收腿、下落伸爪和落地八段动作。[模型来源及授权](../../../work/department_store/source/cat21/credits.json) · [编辑源文件](../../../work/department_store/source/store_cat.blend)
+模型和原始绑定来自 Paweł Wałasiewicz 的《Domestic cat, rigged》，按 BlenderKit Royalty Free 许可用于这款游戏。项目保留了可编辑的 Blender 源，重调被毛和虹膜，补做鼻镜和胡须，并制作待机、慢走、小跑、疾跑、起跳、收腿、下落伸爪和落地八段动作。[模型来源及授权](../../../work/department_store/source/cat21/credits.json) · [试玩 21 编辑源文件](https://github.com/2017112429yinjiu/chongqingking/blob/a4fef37/work/department_store/source/store_cat.blend)
 
 解压后的试玩包在一楼使用实际移动和碰撞，从过道跳进玻璃柜的空货位。脚底最高约 1.42 米，落稳在 0.94 米高的柜面。同机三个独立 ENet 进程中，客机操控小猫，房主和抓捕者均看见起跑、收腿、伸爪及落地。职业回归检查的 30 项均通过。[柜台落点与逐帧爪位](../../../work/department_store/qa/cat21_release/motion.json) · [抓捕者客户端记录](../../../work/department_store/qa/cat21_windows_network/three.json) · [职业检查](../../../work/department_store/qa/cat21_windows_roles/roles.json)
 
