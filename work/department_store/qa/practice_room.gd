@@ -27,6 +27,19 @@ func fail(message: String) -> void:
 	quit(1)
 
 
+func finish_test() -> void:
+	# A fixed-fps simulation can reach the exit before the audio mixing thread
+	# has released its final footsteps and victory music.
+	room.queue_free()
+	await process_frame
+	await process_frame
+	var deadline:=Time.get_ticks_msec()+350
+	while Time.get_ticks_msec()<deadline:
+		OS.delay_msec(8)
+		await process_frame
+	quit(0)
+
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	out=args[0]
@@ -45,7 +58,7 @@ func run() -> void:
 			room.ui.add_bot_button.pressed.emit()
 			for i in 5: await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_jpg(out.path_join("lobby.jpg"),.9)
-			quit(0)
+			await finish_test()
 			return
 		if mode!="mixed":
 			room.ui.add_bot_button.pressed.emit()
@@ -109,9 +122,11 @@ func run() -> void:
 		if mode in ["hunt","hide"] and last_round==1:
 			if room.own_hunter!=(mode=="hunt"): return fail("Practice role override")
 			if max_walk.values().min()<3: return fail("Bot did not move")
-			if mode=="hunt" and settled.size()!=2: return fail("Both hiders must settle")
-			if mode=="hunt" and settled.values().any(func(s): return not s.matching_slot or s.phase!="hide"):
-				return fail("First-round hiders did not reach matching stock within preparation")
+			if mode=="hunt":
+				for id: int in room.controllers:
+					if room.actors[id].job=="躲猫猫专家": continue
+					if not settled.has(id) or not settled[id].matching_slot or settled[id].phase!="hide":
+						return fail("First-round prop hider did not reach matching stock within preparation")
 			if mode=="hide" and not tagged: return fail("AI hunter never searched with the tagger")
 		if last_round>=rounds_to_play:
 			if mode=="mixed":
@@ -120,5 +135,5 @@ func run() -> void:
 			if mode=="hunt":
 				while room.phase=="result": await physics_frame
 				if room.phase!="lobby" or room.names.size()!=3: return fail("Four-round return to room")
-			quit(0)
+			await finish_test()
 			return

@@ -45,7 +45,8 @@ func sample() -> void:
 		"frenzy":
 			var variant: int = room.dash_variant
 			var expected_track := ["final_four_note_dash.mp3","final_four_note_dash_alt.mp3"]
-			var expected_pos: float = [22.0,80.0][variant] + 30.0-room.remaining
+			var window: float=room.MASTER_FRENZY if room.early_started and room.job=="火力大师" else room.FRENZY
+			var expected_pos: float = room.DASH_STARTS[variant] + window-room.remaining
 			check(track==expected_track[variant] and absf(pos-expected_pos)<.6,"finale track and source position")
 			if first_dash<0: first_dash=variant
 			else: check(variant!=first_dash,"the two played finales must differ")

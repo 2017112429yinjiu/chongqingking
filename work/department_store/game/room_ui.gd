@@ -192,6 +192,9 @@ func make_menu() -> void:
 	for b in [add_bot_button,remove_bot_button]: b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	lobby.add_child(practice_role)
 	for s in ["首轮身份 · 随机","首轮身份 · 我来抓","首轮身份 · 我来躲"]: practice_role.add_item(s)
+	for role in ["杀意感知","验货员","火力大师","伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]:
+		practice_role.add_item("首轮职业 · "+role)
+		practice_role.set_item_metadata(practice_role.item_count-1,role)
 	start_button = button(lobby,"开始对局",func(): start_pressed.emit())
 	Art.primary(start_button)
 	leave_button = button(lobby,"离开房间",func(): leave_pressed.emit())

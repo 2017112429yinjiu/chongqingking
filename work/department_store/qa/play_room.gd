@@ -276,7 +276,7 @@ func run() -> void:
 			if saw_cancel and room.serial>=2 and room.phase=="hide":
 				record("rejoined",actual_layout())
 				await create_timer(1.0).timeout
-				quit()
+				await stop_room()
 				return
 		if label_name=="host" and room.phase=="lobby" and room.names.size()==3 and not started:
 			started=true
@@ -288,10 +288,17 @@ func run() -> void:
 			record("complete",true)
 			# Leave time for the other processes to receive the last transition.
 			await create_timer(1.0).timeout
-			quit()
+			await stop_room()
 			return
 	record("timeout",room.phase)
 	quit(1)
+
+
+func stop_room() -> void:
+	room.queue_free()
+	# Leave the mixer time to release the title music on the final lobby frame.
+	await create_timer(.45,true,false,true).timeout
+	quit()
 
 
 func room_message_cancelled() -> bool:
