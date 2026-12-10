@@ -1,8 +1,14 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 24](../../../outputs/山城百货-局域网试玩-24.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 25](../../../outputs/山城百货-局域网试玩-25.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 25 · 小猫提速
+
+躲猫猫专家的常速从 4.615 提至 5.538 米/秒，按住 Shift 疾跑从 6.9225 提至 8.307 米/秒，均提高 20%。常速时小跑，疾跑时切换为奔跑步态，步频随实际移速调整。[实机位移与落柜记录](../../../work/department_store/qa/cat25_release/motion.json)
 
 ## 试玩 24 · 小猫的眼神和步态
+
+[Windows x64 试玩 24 归档](../../../outputs/山城百货-局域网试玩-24.zip)
 
 在大厅选「创建房间」，点「用 AI 补到 3 人」，将首轮职业选为「躲猫猫专家」。站定后缓慢向两侧转动视角，可以看见眼球先转、头颈随后跟上。两耳有轻微错开的转动，闭眼时上下眼睑与眼眶周围的毛皮一起运动。眼睛沿用 Fripouille 原来的虹膜纹理，角膜在店内灯光下可见高光。[实机短片](../../../work/department_store/qa/cat24_release/cat-in-store.mp4) · [旧版同机位](../../../work/department_store/qa/cat24_before/portrait.jpg) · [新版同机位](../../../work/department_store/qa/cat24_release/cat_expression/portrait.jpg)
 

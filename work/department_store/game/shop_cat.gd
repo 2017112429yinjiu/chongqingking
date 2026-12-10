@@ -117,7 +117,7 @@ func set_motion(speed: float, vertical: float, grounded: bool) -> void:
 		clip = &"Idle"
 	elif speed < 1.55:
 		clip = &"Walk"
-	elif speed < 5.5:
+	elif speed < 6.6:
 		clip = &"Trot"
 	else:
 		clip = &"Run"
@@ -125,7 +125,7 @@ func set_motion(speed: float, vertical: float, grounded: bool) -> void:
 		var gait: Vector3=GAIT[clip]
 		# The stance paw must travel backwards at the actor's world speed.
 		var stride: float=scale.x*gait.x/gait.y
-		rate=clampf(speed*player.get_animation(clip).length/stride,.20,3.4)
+		rate=clampf(speed*player.get_animation(clip).length/stride,.20,4.25)
 	if player.assigned_animation != clip:
 		var previous:=player.assigned_animation
 		var phase: float=player.current_animation_position/player.current_animation_length if GAIT.has(previous) else 0.0
