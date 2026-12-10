@@ -87,7 +87,7 @@ func run() -> void:
 	var me=room.actors[1]
 	var picker=room.ui.picker
 	check("private cards shown to hider",picker.visible and room.own_cards.size()==2)
-	check("hider sees the round clock and preparation time",room.ui.clock_label.text=="04:45" and room.ui.situation.text.contains("45 秒"))
+	check("hider sees the round clock and preparation time",room.ui.clock_label.text=="00:45" and room.ui.situation.text.contains("45 秒"))
 	var seen: Array=room.own_cards.cards.duplicate()
 	await photo("choose")
 	for i in 3:
@@ -129,10 +129,10 @@ func run() -> void:
 	await tap(KEY_Q)
 	var spirit=room.view.spirit
 	check("settled body can detach",spirit.visible)
-	await tap(KEY_TAB)
+	await tap(KEY_V)
 	check("visits hunter first",spirit.visited==1)
 	await photo("spirit")
-	await tap(KEY_TAB)
+	await tap(KEY_V)
 	check("can inspect another participant",spirit.visited==2)
 	await key(KEY_SPACE)
 	await frames(140)
@@ -157,7 +157,7 @@ func run() -> void:
 	room.finish_round(false,"时间到")
 	await frames(4)
 	check("reveal clears spirit and opens scoreboard",not spirit.visible and room.ui.score.visible and not room.ui.controls_panel.visible)
-	check("score rows correspond to the three participants",room.ui.score_table.get_child_count()==28 and room.ui.next_round.text.contains("秒后"))
+	check("score rows correspond to the three participants",room.ui.score_table.get_child_count()==32 and room.ui.next_round.text.contains("秒后"))
 	await photo("score")
 	room.lobby_all("QA")
 	select_job("模型专家")
@@ -212,7 +212,7 @@ func run() -> void:
 	await photo("waiting")
 	room.set_phase("seek",room.SEARCH+room.FRENZY)
 	await frames(4)
-	check("hunter sees the search reticle and shell supply",room.ui.reticle.visible and room.ui.phase_label.text=="搜捕倒计时" and room.ui.shells.visible and room.ui.equipment.text=="12 / 12")
+	check("hunter sees the search reticle and shell supply",room.ui.reticle.visible and room.ui.phase_label.text=="搜捕倒计时" and room.ui.shells.visible and room.ui.equipment.text=="6  /  30")
 	check("regular search also shows time through the finale",room.ui.clock_label.text=="04:00")
 	room.sense(room.actors[1])
 	await photo("seek")
@@ -238,7 +238,10 @@ func run() -> void:
 	var table_scroll: ScrollContainer=room.ui.score_table.get_parent()
 	table_scroll.scroll_vertical=1000
 	await frames(2)
-	check("all sixteen results are accessible",room.ui.score_table.get_child_count()==119 and table_scroll.scroll_vertical>0)
+	check("all sixteen results are accessible",room.ui.score_table.get_child_count()==136 and table_scroll.scroll_vertical>0)
+	await key(KEY_TAB,true)
+	check("sixteen entries and four headings in live rank overlay",room.view.desk.board.visible and room.view.desk.table.get_child_count()==68)
+	await key(KEY_TAB,false)
 	await photo("full_score")
 	await click(room.ui.score_exit)
 	await click(room.ui.solo_button)

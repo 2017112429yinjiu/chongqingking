@@ -9,6 +9,15 @@ var opening:=false
 var heard:=false
 var spent:=false
 var empty:=false
+var reloaded:=false
+var hovered:=false
+var board_ok:=false
+var changed:=false
+var pose_seen:=false
+var painted:=false
+var applied:=false
+var original: String
+var height:=0.0
 var early:=false
 var global:=false
 var cat_peak:=0.0
@@ -28,7 +37,7 @@ func fixture() -> void:
 		var who: String=room.names[id]
 		var a=room.actors[id]
 		a.hunter=who=="three"
-		a.job={"two":"躲猫猫专家","host":"复制专家","three":"火力大师"}[who]
+		a.job={"two":"躲猫猫专家","host":"伪装师","three":"火力大师"}[who]
 		a.hp=100 if a.hunter else (120 if who=="two" else 60)
 		a.dress({"two":"cat","host":"stool","three":"hunter"}[who],a.tint)
 		a.position=Vector3(-7.2,.01,6.35) if who=="two" else Vector3(-11 if a.hunter else -14,.01,6.35)
@@ -61,7 +70,27 @@ func run() -> void:
 		job_at_start=room.job
 		opening=opening or room.remaining>238
 		var age: float=240-room.remaining
+		var mirror=room.actors.get(room.names.find_key("host"))
+		if mirror:
+			if original.is_empty(): original=mirror.form
+			if age>121 and mirror.form!=original and mirror.form!="mini": changed=true
+			if label=="host" and changed and age>130 and not applied:
+				room.action("skill",0,0)
+				room.action("settle",0,0)
+				room.action("pose",0,0)
+				room.paint(PackedVector2Array([Vector2(.1,.2),Vector2(.8,.6)]),Color.BROWN)
+				applied=true
+			if mirror.form=="mini" and mirror.pose!=0: pose_seen=true
+			if not mirror.strokes.is_empty(): painted=true
+		if room.standings.size()==3 and room.standings[0][3]>=room.standings[-1][3]: board_ok=true
+		if c.locked and c.position.y>1.5: hovered=true
 		if label=="two":
+			if pressed==2 and age>4.8:
+				room.action("settle",0,0)
+				pressed=3
+			if pressed==3 and age>8:
+				room.action("settle",0,0)
+				pressed=4
 			if (calls==0 and age>1) or (calls==1 and age>23):
 				room.action("whistle",0,0)
 				room.action("whistle",0,0)
@@ -69,13 +98,14 @@ func run() -> void:
 			if (pressed==0 and age>4) or (pressed==1 and age>4.32):
 				room.action("jump",0,0)
 				pressed+=1
-		if label=="three" and age>shot_at+1.5 and shots<12:
+		if label=="three" and age>shot_at+1.5 and shots<50:
 			room.action("shot",0,1.3)
 			shots+=1
 			shot_at=age
 		for node in room.view.get_children():
 			if node is AudioStreamPlayer3D and node.stream==room.view.SOUNDS[3] and node.max_distance==28: heard=true
-		spent=spent or (h.ammo>0 and h.ammo<12 and h.hp==100)
+		reloaded=reloaded or (h.reserve<30 and h.ammo>0 and room.remaining>46)
+		spent=spent or (h.ammo>0 and h.ammo<6 and h.hp==100)
 		empty=empty or (h.ammo==0 and not h.gun_out and room.remaining>46)
 		if room.phase=="seek" and room.remaining<44 and room.remaining>31:
 			early=early or (h.ammo==0 and h.gun_out)
@@ -93,10 +123,10 @@ func run() -> void:
 		transforms.append([item.object,body.global_position,roundi(body.rotation_degrees.y),body.visible,body.collision_layer])
 	var result:={"layout_sha256":JSON.stringify(transforms).sha256_text(),"observer":label,"role":job_at_start,"layout_seed":room.store.layout.round_seed,
 		"preparation":prep,"four_minute_search":opening,"positional_whistle":heard,"shells_used":spent,
-		"fists":empty,"master_recovers_weapon_at_45":early,"personal_speed_lines":gap_at_master,
+		"paint_visible":painted,"pose_visible":pose_seen,"synced_ranking":board_ok,"observed_hover":hovered,"midround_change":changed,"magazine_refill":reloaded,"fists":empty,"master_recovers_weapon_at_45":early,"personal_speed_lines":gap_at_master,
 		"global_frenzy":global,"observed_double_jump_height":cat_peak,"whistle_bonus":row.get("whistle",-1),
 		"total":row.get("points",-1),"timeout_hiders_win":room.last_summary.get("reason","")=="时间到"}
-	var ok: bool=prep and opening and heard and spent and empty and early and gap_at_master and global and cat_peak>2.1 and result.whistle_bonus==10 and result.total==110 and result.timeout_hiders_win
+	var ok: bool=painted and pose_seen and board_ok and reloaded and hovered and changed and prep and opening and heard and spent and empty and early and gap_at_master and global and cat_peak>2.1 and result.whistle_bonus==20 and result.total>=120 and result.timeout_hiders_win
 	result["ok"]=ok
 	FileAccess.open(out.path_join(label+".json"),FileAccess.WRITE).store_string(JSON.stringify(result,"  "))
 	if not ok: print("FAILED ",result)

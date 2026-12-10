@@ -53,7 +53,7 @@ func merchandise_patrol(n: int) -> void:
 	station(-16.4,f,3.75,"Mantel clock showcase",Vector3(-16.2,f+1.17,.52))
 	station(-20.8,f,3.75)
 	station(-20.8,f,-1.55)
-	station(-16.4,f,-1.55,"Watch repair collection table",Vector3(-16.9,f+1.16,-5.3))
+	station(-16.4,f,-1.55,"Watch repair collection table",Vector3(-16.9,f+1.16,-8.82))
 	station(-6.1,f,-1.55,"Literary browsing bin",Vector3(-6.1,f+.53,-3.70))
 	station(-10.65,f,-1.55)
 	station(-10.65,f,9.83)
@@ -103,7 +103,7 @@ func patrol(n: int) -> void:
 		station(-23.875,floor_y+2.10,-7.94)
 		station(-23.875,floor_y+4.20,-1.60)
 	var f:=8.4
-	station(-15.8,f,-1.6,"Watch repair collection table",Vector3(-15,f+1,-5.3))
+	station(-15.8,f,-1.6,"Watch repair collection table",Vector3(-15,f+1,-8.82))
 	station(-2.25,f,-1.6)
 	station(-2.25,f,4.25)
 	for x: float in [-5.18,2.70]:

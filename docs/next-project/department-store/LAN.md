@@ -1,8 +1,24 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 25](../../../outputs/山城百货-局域网试玩-25.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 26](../../../outputs/山城百货-局域网试玩-26.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 26 · 错柜搜捕
+
+每轮抽职会弹出九秒的职业图解，H 随时重看。按住 Tab 显示全员本轮和累计积分，同分并列，松开回到对局。出窍后按 V 切换观察对象。涂鸦师沿用伪装师身份，F 缩小，E 定身，P 打开画板。点击场景缩略图可取画笔色，姿势按钮在站立、蜷蹲和俯卧之间切换。[职业图解](../../../work/department_store/qa/market26_interface/hider-assignment.jpg) · [排名](../../../work/department_store/qa/market26_interface/ranking.jpg) · [画板](../../../work/department_store/qa/market26_interface/painter.jpg)
+
+抓方有 6 发在匣、30 发备弹，R 换弹用时 2 秒，打空自动装填。火力大师的 F 从备弹立即补满弹匣，冷却 18 秒。验货员一次成功抽检后的冷却为 12 秒，杀意感知每 10 秒自动提示。巡场员双手托枪，奔跑、射击和换弹时肩、肘、膝与枪的朝向一起变化。藏方在空中也能按 E 定身，再按 E 下落。[持枪](../../../work/department_store/qa/market26_interface/hunter-ready.jpg) · [换弹](../../../work/department_store/qa/market26_interface/reload.jpg)
+
+正式搜捕剩 2:08 提醒错柜，2:00 普通货品强制换形，优先尝试当前位置。小猫保留猫形，已经缩小的涂鸦师换姿势。双方在敌人 6 米内、垂直高差不超过 1.8 米且无遮挡时，每实际移动 4 米加 1 分。藏方每按一次 T 吹哨加 5 分，可以连续吹响。Windows 试玩包中，同机三个独立 ENet 进程从准备期走完四分钟搜捕和结算，核对了三端陈设、换弹、排名、姿势、绘画和悬停。[三人联机记录](../../../work/department_store/qa/market26_network/three.json) · [对局操作验证](../../../work/department_store/qa/market26_interface/interface.json)
+
+三楼六组双面书架按货区换上十二款印刷封面。文学书刊用短篇和诗集，画报与连环画用插图，练习本用格线和姓名栏。书脊、叠放和退书车也一起重做。钟表行窗边取件柜向西移了 1.70 米，柜长从 6.80 米缩到 5.92 米。窗边侧门扩大到 3.55 米，钟表工作间门宽增至 3.70 米，工作台向后移了 3.52 米，空出连接两侧门的横通道。两种种子下各实走了正门、工作间侧通道、取件柜端头和后排横通道。[文学书刊](../../../work/department_store/qa/market26_store/literature.jpg) · [旧版侧门](../../../work/department_store/qa/market26_before/pickup-door.jpg) · [新版侧门](../../../work/department_store/qa/market26_store/pickup-door.jpg) · [八条通行记录](../../../work/department_store/qa/market26_store/walk.json)
+
+在最终解压包里，种子 1205 和 1210 各跑通了 47 项全楼通行与碰撞检查，包括从两部楼梯正反向走通三楼。初次后移的工作台曾挡住横通道，已保留当时的失败记录。职业图解也避开了三张货卡的重抽按钮，并复测了点选、画板和 16 人积分榜。[布局 1205](../../../work/department_store/qa/market26_circuit_1205/walk.json) · [布局 1210](../../../work/department_store/qa/market26_circuit_1210/walk.json) · [工作台调整记录](../../../work/department_store/qa/market26_workbench_trial/circuit-1205.log) · [键鼠操作记录](../../../work/department_store/qa/market26_interface/controls.json)
+
+中场换形参考《逆战》躲猫猫的时空错乱，身体姿势与配色结合参考《MECCHA CHAMELEON》。山城百货采用自己的时点、职业限制、近身计分和货单式界面。[逆战玩法图解](https://jingyan.baidu.com/article/fdbd4277f100dcb89e3f480f.html) · [MECCHA CHAMELEON 开发者介绍](https://store.steampowered.com/app/4704690/MECCHA_CHAMELEON/)
 
 ## 试玩 25 · 小猫提速
+
+[Windows x64 试玩 25 归档](../../../outputs/山城百货-局域网试玩-25.zip)
 
 躲猫猫专家的常速从 4.615 提至 5.538 米/秒，按住 Shift 疾跑从 6.9225 提至 8.307 米/秒，均提高 20%。常速时小跑，疾跑时切换为奔跑步态，步频随实际移速调整。[实机位移与落柜记录](../../../work/department_store/qa/cat25_release/motion.json)
 

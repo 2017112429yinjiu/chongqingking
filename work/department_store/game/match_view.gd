@@ -3,6 +3,11 @@ extends Node3D
 const Actor = preload("res://shop_actor.gd")
 const Art = preload("res://ui/store_theme.gd")
 var room
+var desk:=preload("res://ui/round_desk.gd").new()
+var swatch_view:=TextureRect.new()
+var swatch_image: Image
+var grip_motion:=0.0
+var pose_button: Button
 var eye := Camera3D.new()
 var yaw := 0.0
 var pitch := 0.0
@@ -50,6 +55,12 @@ func attach(owner_room: Node) -> void:
 	eye.add_child(marker_tool)
 	marker_tool.position = Vector3(.22,-.18,-.42)
 	marker_tool.add_child(gun)
+	for side in [-1,1]:
+		var at:=Vector3(.016,-.052,.09) if side>0 else Vector3(-.033,-.041,-.17)
+		var elbow:=Vector3(.24,-.205,.24) if side>0 else Vector3(-.22,-.23,.10)
+		var sleeve:=Actor.Figure.rounded(gun,Color("#34534b"))
+		Actor.Figure.span(sleeve,elbow,at,.09,.088)
+		Actor.Figure.grip(gun,at,side*.25)
 	marker_tool.add_child(mitt)
 	mitt.position=Vector3(-.015,-.012,.14)
 	mitt.hide()
@@ -101,7 +112,20 @@ func attach(owner_room: Node) -> void:
 		for state in ["normal","hover","pressed"]: swatch.add_theme_stylebox_override(state,tile)
 		colors.add_child(swatch)
 		swatch.pressed.connect(func(): pad.pen=c; brush_colour.color=c)
-	paint_tools.add_child(pad)
+	var paper_row:=HBoxContainer.new()
+	paint_tools.add_child(paper_row)
+	paper_row.add_child(pad)
+	paper_row.add_child(swatch_view)
+	swatch_view.custom_minimum_size=Vector2(185,127)
+	swatch_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	swatch_view.stretch_mode=TextureRect.STRETCH_SCALE
+	swatch_view.tooltip_text="点击场景取画笔色"
+	swatch_view.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and swatch_image:
+			var uv: Vector2=(event.position/swatch_view.size).clamp(Vector2.ZERO,Vector2(.999,.999))
+			pad.pen=swatch_image.get_pixelv(Vector2i(uv*Vector2(swatch_image.get_size())))
+			brush_colour.color=pad.pen)
+	pose_button=room.ui.button(paint_tools,"切换姿势",func(): room.action("pose",yaw,pitch))
 	pad.custom_minimum_size=Vector2(260,127)
 	pad.completed.connect(func(points): room.paint(points,pad.pen))
 	paint_tools.add_child(brush_status)
@@ -114,6 +138,8 @@ func attach(owner_room: Node) -> void:
 	room.ui.button(edits,"撤销一笔",func(): room.action("undo",yaw,pitch))
 	room.ui.button(edits,"清除笔迹",func(): room.action("wipe",yaw,pitch))
 	room.ui.button(column,"离开房间",func(): room.leave_room("已离开房间"))
+	room.ui.add_child(desk)
+	desk.attach(room)
 	lobby_camera()
 
 
@@ -137,7 +163,12 @@ func menu(open: bool) -> void:
 	color_button.visible = a!=null and a.may_paint(room.job)
 	paint_tools.visible = color_button.visible
 	pause_title.text="身体画板" if color_button.visible else "房间菜单"
-	if open and color_button.visible: color_button.color=a.tint
+	if open and color_button.visible:
+		color_button.color=a.tint
+		if DisplayServer.get_name()!="headless":
+			swatch_image=get_viewport().get_texture().get_image()
+			swatch_image.resize(320,180,Image.INTERPOLATE_BILINEAR)
+			swatch_view.texture=ImageTexture.create_from_image(swatch_image)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open or picking() else Input.MOUSE_MODE_CAPTURED
 
 
@@ -153,6 +184,7 @@ func reset_round(initial_yaw: float) -> void:
 	pad.pen=pad.PALETTE[0]
 	brush_colour.color=pad.pen
 	room.ui.show_game(true,false)
+	desk.present(room.job)
 	marker_tool.hide()
 
 
@@ -233,7 +265,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if spirit.visible: spirit.hide()
 			else: spirit.enter(eye,me)
 			return
-		if event.physical_keycode==KEY_TAB and spirit.visible:
+		if event.physical_keycode==KEY_V and spirit.visible:
 			spirit.visit(eye,room)
 			get_viewport().set_input_as_handled()
 			return
@@ -248,7 +280,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		room.action("shot",yaw,pitch)
 	elif event is InputEventKey and event.pressed and not event.echo:
-		var keys := {KEY_E:"settle",KEY_R:"turn",KEY_F:"skill",KEY_SPACE:"jump"}
+		var keys := {KEY_E:"settle",KEY_R:"reload" if room.own_hunter else "turn",KEY_F:"skill",KEY_SPACE:"jump"}
 		if keys.has(event.physical_keycode): room.action(keys[event.physical_keycode],yaw,pitch)
 
 
@@ -295,13 +327,14 @@ func _process(delta: float) -> void:
 		pad.strokes = me.strokes
 		pad.queue_redraw()
 		pad.base=me.tint
+		pose_button.text="姿势　%s　 ›　点击切换"%["站立","蜷蹲","俯卧"][me.pose]
 		brush_status.text="左侧　　正面　　右侧　　·　%d / 48 笔" % me.strokes.size()
 		if me.hp<=0: menu(false)
 	if spirit.visible and (not me or not me.locked or me.hp<spirit.body_hp): spirit.hide()
 	var spectating: bool = room.job=="观战" or (me and me.hp<=0)
 	var blind: bool = room.phase=="sync" or ((room.own_hunter or spectating) and room.phase=="hide")
 	var aiming: bool = room.own_hunter and not spectating and not blind
-	audit_overlay.visible=aiming and not paused and room.job=="验货员" and me!=null and not me.used
+	audit_overlay.visible=aiming and not paused and room.job=="验货员" and me!=null and me.skill_left<=0
 	if audit_overlay.visible:
 		preview_clock-=delta
 		if preview_clock<=0:
@@ -310,14 +343,23 @@ func _process(delta: float) -> void:
 		audit_overlay.queue_redraw()
 	room.ui.show_game(blind,aiming,paused)
 	var infinite:bool=aiming and room.in_frenzy(room.job)
-	var punching:bool=aiming and me!=null and me.ammo==0 and not infinite
+	var punching:bool=aiming and me!=null and me.ammo+me.reserve==0 and not infinite
 	room.ui.reticle.update_sight(aiming and not paused,infinite,punching)
 	gun.visible=not punching
 	mitt.visible=punching
 	marker_tool.visible = aiming and not paused
 	recoil = move_toward(recoil,0,delta*7)
 	marker_tool.position.z = -.42+(-.15 if punching else .055)*recoil
-	marker_tool.rotation = Vector3(.12*recoil,.10,-.065)
+	var dip:=0.0
+	var sway:=0.0
+	if me and aiming:
+		dip=sin(PI*clampf(me.reload_left/Actor.RELOAD_TIME,0,1))
+		var moving:=Input.get_vector("walk_left","walk_right","walk_forward","walk_back").length()
+		grip_motion+=delta*moving*(11 if Input.is_action_pressed("walk_fast") else 8)
+		sway=sin(grip_motion)*moving
+	marker_tool.position.x=.22+sway*.010+dip*.048
+	marker_tool.position.y=-.18+absf(sway)*.009-dip*.088
+	marker_tool.rotation = Vector3(.12*recoil-.42*dip,.10+sway*.012,-.065+.60*dip)
 	var follow := me
 	if spectating:
 		follow = null
@@ -326,7 +368,10 @@ func _process(delta: float) -> void:
 				follow=other
 				break
 	for a: Actor in room.actors.values():
-		if a.hunter and a.figure and a.figure.weapon: a.figure.weapon.visible=a.gun_out
+		if a.hunter and a.figure and a.figure.weapon:
+			a.figure.weapon.visible=a.gun_out
+			a.figure.aim_pitch=a.pitch
+			a.figure.reload_fraction=a.reload_left/Actor.RELOAD_TIME
 		if is_instance_valid(a.audit_lamp): a.audit_lamp.visible=a.hp>0 and a.audit_left>0
 		if room.hosted: a.smooth_host_pose(Engine.get_physics_interpolation_fraction())
 		a.visual.visible = not (a==follow and a.hunter)
@@ -348,8 +393,7 @@ func _process(delta: float) -> void:
 	var ui = room.ui
 	var seconds := maxi(0,ceili(room.remaining))
 	ui.round_label.text = "第 %d / 4 轮" % room.round_no
-	var round_seconds := seconds + (ceili(room.SEARCH+room.FRENZY) if room.phase=="hide" else 0)
-	ui.clock_label.text = "%02d:%02d" % [round_seconds/60,round_seconds%60]
+	ui.clock_label.text = "%02d:%02d" % [seconds/60,seconds%60]
 	ui.phase_label.text = {"sync":"货位同步","hide":"躲藏准备","seek":"搜捕倒计时","frenzy":"火力全开"}.get(room.phase,"")
 	if room.phase=="seek" and room.in_frenzy(room.job): ui.phase_label.text="个人火力全开"
 	ui.phase_label.self_modulate = Color("#ffac8a") if room.in_frenzy(room.job) else Color.WHITE
@@ -369,6 +413,7 @@ func _process(delta: float) -> void:
 				else: hiders+=1
 		ui.situation.text = "场上存活　抓捕 %d　/　躲藏 %d" % [hunters,hiders]
 	if room.phase=="seek" and not room.in_frenzy(room.job): ui.situation.text+="　｜　最后 45 秒个人火力全开" if room.job=="火力大师" else "　｜　最后 30 秒火力全开"
+	if room.phase=="seek" and room.remaining<=128 and room.remaining>120: ui.situation.text="即将错柜　·　%d 秒后换形"%ceili(room.remaining-120)
 	ui.wait_title.text = "货位同步中" if room.phase=="sync" else ("等待观战" if spectating else "值班室待命")
 	ui.wait_message.text = "所有人就绪后开始本轮" if room.phase=="sync" else ("值班室开门后开放观战" if spectating else "开门后用霰弹枪搜捕混在货物中的玩家")
 	ui.role_label.text = "观战" if spectating else ("抓捕者" if room.own_hunter else "躲藏者")
@@ -380,23 +425,27 @@ func _process(delta: float) -> void:
 		ui.health_fill.bg_color=Art.RED if me.hp<=ui.vitality.max_value*.34 else Color("#82c5a3")
 		ui.health_label.text = "♥  %d / %d" % [me.hp,int(ui.vitality.max_value)]
 	if spectating: ui.occupation.text = "跟随巡场员"
-	elif room.job=="杀意感知": ui.occupation.text = "杀意感知　·　每 10 秒提示方位"
-	elif room.job=="火力大师": ui.occupation.text = "火力大师　·　双倍射速"
+	elif room.own_hunter: ui.occupation.text=room.job+"　·　"+("冷却 %d 秒"%ceili(me.skill_left) if me and me.skill_left>0 else ("自动感知" if room.job=="杀意感知" else "技能就绪"))
 	elif room.job=="躲猫猫专家": ui.occupation.text = "躲猫猫专家　·　"+("可抵挡一枪" if me and me.hp>60 else "抵挡已用")
 	elif room.job=="复制专家": ui.occupation.text = "复制专家　·　剩余 %d / 2"% (2-me.copy_count if me else 2)
 	else: ui.occupation.text = room.job + ("　·　已使用" if me and me.used else "　·　本轮可用 1 次")
 	ui.badge.visible=me!=null and not spectating
 	if ui.badge.visible:
+		var cd: float={"杀意感知":10.0,"验货员":room.AUDIT_CD,"火力大师":room.QUICK_LOAD_CD}.get(room.job,1.0)
+		var ratio:=clampf(me.skill_left/cd,0,1)
+		if ui.badge.cooldown_ratio!=ratio:
+			ui.badge.cooldown_ratio=ratio
+			ui.badge.queue_redraw()
 		var passive:bool=room.job in ["杀意感知","躲猫猫专家","火力大师"]
 		var charges:=2-me.copy_count if room.job=="复制专家" else int(not me.used)
-		ui.badge.display(room.job,-1 if passive else charges,passive or charges>0)
+		ui.badge.display(room.job,-1 if passive or me.hunter else charges,me.skill_left<=0 if me.hunter else (passive or charges>0))
 	ui.shells.visible=aiming
 	ui.equipment.visible=aiming or (me!=null and not spectating and room.phase in ["seek","frenzy"])
 	if aiming and me:
-		ui.shells.display(me.ammo,infinite)
-		ui.equipment.text="∞" if infinite else ("拳套" if punching else "%d / %d"%[me.ammo,Actor.SHELLS])
+		ui.shells.display(me.ammo,infinite,me.reload_left/Actor.RELOAD_TIME)
+		ui.equipment.text="∞" if infinite else ("拳套" if punching else ("换弹 %.1f 秒"%me.reload_left if me.reload_left>0 else "%d  /  %d"%[me.ammo,me.reserve]))
 	elif ui.equipment.visible and me:
-		ui.equipment.text="♪  %d 秒"%ceili(me.whistle_left) if me.whistle_left>0 else "♪  T  口哨  +5"
+		ui.equipment.text="♪  T  口哨  +5"
 	if picking():
 		ui.picker.assignment.text = "躲藏者　/　" + str(room.job)
 	if not blind and not picking() and not paused:
@@ -408,24 +457,26 @@ func _process(delta: float) -> void:
 func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
 	var ui = room.ui
 	if spectating:
-		ui.actions(["Esc","房间菜单"],"正在观战")
+		ui.actions(["Tab","排名","Esc","房间菜单"],"正在观战")
 		return
 	if aiming:
 		var frenzy: bool = room.in_frenzy(room.job)
-		var keys:=["左键","连发" if frenzy else ("出拳" if me and me.ammo==0 else "开火"),"Shift","奔跑","Esc","菜单"]
-		var caption:="无限弹药　·　射速 ×%d"%(4 if room.job=="火力大师" else 2) if frenzy else ("拳击距离 2 米" if me and me.ammo==0 else "霰弹枪　·　8 丸散射")
-		if room.job=="验货员" and me and not me.used:
+		var keys:=["左键","连发" if frenzy else ("出拳" if me and me.ammo+me.reserve==0 else "开火"),"R","换弹","Tab","排名"]
+		var caption:="无限弹药　·　射速 ×%d"%(4 if room.job=="火力大师" else 2) if frenzy else ("拳击距离 2 米" if me and me.ammo+me.reserve==0 else "霰弹枪　·　8 丸散射")
+		if room.job=="火力大师" and not frenzy: keys.append_array(["F","快换"])
+		if room.job=="验货员" and me and me.skill_left<=0:
 			keys.append_array(["按住 F","抽检"])
 			caption="核对货单　%.1f 秒"%me.audit_left if me.audit_left>0 else "对准 6 米内同柜的 2–4 件同款货"
 		ui.actions(keys,caption)
 		return
 	if spirit.visible:
-		ui.actions(["WASD","飞行","空格 / Ctrl","升降","Tab","看下一人","Q","回到本体"],"Shift 加速　·　本体留在原处，受击时自动回身")
+		ui.actions(["WASD","飞行","空格 / Ctrl","升降","V","看下一人","Q","回到本体"],"Shift 加速　·　本体留在原处，受击时自动回身")
 		return
 	if not me: return
 	var article: Dictionary = Actor.Catalog.ITEMS.get(me.form,{})
 	var form: String = article.get("title","百货小猫" if me.form=="cat" else "五分之一小人")
-	var keys := ["E","起身","Q","灵魂出窍"] if me.locked else ["E","落位","R","转向","空格","二段跳"]
+	var keys := ["E","起身","Q","灵魂出窍"] if me.locked else ["E","定身 / 悬停","R","转向","空格","二段跳"]
+	if not spirit.visible: keys.append_array(["Tab","排名"])
 	if me.may_paint(room.job): keys.append_array(["P","画身体"])
 	elif not me.used:
 		var skill: String={"伪装师":"缩小","逃生专家":"安全瞬移","复制专家":"原地复制","模型专家":"随机变形"}.get(room.job,"")

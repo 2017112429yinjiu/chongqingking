@@ -148,7 +148,7 @@ func play(delta: float) -> void:
 	if room.round_no==1 and room.phase=="hide" and me.locked:
 		if room.remaining<23 and not captures.has("detach"):
 			press_key(KEY_Q)
-			press_key(KEY_TAB)
+			press_key(KEY_V)
 			captures.detach=true
 		if room.remaining<17 and not captures.has("eyes"):
 			captures.eyes=true
@@ -215,7 +215,7 @@ func play(delta: float) -> void:
 			click_fire()
 			record("late_miss",me.hp)
 		return
-	if me.ammo==me.SHELLS or room.round_no==2:
+	if me.ammo+me.reserve==me.SHELLS or room.round_no==2:
 		room.view.pitch=1.25
 		click_fire()
 	else:

@@ -144,7 +144,7 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     hit(x,f+1.06,z,.94,2.12,.94)
 
     # The watchmaker retains clear counter approaches from the central aisle.
-    entry("钟表工作间",-20.23,-11.49,-17.72,-3.72,f,"stove glaze",2.35)
+    entry("钟表工作间",-20.23,-11.49,-17.20,-3.72,f,"stove glaze",3.70)
     for xx in (-20.23,-11.49):
         screen("Watchmaker rear return "+str(xx),xx,-11.75,xx,-8.48,f,"stove glaze")
         screen("Watchmaker front return "+str(xx),xx,-6.02,xx,-3.79,f,"stove glaze")

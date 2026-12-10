@@ -5,10 +5,17 @@ var peer_id: int
 var form := ""
 var job := ""
 var hunter := false
-const SHELLS := 12
+const SHELLS := 36
+const MAGAZINE := 6
+const RELOAD_TIME := 2.0
 const CAT_SIZE := .70
-var ammo := SHELLS
-var whistle_left := 0.0
+var ammo := MAGAZINE
+var reserve := SHELLS-MAGAZINE
+var reload_left := 0.0
+var skill_left := 0.0
+var close_distance := 0.0
+var close_points := 0
+var pose := 0
 var whistle_points := 0
 var air_jump := false
 var gun_out := true
@@ -80,6 +87,7 @@ func dress(kind: String, color: Color) -> void:
 			figure.paint(tint,strokes)
 		return
 	form = kind
+	pose=0
 	tint = color
 	figure=null
 	cat=null
@@ -141,7 +149,7 @@ func set_strokes(lines: Array) -> void:
 
 func simulate(delta: float, allowed: bool) -> void:
 	cooldown = maxf(0,cooldown-delta)
-	whistle_left=maxf(0,whistle_left-delta)
+	if allowed: skill_left=maxf(0,skill_left-delta)
 	last_input += delta
 	if not allowed or hp<=0:
 		move_input = Vector2.ZERO
@@ -156,9 +164,14 @@ func simulate(delta: float, allowed: bool) -> void:
 	if form=="cat": speed *= 1.56
 	if sprinting: speed *= 1.5
 	if locked:
-		speed = 0
-	velocity.x = axis.x*speed
-	velocity.z = axis.z*speed
+		velocity=Vector3.ZERO
+		jump=false
+		step_motion=Vector3.ZERO
+		step_end=position
+		if cat: cat.set_motion(0,0,true)
+		return
+	velocity.x=axis.x*speed
+	velocity.z=axis.z*speed
 	if is_on_floor(): air_jump=true
 	if jump and (is_on_floor() or air_jump) and not locked and allowed:
 		if not is_on_floor(): air_jump=false
@@ -197,6 +210,24 @@ func smooth_host_pose(fraction: float) -> void:
 
 
 func snapshot() -> Array:
-	var frame: Array=[peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left,ammo,air_jump,whistle_left,whistle_points,gun_out]
-	if cat: frame.append(cat.motion)
+	var frame: Array=[peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left,ammo,air_jump,close_points,whistle_points,gun_out]
+	frame.append(cat.motion if cat else Vector3.ZERO)
+	frame.append_array([reserve,reload_left,skill_left,pose])
 	return frame
+
+func reload_magazine() -> void:
+	var count:=mini(MAGAZINE-ammo,reserve)
+	ammo+=count
+	reserve-=count
+	reload_left=0
+
+func set_pose(index: int) -> void:
+	if form!="mini": return
+	pose=index
+	figure.pose=index
+	var bounds: Array[Vector3]=[Vector3(.64,1.72,.64),Vector3(.75,1.08,.72),Vector3(.70,.52,1.72)]
+	extent=bounds[pose]*Figure.MINI_SCALE
+	var box:=BoxShape3D.new()
+	box.size=extent
+	collider.shape=box
+	collider.position=Vector3.UP*extent.y*.5
