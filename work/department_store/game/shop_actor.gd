@@ -153,7 +153,7 @@ func simulate(delta: float, allowed: bool) -> void:
 	if not allowed or last_input>.65: sprinting = false
 	var axis := Vector3(move_input.x,0,move_input.y).rotated(Vector3.UP,yaw)
 	var speed := 5.0 if hunter else 3.55
-	if form=="cat": speed *= 1.3
+	if form=="cat": speed *= 1.56
 	if sprinting: speed *= 1.5
 	if locked:
 		speed = 0

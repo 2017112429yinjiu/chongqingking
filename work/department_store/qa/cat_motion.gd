@@ -102,8 +102,16 @@ func run() -> void:
 	stages.clear()
 	for i in 48: await step(Vector2.ZERO)
 	for i in 55: await step(Vector2.RIGHT*.25)
+	var start_x: float=actor.position.x
 	for i in 40: await step(Vector2.RIGHT)
+	var walk_speed: float=(actor.position.x-start_x)*Engine.physics_ticks_per_second/40
+	var trot_rate: float=actor.cat.player.speed_scale
+	start_x=actor.position.x
 	for i in 34: await step(Vector2.RIGHT,true)
+	var sprint_speed: float=(actor.position.x-start_x)*Engine.physics_ticks_per_second/34
+	checks["normal cat travel 5.538 m/s"]=absf(walk_speed-5.538)<.01
+	checks["sprinting cat travel 8.307 m/s"]=absf(sprint_speed-8.307)<.01
+	var speeds:={"normal_mps":walk_speed,"sprint_mps":sprint_speed,"trot_playback":trot_rate,"run_playback":actor.cat.player.speed_scale}
 	checks["floor locomotion travelled metres"]=actor.position.x>land_at.x-.8
 	if showcase:
 		var peak_bank:=0.0
@@ -141,7 +149,7 @@ func run() -> void:
 	for clip in ["Idle","Walk","Trot","Run","Launch","Flight","Reach","Land"]:
 		checks[clip]=stages.has(clip)
 	var file:=FileAccess.open(output.path_join("motion.json"),FileAccess.WRITE)
-	file.store_string(JSON.stringify({"checks":checks,"bone_count":skeleton.get_bone_count(),"peak":peak,
+	file.store_string(JSON.stringify({"checks":checks,"measured":speeds,"bone_count":skeleton.get_bone_count(),"peak":peak,
 		"counter_target":str(land_at),"landing":str(actor.position),"ticks_by_clip":stages,
 		"samples_tick_clip_floor_y_grounded_ankle_heights":rows},"  "))
 	file.close()
