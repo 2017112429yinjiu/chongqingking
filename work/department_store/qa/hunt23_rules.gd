@@ -55,7 +55,7 @@ func run() -> void:
 	h.position=high_floor
 	c.position=high_floor+Vector3(-1.0,0,1.9)
 	v.position=high_floor+Vector3.FORWARD*2.4
-	check("45 seconds preparation and 12 shells",room.phase=="hide" and room.remaining==45 and h.ammo==12,[room.remaining,h.ammo])
+	check("45 seconds preparation and 36 shells in six-shot magazines",room.phase=="hide" and room.remaining==45 and h.ammo==6 and h.reserve==30,[room.remaining,h.ammo])
 	check("opening score covers preparation",room.OPENING_MUSIC.get_length()>=45,room.OPENING_MUSIC.get_length())
 	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
 	check("whistle cannot score before search",c.whistle_points==0)
@@ -65,7 +65,7 @@ func run() -> void:
 	check("four minute search opens",room.phase=="seek" and room.remaining>239 and room.remaining<=240,room.remaining)
 	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
 	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
-	check("second whistle waits twenty seconds",c.whistle_points==5 and c.whistle_left==20,[c.whistle_points,c.whistle_left])
+	check("successive whistles both score",c.whistle_points==10,c.whistle_points)
 	await wait_frames(9)
 	var initial: float=c.position.y
 	room.accept_action(c.peer_id,room.serial,"jump",0,0)
@@ -110,8 +110,17 @@ func run() -> void:
 	fire(h,v.position+Vector3(v.extent.x*.5+.04,v.extent.y*.50,0))
 	check("fringe lands fewer pellets than central shot",160-v.hp>0 and 160-v.hp<damage[1],160-v.hp)
 	var before: int=h.ammo
-	while h.ammo>0: fire(h,h.position+Vector3(0,10,-3))
-	check("empty shells switch to fist and misses cost no health",h.hp==100 and not h.gun_out and before==8,[h.hp,before])
+	var initial_reserve: int=h.reserve
+	room.accept_action(1,room.serial,"reload",0,0)
+	fire(h,h.position+Vector3.UP*8)
+	check("reload blocks firing without consuming reserve",h.ammo==before and h.reserve==initial_reserve and h.reload_left>0)
+	await wait_frames(126)
+	check("manual partial reload conserves total",h.ammo==6 and h.reserve==initial_reserve-(6-before))
+	for mag in 7:
+		while h.ammo>0: fire(h,h.position+Vector3(0,10,-3))
+		if h.reserve==0: break
+		await wait_frames(126)
+	check("empty shells switch to fist and misses cost no health",h.hp==100 and not h.gun_out and before==2,[h.hp,before])
 	await photo("fist")
 	v.hp=60
 	fire(h,v.position+Vector3.UP*v.extent.y*.6)
@@ -130,14 +139,13 @@ func run() -> void:
 	room.remaining=30.02
 	await wait_frames(5)
 	check("global frenzy starts inside search",room.phase=="frenzy" and room.in_frenzy("杀意感知") and room.remaining>29.8,room.remaining)
-	c.whistle_left=0
 	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
 	room.remaining=.01
 	await wait_frames(4)
 	var row: Dictionary={}
 	for entry in room.result_data.lines:
 		if entry.id==c.peer_id: row=entry
-	check("timeout and whistle bonus survive settlement",room.phase=="result" and not room.result_data.hunter_win and row.whistle==10 and row.points==row.performance+row.bonus+10,row)
+	check("timeout and whistle bonus survive settlement",room.phase=="result" and not room.result_data.hunter_win and row.whistle==15 and row.points==row.performance+row.bonus+row.nearby+15,row)
 	room.leave_room("")
 	room.ui.host_button.pressed.emit()
 	room.ui.add_bot_button.pressed.emit()

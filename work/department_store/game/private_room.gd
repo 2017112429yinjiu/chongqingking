@@ -4,7 +4,7 @@ const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const PORT := 24735
-const VERSION := "department_store_lan_25"
+const VERSION := "department_store_lan_26"
 const HUNTER_JOBS := ["杀意感知","验货员","火力大师"]
 const HIDER_JOBS := ["伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]
 const MASTER_FRENZY := 45.0
@@ -13,7 +13,9 @@ const HIDING := 45.0
 const PICK_TIME := 10.0
 const SEARCH := 210.0
 const FRENZY := 30.0
-const WHISTLE_WAIT := 20.0
+const SHUFFLE_AT := 120.0
+const AUDIT_CD := 12.0
+const QUICK_LOAD_CD := 18.0
 const WHISTLE_BONUS := 5
 const PELLETS := 8
 const REVEAL := 10.0
@@ -53,7 +55,10 @@ var job := ""
 var own_hunter := false
 var own_form := ""
 var sync_clock := 0.0
-var sense_clock := 0.0
+var shuffle_warned := false
+var shuffled := false
+var standings: Array = []
+var board_clock := 0.0
 var result_data := {}
 var hint_text := ""
 var hint_time := 0.0
@@ -337,7 +342,14 @@ func begin_round() -> void:
 		if id<0: controllers[id]=Bot.new()
 		totals[id] = totals.get(id,0.0)
 	enter_phase("sync",15)
-	sense_clock = 0
+	shuffle_warned=false
+	shuffled=false
+	board_clock=0
+	standings=[]
+	for a: Actor in actors.values(): standings.append([a.peer_id,names[a.peer_id],0,int(totals[a.peer_id])])
+	standings.sort_custom(func(a,b): return a[3]>b[3] if a[3]!=b[3] else a[0]<b[0])
+	for seeker: Actor in actors.values():
+		if seeker.job=="杀意感知": seeker.skill_left=10
 	result_data = {}
 	last_sighting = {}
 	waiting.clear()
@@ -357,6 +369,7 @@ func send_setup(id: int) -> void:
 	if id==1: receive_setup(data)
 	else:
 		receive_setup.rpc_id(id,data)
+		update_standings.rpc_id(id,serial,standings)
 		for key: String in copies:
 			var copy: Actor=copies[key]
 			display_copy.rpc_id(id,serial,key,copy.form,copy.position,copy.facing)
@@ -379,6 +392,7 @@ func receive_setup(data: Dictionary) -> void:
 	own_form = data.form
 	own_cards=data.offer
 	hint_text = ""
+	if not hosted: standings=[]
 	view.reset_round(data.yaw)
 	if not hosted: loaded.rpc_id(1,serial)
 
@@ -526,6 +540,24 @@ func _physics_process(delta: float) -> void:
 		if remaining<=0: lobby_all("场景同步超时，本轮作废")
 		return
 	remaining = maxf(0,remaining-delta)
+	if phase=="seek" and not shuffle_warned and remaining<=SHUFFLE_AT+8:
+		shuffle_warned=true
+		broadcast_note("错柜倒计时　8 秒后普通货品重新变身")
+	if phase=="seek" and not shuffled and remaining<=SHUFFLE_AT:
+		shuffled=true
+		broadcast_note("错柜时刻　重新找一个合适的货位！")
+		for a: Actor in actors.values():
+			if a.hunter or a.hp<=0 or a.form=="cat": continue
+			if a.form=="mini":
+				change_pose(a)
+			elif change_article(a,true):
+				a.locked=false
+				note(a.peer_id,"错柜换装　"+str(Catalog.ITEMS[a.form].title))
+				if controllers.has(a.peer_id):
+					var bot: Bot=controllers[a.peer_id]
+					if bot_map and not bot.bay.is_empty(): bot_map.reserved.erase(bot.bay.point)
+					bot.bay={}
+					bot.reset_route()
 	if phase=="seek" and not early_started and remaining<=MASTER_FRENZY+.0001:
 		var masters:=actors.values().filter(func(a): return a.job=="火力大师" and a.hp>0)
 		if not masters.is_empty():
@@ -567,16 +599,23 @@ func _physics_process(delta: float) -> void:
 					controllers[id].hear_footstep(self,actors[id],actor.position)
 		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
 		if actor.audit_left>0: tick_audit(actor,delta)
+		if phase in ["seek","frenzy"]:
+			score_nearby_move(actor)
 		if actor.hunter:
-			actor.gun_out=actor.ammo>0 or in_frenzy(actor.job)
+			if in_frenzy(actor.job): actor.reload_left=0
+			elif actor.reload_left>0:
+				actor.reload_left=maxf(0,actor.reload_left-delta)
+				if actor.reload_left==0: actor.reload_magazine()
+			actor.gun_out=actor.ammo+actor.reserve>0 or in_frenzy(actor.job)
+			if phase in ["seek","frenzy"] and actor.job=="杀意感知" and actor.skill_left<=0:
+				sense(actor)
+				actor.skill_left=10
 			if in_frenzy(actor.job) and actor.held: shoot(actor)
 		if phase=="result": return
-	if phase in ["seek","frenzy"]:
-		sense_clock += delta
-		if sense_clock>=10.0:
-			sense_clock -= 10.0
-			for actor: Actor in actors.values():
-				if actor.job=="杀意感知" and actor.hp>0: sense(actor)
+	board_clock-=delta
+	if board_clock<=0:
+		board_clock=.25
+		publish_standings()
 	sync_clock += delta
 	if sync_clock>=.05:
 		sync_clock = 0
@@ -619,9 +658,13 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 		a.audit_left=data[9]
 		a.ammo=data[10]
 		a.air_jump=data[11]
-		a.whistle_left=data[12]
+		a.close_points=data[12]
 		a.whistle_points=data[13]
 		a.gun_out=data[14]
+		a.reserve=data[16]
+		a.reload_left=data[17]
+		a.skill_left=data[18]
+		if a.pose!=data[19]: a.set_pose(data[19])
 		if a.cat:
 			var motion: Vector3=data[15]
 			a.cat.set_motion(motion.x,motion.y,motion.z>0)
@@ -679,10 +722,12 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 	a.pitch = clampf(pitch,-1.45,1.45)
 	match verb:
 		"shot": shoot(a)
+		"reload": begin_reload(a)
+		"pose":
+			if a.may_paint(a.job): change_pose(a)
 		"jump": a.jump = true
 		"whistle":
-			if a.hunter or phase=="hide" or a.whistle_left>0: return
-			a.whistle_left=WHISTLE_WAIT
+			if a.hunter or phase=="hide": return
 			a.whistle_points+=WHISTLE_BONUS
 			var at:=a.position+Vector3.UP*a.extent.y*.8
 			action_sound.rpc(serial,id,at,3)
@@ -695,7 +740,7 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 		"turn":
 			if not a.hunter and not a.locked: a.facing += PI/12
 		"settle":
-			if not a.hunter and (a.locked or (a.is_on_floor() and place_clear(a))):
+			if not a.hunter and (a.locked or (not a.is_on_floor() or place_clear(a))):
 				a.locked = not a.locked
 			elif not a.hunter: note(id,"这里不能落稳，再挪一点")
 		"skill": use_skill(a)
@@ -767,8 +812,15 @@ func place_clear(a: Actor) -> bool:
 
 
 func use_skill(a: Actor) -> void:
-	if a.used: return
+	if a.hunter and a.skill_left>0: return
+	if not a.hunter and a.used: return
 	match a.job:
+		"火力大师":
+			if a.reserve>0 and a.ammo<Actor.MAGAZINE and not in_frenzy(a.job):
+				a.reload_magazine()
+				a.skill_left=QUICK_LOAD_CD
+				note(a.peer_id,"快速换弹完成")
+			return
 		"验货员":
 			if a.audit_left>0: return
 			var batch:=stock_check.examine(self,a,a.yaw,a.pitch)
@@ -779,7 +831,7 @@ func use_skill(a: Actor) -> void:
 				a.audit_keys=batch["keys"]
 				note(a.peer_id,"抽检中　请稳住准星")
 			return
-		"躲猫猫专家","火力大师","杀意感知": return
+		"躲猫猫专家","杀意感知": return
 		"复制专家":
 			if not a.is_on_floor() or not place_clear(a):
 				note(a.peer_id,"请站在能落稳的空位上")
@@ -793,22 +845,10 @@ func use_skill(a: Actor) -> void:
 			note(a.peer_id,"已留下复制体　剩余 %d 次"%(2-a.copy_count))
 			return
 		"模型专家":
-			var kinds:=library.keys()
-			kinds.erase(a.form)
-			kinds.shuffle()
-			var query:=PhysicsShapeQueryParameters3D.new()
-			var box:=BoxShape3D.new()
-			query.shape=box
-			query.collision_mask=7
-			query.exclude=[a.get_rid()]
-			for kind: String in kinds:
-				box.size=article_sizes[kind]
-				query.transform=Transform3D(a.basis,a.position+Vector3.UP*(box.size.y*.5+.003))
-				if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty(): continue
-				a.dress(kind,a.tint)
+			if change_article(a):
 				a.locked=false
 				a.used=true
-				note(a.peer_id,"随机变形　"+str(Catalog.ITEMS[kind].title))
+				note(a.peer_id,"随机变形　"+str(Catalog.ITEMS[a.form].title))
 				return
 			note(a.peer_id,"空间不足，换装次数保留")
 			return
@@ -840,7 +880,7 @@ func tick_audit(a: Actor, delta: float) -> void:
 		return
 	a.audit_left=maxf(0,a.audit_left-delta)
 	if a.audit_left==0:
-		a.used=true
+		a.skill_left=AUDIT_CD
 		note(a.peer_id,"抽检完成　"+("有货对不上" if batch.suspect else "全是真货"))
 		if controllers.has(a.peer_id) and batch.suspect:
 			controllers[a.peer_id].audited_stock=batch.points
@@ -934,6 +974,8 @@ func shot_sound(epoch: int, id: int, at: Vector3) -> void:
 func hunter_sound(epoch: int, id: int, at: Vector3, cue: int) -> void:
 	if epoch==serial and phase in ["seek","frenzy","result"]:
 		view.sound(at,cue,id==multiplayer.get_unique_id())
+		var shooter: Actor=actors.get(id)
+		if shooter and shooter.figure and cue in [0,4]: shooter.figure.kick=1.0
 
 
 @rpc("authority","reliable")
@@ -953,7 +995,11 @@ func pellet_damage(victim: Actor, at: Vector3) -> int:
 func shoot(a: Actor) -> void:
 	if not a.hunter or a.hp<=0 or a.cooldown>.0001 or phase not in ["seek","frenzy"]: return
 	var full:=in_frenzy(a.job)
-	var melee:=a.ammo==0 and not full
+	if not full and a.reload_left>0: return
+	if not full and a.ammo==0 and a.reserve>0:
+		begin_reload(a)
+		return
+	var melee:=a.ammo+a.reserve==0 and not full
 	var origin:=a.position+Vector3.UP*1.63
 	var aim:=Basis(Vector3.UP,a.yaw)*Basis(Vector3.RIGHT,a.pitch)
 	var direction:=aim*Vector3.FORWARD
@@ -967,7 +1013,8 @@ func shoot(a: Actor) -> void:
 		if not full: a.ammo-=1
 		a.cooldown=(.5 if full else 1.0)*(.5 if a.job=="火力大师" else 1.0)
 		play_hunter_sound(a,0)
-	a.gun_out=full or a.ammo>0
+	a.gun_out=full or a.ammo+a.reserve>0
+	if not full and a.ammo==0 and a.reserve>0: begin_reload(a)
 	var space:=get_world_3d().direct_space_state
 	var twist:=randf()*TAU
 	for pellet in (1 if melee else PELLETS):
@@ -1044,14 +1091,14 @@ func check_victory() -> void:
 func finish_round(hunter_win: bool,reason: String) -> void:
 	var lines := []
 	for a: Actor in actors.values():
-		var performance := a.points if a.hunter else floorf((a.survival+.02)/30)*10
+		var performance := performance_points(a)
 		if not a.hunter and a.hp>0 and reason=="抓捕者全部出局": performance=60
 		performance = clampf(performance,0,60)
 		var bonus := 40 if a.hunter==hunter_win else 0
-		var earned:=performance+bonus+a.whistle_points
+		var earned:=performance+bonus+a.whistle_points+a.close_points
 		totals[a.peer_id] += earned
 		lines.append({"id":a.peer_id,"name":names[a.peer_id],"hunter":a.hunter,"job":a.job,"hp":a.hp,
-			"performance":performance,"bonus":bonus,"whistle":a.whistle_points,"points":earned,"total":totals[a.peer_id]})
+			"performance":performance,"nearby":a.close_points,"bonus":bonus,"whistle":a.whistle_points,"points":earned,"total":totals[a.peer_id]})
 	lines.sort_custom(func(a,b): return a.total>b.total)
 	if last_sighting.is_empty():
 		for a: Actor in actors.values():
@@ -1099,3 +1146,86 @@ func broadcast_note(message: String) -> void:
 func flash(message: String) -> void:
 	hint_text = message
 	hint_time = 2.2
+
+func begin_reload(a: Actor) -> void:
+	if a.hunter and not in_frenzy(a.job) and a.reload_left<=0 and a.reserve>0 and a.ammo<Actor.MAGAZINE:
+		a.reload_left=Actor.RELOAD_TIME
+
+func change_article(a: Actor, mandatory:=false) -> bool:
+	var kinds:=library.keys()
+	kinds.erase(a.form)
+	kinds.shuffle()
+	var offsets: Array[Vector3]=[Vector3.ZERO]
+	if mandatory:
+		for distance: float in [.4,.9,1.6]:
+			for i in 8: offsets.append(Vector3.FORWARD.rotated(Vector3.UP,TAU*i/8)*distance)
+	var box:=BoxShape3D.new()
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.shape=box
+	query.collision_mask=7
+	query.exclude=[a.get_rid()]
+	var space:=get_world_3d().direct_space_state
+	for offset in offsets:
+		if offset!=Vector3.ZERO and a.test_move(a.global_transform,offset): continue
+		for kind: String in kinds:
+			box.size=article_sizes[kind]
+			query.transform=Transform3D(a.basis,a.position+offset+Vector3.UP*(box.size.y*.5+.003))
+			if not space.intersect_shape(query,1).is_empty(): continue
+			a.position+=offset
+			a.dress(kind,a.tint)
+			return true
+	if mandatory:
+		# A shelf barely tall enough for the smallest form can contain no second article.
+		for at: Vector3 in SAFE_SPOTS:
+			for kind: String in kinds:
+				box.size=article_sizes[kind]
+				query.transform=Transform3D(a.basis,at+Vector3.UP*(box.size.y*.5+.003))
+				if space.intersect_shape(query,1).is_empty():
+					a.position=at
+					a.dress(kind,a.tint)
+					return true
+	return false
+
+func change_pose(a: Actor) -> void:
+	var previous:=a.pose
+	for step in [1,2]:
+		a.set_pose((previous+step)%3)
+		var query:=PhysicsShapeQueryParameters3D.new()
+		query.shape=a.collider.shape
+		query.transform=a.collider.global_transform.translated(Vector3.UP*.003)
+		query.collision_mask=7
+		query.exclude=[a.get_rid()]
+		if get_world_3d().direct_space_state.intersect_shape(query,1).is_empty(): return
+	a.set_pose(previous)
+
+func score_nearby_move(a: Actor) -> void:
+	var travel:=Vector2(a.step_motion.x,a.step_motion.z).length()
+	if travel<=.001 or a.locked: return
+	for other: Actor in actors.values():
+		if a.hunter==other.hunter or other.hp<=0: continue
+		if absf(a.position.y-other.position.y)>1.8 or a.position.distance_squared_to(other.position)>36: continue
+		var eye:=Vector3.UP*.35
+		var query:=PhysicsRayQueryParameters3D.create(a.position+eye,other.position+eye,1)
+		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty(): continue
+		a.close_distance+=travel
+		if a.close_distance>=4:
+			a.close_distance-=4
+			a.close_points+=1
+		return
+
+func performance_points(a: Actor) -> int:
+	return clampi(int(a.points) if a.hunter else floori((a.survival+.02)/30)*10,0,60)
+
+func publish_standings() -> void:
+	var rows: Array=[]
+	for a: Actor in actors.values():
+		var current:=performance_points(a)+a.whistle_points+a.close_points
+		rows.append([a.peer_id,names.get(a.peer_id,""),current,int(totals.get(a.peer_id,0))+current])
+	rows.sort_custom(func(a,b): return a[3]>b[3] if a[3]!=b[3] else a[0]<b[0])
+	if rows!=standings:
+		standings=rows
+		update_standings.rpc(serial,rows)
+
+@rpc("authority","reliable")
+func update_standings(epoch: int,rows: Array) -> void:
+	if epoch==serial: standings=rows

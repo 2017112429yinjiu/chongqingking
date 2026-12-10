@@ -20,12 +20,20 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         signs.append((text,(x,y+.083,z+.053),h*1.02,0))
         signs.append((text,(x,y+.083,z-.053),h*1.02,math.pi))
 
-    def folio(x,y,z,w,h,colour):
-        box(x,y,z,w,h,.114,colour)
-        box(x,y+h*.26,z+.058,w*.63,h*.46,.006,"wares")
-        for dy,scale in ((.55,.49),(.47,.40),(.40,.50)):
-            box(x,y+h*dy,z+.062,w*scale,.013,.004,"ink_blue")
-        box(x-w*.40,y+.015,z+.058,.015,h-.033,.006,"brass")
+    def edition(x,y,z,side,tile,w,h,lean):
+        # A sloped jacket wraps a recessed page block and a rounded sewn spine.
+        def point(u,v,depth=0):
+            return (x+side*(u-.5)*w,y+v*h,z+side*(depth-v*lean))
+        def quad(corners,material):
+            mesh(corners,[(0,1,2,3)],material)
+        left,right=(tile%4+.009)/4,(tile%4+.991)/4
+        bottom,top=(2-tile//4+.008)/3,(3-tile//4-.008)/3
+        mesh([point(0,0),point(1,0),point(1,1),point(0,1)],[(0,1,2,3)],
+             "book_jackets",[[(left,bottom),(right,bottom),(right,top),(left,top)]])
+        depth=.018+.006*(tile%3)
+        quad([point(1,.01,-depth),point(1,.99,-depth),point(1,.99),point(1,.01)],"tea_paper_plain")
+        quad([point(0,1,-depth),point(0,1),point(1,1),point(1,1,-depth)],"tea_paper_plain")
+        rod(point(.01,0,-depth/2),point(.01,1,-depth/2),depth*.55,"weave",10)
 
     def placard(x,y,z,w,h,tile):
         box(x,y,z,w+.055,h+.055,.076,"wood")
@@ -75,14 +83,31 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
                         zz=z+side*.352
                         print_face(mesh,5 if j%2 else 3,[(xx-side*.18,h+.092,zz),(xx+side*.18,h+.092,zz),
                                    (xx+side*.18,h+.308,zz),(xx-side*.18,h+.308,zz)])
-                    elif side>0:
-                        folio(xx,h+.073,z+.30,.433,hh,mat)
-                        if (j+level)%3==1:
-                            printed(mesh,0,[(xx-.15,h+.083,z+.365),(xx+.15,h+.083,z+.365),
-                                            (xx+.15,h+hh+.065,z+.365),(xx-.15,h+hh+.065,z+.365)])
                     else:
-                        box(xx,h+.08,z-.31,.43,hh,.15,mat)
-                        box(xx,h+.18,z-.39,.28,.108,.012,"wares")
+                        groups={"文学书刊":(0,1,2,3),"连环画":(4,5,1,4),"画报杂志":(6,7,6,5),
+                                "练习本":(8,9,8,9),"绘图纸品":(10,11,10,8),"学生用品":(8,9,11,4)}
+                        tile=groups[heading][(j+level+int(side>0))%4]
+                        yy=h+.073
+                        if heading in ("练习本","绘图纸品","连环画") and (j+level)%4==0:
+                            for k in range(3+(j%3)):
+                                yh=yy+k*.019
+                                xx2=xx+.009*k
+                                box(xx2,yh,z+side*.31,.29,.016,.23,"tea_paper_plain")
+                                box(xx2,yh+.016,z+side*.31,.298,.003,.234,mat)
+                                u,v=tile%4,tile//4
+                                mesh([(xx2-.147,yh+.0194,z+side*.426),(xx2+.147,yh+.0194,z+side*.426),
+                                      (xx2+.147,yh+.0194,z+side*.194),(xx2-.147,yh+.0194,z+side*.194)],
+                                     [(0,1,2,3)] if side==1 else [(3,2,1,0)],"book_jackets",
+                                     [[((u+.01)/4,(2-v+.01)/3),((u+.99)/4,(2-v+.01)/3),
+                                       ((u+.99)/4,(3-v-.01)/3),((u+.01)/4,(3-v-.01)/3)]])
+                            continue
+                        for k in range(1+(j+level)%3):
+                            edition(xx+k*.016,yy,z+side*(.345+k*.029),side,tile,
+                                    .225 if heading!="画报杂志" else .268,hh+.035,.077)
+                        if j%3==1:
+                            for k in range(3):
+                                xx2=xx+side*(.15+k*.024)
+                                box(xx2,yy,z+side*.28,.020,hh*.88,.18,"weave" if k%2 else "ink_blue")
                 hit(x,h+.23,z+side*.29,w-.22,.33,.26)
         for dx in (-w*.40,w*.40):
             box(x+dx,y+1.50,z,.06,.39,.06,"brass")
@@ -145,18 +170,18 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         dial(xx,floor+1.83,-10.72,.405 if j%2==0 else .485,j)
     title("钟表修配",-15.8,floor+2.72,-10.97,5.84,.50)
     fixture("Watchmaker benches")
-    table(-16,floor,-5.30,6.0,1.20,.84)
+    table(-16,floor,-8.82,6.0,1.20,.84)
     for j in range(3):
         xx=-18.12+j*.81
-        box(xx,floor+.84,-5.30,.71,.023,.75,"stove glaze")
-        dial(xx,floor+1.03,-5.45,.157,j)
-        box(xx,floor+.865,-5.00,.43,.019,.11,"wood")
-        for k in range(5): box(xx-.15+k*.076,floor+.885,-5.0,.013,.013,.096,"brass")
-    bays.append(shelf_bay("Watch repair collection table","tin",floor,.84,-5.30,[-15.65,-14.89,-14.10,-13.48],1))
+        box(xx,floor+.84,-8.82,.71,.023,.75,"stove glaze")
+        dial(xx,floor+1.03,-8.97,.157,j)
+        box(xx,floor+.865,-8.52,.43,.019,.11,"wood")
+        for k in range(5): box(xx-.15+k*.076,floor+.885,-8.52,.013,.013,.096,"brass")
+    bays.append(shelf_bay("Watch repair collection table","tin",floor,.84,-8.82,[-15.65,-14.89,-14.10,-13.48],1))
 
     # Floor clocks and the watch-glass counter draw a second silhouette in front of the repair wall.
     fixture("Mantel clock showcase")
-    cx,cz=-17.25,.48
+    cx,cz=-16.60,2.00
     box(cx,floor,cz,3.85,.19,1.24,"wood",True)
     box(cx,floor+.19,cz,3.65,.58,1.09,"radio trim",True)
     box(cx,floor+.77,cz,3.78,.07,1.16,"brass",True)
@@ -165,7 +190,7 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     box(cx,floor+.84,cz+.551,3.67,.72,.012,"glass")
     box(cx,floor+1.56,cz,3.77,.022,1.15,"glass")
     hit(cx,floor+1.205,cz,3.76,.73,1.15)
-    for i,xx in enumerate([-18.48,-17.26,-16.06]):
+    for i,xx in enumerate([cx-1.23,cx,cx+1.19]):
         box(xx,floor+.84,cz,.85,.073,.54,"wood")
         box(xx,floor+.913,cz-.063,.57,.42,.27,"radio trim")
         dial(xx,floor+1.16,cz+.055,.25,i+2)
@@ -194,13 +219,13 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         rod((xx,floor+.84,zz+.265),(xx,floor+.84,zz+.293),.145,"brass",32)
         dial(xx,floor+1.99,zz+.268,.294,5+i)
     fixture("Watch strap samples and service chart")
-    box(-18.34,floor+.84,-5.76,1.38,.86,.09,"wood",True)
+    box(-18.34,floor+.84,-9.28,1.38,.86,.09,"wood",True)
     for j in range(7):
         xx=-18.88+j*.177
-        box(xx,floor+1.04,-5.704,.063,.41,.018,("wood","ink_blue","radio bezel")[j%3])
-        box(xx,floor+1.35,-5.687,.084,.081,.022,"brass")
-    placard(-17.18,floor+.84,-5.76,.69,.89,1)
-    for xx in (-17.49,-16.87): box(xx,floor+.84,-5.77,.045,.94,.09,"frame",True)
+        box(xx,floor+1.04,-9.224,.063,.41,.018,("wood","ink_blue","radio bezel")[j%3])
+        box(xx,floor+1.35,-9.207,.084,.081,.022,"brass")
+    placard(-17.18,floor+.84,-9.28,.69,.89,1)
+    for xx in (-17.49,-16.87): box(xx,floor+.84,-9.29,.045,.94,.09,"frame",True)
 
     for x,z,w,name,heading in [
         (-5.8,-10.83,5.8,"School supplies","学生用品"),(4.2,-10.82,6.1,"Art materials","绘图纸品"),
@@ -222,7 +247,8 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         box(cx,floor+h,cz,1.19,.055,.65,"wood",True)
         for j in range(6):
             xx=cx-.44+j*.152
-            box(xx,floor+h+.055,cz,.121,.22+.045*(j%3),.38,("flask_red","ink_blue","wares")[j%3])
+            edition(xx,floor+h+.055,cz+.16,1,j%8,.142,.24+.035*(j%3),.043)
+            edition(xx,floor+h+.055,cz-.16,-1,(j+2)%8,.142,.24+.035*(j%3),.043)
     rod((cx-.53,floor+.92,cz-.28),(cx+.53,floor+.92,cz-.28),.023,"brass")
 
     fixture("Illustrated postcard spinner")
@@ -332,7 +358,7 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
 
     # A shallow bank of numbered drawers and two fitted benches divide the
     # west window service area into a repair queue and a waiting room.
-    for x,z,width,name in [(-25.55,8.81,6.8,"Parts drawers"),(-16.47,6.80,5.4,"Service island")]:
+    for x,z,width,name in [(-27.25,8.81,5.92,"Parts drawers"),(-16.10,7.30,3.65,"Service island")]:
         fixture(name)
         box(x,floor,z,width,.99,.99,"wood",True)
         box(x,floor+.99,z,width+.13,.075,1.12,"rubbed_edge",True)
@@ -345,7 +371,7 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
             xx=x-width*.39+j*width*.22
             box(xx,floor+1.065,z,.59,.095,.44,"weave")
             # Both public counter fronts can be approached from this side.
-            dial(xx,floor+1.37,z-.06,.235,j,-1 if x==-25.55 else 1)
+            dial(xx,floor+1.37,z-.06,.235,j,-1 if name=="Parts drawers" else 1)
     for x,z,name in [(-26.1,3.32,"Repair waiting bench"),(23.35,9.85,"Travel waiting bench"),
                       (-20.05,-8.41,"Ground wrapping bench"),(28.35,-8.7,"Upper reading bench")]:
         y=0 if name.startswith("Ground") else 4.2 if name.startswith("Upper") else floor
@@ -355,16 +381,16 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
             folded_paper(mesh,x-.93+j*.106,y+.50+j*.012,z,.46,.33,-.08+j*.074,(0,2,1)[j])
 
     fixture("Repair intake backboard and parts bins")
-    box(-25.55,floor+1.065,9.27,5.63,1.24,.085,"locker paint",True)
+    box(-27.25,floor+1.065,9.27,5.63,1.24,.085,"locker paint",True)
     for h in (1.09,1.58,2.15):
-        box(-25.55,floor+h,9.11,5.65,.045,.34,"wood")
-    for dx in (-2.80,0,2.80): box(-25.55+dx,floor+1.09,9.13,.04,1.10,.29,"wood")
+        box(-27.25,floor+h,9.11,5.65,.045,.34,"wood")
+    for dx in (-2.80,0,2.80): box(-27.25+dx,floor+1.09,9.13,.04,1.10,.29,"wood")
     for j in range(10):
-        xx=-27.99+j*.542
+        xx=-29.69+j*.542
         for k in range(2):
             yy=floor+1.135+k*.49
             parts_drawer(mesh,box,rod,xx,yy,9.002,k*10+j)
-    title("修配取件",-25.55,floor+2.31,9.14,3.5,.36)
+    title("修配取件",-27.25,floor+2.31,9.14,3.5,.36)
     fixture("Wrapping bench paper dispenser")
     for xx in (-20.64,-19.47):
         box(xx,.50,-8.39,.062,.47,.39,"frame",True)

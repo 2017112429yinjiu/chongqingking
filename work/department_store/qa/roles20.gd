@@ -127,7 +127,7 @@ func run() -> void:
 	if room.copies.size()==2:
 		var clone=room.copies.values()[0]
 		hit(hunter,clone)
-		check("duplicate consumes one shell; second survives",hunter.hp==100 and room.copies.size()==1 and hunter.ammo==11 and copyist.hp==60 and hunter.points==0)
+		check("duplicate consumes one shell; second survives",hunter.hp==100 and room.copies.size()==1 and hunter.ammo==5 and copyist.hp==60 and hunter.points==0)
 		hit(hunter,copyist)
 		check("original wins coincident ray and its copies clear",copyist.hp==0 and room.copies.is_empty() and hunter.points==30)
 	room.leave_room("")
@@ -153,7 +153,7 @@ func run() -> void:
 	if room.copies.size()==2:
 		hit(hunter,room.copies.values()[0])
 		hit(ordinary,room.copies.values()[0])
-	check("same round decoy misses at forty seconds",room.copies.is_empty() and ordinary.hp==100 and ordinary.ammo==11 and hunter.hp==100 and ordinary.points==0 and hunter.points==0)
+	check("same round decoy misses at forty seconds",room.copies.is_empty() and ordinary.hp==100 and ordinary.ammo==5 and hunter.hp==100 and ordinary.points==0 and hunter.points==0)
 	room.leave_room("")
 	var swap=role("模型专家")
 	room.request_pick(0,false)
@@ -211,7 +211,7 @@ func run() -> void:
 		for frame in 12: await physics_frame
 		await photo("inspection")
 		for i in 100: await physics_frame
-		check("full hold certifies genuine group",auditor.used and room.hint_text.contains("全是真货"),room.hint_text)
+		check("full hold certifies genuine group",auditor.skill_left>0 and room.hint_text.contains("全是真货"),room.hint_text)
 		var intruder=others(auditor,false)
 		intruder.dress(inspected_bay.kind,intruder.tint)
 		for slot: Vector3 in inspected_bay.slots:
@@ -222,21 +222,23 @@ func run() -> void:
 			await physics_frame
 			sample=room.stock_check.examine(room,auditor,auditor.yaw,auditor.pitch)
 			if sample.get("suspect",false): break
-		auditor.used=false
+		room.action("skill",axis,auditor.pitch)
+		check("cooldown prevents immediate repeat",auditor.audit_left==0 and auditor.skill_left>0)
+		for frame in 750: await physics_frame
 		room.action("skill",auditor.yaw,auditor.pitch)
 		room.tick_audit(auditor,1.6)
-		check("mixed batch flagged without identifying the intruder",auditor.used and room.hint_text=="抽检完成　有货对不上",room.hint_text)
+		check("mixed batch flagged without identifying the intruder",auditor.skill_left>0 and room.hint_text=="抽检完成　有货对不上",room.hint_text)
 	room.leave_room("")
 	var rapid=role("火力大师")
 	room.set_phase("seek",48)
 	room.accept_action(1,room.serial,"shot",0,1.25)
-	check("master expends a shell at double rate",rapid.hp==100 and rapid.ammo==11 and is_equal_approx(rapid.cooldown,.5))
+	check("master expends a shell at double rate",rapid.hp==100 and rapid.ammo==5 and is_equal_approx(rapid.cooldown,.5))
 	for frame in 145: await physics_frame
 	room.remaining=45.002
 	for i in 5: await physics_frame
 	rapid.cooldown=0
 	room.action("shot",0,1.2)
-	check("master free at forty-five four shots per second",room.phase=="seek" and rapid.hp==100 and rapid.ammo==11 and is_equal_approx(rapid.cooldown,.25))
+	check("master free at forty-five four shots per second",room.phase=="seek" and rapid.hp==100 and rapid.ammo==5 and is_equal_approx(rapid.cooldown,.25))
 	await photo("personal-frenzy")
 	var music: AudioStreamPlayback=room.music.get_stream_playback()
 	room.set_phase("frenzy",30)

@@ -172,7 +172,7 @@ func inspect(room, a: Actor, map: ShopMap) -> void:
 			audited_stock.clear()
 	else: target=moving.pick_random()
 	var d := (target-a.position-Vector3.UP*1.63).normalized()
-	if a.ammo==0 and not room.in_frenzy(a.job) and (a.position+Vector3.UP*1.63).distance_to(target)>2:
+	if a.ammo+a.reserve==0 and not room.in_frenzy(a.job) and (a.position+Vector3.UP*1.63).distance_to(target)>2:
 		var approach:=map.route(a.position,target)
 		if not approach.is_empty():
 			reset_route()
@@ -215,6 +215,7 @@ func hear_footstep(room, a: Actor, at: Vector3) -> void:
 
 func tick(room, a: Actor, map: ShopMap, delta: float) -> void:
 	if a.hunter and room.phase=="hide": return
+	if a.job=="火力大师" and a.ammo<=2: room.use_skill(a)
 	if a.audit_left>0:
 		a.move_input=Vector2.ZERO
 		a.last_input=0
@@ -229,7 +230,7 @@ func tick(room, a: Actor, map: ShopMap, delta: float) -> void:
 	inspect_delay-=delta
 	if scan_delay<=0:
 		scan_delay=.45
-		if a.job=="验货员" and not a.used and not room.stock_check.examine(room,a,a.yaw,a.pitch).is_empty():
+		if a.job=="验货员" and a.skill_left<=0 and not room.stock_check.examine(room,a,a.yaw,a.pitch).is_empty():
 			room.use_skill(a)
 			return
 		inspect(room,a,map)

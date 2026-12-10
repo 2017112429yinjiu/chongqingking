@@ -3,6 +3,7 @@ extends Control
 const Art = preload("res://ui/store_theme.gd")
 var occupation := ""
 var uses := -1
+var cooldown_ratio:=0.0
 var active := true
 
 func _ready() -> void:
@@ -48,6 +49,8 @@ func _draw() -> void:
 		"杀意感知":
 			line([Vector2(-13,0),Vector2(-6,-6),Vector2(0,-8),Vector2(6,-6),Vector2(13,0),Vector2(6,6),Vector2(0,8),Vector2(-6,6),Vector2(-13,0)],c)
 			draw_circle(Vector2.ZERO,3.7,c)
+	if cooldown_ratio>0:
+		draw_arc(Vector2.ZERO,26,-PI/2,-PI/2+TAU*cooldown_ratio,48,Art.GOLD,3,true)
 	if uses>=0:
 		for i in (2 if occupation=="复制专家" else 1):
 			draw_circle(Vector2((i-.5)*8 if occupation=="复制专家" else 0,20),2.5,Art.GOLD if i<uses else Art.GREEN)

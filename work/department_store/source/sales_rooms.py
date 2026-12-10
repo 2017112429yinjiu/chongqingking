@@ -73,6 +73,7 @@ def furnish(item, mesh, box, rod, turned, table, hit):
         signs.append((title,(center,floor+2.748,sign_z+outward*.079),1.14,0 if outward>0 else math.pi))
         ends=(back,front-.101) if outward>0 else (front+.101,back)
         openings=[(-7.25,2.6)] if back<front else [(4.25,2.85),(9.45,2.55)]
+        if title=="渝州钟表行": openings=[(4.25,3.60),(9.45,3.55)]
         for end_x in (left,right):
             item("Shop return - "+title+str(end_x))
             side(end_x,*ends,openings,trim)
@@ -92,7 +93,7 @@ def furnish(item, mesh, box, rod, turned, table, hit):
         for sign in (-1,1):
             signs.append((department,(at+sign*.045,floor+2.92,z),.65,sign*math.pi/2))
 
-    shop("渝州钟表行","钟表",-22.03,-11.85,-.78,11.94,-20.20,2.70,(-18.35,-15.32),
+    shop("渝州钟表行","钟表",-22.03,-11.85,-.78,11.94,-19.95,3.36,(-18.18,-15.32),
          ("wood","frame"),-1)
     shop("山城书社","书刊",-9.78,9.24,-.90,11.94,-2.25,2.96,(3.68,7.50),
          ("stove glaze","ink_blue"),-1)

@@ -197,7 +197,7 @@ func make_menu() -> void:
 	lobby.add_child(practice_role)
 	for s in ["首轮身份 · 随机","首轮身份 · 我来抓","首轮身份 · 我来躲"]: practice_role.add_item(s)
 	for role in ["杀意感知","验货员","火力大师","伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]:
-		practice_role.add_item("首轮职业 · "+role)
+		practice_role.add_item("首轮职业 · "+("涂鸦师（伪装师）" if role=="伪装师" else role))
 		practice_role.set_item_metadata(practice_role.item_count-1,role)
 	start_button = button(lobby,"开始对局",func(): start_pressed.emit())
 	Art.primary(start_button)
@@ -260,6 +260,7 @@ func make_hud() -> void:
 	style_label(situation,14,Art.MUTED)
 	var marks := HBoxContainer.new()
 	clock_stack.add_child(marks)
+	marks.hide()
 	for i in 3:
 		var mark := ColorRect.new()
 		mark.custom_minimum_size.y=3
@@ -348,7 +349,7 @@ func make_score() -> void:
 	col.add_child(scroll)
 	scroll.add_child(score_table)
 	score_table.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	score_table.columns=7
+	score_table.columns=8
 	score_table.add_theme_constant_override("h_separation",10)
 	score_table.add_theme_constant_override("v_separation",6)
 	reveals.add_theme_constant_override("separation",16)
@@ -405,7 +406,7 @@ func show_result(data: Dictionary, local_id: int) -> void:
 		c.queue_free()
 	var scroll := score_table.get_parent() as ScrollContainer
 	scroll.custom_minimum_size.y = clampf(30+data.lines.size()*30,60,182)
-	for h in ["玩家","职业","表现","口哨","胜方奖励","本轮","累计"]:
+	for h in ["玩家","职业","表现","近身","口哨","胜方奖励","本轮","累计"]:
 		var heading := Art.label(score_table,h,15,Art.MUTED)
 		if h not in ["玩家","职业"]:
 			heading.custom_minimum_size.x=50
@@ -418,7 +419,7 @@ func show_result(data: Dictionary, local_id: int) -> void:
 		who.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		who.tooltip_text=row.name
 		Art.label(score_table,row.job,16,tint)
-		for value in [str(int(row.performance)),"+"+str(int(row.get("whistle",0))),"+"+str(int(row.bonus)),str(int(row.points)),str(int(row.total))]:
+		for value in [str(int(row.performance)),str(int(row.get("nearby",0))),"+"+str(int(row.get("whistle",0))),"+"+str(int(row.bonus)),str(int(row.points)),str(int(row.total))]:
 			var cell := Art.label(score_table,value,17,tint)
 			cell.add_theme_font_override("font",digits)
 			cell.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT

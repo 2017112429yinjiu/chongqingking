@@ -419,9 +419,9 @@ func run() -> void:
 		player.position=Vector3(-17.72,8.42,-2.38)
 		for n in 8: await physics_frame
 		if take_photos: await shop_photo("workshop-door",Vector3(-16.2,9.7,-9.5))
-		await traverse("through enlarged workshop to rear clock cases",[Vector3(-17.72,8.4,-4.24),Vector3(-19.55,8.4,-4.24),Vector3(-19.55,8.4,-7.25),Vector3(-17.72,8.4,-7.25),Vector3(-17.72,8.4,-9.65)])
+		await traverse("through enlarged workshop to rear clock cases",[Vector3(-17.72,8.4,-4.24),Vector3(-19.55,8.4,-4.24),Vector3(-19.55,8.4,-7.25),Vector3(-12.47,8.4,-7.25),Vector3(-12.47,8.4,-9.65)])
 		if take_photos: await shop_photo("workshop-interior",Vector3(-15.48,9.7,-4.0))
-		await traverse("both side openings",[Vector3(-17.72,8.4,-7.25),Vector3(-20.85,8.4,-7.25),Vector3(-10.85,8.4,-7.25)])
+		await traverse("both side openings",[Vector3(-12.47,8.4,-7.25),Vector3(-20.85,8.4,-7.25),Vector3(-10.85,8.4,-7.25)])
 		var report:=FileAccess.open(output.path_join("walk.json"),FileAccess.WRITE)
 		report.store_string(JSON.stringify(checks,"  "))
 		quit(1 if failed else 0)
