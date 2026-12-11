@@ -19,7 +19,8 @@ func play() -> void:
 	room.ui.address.text=target
 	room.view.set_physics_process(false)
 	room.join_room()
-	var deadline:=Time.get_ticks_msec()+120000
+	# The cloud server uses real time, the local smoke test accelerates rounds.
+	var deadline:=Time.get_ticks_msec()+(380000 if args.size()>4 else 120000)
 	var prepare:=false
 	var hunt:=false
 	var settled:=false
@@ -33,7 +34,11 @@ func play() -> void:
 	var initial:=Vector3.ZERO
 	while Time.get_ticks_msec()<deadline:
 		await physics_frame
+		if not room.online:
+			print("%s disconnected: %s" % [label,room.room_message])
+			break
 		if room.phase=="hide":
+			if not prepare: print("%s joined round %d, layout %d" % [label,room.serial,room.store.layout.round_seed])
 			prepare=true
 			seed_used=room.store.layout.round_seed
 			roles=room.names.size()
@@ -41,6 +46,7 @@ func play() -> void:
 			bot_count=room.names.keys().filter(func(id): return id<0).size()
 			if not room.own_cards.is_empty(): room.request_pick(0,false)
 		if room.phase in ["seek","frenzy"]:
+			if not hunt: print("%s started search" % label)
 			hunt=true
 			var actor=room.actors.get(room.multiplayer.get_unique_id())
 			if actor and actor.hp>0:
