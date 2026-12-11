@@ -4,9 +4,13 @@
 
 ### 试玩 27 的公网专服
 
+上海 Windows 专服的加入地址为 `182.254.135.67`。打开试玩 27 的「加入房间」，在「房主的局域网 IPv4 地址」一栏填入这个公网 IP，点「连接房间」。12 月 12 日从开发机的实体网卡经公网连续测了两组，每组三个独立客户端，均同步了陈设、进入搜捕并收到首轮结算。开发机走默认 Meta 虚拟网卡时连接超时。使用代理的玩家如遇同一现象，可让这个 IP 走直连。[公网客户端验证](../../../work/department_store/qa/win27_public_verified) · [服务器配置记录](../../../work/department_store/qa/win27_service/deployment.json)
+
 朋友继续使用同一份 Windows 试玩 27。服务器上线后，每个人在主菜单填写服务器公网 IPv4，点「加入房间」。专服在首位玩家进房后等 30 秒，人满三位时最多再等 5 秒。届时不足三人会由 AI 补位。所有人离开后，同一地址可以接待下一组。[Linux ARM64 专服包](../../../outputs/山城百货-云端专服-27-linux-arm64.zip)
 
-部署目标是 Oracle Cloud 主区域内标注 Always Free 的 Ampere A1，Ubuntu 24.04 ARM64，1 OCPU、6 GB 内存、50 GB 启动卷。创建前须核对账户剩余免费配额、镜像和实例的计费标记，以及该区实时容量。公网子网须有 Internet Gateway 路由，云端入站规则及 Ubuntu 防火墙放行游戏端口 UDP 24735，管理端口 TCP 22 仅对管理者公网地址放行。[Oracle Always Free 资源与容量说明](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+Windows Server 2022 x64 使用试玩 27 同版本的 Godot 和专服资源包。在服务器上用管理员 PowerShell 执行 `install-windows.ps1 -Archive <压缩包路径> -Sha256 <核对过的压缩包哈希>`。安装程序用 Local Service 账户运行开机任务 `ShanchengPlaytest27`，监听 UDP 24735，日志在 `%ProgramData%\ShanchengPlaytest\logs\server.log`。云端入站规则也需要放行 UDP 24735。临时前台运行可解压后双击 `Start-Server.cmd`。[Windows x64 专服包](../../../outputs/山城百货-云端专服-27-windows-x64.zip) · [Windows 安装脚本](../../../work/department_store/server/install-windows.ps1)
+
+Linux ARM64 的备选方案是 Oracle Cloud 主区域内标注 Always Free 的 Ampere A1，Ubuntu 24.04 ARM64，1 OCPU、6 GB 内存、50 GB 启动卷。创建前须核对账户剩余免费配额、镜像和实例的计费标记，以及该区实时容量。公网子网须有 Internet Gateway 路由，云端入站规则及 Ubuntu 防火墙放行游戏端口 UDP 24735，管理端口 TCP 22 仅对管理者公网地址放行。[Oracle Always Free 资源与容量说明](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
 
 在目标主机解压专服包后，从该目录执行 `sudo sh install.sh`。安装脚本先校验包内文件，再启用 systemd 服务并检查监听端口与主进程。用 `journalctl -u shancheng -n 30` 查看启动记录。公网验收需要从云主机以外运行试玩 27，实际加入房间并完成一轮。[安装脚本](../../../work/department_store/server/install.sh) · [systemd 配置](../../../work/department_store/server/shancheng.service)
 

@@ -1,12 +1,12 @@
-param([Parameter(Mandatory)][string]$ServerPack,[Parameter(Mandatory)][string]$ClientPack,[Parameter(Mandatory)][string]$Evidence,[int]$Port=25772)
+param([Parameter(Mandatory)][string]$ServerPack,[Parameter(Mandatory)][string]$ClientPack,[Parameter(Mandatory)][string]$Evidence,[int]$Port=25772,[string]$ServerEngine)
 $ErrorActionPreference='Stop'
 if(Test-Path -LiteralPath $Evidence){throw 'Use a fresh evidence directory'}
 $out=(New-Item -ItemType Directory -Path $Evidence).FullName
 $engine=(Resolve-Path "$PSScriptRoot/../../tools/godot-4.6.3/Godot_v4.6.3-stable_win64_console.exe").Path
 $serverPath=(Resolve-Path -LiteralPath $ServerPack).Path
 $clientPath=(Resolve-Path -LiteralPath $ClientPack).Path
-function Launch([string[]]$Options){
-    $pi=[Diagnostics.ProcessStartInfo]::new($engine)
+function Launch([string[]]$Options,[string]$Executable=$engine){
+    $pi=[Diagnostics.ProcessStartInfo]::new($Executable)
     $pi.UseShellExecute=$false
     $pi.CreateNoWindow=$true
     foreach($arg in $Options){$pi.ArgumentList.Add($arg)}
@@ -15,7 +15,8 @@ function Launch([string[]]$Options){
 $all=@()
 try {
     $common=@('--headless','--audio-driver','Dummy','--time-scale','6','--max-fps','60')
-    $server=Launch ($common+@('--main-pack',$serverPath,'--log-file',"$out/server.log",'--','--serve',"--server-port=$Port"))
+    if(-not $ServerEngine){$ServerEngine=$engine}
+    $server=Launch ($common+@('--main-pack',$serverPath,'--log-file',"$out/server.log",'--','--serve',"--server-port=$Port")) $ServerEngine
     $all+=$server
     $ready=$false
     for($i=0;$i -lt 40;$i++){
