@@ -38,6 +38,10 @@ var copies := {}
 var stock_check := preload("res://stock_check.gd").new()
 var article_sizes := {}
 var hosted := false
+var dedicated := false
+const JOIN_WINDOW := 30.0
+var lobby_wait := JOIN_WINDOW
+var roster_dirty := false
 var practice_only := false
 var online := false
 var room_port := PORT
@@ -72,6 +76,7 @@ var own_cards := {}
 
 
 func _ready() -> void:
+	dedicated = "--serve" in OS.get_cmdline_user_args()
 	store.set_process_unhandled_key_input(false)
 	store.get_node("Walker").process_mode = Node.PROCESS_MODE_DISABLED
 	store.get_node("Walker/BodyShape").disabled = true
@@ -96,23 +101,44 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(func(): register.rpc_id(1,ui.name_field.text,version_key()))
 	multiplayer.connection_failed.connect(func(): leave_room("连接失败，请核对房主地址与端口"))
 	multiplayer.server_disconnected.connect(func(): leave_room("房主已关闭房间"))
-	enter_phase("offline")
-	refresh_menu()
+	if dedicated:
+		view.process_mode=Node.PROCESS_MODE_DISABLED
+		ui.hide()
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--server-port="):
+				var value:=arg.trim_prefix("--server-port=")
+				if not value.is_valid_int() or int(value)<1 or int(value)>65535:
+					push_error("Invalid server port")
+					get_tree().quit(2)
+					return
+				room_port=int(value)
+		create_room()
+	else:
+		enter_phase("offline")
+		refresh_menu()
 
 
 func create_room(practice := false) -> void:
 	if online: return
 	var peer := ENetMultiplayerPeer.new()
 	if practice: peer.set_bind_ip("127.0.0.1")
-	if peer.create_server(0 if practice else room_port,15)!=OK:
+	if peer.create_server(0 if practice else room_port,16 if dedicated else 15)!=OK:
+		if dedicated:
+			push_error("Cannot listen on UDP %d" % room_port)
+			get_tree().quit(1)
+			return
 		ui.status.text = "未能创建本机练习房" if practice else "开房失败，请检查端口 %d 是否被占用" % room_port
 		return
+	if dedicated: multiplayer.server_relay=false
 	multiplayer.multiplayer_peer = peer
 	practice_only=practice
 	hosted = true
 	online = true
 	enter_phase("lobby")
-	names[1] = nickname(ui.name_field.text,1)
+	if dedicated:
+		print("Department Store server ready on UDP %d, protocol %s" % [room_port, version_key()])
+	else:
+		names[1] = nickname(ui.name_field.text,1)
 	refresh_menu()
 
 
@@ -199,6 +225,7 @@ func roster_update(roster: Dictionary) -> void:
 
 
 func refresh_menu() -> void:
+	if dedicated: return
 	if phase not in ["offline","lobby"]: return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var message := room_message
@@ -248,7 +275,7 @@ func leave_room(message: String) -> void:
 
 
 func peer_left(id: int) -> void:
-	if not hosted: return
+	if not hosted or not names.has(id): return
 	clear_player_copies(id)
 	offers.erase(id)
 	names.erase(id)
@@ -257,6 +284,20 @@ func peer_left(id: int) -> void:
 		$Players.remove_child(actors[id])
 		actors[id].queue_free()
 		actors.erase(id)
+	# ENet may deliver a batch of disconnect notifications during one poll.
+	# Publish the final roster once, after the transport has retired those peers.
+	if not roster_dirty:
+		roster_dirty=true
+		settle_departures.call_deferred()
+
+func settle_departures() -> void:
+	roster_dirty=false
+	if not hosted: return
+	if dedicated and not names.keys().any(func(peer_id): return peer_id>1):
+		names.clear()
+		totals.clear()
+		return_lobby("")
+		return
 	publish_roster()
 	if phase not in ["lobby","result"]:
 		if actors.size()<3: lobby_all("人数不足，本轮作废")
@@ -274,6 +315,11 @@ func return_lobby(message: String) -> void:
 	view.clear_reveal()
 	clear_actors()
 	waiting.clear()
+	if dedicated:
+		lobby_wait=JOIN_WINDOW
+		for id: int in names.keys():
+			if id<0: names.erase(id)
+		if not names.is_empty(): publish_roster()
 	enter_phase("lobby")
 	job = ""
 	room_message = message
@@ -304,11 +350,18 @@ func begin_round() -> void:
 	serial += 1
 	store.layout.next_round()
 	stock_check.bind(store.layout)
+	if dedicated:
+		# New arrivals replace AI between rounds, never partway through play.
+		for peer_id: int in names.keys():
+			if peer_id<0 and names.size()>3:
+				names.erase(peer_id)
+				totals.erase(peer_id)
+		publish_roster()
 	var ids := names.keys()
 	ids.shuffle()
 	var hunters := maxi(1,floori(ids.size()/4.0))
 	var practice_job: String=""
-	if round_no==1 and ui.practice_role.visible and ui.practice_role.selected!=0:
+	if not dedicated and round_no==1 and ui.practice_role.visible and ui.practice_role.selected!=0:
 		var choice: int=ui.practice_role.selected
 		if choice>=3: practice_job=ui.practice_role.get_item_metadata(choice)
 		ids.erase(1)
@@ -350,6 +403,7 @@ func begin_round() -> void:
 	for seeker: Actor in actors.values():
 		if seeker.job=="杀意感知": seeker.skill_left=Jobs.SENSE_CD
 	result_data = {}
+	ink_cache.clear()
 	last_sighting = {}
 	waiting.clear()
 	for id: int in ids:
@@ -490,6 +544,7 @@ func start_early_dash(epoch: int, variant: int, seconds: float) -> void:
 func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = null) -> void:
 	phase = stage
 	remaining = seconds
+	if dedicated: return
 	var track: AudioStreamMP3
 	var offset := 0.0
 	var gain := -10.0
@@ -526,6 +581,12 @@ func enter_phase(stage: String, seconds := 0.0, victory_track: AudioStreamMP3 = 
 
 
 func _physics_process(delta: float) -> void:
+	if dedicated and hosted and phase=="lobby" and not names.is_empty():
+		lobby_wait-=delta
+		if names.size()>=3: lobby_wait=minf(lobby_wait,5.0)
+		if lobby_wait<=0:
+			if names.size()<3: add_bots()
+			start_match()
 	if phase in ["lobby","offline"]: return
 	if not hosted: return
 	if phase=="result":
@@ -978,7 +1039,7 @@ func shot_sound(epoch: int, id: int, at: Vector3) -> void:
 
 @rpc("authority","call_remote","unreliable",3)
 func hunter_sound(epoch: int, id: int, at: Vector3, cue: int) -> void:
-	if epoch==serial and phase in ["seek","frenzy","result"]:
+	if not dedicated and epoch==serial and phase in ["seek","frenzy","result"]:
 		view.sound(at,cue,id==multiplayer.get_unique_id())
 		var shooter: Actor=actors.get(id)
 		if shooter and shooter.figure and cue in [0,4]: shooter.figure.kick=1.0
@@ -1128,6 +1189,7 @@ func receive_result(epoch: int,data: Dictionary, seconds := REVEAL) -> void:
 	enter_phase("result",seconds,VICTORY_SHOP_MOTIF if data.hunter_win else VICTORY_WINK)
 	result_data = data
 	last_summary = data.duplicate(true)
+	if dedicated: return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	ui.show_result(data,multiplayer.get_unique_id())
 	view.show_reveal(data.reveal)
@@ -1135,7 +1197,7 @@ func receive_result(epoch: int,data: Dictionary, seconds := REVEAL) -> void:
 
 @rpc("authority","reliable")
 func tag_at(epoch: int,at: Vector3,normal: Vector3) -> void:
-	if epoch==serial: view.price_tag(at,normal)
+	if not dedicated and epoch==serial: view.price_tag(at,normal)
 
 
 func note(id: int,message: String) -> void:

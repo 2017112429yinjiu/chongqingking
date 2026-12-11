@@ -2,6 +2,16 @@
 
 完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 27](../../../outputs/山城百货-局域网试玩-27.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
 
+### 试玩 27 的公网专服
+
+朋友继续使用同一份 Windows 试玩 27。服务器上线后，每个人在主菜单填写服务器公网 IPv4，点「加入房间」。专服在首位玩家进房后等 30 秒，人满三位时最多再等 5 秒。届时不足三人会由 AI 补位。所有人离开后，同一地址可以接待下一组。[Linux ARM64 专服包](../../../outputs/山城百货-云端专服-27-linux-arm64.zip)
+
+部署目标是 Oracle Cloud 主区域内标注 Always Free 的 Ampere A1，Ubuntu 24.04 ARM64，1 OCPU、6 GB 内存、50 GB 启动卷。创建前须核对账户剩余免费配额、镜像和实例的计费标记，以及该区实时容量。公网子网须有 Internet Gateway 路由，云端入站规则及 Ubuntu 防火墙放行游戏端口 UDP 24735，管理端口 TCP 22 仅对管理者公网地址放行。[Oracle Always Free 资源与容量说明](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+
+在目标主机解压专服包后，从该目录执行 `sudo sh install.sh`。安装脚本先校验包内文件，再启用 systemd 服务并检查监听端口与主进程。用 `journalctl -u shancheng -n 30` 查看启动记录。公网验收需要从云主机以外运行试玩 27，实际加入房间并完成一轮。[安装脚本](../../../work/department_store/server/install.sh) · [systemd 配置](../../../work/department_store/server/shancheng.service)
+
+本地回归在 Windows 上使用 Godot 4.6.3 无界面进程，读取 Linux 导出的服务端 PCK 和已发行的 Windows 客户端 PCK，按六倍时间运行。先让三个客户端参加同一轮，再让单个客户端连接原进程，检查 AI 补位及第二组结算。原生 ARM64 启动和互联网连通性需要在实例上单独验证。[测试入口](../../../work/department_store/qa/dedicated.ps1)
+
 ## 试玩 27 · 在藏点调色
 
 单人试画可从「创建房间」进入，用 AI 补到三人并指定首轮「伪装师」。选完货品，F 缩小，E 落位，P 打开身体涂装。头、身体和四肢可以各自上色。右键拖动可绕到背面，滚轮缩放。1、2、3 摆姿，R 或 Shift+R 原地转动。V 切到巡场高度，P 收笔。[原画板](../../../work/department_store/qa/store27_before/player-paint-board.png) · [新调色簿](../../../work/department_store/qa/store27_paint/painter.jpg) · [地砖藏点](../../../work/department_store/qa/store27_paint/floor-inspection.jpg)
