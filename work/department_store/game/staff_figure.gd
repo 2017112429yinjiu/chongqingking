@@ -1,5 +1,8 @@
 extends Node3D
 
+const Ink=preload("res://body_ink.gd")
+var paint_surfaces: Dictionary={}
+var surface_ink: Dictionary={}
 const MODEL=preload("res://shop_staff.glb")
 const MINI_SCALE:=.2
 const IVORY:=Color("#ede9dc")
@@ -59,7 +62,11 @@ func build(mini: bool) -> void:
 	for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
 		var uniform:=str(part.name).begins_with("Inspector") or str(part.name).begins_with("Shoe")
 		part.visible=not mini or not uniform
-		if not uniform and mini: part.material_override=skin
+		if not uniform and mini:
+			var material: StandardMaterial3D=skin if part.name==&"PorcelainBody" else skin.duplicate()
+			part.material_override=material
+			paint_surfaces[str(part.name)]=part
+			surface_ink[str(part.name)]=Ink.new()
 		if str(part.name).begins_with("Arm") or str(part.name).begins_with("Leg") or str(part.name).begins_with("Shoe"):
 			limbs.append(part)
 		if not mini and part in limbs: part.hide()
@@ -141,25 +148,9 @@ func tick_hunter(delta: float) -> void:
 		seg[4].scale=Vector3(.22,.13,.36)
 
 
-func paint(colour: Color, strokes: Array) -> void:
-	skin.albedo_color=colour if strokes.is_empty() else Color.WHITE
-	if strokes.is_empty():
-		skin.albedo_texture=null
-		return
-	var im:=Image.create(256,256,false,Image.FORMAT_RGB8)
-	im.fill(colour)
-	for stroke: Array in strokes:
-		var points: PackedVector2Array=stroke[1]
-		var last:=points[0]*255
-		for point in points:
-			var at:=point*255
-			var steps:=maxi(1,ceili(last.distance_to(at)))
-			for k in steps+1:
-				var px:=Vector2i(last.lerp(at,float(k)/steps).round())
-				for row in range(-3,4):
-					var half:=floori(sqrt(9-row*row))
-					for column in range(-half,half+1):
-						im.set_pixel(posmod(px.x+column,256),clampi(px.y+row,0,255),stroke[0])
-			last=at
-	im.generate_mipmaps()
-	skin.albedo_texture=ImageTexture.create_from_image(im)
+func paint(colour: Color, strokes: Array, finish:=Ink.DEFAULT_FINISH) -> void:
+	for section: String in paint_surfaces:
+		var part: MeshInstance3D=paint_surfaces[section]
+		var material: StandardMaterial3D=part.material_override
+		var marks:=strokes.filter(func(mark): return mark.size()<4 or mark[3]=="" or mark[3]==section)
+		surface_ink[section].apply(material,colour,finish,marks)

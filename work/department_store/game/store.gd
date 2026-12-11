@@ -1,5 +1,8 @@
 extends Node3D
 
+## Candidate destinations used by escape and forced transformations in this building.
+@export var landing_spots: PackedVector3Array
+
 var layout := preload("res://round_layout.gd").new()
 var return_to_menu := Button.new()
 

@@ -140,7 +140,7 @@ func inspect(bay: Dictionary, target: Vector3, approach: Vector3, index: int) ->
 		var path:=out.path_join("%02d_%s.jpg"%[index,bay.kind])
 		if root.get_texture().get_image().save_jpg(path,.91)!=OK: success=false
 	room.append_stroke(1,room.serial,PackedVector2Array([Vector2(.23,.45),Vector2(.75,.51)]),
-		preload("res://paint_pad.gd").PALETTE[1])
+		preload("res://body_ink.gd").PALETTE[1])
 	result.paint=actor.strokes.size()==1 and is_instance_valid(actor.paint_face)
 	room.action("wipe",0,0)
 	room.action("settle",0,0)

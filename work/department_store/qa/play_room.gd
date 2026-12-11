@@ -186,7 +186,7 @@ func play(delta: float) -> void:
 			record("settled",str(me.position))
 			photo("prop"+str(room.round_no))
 		if me.locked and not ink_sent:
-			room.paint(PackedVector2Array([Vector2(.18,.65),Vector2(.45,.44),Vector2(.80,.44)]),preload("res://paint_pad.gd").PALETTE[1])
+			room.paint(PackedVector2Array([Vector2(.18,.65),Vector2(.45,.44),Vector2(.80,.44)]),preload("res://body_ink.gd").PALETTE[1])
 			ink_sent=true
 		if room.round_no in [2,3] and room.phase=="hide" and me.locked and ink_sent and not skill_sent:
 			start_position=me.position

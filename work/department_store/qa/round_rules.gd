@@ -27,7 +27,7 @@ func run() -> void:
 	friend.dress("stool",Color.WHITE)
 	# The same teleport code and authored pads used in the match. Occupy
 	# the target with another hider, then move the only hunter by one metre.
-	var pad: Vector3=room.SAFE_SPOTS[0]
+	var pad: Vector3=room.store.landing_spots[0]
 	friend.position=pad
 	seed(120621)
 	for distance in [49,50,51]:

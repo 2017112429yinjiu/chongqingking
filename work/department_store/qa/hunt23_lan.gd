@@ -2,6 +2,8 @@ extends SceneTree
 
 # Drive three actual room clients for a full 45+240 game seconds.
 var room
+var painter_name:="host"
+var cat_name:="two"
 var label: String
 var out: String
 var prep:=false
@@ -37,16 +39,19 @@ func fixture() -> void:
 		var who: String=room.names[id]
 		var a=room.actors[id]
 		a.hunter=who=="three"
-		a.job={"two":"躲猫猫专家","host":"伪装师","three":"火力大师"}[who]
-		a.hp=100 if a.hunter else (120 if who=="two" else 60)
-		a.dress({"two":"cat","host":"stool","three":"hunter"}[who],a.tint)
-		a.position=Vector3(-7.2,.01,6.35) if who=="two" else Vector3(-11 if a.hunter else -14,.01,6.35)
+		a.job="火力大师" if a.hunter else ("伪装师" if who==painter_name else "躲猫猫专家")
+		a.hp=100 if a.hunter else (120 if who==cat_name else 60)
+		a.dress("hunter" if a.hunter else ("stool" if who==painter_name else "cat"),a.tint)
+		a.position=Vector3(-7.2,.01,6.35) if who==cat_name else Vector3(-11 if a.hunter else -14,.01,6.35)
 	for id: int in room.actors: room.send_setup(id)
 
 func run() -> void:
 	var args:=OS.get_cmdline_user_args()
 	out=args[0]
 	label=args[1]
+	if "--remote-painter" in args:
+		painter_name="two"
+		cat_name="host"
 	change_scene_to_file("res://private_room.tscn")
 	await scene_changed
 	room=current_scene
@@ -64,27 +69,28 @@ func run() -> void:
 			continue
 		if room.phase=="result": break
 		if room.phase not in ["seek","frenzy"]: continue
-		var c=room.actors.get(room.names.find_key("two"))
+		var c=room.actors.get(room.names.find_key(cat_name))
 		var h=room.actors.get(room.names.find_key("three"))
 		if not c or not h: continue
 		job_at_start=room.job
 		opening=opening or room.remaining>238
 		var age: float=240-room.remaining
-		var mirror=room.actors.get(room.names.find_key("host"))
+		var mirror=room.actors.get(room.names.find_key(painter_name))
 		if mirror:
 			if original.is_empty(): original=mirror.form
 			if age>121 and mirror.form!=original and mirror.form!="mini": changed=true
-			if label=="host" and changed and age>130 and not applied:
+			if label==painter_name and changed and age>130 and not applied:
 				room.action("skill",0,0)
 				room.action("settle",0,0)
 				room.action("pose",0,0)
-				room.paint(PackedVector2Array([Vector2(.1,.2),Vector2(.8,.6)]),Color.BROWN)
+				room.fill_body(Color("#4f755c"),Vector3(.21,.72,.04))
+				room.paint(PackedVector2Array([Vector2(.1,.2),Vector2(.8,.6)]),Color(.60,.31,.14,.55),10,"PorcelainBody",Vector3(.7,.2,.3))
 				applied=true
 			if mirror.form=="mini" and mirror.pose!=0: pose_seen=true
-			if not mirror.strokes.is_empty(): painted=true
+			if not mirror.strokes.is_empty(): painted=painted or (mirror.strokes[-1][2]==10 and mirror.strokes[-1][3]=="PorcelainBody" and mirror.figure.skin.albedo_texture!=null and mirror.figure.skin.metallic_texture!=null and mirror.figure.skin.emission_enabled and mirror.strokes[-1][4].is_equal_approx(Vector3(.7,.2,.3)) and is_equal_approx(mirror.strokes[-1][0].a,.55) and mirror.base_finish.is_equal_approx(Vector3(.21,.72,.04)))
 		if room.standings.size()==3 and room.standings[0][3]>=room.standings[-1][3]: board_ok=true
 		if c.locked and c.position.y>1.5: hovered=true
-		if label=="two":
+		if label==cat_name:
 			if pressed==2 and age>4.8:
 				room.action("settle",0,0)
 				pressed=3
@@ -115,13 +121,13 @@ func run() -> void:
 		cat_peak=maxf(cat_peak,c.position.y)
 	var row: Dictionary={}
 	for item in room.last_summary.get("lines",[]):
-		if item.name=="two": row=item
+		if item.name==cat_name: row=item
 	var layout=room.store.layout
 	var transforms: Array=[]
 	for item in layout.placements:
 		var body: StaticBody3D=layout.poses[item.object]
 		transforms.append([item.object,body.global_position,roundi(body.rotation_degrees.y),body.visible,body.collision_layer])
-	var result:={"layout_sha256":JSON.stringify(transforms).sha256_text(),"observer":label,"role":job_at_start,"layout_seed":room.store.layout.round_seed,
+	var result:={"layout_sha256":JSON.stringify(transforms).sha256_text(),"observer":label,"painter_peer":painter_name,"role":job_at_start,"layout_seed":room.store.layout.round_seed,
 		"preparation":prep,"four_minute_search":opening,"positional_whistle":heard,"shells_used":spent,
 		"paint_visible":painted,"pose_visible":pose_seen,"synced_ranking":board_ok,"observed_hover":hovered,"midround_change":changed,"magazine_refill":reloaded,"fists":empty,"master_recovers_weapon_at_45":early,"personal_speed_lines":gap_at_master,
 		"global_frenzy":global,"observed_double_jump_height":cat_peak,"whistle_bonus":row.get("whistle",-1),

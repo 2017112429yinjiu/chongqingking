@@ -18,6 +18,33 @@ static func box(bg: Color, edge: Color, margin_x := 14, margin_y := 8, border :=
 	for side in [SIDE_TOP, SIDE_BOTTOM]: s.set_content_margin(side, margin_y)
 	return s
 
+const RUST := Color("#974132")
+const PRINT := Color("#263d38")
+const SOFT_PRINT := Color("#4d635a")
+const SHEET := preload("res://ui/paper_stock.gd")
+
+static func sheet(color: Color, x: int, y: int, ribbon := false) -> StyleBox:
+	var paper := SHEET.new()
+	paper.stock_color = color
+	paper.ribbon = ribbon
+	for side in [SIDE_LEFT,SIDE_RIGHT]: paper.set_content_margin(side,x)
+	for side in [SIDE_TOP,SIDE_BOTTOM]: paper.set_content_margin(side,y)
+	return paper
+
+static func open_space(x := 0, y := 0) -> StyleBoxFlat:
+	return box(Color.TRANSPARENT,Color.TRANSPARENT,x,y,0)
+
+static func ink_button(b: Button) -> void:
+	for state in ["normal","hover","pressed","focus","disabled"]:
+		b.add_theme_color_override("font_color" if state=="normal" else "font_"+state+"_color",
+			RUST if state in ["hover","pressed","focus"] else (SOFT_PRINT if state=="disabled" else PRINT))
+
+static func hud_text(l: Label) -> void:
+	l.add_theme_color_override("font_shadow_color",Color("#112821f2"))
+	l.add_theme_constant_override("shadow_offset_x",1)
+	l.add_theme_constant_override("shadow_offset_y",2)
+	l.add_theme_constant_override("shadow_outline_size",3)
+
 static func font(families: PackedStringArray, weight := 400) -> SystemFont:
 	var f := SystemFont.new()
 	f.font_names = families
@@ -30,17 +57,21 @@ static func make_theme() -> Theme:
 	t.default_font_size = 16
 	t.set_color("font_color","Label",PAPER)
 	for control in ["Button","OptionButton","LineEdit"]:
-		t.set_stylebox("normal",control,box(GREEN,Color("#718376"),14,8))
-		t.set_stylebox("hover",control,box(Color("#426354"),GOLD,14,8))
-		t.set_stylebox("pressed",control,box(INK,GOLD,14,8))
-		t.set_stylebox("disabled",control,box(Color("#283935"),Color("#405048"),14,8))
-		var focus := box(Color.TRANSPARENT,GOLD,0,0,2)
-		focus.draw_center = false
-		t.set_stylebox("focus",control,focus)
+		for state in ["normal","disabled","hover","pressed","focus"]:
+			var style := open_space(10,5)
+			if state in ["hover","pressed","focus"]:
+				style.border_color=GOLD if state=="focus" else RED
+				style.set_corner_radius_all(0)
+				style.border_width_left=3
+			t.set_stylebox(state,control,style)
 		t.set_color("font_color",control,PAPER)
-		t.set_color("font_hover_color",control,Color.WHITE)
-		t.set_color("font_disabled_color",control,Color("#a5b0a4"))
-	t.set_stylebox("normal","LineEdit",box(Color("#112c29"),Color("#6f8274"),13,7))
+		t.set_color("font_hover_color",control,GOLD)
+		t.set_color("font_focus_color",control,GOLD)
+		t.set_color("font_disabled_color",control,Color("#a3a69b"))
+	var field := open_space(6,6)
+	field.border_color=MUTED
+	field.border_width_bottom=1
+	t.set_stylebox("normal","LineEdit",field)
 	t.set_color("font_placeholder_color","LineEdit",MUTED)
 	t.set_color("font_color","PopupMenu",PAPER)
 	t.set_stylebox("panel","PopupMenu",box(INK,GREEN))
@@ -48,13 +79,11 @@ static func make_theme() -> Theme:
 	return t
 
 static func primary(b: Button) -> void:
-	for state in ["normal","hover","pressed"]:
-		var bg := GOLD
-		if state=="hover": bg = PAPER
-		if state=="pressed": bg = Color("#dfa459")
-		b.add_theme_stylebox_override(state,box(bg,bg,15,9))
-		b.add_theme_color_override("font_color" if state=="normal" else "font_"+state+"_color",INK)
-	b.add_theme_color_override("font_focus_color", INK)
+	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_size_override("font_size",24)
+	b.add_theme_color_override("font_color",GOLD)
+	b.add_theme_color_override("font_focus_color",GOLD)
+	b.add_theme_color_override("font_hover_color",Color.WHITE)
 
 static func label(parent: Container, words: String, px: int, tint: Color) -> Label:
 	var l := Label.new()

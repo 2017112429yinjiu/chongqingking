@@ -124,8 +124,6 @@ func run() -> void:
 	room.paint(raw,Color.RED)
 	for verb in ["tint","wipe","undo"]: room.accept_action(1,room.serial,verb,0,0,Color.RED)
 	check("ordinary merchandise paint and edit requests rejected",me.tint==prior_tint and me.strokes.is_empty() and not room.ink_cache.has(1))
-	var stamp=room.view.paint_tools.find_children("*","Button",true,false).filter(func(b): return b.text=="画价签框")[0]
-	var undo=room.view.paint_tools.find_children("*","Button",true,false).filter(func(b): return b.text=="撤销一笔")[0]
 	await tap(KEY_Q)
 	var spirit=room.view.spirit
 	check("settled body can detach",spirit.visible)
@@ -157,7 +155,7 @@ func run() -> void:
 	room.finish_round(false,"时间到")
 	await frames(4)
 	check("reveal clears spirit and opens scoreboard",not spirit.visible and room.ui.score.visible and not room.ui.controls_panel.visible)
-	check("score rows correspond to the three participants",room.ui.score_table.get_child_count()==32 and room.ui.next_round.text.contains("秒后"))
+	check("score rows correspond to the three participants",room.ui.ledger.rows.get_child_count()==24 and room.ui.ledger.headers.get_child_count()==8 and room.ui.next_round.text.contains("秒后"))
 	await photo("score")
 	room.lobby_all("QA")
 	select_job("模型专家")
@@ -183,12 +181,27 @@ func run() -> void:
 	check("free miniature cannot paint",me.strokes.is_empty() and not room.view.paused)
 	await tap(KEY_E)
 	await tap(KEY_P)
-	check("settled painter opens body tools",me.locked and room.view.paused and room.view.paint_tools.visible)
+	check("settled painter opens body tools",me.locked and room.view.paused and room.view.studio.visible)
 	room.accept_action(1,room.serial,"tint",0,0,Color.AQUA)
-	await click(stamp)
-	check("stamp reaches body skin and network cache",me.strokes.size()==1 and room.ink_cache.get(1,[]).size()==1 and me.figure.skin.albedo_texture!=null and me.tint==Color.AQUA)
+	var editor=room.view.studio
+	var stroke:=InputEventMouseButton.new()
+	stroke.button_index=MOUSE_BUTTON_LEFT
+	stroke.pressed=true
+	stroke.position=editor.size*.5
+	root.push_input(stroke,true)
+	stroke=stroke.duplicate()
+	stroke.pressed=false
+	root.push_input(stroke,true)
+	await frames(3)
+	check("mouse stroke reaches body skin and network cache",me.strokes.size()==1 and room.ink_cache.get(1,[]).size()==1 and me.tint==Color.AQUA)
+	check("colour wheel and all paint sliders fit without covering the subject",editor.get_global_rect().encloses(editor.palette.get_global_rect()) and not editor.palette.get_global_rect().has_point(editor.size*.5))
 	await photo("paint")
-	await click(undo)
+	var sheet: Rect2=editor.get_global_rect()
+	var viewport: Rect2=editor.get_viewport_rect()
+	check("studio fits viewport",viewport.encloses(sheet))
+	for b in editor.controls.find_children("*","Button",true,false):
+		if b.is_visible_in_tree(): check("paint tool on screen "+b.text,sheet.encloses(b.get_global_rect()))
+	await click(editor.undo_key)
 	check("undo restores miniature base colour",me.strokes.is_empty() and me.figure.skin.albedo_texture==null and me.figure.skin.albedo_color==Color.AQUA)
 	await tap(KEY_P)
 	room.lobby_all("QA")
@@ -235,10 +248,11 @@ func run() -> void:
 	await frames(4)
 	room.finish_round(false,"时间到")
 	await frames(4)
-	var table_scroll: ScrollContainer=room.ui.score_table.get_parent()
+	var table_scroll: ScrollContainer=room.ui.ledger.scroll
+	var header_before: Vector2=room.ui.ledger.headers.global_position
 	table_scroll.scroll_vertical=1000
 	await frames(2)
-	check("all sixteen results are accessible",room.ui.score_table.get_child_count()==136 and table_scroll.scroll_vertical>0)
+	check("all sixteen results are accessible",room.ui.ledger.rows.get_child_count()==128 and room.ui.ledger.headers.global_position==header_before and table_scroll.scroll_vertical>0)
 	await key(KEY_TAB,true)
 	check("sixteen entries and four headings in live rank overlay",room.view.desk.board.visible and room.view.desk.table.get_child_count()==68)
 	await key(KEY_TAB,false)
