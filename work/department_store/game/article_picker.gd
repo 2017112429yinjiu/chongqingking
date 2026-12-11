@@ -23,16 +23,18 @@ func _ready() -> void:
 	add_child(content)
 	var header := HBoxContainer.new()
 	content.add_child(assignment)
-	assignment.add_theme_color_override("font_color",Art.GOLD)
+	assignment.add_theme_color_override("font_color",Art.RUST)
 	content.add_child(header)
 	var title := Label.new()
 	title.text="选一件货品藏起来"
+	title.add_theme_color_override("font_color",Art.PRINT)
 	title.add_theme_font_override("font",Art.font(["STZhongsong","SimSun","Noto Serif CJK SC"],700))
 	title.add_theme_font_size_override("font_size",29)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	header.add_child(deadline)
-	deadline.modulate=Color("#f3cf89")
+	deadline.add_theme_color_override("font_color",Art.RUST)
+	Art.rule(content,Art.SOFT_PRINT)
 	content.add_child(cards)
 	cards.add_theme_constant_override("separation",12)
 	for i in 3: make_card(i)
@@ -40,19 +42,15 @@ func _ready() -> void:
 
 
 func make_card(slot: int) -> void:
-	var panel := PanelContainer.new()
-	var paper := StyleBoxFlat.new()
-	paper.bg_color=Art.PAPER
-	paper.border_color=[Art.RED,Color("#77957c"),Art.GOLD][slot]
-	paper.border_width_top=4
-	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]: paper.set_content_margin(side,12)
-	panel.add_theme_stylebox_override("panel",paper)
-	cards.add_child(panel)
+	if slot>0:
+		var divider:=VSeparator.new()
+		divider.modulate=Color("#657668")
+		cards.add_child(divider)
 	var col := VBoxContainer.new()
 	col.custom_minimum_size.x=210
-	panel.add_child(col)
-	Art.label(col,"货样  %02d　/　按 %d 选用" % [slot+1,slot+1],15,Art.INK)
-	Art.rule(col,Color("#c6b89b"))
+	cards.add_child(col)
+	var number:=Art.label(col,"0%d    /    按 %d 选用" % [slot+1,slot+1],16,Art.RUST)
+	number.add_theme_font_override("font",Art.font(["Bahnschrift","Microsoft YaHei UI"],600))
 	var surface := SubViewportContainer.new()
 	surface.mouse_filter=Control.MOUSE_FILTER_STOP
 	surface.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
@@ -86,9 +84,8 @@ func make_card(slot: int) -> void:
 	var choose := Button.new()
 	choose.custom_minimum_size.y=43
 	choose.add_theme_font_size_override("font_size",19)
-	var ink := StyleBoxFlat.new()
-	ink.bg_color=Color("#285046")
-	choose.add_theme_stylebox_override("normal",ink)
+	Art.ink_button(choose)
+	choose.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	choose.pressed.connect(func(): requested.emit(slot,false))
 	col.add_child(choose)
 	titles.append(choose)
@@ -101,7 +98,8 @@ func make_card(slot: int) -> void:
 	locations.append(hint)
 	var redraw := Button.new()
 	redraw.custom_minimum_size.y=36
-	redraw.add_theme_stylebox_override("normal",ink)
+	redraw.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	Art.ink_button(redraw)
 	redraw.pressed.connect(func(): requested.emit(slot,true))
 	col.add_child(redraw)
 	redraws.append(redraw)
@@ -114,11 +112,11 @@ func display(offer: Dictionary,library: Dictionary,seconds: float) -> void:
 	for i in 3:
 		var kind: String=offer.cards[i]
 		redraws[i].disabled=offer.spent[i]
-		redraws[i].text="本格已重抽" if offer.spent[i] else "重抽本格　1 次"
+		redraws[i].text="本格已重抽" if offer.spent[i] else "↻   重抽本格　1 次"
 		if not opening and kind==kinds[i]: continue
 		kinds[i]=kind
 		var entry: Dictionary=Catalog.ITEMS[kind]
-		titles[i].text="选用　"+str(entry.title)
+		titles[i].text="›   "+str(entry.title)
 		locations[i].text=entry.hint
 		var sample: MeshInstance3D=library[kind]
 		var model := models[i]

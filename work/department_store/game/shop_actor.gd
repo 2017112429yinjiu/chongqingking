@@ -39,6 +39,7 @@ var stride_distance := 0.0
 var left_foot := false
 var last_input := 0.0
 var cooldown := 0.0
+var base_finish:=preload("res://body_ink.gd").DEFAULT_FINISH
 var tint := Color("#547866")
 var extent := Vector3.ONE
 var visual := Node3D.new()
@@ -84,7 +85,7 @@ func dress(kind: String, color: Color) -> void:
 	if form==kind:
 		if kind=="mini" and tint!=color:
 			tint=color
-			figure.paint(tint,strokes)
+			figure.paint(tint,strokes,base_finish)
 		return
 	form = kind
 	pose=0
@@ -144,7 +145,7 @@ func may_paint(role: String) -> bool:
 func set_strokes(lines: Array) -> void:
 	if form!="mini": return
 	strokes=lines
-	figure.paint(tint,lines)
+	figure.paint(tint,lines,base_finish)
 
 
 func simulate(delta: float, allowed: bool) -> void:
@@ -209,11 +210,69 @@ func smooth_host_pose(fraction: float) -> void:
 	visual.position=basis.inverse()*offset
 
 
+# Both directions of the wire format use this order. A format change must also
+# change the LAN version checked when a client joins.
+enum Field {
+	ID, POSITION, ROTATION_Y, YAW, PITCH, FORM, TINT, HP, LOCKED, AUDIT_LEFT,
+	AMMO, AIR_JUMP, CLOSE_POINTS, WHISTLE_POINTS, GUN_OUT, CAT_MOTION,
+	RESERVE, RELOAD_LEFT, SKILL_LEFT, POSE, BASE_FINISH, COUNT
+}
+
 func snapshot() -> Array:
-	var frame: Array=[peer_id,position,rotation.y,yaw,pitch,form,tint,hp,locked,audit_left,ammo,air_jump,close_points,whistle_points,gun_out]
-	frame.append(cat.motion if cat else Vector3.ZERO)
-	frame.append_array([reserve,reload_left,skill_left,pose])
+	var frame: Array=[]
+	frame.resize(Field.COUNT)
+	frame[Field.ID] = peer_id
+	frame[Field.POSITION] = position
+	frame[Field.ROTATION_Y] = rotation.y
+	frame[Field.YAW] = yaw
+	frame[Field.PITCH] = pitch
+	frame[Field.FORM] = form
+	frame[Field.TINT] = tint
+	frame[Field.HP] = hp
+	frame[Field.LOCKED] = locked
+	frame[Field.AUDIT_LEFT] = audit_left
+	frame[Field.AMMO] = ammo
+	frame[Field.AIR_JUMP] = air_jump
+	frame[Field.CLOSE_POINTS] = close_points
+	frame[Field.WHISTLE_POINTS] = whistle_points
+	frame[Field.GUN_OUT] = gun_out
+	frame[Field.CAT_MOTION] = cat.motion if cat else Vector3.ZERO
+	frame[Field.RESERVE] = reserve
+	frame[Field.RELOAD_LEFT] = reload_left
+	frame[Field.SKILL_LEFT] = skill_left
+	frame[Field.POSE] = pose
+	frame[Field.BASE_FINISH] = base_finish
 	return frame
+
+func apply_snapshot(frame: Array, fresh: bool, cat_time: float, interval: float) -> void:
+	var finish_changed: bool=base_finish!=frame[Field.BASE_FINISH]
+	base_finish=frame[Field.BASE_FINISH]
+	dress(frame[Field.FORM],frame[Field.TINT])
+	if finish_changed and form=="mini": figure.paint(tint,strokes,base_finish)
+	target_position=frame[Field.POSITION]
+	if fresh or position.distance_to(target_position)>3: position=target_position
+	rotation.y = frame[Field.ROTATION_Y]
+	yaw = frame[Field.YAW]
+	pitch = frame[Field.PITCH]
+	hp = frame[Field.HP]
+	locked = frame[Field.LOCKED]
+	audit_left = frame[Field.AUDIT_LEFT]
+	ammo = frame[Field.AMMO]
+	air_jump = frame[Field.AIR_JUMP]
+	close_points = frame[Field.CLOSE_POINTS]
+	whistle_points = frame[Field.WHISTLE_POINTS]
+	gun_out = frame[Field.GUN_OUT]
+	reserve = frame[Field.RESERVE]
+	reload_left = frame[Field.RELOAD_LEFT]
+	skill_left = frame[Field.SKILL_LEFT]
+	hunter = form=="hunter"
+	collision_layer = 2 if hp>0 else 0
+	visible = hp>0
+	if pose!=frame[Field.POSE]: set_pose(frame[Field.POSE])
+	if cat:
+		var motion: Vector3=frame[Field.CAT_MOTION]
+		cat.set_motion(motion.x,motion.y,motion.z>0)
+		cat.set_attention(cat_time,peer_id,rotation.y,yaw,pitch,interval)
 
 func reload_magazine() -> void:
 	var count:=mini(MAGAZINE-ammo,reserve)

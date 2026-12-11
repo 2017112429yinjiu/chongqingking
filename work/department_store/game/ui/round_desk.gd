@@ -1,16 +1,8 @@
 extends Control
 
 const Art=preload("res://ui/store_theme.gd")
-const LESSONS={
-	"杀意感知":["锁定方向","自动 · 每 10 秒","循红色弧线转身，再检查那个方向的货架。"],
-	"验货员":["成组抽检","按住 F  1.5 秒","框住 6 米内 2 至 4 件同款货。验出异样后再逐件排查。冷却 12 秒。"],
-	"火力大师":["快速装填","F  快换弹匣","常态双倍射速，少弹时按 F 从备弹补满。冷却 18 秒，最后 45 秒进入无限弹。"],
-	"伪装师":["涂鸦与摆姿","F  缩小   E  定身   P  画板","在画板换站、蹲、卧姿，取身后环境色，再顺着墙面纹路画。"],
-	"逃生专家":["撤离货区","F  安全瞬移","每轮一次。落点周围 50 米内无抓捕者，找不到落点时保留机会。"],
-	"躲猫猫专家":["利用高差","Shift  疾跑   空格 ×2","以小猫入场，跳上柜顶再按 E 悬停。首发命中最多打掉第一段生命。"],
-	"复制专家":["留下替身","F  原地复制","在可落位的地面留下同款，再绕到另一组真货旁。每轮可留两个。"],
-	"模型专家":["临场改装","F  随机换形","每轮一次。留出身边空间再变形，拿到新货样后寻找同类。"]
-}
+const Jobs=preload("res://occupations.gd")
+const Rules=preload("res://round_rules.gd")
 var room
 var guide:=PanelContainer.new()
 var board:=PanelContainer.new()
@@ -22,8 +14,12 @@ var table:=GridContainer.new()
 var sketch:=Control.new()
 var guide_time:=0.0
 var shown_rows: Array=[]
-var track:=Control.new()
+var track: Control
 var score_chip:=Label.new()
+var score_epoch:=-1
+var nearby_points:=0
+var nearby_delta:=0
+var nearby_until:=0.0
 
 func attach(owner_room) -> void:
 	room=owner_room
@@ -32,7 +28,7 @@ func attach(owner_room) -> void:
 	theme=room.ui.menu.theme
 	for card in [guide,board]:
 		add_child(card)
-		card.add_theme_stylebox_override("panel",Art.box(Art.INK,Art.GOLD,18,10))
+		card.add_theme_stylebox_override("panel",Art.sheet(Art.INK,22,10,card==guide))
 		card.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		card.hide()
 	guide.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -70,30 +66,30 @@ func attach(owner_room) -> void:
 	table.add_theme_constant_override("h_separation",22)
 	table.add_theme_constant_override("v_separation",1)
 	list.add_child(table)
-	track.custom_minimum_size=Vector2(264,21)
-	track.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	room.ui.phase_marks[0].get_parent().get_parent().add_child(track)
+	track=room.ui.timeline
 	track.draw.connect(draw_track)
 	add_child(score_chip)
 	score_chip.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	score_chip.grow_horizontal=Control.GROW_DIRECTION_BEGIN
 	score_chip.offset_right=-22
 	score_chip.offset_top=18
-	score_chip.add_theme_stylebox_override("normal",Art.box(Art.INK,Art.GREEN,14,8))
+	Art.hud_text(score_chip)
 	room.ui.style_label(score_chip,16,Art.PAPER)
 	score_chip.hide()
 	for control: Control in guide.find_children("*","Control",true,false): control.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	resized.connect(layout_guide)
+	room.ui.picker.visibility_changed.connect(layout_guide)
 	z_index=15
 
 func present(job: String) -> void:
-	var item: Array=LESSONS.get(job,[])
+	var item: Dictionary=Jobs.definitions.get(job,{})
 	if item.is_empty():
 		guide.hide()
 		return
 	badge.display(job,-1,true)
-	skill_title.text=("涂鸦师（伪装师）" if job=="伪装师" else job)+"  /  "+item[0]
-	binding.text=item[1]
-	tip.text=item[2]
+	skill_title.text=Jobs.display_name(job)+"  /  "+item.title
+	binding.text=item.binding
+	tip.text=item.tip
 	sketch.queue_redraw()
 	guide.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	guide.grow_horizontal=Control.GROW_DIRECTION_END
@@ -103,20 +99,21 @@ func present(job: String) -> void:
 	layout_guide()
 
 func layout_guide() -> void:
+	if not guide.visible: return
 	guide.reset_size()
-	if room.own_hunter or room.own_cards.is_empty():
+	if room.own_hunter or not room.ui.picker.visible:
 		guide.position=Vector2(24,108)
 	else:
-		guide.position=Vector2((size.x-guide.size.x)*.5,size.y-guide.size.y-12)
+		guide.position=Vector2((size.x-guide.size.x)*.5,size.y-guide.size.y-8)
 
 func draw_track() -> void:
 	var w:=track.size.x-16
 	var phase: String=room.phase
-	var y:=11.0
-	var length:=285.0
-	var elapsed: float=45-room.remaining if phase=="hide" else length-room.remaining
+	var y:=7.0
+	var length:=Rules.HIDING+Rules.SEARCH+Rules.FRENZY
+	var elapsed: float=Rules.HIDING-room.remaining if phase=="hide" else length-room.remaining
 	if phase=="sync": elapsed=0
-	var xs: Array=[0.0,45.0,165.0,240.0 if room.job=="火力大师" else 255.0,285.0]
+	var xs: Array=[0.0,Rules.HIDING,length-Rules.SHUFFLE_AT,length-Rules.frenzy_seconds(room.job),length]
 	track.draw_line(Vector2(8,y),Vector2(8+w,y),Art.GREEN,3)
 	var t:=clampf(elapsed/length,0,1)
 	track.draw_line(Vector2(8,y),Vector2(8+w*t,y),Art.GOLD,3)
@@ -179,12 +176,26 @@ func _process(delta: float) -> void:
 	if score_chip.visible:
 		var rank:=0
 		var id:=multiplayer.get_unique_id()
+		var rank_text:="观战   ·   Tab 榜单"
 		for i in room.standings.size():
 			var line: Array=room.standings[i]
 			if i==0 or room.standings[i-1][3]!=line[3]: rank=i+1
 			if line[0]==id:
-				score_chip.text="第 %d 名   ·   %d 分     Tab 榜单"%[rank,line[3]]
+				rank_text="第 %d 名   ·   %d 分     Tab 榜单"%[rank,line[3]]
 				break
+		var own=room.actors.get(id)
+		if room.serial!=score_epoch:
+			score_epoch=room.serial
+			nearby_points=0
+			nearby_until=0
+		if own and own.close_points>nearby_points:
+			nearby_delta=own.close_points-nearby_points
+			nearby_points=own.close_points
+			nearby_until=1.5
+		if nearby_until>0:
+			nearby_until-=delta
+			rank_text="近身 +%d     "%nearby_delta+rank_text
+		if score_chip.text!=rank_text: score_chip.text=rank_text
 	if room.phase in ["offline","lobby"]:
 		guide.hide()
 		if room.phase=="offline": board.hide()
@@ -193,7 +204,6 @@ func _process(delta: float) -> void:
 	if not get_window().has_focus() and not Input.is_physical_key_pressed(KEY_TAB): board.hide()
 	if board.visible: refresh_board()
 	if guide.visible:
-		layout_guide()
 		guide_time-=delta
 		if guide_time<=0 or room.phase=="result" or room.view.paused: guide.hide()
 	track.queue_redraw()

@@ -47,6 +47,21 @@ func run() -> void:
 	var rest=room.actors.values().filter(func(a): return not a.hunter)
 	var c=rest[0]
 	var v=rest[1]
+	var pads: PackedVector3Array=room.store.landing_spots
+	check("department store owns eight landing points on three floors",pads.size()==8 and pads[0].y<1 and pads[-1].y>8)
+	var alternate_pad:=Vector3(-17,.03,7)
+	room.store.landing_spots=PackedVector3Array([alternate_pad])
+	v.position=alternate_pad
+	c.job="逃生专家"
+	c.used=false
+	h.position=alternate_pad+Vector3.RIGHT*50
+	room.use_skill(c)
+	check("exactly fifty metres keeps the escape charge",not c.used)
+	h.position+=Vector3.RIGHT
+	room.use_skill(c)
+	check("a building-supplied landing accepts another hider there",c.used and c.position==alternate_pad)
+	room.store.landing_spots=pads
+	c.used=false
 	c.job="躲猫猫专家"
 	c.dress("cat",c.tint)
 	c.hp=120

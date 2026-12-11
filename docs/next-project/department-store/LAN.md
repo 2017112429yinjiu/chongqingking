@@ -1,6 +1,24 @@
 # 山城百货 · 局域网躲猫猫
 
-完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 26](../../../outputs/山城百货-局域网试玩-26.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+完整解压 Windows 试玩包，双击 `开始游戏.cmd`。这台开发机也可以直接双击工作区里的 `联机山城百货.cmd`。和朋友联机时使用同一版本。[Windows x64 试玩 27](../../../outputs/山城百货-局域网试玩-27.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
+
+## 试玩 27 · 在藏点调色
+
+单人试画可从「创建房间」进入，用 AI 补到三人并指定首轮「伪装师」。选完货品，F 缩小，E 落位，P 打开身体涂装。头、身体和四肢可以各自上色。右键拖动可绕到背面，滚轮缩放。1、2、3 摆姿，R 或 Shift+R 原地转动。V 切到巡场高度，P 收笔。[原画板](../../../work/department_store/qa/store27_before/player-paint-board.png) · [新调色簿](../../../work/department_store/qa/store27_paint/painter.jpg) · [地砖藏点](../../../work/department_store/qa/store27_paint/floor-inspection.jpg)
+
+例如在茶庄窗边，选第一格，按住空格单击墙裙，再点「铺底色」。选第二格采木柜的暗边，调低覆盖率，在贴近柜沿的一侧画上窄线。第三格可留给窗框的亮边。用 Ctrl+1–6 切换笔色，C 收起调色簿以便看完整个藏点。颜料能分别调金属、粗糙、自发光。三套配色均可命名，点「保存」可跨对局、跨启动复用。联机同步的是最终的身体涂装，其他玩家从自己的角度和光照看它。[调色、笔迹与材质验证](../../../work/department_store/qa/store27_paint/interface.json)
+
+主菜单改用百货店招，选物和结算各用一张货单。搜捕视野保留倒计时、生命、职业和弹量，近身得分在走动时即时显示。近身范围从 6 米扩大到 10 米，高差上限 1.8 米，与存活对手之间无遮挡，实际水平移动每满 4 米得 1 分。多名对手只计一次。[主菜单](../../../work/department_store/qa/store27_ui/main.jpg) · [搜捕视野](../../../work/department_store/qa/store27_ui/seek.jpg) · [满房结算](../../../work/department_store/qa/store27_ui/full_score.jpg) · [计分边界与隔墙验证](../../../work/department_store/qa/store27_rules/proximity.json)
+
+### 架构审查
+
+- 将近身计分范围、高差和计分步长集中到一份配置，服务端判定和试玩包说明共用。每个物理帧先让所有人移动，再判断附近是否有对手。[配置](../../../work/department_store/game/nearby_score.json) · [房主计分](../../../work/department_store/game/nearby_score.gd)
+- 将职业表、回合关键时点和联机状态字段各自集中定义。八个瞬移和强制换形候选落点属于百货场景，在 Godot 场景属性中可编辑。调色簿存档、点选身体表面与笔迹合成各自独立。[职业表](../../../work/department_store/game/occupations.gd) · [地图落点](../../../work/department_store/game/walk.tscn) · [配色存档](../../../work/department_store/game/paint_themes.gd)
+- 现存扩展风险是职业逻辑仍按中文名分派。新增职业或给现有职业改名，需同时检查房主施放、角色资格与 AI 选择。在增加下一批职业前，应给每个职业稳定的内部 ID，并将显示名独立配置。[房主施放](../../../work/department_store/game/private_room.gd) · [角色资格](../../../work/department_store/game/shop_actor.gd)
+
+从该 Windows 压缩包重新解压并打开游戏，用 1280×720 和 960×540 验证完整界面。房主作画和客户端作画各跑一次同机三进程 ENet，均从 45 秒准备走到四分钟搜捕结算，核对三端陈设摘要、底漆材质、有覆盖率的局部笔迹、姿势与排名。[大窗口](../../../work/department_store/qa/store27_ui/controls-1280x720.json) · [小窗口](../../../work/department_store/qa/store27_ui/controls-960x540.json) · [房主作画](../../../work/department_store/qa/store27_lan/three.json) · [客户端作画](../../../work/department_store/qa/store27_remote_paint/three.json)
+
+试玩 27 压缩包 SHA-256 为 `4cbe55c506ad061e1126d37b361a8ad53649b1ed999a4e20b8b5c43fdc7a0ae8`。两种窗口各通过 71 项键鼠和界面检查，涂装与实机界面通过 37 项检查，近身计分通过 13 项边界检查。
 
 ## 试玩 26 · 错柜搜捕
 

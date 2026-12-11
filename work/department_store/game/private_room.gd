@@ -3,20 +3,21 @@ extends Node3D
 const Actor = preload("res://shop_actor.gd")
 const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
+const SNAPSHOT_INTERVAL := 0.05
 const PORT := 24735
-const VERSION := "department_store_lan_26"
-const HUNTER_JOBS := ["杀意感知","验货员","火力大师"]
-const HIDER_JOBS := ["伪装师","逃生专家","躲猫猫专家","复制专家","模型专家"]
-const MASTER_FRENZY := 45.0
+const VERSION := "department_store_lan_27"
+const Jobs=preload("res://occupations.gd")
+const Rules=preload("res://round_rules.gd")
+const Ink=preload("res://body_ink.gd")
+const NearbyScore=preload("res://nearby_score.gd")
+const MASTER_FRENZY := Rules.MASTER_FRENZY
 const Catalog = preload("res://disguise_catalog.gd")
-const HIDING := 45.0
-const PICK_TIME := 10.0
-const SEARCH := 210.0
-const FRENZY := 30.0
-const SHUFFLE_AT := 120.0
-const AUDIT_CD := 12.0
-const QUICK_LOAD_CD := 18.0
-const WHISTLE_BONUS := 5
+const HIDING := Rules.HIDING
+const PICK_TIME := Rules.PICK_TIME
+const SEARCH := Rules.SEARCH
+const FRENZY := Rules.FRENZY
+const SHUFFLE_AT := Rules.SHUFFLE_AT
+const WHISTLE_BONUS := Rules.WHISTLE_BONUS
 const PELLETS := 8
 const REVEAL := 10.0
 const LOBBY_MUSIC := preload("res://music/department_store_hunt.mp3")
@@ -26,8 +27,6 @@ const DASH_TRACKS := [preload("res://music/final_four_note_dash.mp3"), preload("
 const DASH_STARTS := [22.0, 80.0]
 const VICTORY_WINK := preload("res://music/victory_wink.mp3")
 const VICTORY_SHOP_MOTIF := preload("res://music/victory_shop_motif.mp3")
-const SAFE_SPOTS := [Vector3(-29,.03,-1.4),Vector3(29,.03,-1.4),Vector3(-29,4.23,-1.5),Vector3(29,4.23,-1.5),
-	Vector3(-28,.03,8.28),Vector3(27,4.23,6.0),Vector3(-29,8.43,-1.5),Vector3(29,8.43,-1.5)]
 
 @onready var store = $Store
 @onready var ui = $Interface
@@ -211,7 +210,7 @@ func refresh_menu() -> void:
 		message += "\n房主地址  %s    UDP %d" % [" / ".join(addresses) if not addresses.is_empty() else "127.0.0.1",room_port]
 	if practice_only: message += "\n本机 AI 练习房"
 	if online and not hosted: message += "\n等待房主开始对局。"
-	if not online: message += "\n3–16 人　/　每场 4 轮　/　每轮重抽身份"
+	if not online: message += "\n3–16 人　/　每场 %d 轮　/　每轮重抽身份" % Rules.ROUNDS
 	ui.update_roster(names,multiplayer.get_unique_id() if online and not names.is_empty() else 0)
 	var bots := names.keys().filter(func(id): return id<0).size()
 	ui.show_lobby(online,hosted,names.size(),message.strip_edges(),bots)
@@ -313,12 +312,12 @@ func begin_round() -> void:
 		var choice: int=ui.practice_role.selected
 		if choice>=3: practice_job=ui.practice_role.get_item_metadata(choice)
 		ids.erase(1)
-		ids.insert(randi_range(0,hunters-1) if choice==1 or practice_job in HUNTER_JOBS else randi_range(hunters,ids.size()),1)
+		ids.insert(randi_range(0,hunters-1) if choice==1 or practice_job in Jobs.pool(true) else randi_range(hunters,ids.size()),1)
 	for i in ids.size():
 		var id: int = ids[i]
 		var actor := spawn_actor(id)
 		actor.hunter = i<hunters
-		actor.job = HUNTER_JOBS.pick_random() if actor.hunter else HIDER_JOBS.pick_random()
+		actor.job = Jobs.pool(actor.hunter).pick_random()
 		if id==1 and not practice_job.is_empty(): actor.job=practice_job
 		var cat:=actor.job=="躲猫猫专家"
 		actor.hp = 100 if actor.hunter else (120 if cat else 60)
@@ -349,7 +348,7 @@ func begin_round() -> void:
 	for a: Actor in actors.values(): standings.append([a.peer_id,names[a.peer_id],0,int(totals[a.peer_id])])
 	standings.sort_custom(func(a,b): return a[3]>b[3] if a[3]!=b[3] else a[0]<b[0])
 	for seeker: Actor in actors.values():
-		if seeker.job=="杀意感知": seeker.skill_left=10
+		if seeker.job=="杀意感知": seeker.skill_left=Jobs.SENSE_CD
 	result_data = {}
 	last_sighting = {}
 	waiting.clear()
@@ -532,7 +531,7 @@ func _physics_process(delta: float) -> void:
 	if phase=="result":
 		remaining -= delta
 		if remaining<=0:
-			if round_no>=4 or names.size()<3: lobby_all("本场结束。可再次开局。")
+			if round_no>=Rules.ROUNDS or names.size()<3: lobby_all("本场结束。可再次开局。")
 			else: begin_round()
 		return
 	if phase=="sync":
@@ -540,9 +539,9 @@ func _physics_process(delta: float) -> void:
 		if remaining<=0: lobby_all("场景同步超时，本轮作废")
 		return
 	remaining = maxf(0,remaining-delta)
-	if phase=="seek" and not shuffle_warned and remaining<=SHUFFLE_AT+8:
+	if phase=="seek" and not shuffle_warned and remaining<=SHUFFLE_AT+Rules.SHUFFLE_WARNING:
 		shuffle_warned=true
-		broadcast_note("错柜倒计时　8 秒后普通货品重新变身")
+		broadcast_note("错柜倒计时　%d 秒后普通货品重新变身" % Rules.SHUFFLE_WARNING)
 	if phase=="seek" and not shuffled and remaining<=SHUFFLE_AT:
 		shuffled=true
 		broadcast_note("错柜时刻　重新找一个合适的货位！")
@@ -599,8 +598,6 @@ func _physics_process(delta: float) -> void:
 					controllers[id].hear_footstep(self,actors[id],actor.position)
 		if phase in ["seek","frenzy"] and not actor.hunter: actor.survival += delta
 		if actor.audit_left>0: tick_audit(actor,delta)
-		if phase in ["seek","frenzy"]:
-			score_nearby_move(actor)
 		if actor.hunter:
 			if in_frenzy(actor.job): actor.reload_left=0
 			elif actor.reload_left>0:
@@ -609,15 +606,19 @@ func _physics_process(delta: float) -> void:
 			actor.gun_out=actor.ammo+actor.reserve>0 or in_frenzy(actor.job)
 			if phase in ["seek","frenzy"] and actor.job=="杀意感知" and actor.skill_left<=0:
 				sense(actor)
-				actor.skill_left=10
+				actor.skill_left=Jobs.SENSE_CD
 			if in_frenzy(actor.job) and actor.held: shoot(actor)
 		if phase=="result": return
+	# All positions must describe the same physics tick at the range boundary.
+	if phase in ["seek","frenzy"]:
+		var space:=get_world_3d().direct_space_state
+		for actor: Actor in actors.values(): NearbyScore.record(actor,actors,space)
 	board_clock-=delta
 	if board_clock<=0:
 		board_clock=.25
 		publish_standings()
 	sync_clock += delta
-	if sync_clock>=.05:
+	if sync_clock>=SNAPSHOT_INTERVAL:
 		sync_clock = 0
 		for id: int in names:
 			if id>1:
@@ -639,41 +640,18 @@ func receive_frame(epoch: int, stage: String, seconds: float, frame: Array,skill
 	remaining = seconds
 	var present := {}
 	for data: Array in frame:
-		var id: int = data[0]
-		present[id] = true
-		var fresh := not actors.has(id)
-		var a: Actor = spawn_actor(id) if fresh else actors[id]
-		var entering_mini: bool=a.form!="mini" and data[5]=="mini"
-		a.dress(data[5],data[6])
+		if data.size()!=Actor.Field.COUNT: return
+		var id: int=data[Actor.Field.ID]
+		present[id]=true
+		var fresh:=not actors.has(id)
+		var a: Actor=spawn_actor(id) if fresh else actors[id]
+		var entering_mini: bool=a.form!="mini" and data[Actor.Field.FORM]=="mini"
+		a.apply_snapshot(data,fresh,cat_clock(),SNAPSHOT_INTERVAL)
 		if entering_mini and ink_cache.has(id): a.set_strokes(ink_cache[id])
-		a.target_position = data[1]
-		if fresh or a.position.distance_to(a.target_position)>3: a.position = a.target_position
-		a.rotation.y = data[2]
-		a.yaw = data[3]
-		a.pitch = data[4]
-		a.hunter = a.form=="hunter"
-		a.hp = data[7]
-		a.collision_layer = 2 if a.hp>0 else 0
-		a.locked = data[8]
-		a.audit_left=data[9]
-		a.ammo=data[10]
-		a.air_jump=data[11]
-		a.close_points=data[12]
-		a.whistle_points=data[13]
-		a.gun_out=data[14]
-		a.reserve=data[16]
-		a.reload_left=data[17]
-		a.skill_left=data[18]
-		if a.pose!=data[19]: a.set_pose(data[19])
-		if a.cat:
-			var motion: Vector3=data[15]
-			a.cat.set_motion(motion.x,motion.y,motion.z>0)
-			a.cat.set_attention(cat_clock(),id,a.rotation.y,a.yaw,a.pitch,.05)
 		if id==multiplayer.get_unique_id():
 			a.used=skill_used
 			a.copy_count=copy_count
 			a.job=job
-		a.visible = a.hp>0
 	for id in actors.keys():
 		if not present.has(id):
 			actors[id].queue_free()
@@ -723,8 +701,9 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 	match verb:
 		"shot": shoot(a)
 		"reload": begin_reload(a)
-		"pose":
-			if a.may_paint(a.job): change_pose(a)
+		"pose","pose_stand","pose_curl","pose_prone":
+			if a.may_paint(a.job):
+				change_pose(a,["pose_stand","pose_curl","pose_prone"].find(verb))
 		"jump": a.jump = true
 		"whistle":
 			if a.hunter or phase=="hide": return
@@ -737,6 +716,12 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 				var bot: Actor=actors[bot_id]
 				if bot.hunter and bot.hp>0 and bot.position.distance_to(at)<28:
 					controllers[bot_id].heard_whistle(bot,at)
+		"paint_turn_left","paint_turn_right":
+			if a.may_paint(a.job):
+				var previous:=a.rotation.y
+				a.rotation.y+=PI/12 if verb=="paint_turn_left" else -PI/12
+				if pose_clear(a): a.facing=a.rotation.y
+				else: a.rotation.y=previous
 		"turn":
 			if not a.hunter and not a.locked: a.facing += PI/12
 		"settle":
@@ -755,27 +740,48 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 				a.dress("mini",Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)))
 
 
-func paint(points: PackedVector2Array,color: Color) -> void:
-	if hosted: append_stroke(1,serial,points,color)
-	else: draw_stroke.rpc_id(1,serial,points,color)
+func paint(points: PackedVector2Array,color: Color,radius:=Ink.DEFAULT_RADIUS,section:="",finish:=Ink.DEFAULT_FINISH) -> void:
+	if hosted: append_stroke(1,serial,points,color,radius,section,finish)
+	else: draw_stroke.rpc_id(1,serial,points,color,radius,section,finish)
 
 
 @rpc("any_peer","reliable")
-func draw_stroke(epoch: int,points: PackedVector2Array,color: Color) -> void:
-	if hosted: append_stroke(multiplayer.get_remote_sender_id(),epoch,points,color)
+func draw_stroke(epoch: int,points: PackedVector2Array,color: Color,radius:=Ink.DEFAULT_RADIUS,section:="",finish:=Ink.DEFAULT_FINISH) -> void:
+	if hosted: append_stroke(multiplayer.get_remote_sender_id(),epoch,points,color,radius,section,finish)
 
 
-func append_stroke(id: int,epoch: int,points: PackedVector2Array,color: Color) -> void:
+func append_stroke(id: int,epoch: int,points: PackedVector2Array,color: Color,radius:=Ink.DEFAULT_RADIUS,section:="",finish:=Ink.DEFAULT_FINISH) -> void:
 	var a: Actor = actors.get(id)
 	if not a or epoch!=serial or phase not in ["hide","seek","frenzy"] or not a.may_paint(a.job): return
-	if points.is_empty() or points.size()>96 or a.strokes.size()>=48: return
+	if points.is_empty() or points.size()>Ink.MAX_POINTS or a.strokes.size()>=Ink.LIMIT: return
+	if radius!=Ink.DEFAULT_RADIUS and radius not in Ink.BRUSHES: return
+	if section!="" and not a.figure.paint_surfaces.has(section): return
 	for p in points:
 		if not p.is_finite() or p!=p.clamp(Vector2.ZERO,Vector2.ONE): return
-	if not is_finite(color.r) or not is_finite(color.g) or not is_finite(color.b): return
+	if not valid_paint(color,finish) or color.a<=0: return
 	var lines := a.strokes.duplicate()
-	lines.append([Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)),points])
+	lines.append([color,points,radius,section,finish])
 	publish_ink(a,lines)
 
+
+static func valid_paint(color: Color,finish: Vector3) -> bool:
+	return color==color.clamp(Color(0,0,0,0),Color.WHITE) and finish.is_finite() and finish==finish.clamp(Vector3.ZERO,Vector3.ONE)
+
+func fill_body(color: Color,finish: Vector3) -> void:
+	if hosted: accept_fill(1,serial,color,finish)
+	else: request_fill.rpc_id(1,serial,color,finish)
+
+@rpc("any_peer","reliable")
+func request_fill(epoch: int,color: Color,finish: Vector3) -> void:
+	if hosted: accept_fill(multiplayer.get_remote_sender_id(),epoch,color,finish)
+
+func accept_fill(id: int,epoch: int,color: Color,finish: Vector3) -> void:
+	var a: Actor=actors.get(id)
+	if epoch!=serial or phase not in ["hide","seek","frenzy"] or not a or not a.may_paint(a.job): return
+	if not valid_paint(color,finish): return
+	a.base_finish=a.base_finish.lerp(finish,color.a)
+	a.tint=a.tint.blend(color)
+	a.figure.paint(a.tint,a.strokes,a.base_finish)
 
 func publish_ink(a: Actor,lines: Array) -> void:
 	a.set_strokes(lines)
@@ -818,7 +824,7 @@ func use_skill(a: Actor) -> void:
 		"火力大师":
 			if a.reserve>0 and a.ammo<Actor.MAGAZINE and not in_frenzy(a.job):
 				a.reload_magazine()
-				a.skill_left=QUICK_LOAD_CD
+				a.skill_left=Jobs.QUICK_LOAD_CD
 				note(a.peer_id,"快速换弹完成")
 			return
 		"验货员":
@@ -827,7 +833,7 @@ func use_skill(a: Actor) -> void:
 			if batch.is_empty():
 				note(a.peer_id,"对准 6 米内同柜的 2–4 件同款货")
 			else:
-				a.audit_left=1.5
+				a.audit_left=Jobs.AUDIT_HOLD
 				a.audit_keys=batch["keys"]
 				note(a.peer_id,"抽检中　请稳住准星")
 			return
@@ -858,7 +864,7 @@ func use_skill(a: Actor) -> void:
 		note(a.peer_id,"已变成五分之一小人，落位后按 P 画身体")
 	elif a.job=="逃生专家":
 		var viable := []
-		for spot: Vector3 in SAFE_SPOTS:
+		for spot: Vector3 in store.landing_spots:
 			var safe := true
 			for seeker: Actor in actors.values():
 				if seeker.hunter and seeker.hp>0 and seeker.position.distance_to(spot)<=50: safe=false
@@ -880,7 +886,7 @@ func tick_audit(a: Actor, delta: float) -> void:
 		return
 	a.audit_left=maxf(0,a.audit_left-delta)
 	if a.audit_left==0:
-		a.skill_left=AUDIT_CD
+		a.skill_left=Jobs.AUDIT_CD
 		note(a.peer_id,"抽检完成　"+("有货对不上" if batch.suspect else "全是真货"))
 		if controllers.has(a.peer_id) and batch.suspect:
 			controllers[a.peer_id].audited_stock=batch.points
@@ -1099,7 +1105,7 @@ func finish_round(hunter_win: bool,reason: String) -> void:
 		totals[a.peer_id] += earned
 		lines.append({"id":a.peer_id,"name":names[a.peer_id],"hunter":a.hunter,"job":a.job,"hp":a.hp,
 			"performance":performance,"nearby":a.close_points,"bonus":bonus,"whistle":a.whistle_points,"points":earned,"total":totals[a.peer_id]})
-	lines.sort_custom(func(a,b): return a.total>b.total)
+	lines.sort_custom(func(a,b): return a.total>b.total if a.total!=b.total else a.id<b.id)
 	if last_sighting.is_empty():
 		for a: Actor in actors.values():
 			if not a.hunter:
@@ -1112,7 +1118,7 @@ func finish_round(hunter_win: bool,reason: String) -> void:
 
 func reveal_data(a: Actor,eye_position: Vector3,direction: Vector3,observed: bool) -> Dictionary:
 	return {"id":a.peer_id,"position":a.position,"facing":a.rotation.y,"form":a.form,"tint":a.tint,
-		"strokes":a.strokes.duplicate(true),"eye":eye_position,"direction":direction,"observed":observed}
+		"finish":a.base_finish,"pose":a.pose,"strokes":a.strokes.duplicate(true),"eye":eye_position,"direction":direction,"observed":observed}
 
 
 @rpc("authority","reliable")
@@ -1176,7 +1182,7 @@ func change_article(a: Actor, mandatory:=false) -> bool:
 			return true
 	if mandatory:
 		# A shelf barely tall enough for the smallest form can contain no second article.
-		for at: Vector3 in SAFE_SPOTS:
+		for at: Vector3 in store.landing_spots:
 			for kind: String in kinds:
 				box.size=article_sizes[kind]
 				query.transform=Transform3D(a.basis,at+Vector3.UP*(box.size.y*.5+.003))
@@ -1186,32 +1192,22 @@ func change_article(a: Actor, mandatory:=false) -> bool:
 					return true
 	return false
 
-func change_pose(a: Actor) -> void:
+func change_pose(a: Actor, requested: int=-1) -> void:
 	var previous:=a.pose
-	for step in [1,2]:
-		a.set_pose((previous+step)%3)
-		var query:=PhysicsShapeQueryParameters3D.new()
-		query.shape=a.collider.shape
-		query.transform=a.collider.global_transform.translated(Vector3.UP*.003)
-		query.collision_mask=7
-		query.exclude=[a.get_rid()]
-		if get_world_3d().direct_space_state.intersect_shape(query,1).is_empty(): return
+	var candidates: Array=[requested] if requested>=0 else [(previous+1)%3,(previous+2)%3]
+	for candidate: int in candidates:
+		a.set_pose(candidate)
+		if pose_clear(a): return
 	a.set_pose(previous)
 
-func score_nearby_move(a: Actor) -> void:
-	var travel:=Vector2(a.step_motion.x,a.step_motion.z).length()
-	if travel<=.001 or a.locked: return
-	for other: Actor in actors.values():
-		if a.hunter==other.hunter or other.hp<=0: continue
-		if absf(a.position.y-other.position.y)>1.8 or a.position.distance_squared_to(other.position)>36: continue
-		var eye:=Vector3.UP*.35
-		var query:=PhysicsRayQueryParameters3D.create(a.position+eye,other.position+eye,1)
-		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty(): continue
-		a.close_distance+=travel
-		if a.close_distance>=4:
-			a.close_distance-=4
-			a.close_points+=1
-		return
+func pose_clear(a: Actor) -> bool:
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.shape=a.collider.shape
+	query.transform=a.collider.global_transform.translated(Vector3.UP*.003)
+	query.collision_mask=7
+	query.exclude=[a.get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
+
 
 func performance_points(a: Actor) -> int:
 	return clampi(int(a.points) if a.hunter else floori((a.survival+.02)/30)*10,0,60)
