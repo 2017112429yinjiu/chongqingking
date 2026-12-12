@@ -67,6 +67,16 @@ func run() -> void:
 	room.room_port=int(OS.get_cmdline_user_args()[1])
 	await frames(4)
 	await photo("main")
+	check("public play is the focused title action",room.ui.public_join_button.has_focus())
+	room.ui.address.text=""
+	await click(room.ui.public_join_button)
+	check("public play works with an empty LAN address",room.online and room.joining_public_server and room.ui.lobby.visible)
+	if room.online:
+		var transport: ENetMultiplayerPeer=room.multiplayer.multiplayer_peer
+		var connections:=transport.host.get_peers()
+		check("public play dials the Shanghai endpoint",connections.size()==1 and connections[0].get_remote_address()==room.PUBLIC_SERVER_IP and connections[0].get_remote_port()==room.PORT)
+	await click(room.ui.leave_button)
+	check("leaving restores the public entry",not room.online and not room.joining_public_server and room.ui.public_join_button.has_focus())
 	await click(room.ui.join_page_button)
 	check("join page exposes the address and connection action",room.ui.join_form.visible and room.ui.address.has_focus())
 	await photo("join")

@@ -5,6 +5,7 @@ const Bot = preload("res://shop_bot.gd")
 const BotMap = preload("res://bot_map.gd")
 const SNAPSHOT_INTERVAL := 0.05
 const PORT := 24735
+const PUBLIC_SERVER_IP := "182.254.135.67"
 const VERSION := "department_store_lan_27"
 const Jobs=preload("res://occupations.gd")
 const Rules=preload("res://round_rules.gd")
@@ -43,6 +44,7 @@ const JOIN_WINDOW := 30.0
 var lobby_wait := JOIN_WINDOW
 var roster_dirty := false
 var practice_only := false
+var joining_public_server := false
 var online := false
 var room_port := PORT
 var phase := "offline"
@@ -91,6 +93,7 @@ func _ready() -> void:
 	ui.pick_requested.connect(request_pick)
 	ui.host_pressed.connect(create_room)
 	ui.join_pressed.connect(join_room)
+	ui.public_join_pressed.connect(join_room.bind(true))
 	ui.start_pressed.connect(start_match)
 	ui.add_bot_pressed.connect(add_bots)
 	ui.remove_bot_pressed.connect(remove_bot)
@@ -99,8 +102,8 @@ func _ready() -> void:
 	ui.practice_pressed.connect(start_practice)
 	multiplayer.peer_disconnected.connect(peer_left)
 	multiplayer.connected_to_server.connect(func(): register.rpc_id(1,ui.name_field.text,version_key()))
-	multiplayer.connection_failed.connect(func(): leave_room("连接失败，请核对房主地址与端口"))
-	multiplayer.server_disconnected.connect(func(): leave_room("房主已关闭房间"))
+	multiplayer.connection_failed.connect(func(): leave_room("未连上上海服，请重试。使用代理时请让游戏地址 %s 走直连。" % PUBLIC_SERVER_IP if joining_public_server else "连接失败，请核对房主地址与端口"))
+	multiplayer.server_disconnected.connect(func(): leave_room("与上海服的连接已断开，可以重新加入。" if joining_public_server else "房主已关闭房间"))
 	if dedicated:
 		view.process_mode=Node.PROCESS_MODE_DISABLED
 		ui.hide()
@@ -150,17 +153,19 @@ func start_practice() -> void:
 	start_match()
 
 
-func join_room() -> void:
+func join_room(public_server := false) -> void:
 	if online: return
 	var peer := ENetMultiplayerPeer.new()
-	var address: String = ui.address.text.strip_edges()
-	if address.is_empty() or peer.create_client(address,room_port)!=OK:
-		ui.status.text = "请输入有效的房主地址"
+	var address: String = PUBLIC_SERVER_IP if public_server else ui.address.text.strip_edges()
+	var port := PORT if public_server else room_port
+	if address.is_empty() or peer.create_client(address,port)!=OK:
+		ui.status.text = "无法连接上海服，请检查网络后重试。" if public_server else "请输入有效的房主地址"
 		return
+	joining_public_server = public_server
 	multiplayer.multiplayer_peer = peer
 	online = true
 	enter_phase("lobby")
-	room_message = "正在连接房主…"
+	room_message = "正在连接上海服…" if joining_public_server else "正在连接房主…"
 	refresh_menu()
 
 
@@ -236,7 +241,9 @@ func refresh_menu() -> void:
 				addresses.append(ip)
 		message += "\n房主地址  %s    UDP %d" % [" / ".join(addresses) if not addresses.is_empty() else "127.0.0.1",room_port]
 	if practice_only: message += "\n本机 AI 练习房"
-	if online and not hosted: message += "\n等待房主开始对局。"
+	if online and not hosted:
+		if not joining_public_server: message += "\n等待房主开始对局。"
+		elif not names.is_empty(): message += "\n上海服已连接，等待自动开局。"
 	if not online: message += "\n3–16 人　/　每场 %d 轮　/　每轮重抽身份" % Rules.ROUNDS
 	ui.update_roster(names,multiplayer.get_unique_id() if online and not names.is_empty() else 0)
 	var bots := names.keys().filter(func(id): return id<0).size()
@@ -260,6 +267,7 @@ func leave_room(message: String) -> void:
 	view.clear_reveal()
 	hosted = false
 	practice_only = false
+	joining_public_server = false
 	online = false
 	var peer := multiplayer.multiplayer_peer
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()

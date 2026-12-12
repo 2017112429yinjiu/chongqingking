@@ -2,6 +2,7 @@ extends CanvasLayer
 
 signal host_pressed
 signal join_pressed
+signal public_join_pressed
 signal start_pressed
 signal leave_pressed
 signal solo_pressed
@@ -28,6 +29,7 @@ var lobby := VBoxContainer.new()
 var host_button: Button
 var join_button: Button
 var join_page_button: Button
+var public_join_button: Button
 var back_button: Button
 var practice_button: Button
 var solo_button: Button
@@ -166,18 +168,18 @@ func make_menu() -> void:
 	column.add_child(name_field)
 	column.add_child(home)
 	home.add_theme_constant_override("separation",9)
-	practice_button = button(home,"单人练习　·　与 AI 对局",func(): practice_pressed.emit())
-	Art.primary(practice_button)
-	practice_button.text="›    "+practice_button.text
-	practice_button.custom_minimum_size.y = 50
+	public_join_button = button(home,"进入上海服",func(): public_join_pressed.emit())
+	Art.primary(public_join_button)
+	public_join_button.custom_minimum_size.y = 50
 	var links := VBoxContainer.new()
 	links.add_theme_constant_override("separation",1)
 	home.add_child(links)
-	host_button = button(links,"创建房间",func(): host_pressed.emit())
-	join_page_button = button(links,"加入房间",func(): set_page("join"))
+	practice_button = button(links,"单人练习　·　与 AI 对局",func(): practice_pressed.emit())
+	host_button = button(links,"创建局域网房间",func(): host_pressed.emit())
+	join_page_button = button(links,"加入局域网房间",func(): set_page("join"))
 	for b in [host_button,join_page_button]: b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	solo_button = button(links,"自由漫游",func(): solo_pressed.emit())
-	for link in [host_button,join_page_button,solo_button]: link.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	for link in [practice_button,host_button,join_page_button,solo_button]: link.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	column.add_child(join_form)
 	join_form.add_theme_constant_override("separation",9)
 	Art.label(join_form,"房主的局域网 IPv4 地址",15,Art.MUTED)
@@ -221,9 +223,9 @@ func set_page(page: String) -> void:
 	join_form.visible = page=="join"
 	lobby.visible = page=="lobby"
 	name_field.visible = page!="lobby"
-	menu_title.text = {"home":"打 烊 时 分　 /　多人躲猫猫","join":"加入房间","lobby":"房间候场"}[page]
+	menu_title.text = {"home":"打 烊 时 分　 /　多人躲猫猫","join":"加入局域网房间","lobby":"房间候场"}[page]
 	if page=="join": address.grab_focus(); address.select_all()
-	if page=="home": practice_button.grab_focus()
+	if page=="home": public_join_button.grab_focus()
 
 func update_roster(names: Dictionary, local_id: int) -> void:
 	for child in roster.get_children():
