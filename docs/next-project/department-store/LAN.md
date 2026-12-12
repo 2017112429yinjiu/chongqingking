@@ -1,5 +1,17 @@
 # 山城百货 · 联机躲猫猫
 
+## 试玩 29
+
+在「单人练习」或同版本的局域网房间可体验本次更新。公网开房需要客户端和专服都使用 29。[Windows 客户端](../../../outputs/山城百货-联机试玩-29.zip) · [Windows 专服](../../../outputs/山城百货-云端专服-29-windows-x64.zip)
+
+伪装师用 F 缩小后，在三楼箱包部打包桌上按一次 P 就能定身、取色和画身体。P 收笔后保留原藏点，E 可起身。吹口哨可以连按，每名躲藏者从上次得到口哨分起，满 5 秒再吹可再得 5 分。[画板按键回归](../../../work/department_store/qa/review29_ui/controls.json) · [计分边界与结算](../../../work/department_store/qa/review29_whistle/rules.json)
+
+三个独立 Windows 游戏进程完成一轮。远端伪装师按 P 后落笔，三端均收到同一部位的涂装和姿势。另一名玩家分两次连续吹哨，每次连按两下，三端结算均为 10 分。另在本机启动发行包中的 Windows 专服，先用三个客户端、再用一个客户端加两个 AI 完成首轮。[三端同步记录](../../../work/department_store/qa/review29_network) · [专服记录](../../../work/department_store/qa/review29_dedicated)
+
+品茗间的招牌挂到靠窗茶柜上，茶桌直面过道，侧边增设带藤背的等候长凳。两套种子下都走过正面横向通道和通往茶柜的侧路。三楼打包桌上换成带空心胶卷、黄铜轴和切齿的封箱器。[品茗间](../../../work/department_store/qa/review29_walk/tea-tasting.jpg) · [封箱器](../../../work/department_store/qa/review29_walk/packing-dispenser.jpg) · [两套陈设的行走记录](../../../work/department_store/qa/review29_walk/walk.json)
+
+## 试玩 28
+
 完整解压 Windows 试玩 28，双击 `开始游戏.cmd`，在主菜单点「进入上海服」。该入口固定连接 `182.254.135.67:24735`（UDP），昵称选填。单人练习、局域网建房和自由漫游也都在主菜单。试玩 28 沿用试玩 27 的联机协议和地图，可进入现有专服。[Windows x64 试玩 28](../../../outputs/山城百货-联机试玩-28.zip) · [工作区直接启动](../../../work/department_store/联机山城百货.cmd)
 
 试玩 28 的发行包通过了 75 项界面与操作检查，包括主菜单默认焦点、局域网地址留空时直拨上海服，以及离开后再次进入。开发机默认 Meta 代理下直拨超时。经实体网卡转发测试流量后，三个独立试玩 28 客户端加入上海服，同步了种子 `4244511529`、移动和首轮结算。使用代理遇到连接超时时，可将该游戏地址设为直连。[主菜单实机截图](../../../work/department_store/qa/win28_public/main.jpg) · [客户端与公网测试记录](../../../work/department_store/qa/win28_public)

@@ -60,12 +60,6 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
         box(-30.16+i*.048,.844,-8.60,.006,.002,.035 if i%5==0 else .019,"ink_blue")
     bench(mesh,rod,hit,-30.11,0,-6.88,1.15,.42,.45)
 
-    # Glazed upper panels admit daylight into the existing window tea service.
-    left,right=-9.65,-4.67
-    entry("品茗间",left,right,-7.15,-7.12,4.2,"weave",2.05)
-    for x in (left,right):
-        screen("Tea room return "+str(x),x,-10.63,x,-7.19,4.2,"weave")
-
     f=8.4
     # An open doorway from the landing, plus a second exit at the east end.
     left,right=-31.63,-22.45

@@ -6,7 +6,7 @@ const BotMap = preload("res://bot_map.gd")
 const SNAPSHOT_INTERVAL := 0.05
 const PORT := 24735
 const PUBLIC_SERVER_IP := "182.254.135.67"
-const VERSION := "department_store_lan_27"
+const VERSION := "department_store_lan_29"
 const Jobs=preload("res://occupations.gd")
 const Rules=preload("res://round_rules.gd")
 const Ink=preload("res://body_ink.gd")
@@ -776,11 +776,13 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 		"jump": a.jump = true
 		"whistle":
 			if a.hunter or phase=="hide": return
-			a.whistle_points+=WHISTLE_BONUS
+			if remaining<=a.whistle_score_at_remaining:
+				a.whistle_points+=WHISTLE_BONUS
+				a.whistle_score_at_remaining=remaining-Rules.WHISTLE_SCORE_INTERVAL
+				note(id,"口哨嘲讽  +%d"%WHISTLE_BONUS)
 			var at:=a.position+Vector3.UP*a.extent.y*.8
 			action_sound.rpc(serial,id,at,3)
 			action_sound(serial,id,at,3)
-			note(id,"口哨嘲讽  +%d"%WHISTLE_BONUS)
 			for bot_id: int in controllers:
 				var bot: Actor=actors[bot_id]
 				if bot.hunter and bot.hp>0 and bot.position.distance_to(at)<28:
@@ -793,10 +795,16 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 				else: a.rotation.y=previous
 		"turn":
 			if not a.hunter and not a.locked: a.facing += PI/12
-		"settle":
-			if not a.hunter and (a.locked or (not a.is_on_floor() or place_clear(a))):
-				a.locked = not a.locked
-			elif not a.hunter: note(id,"这里不能落稳，再挪一点")
+		"settle","settle_to_paint":
+			if a.hunter or (verb=="settle_to_paint" and not a.is_mini_painter(a.job)): return
+			if a.locked:
+				if verb=="settle": a.locked=false
+			elif not a.is_on_floor() or place_clear(a):
+				a.locked=true
+			elif verb=="settle_to_paint":
+				if id==1: paint_anchor_rejected(serial)
+				else: paint_anchor_rejected.rpc_id(id,serial)
+			else: note(id,"这里不能落稳，再挪一点")
 		"skill": use_skill(a)
 		"release_skill": a.audit_left=0
 		"wipe":
@@ -808,6 +816,12 @@ func accept_action(id: int,epoch: int,verb: String,yaw: float,pitch: float,color
 			if a.may_paint(a.job) and is_finite(color.r) and is_finite(color.g) and is_finite(color.b):
 				a.dress("mini",Color(clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)))
 
+
+@rpc("authority","reliable")
+func paint_anchor_rejected(epoch: int) -> void:
+	if epoch==serial and view.paint_requested:
+		view.paint_requested=false
+		flash("这里不能落稳，挪一点再按 P")
 
 func paint(points: PackedVector2Array,color: Color,radius:=Ink.DEFAULT_RADIUS,section:="",finish:=Ink.DEFAULT_FINISH) -> void:
 	if hosted: append_stroke(1,serial,points,color,radius,section,finish)
@@ -930,7 +944,7 @@ func use_skill(a: Actor) -> void:
 	if a.job=="伪装师":
 		a.dress("mini",Actor.Figure.IVORY)
 		a.used = true
-		note(a.peer_id,"已变成五分之一小人，落位后按 P 画身体")
+		note(a.peer_id,"已变成五分之一小人，按 P 原地定身并画身体")
 	elif a.job=="逃生专家":
 		var viable := []
 		for spot: Vector3 in store.landing_spots:
