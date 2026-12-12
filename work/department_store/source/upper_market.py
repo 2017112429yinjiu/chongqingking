@@ -297,8 +297,39 @@ def furnish(section,item,mesh,box,rod,turned,table,hit,bays):
     title("旅行箱包",15.6,floor+2.32,-10.46,8.4,.47)
     fixture("Travel packing table")
     table(27.92,floor,4.20,4.87,1.34,.69)
-    box(29.66,floor+.69,4.17,.68,.08,.58,"weave")
-    rod((29.52,floor+.865,4.14),(29.93,floor+.865,4.14),.09,"tape")
+    # Enamel counter dispenser, seen from both the aisle and the packing bench.
+    x,y,z=29.66,floor+.69,4.17
+    rounded_case(mesh,x,y,z,[(0,.235,.45,.038),(.012,.244,.46,.04)],"radio bezel")
+    rounded_case(mesh,x,y+.012,z,[(0,.244,.46,.04),(.042,.235,.45,.04),
+                                  (.058,.214,.414,.042)],"stove glaze")
+    roll_z=z-.084
+    axle_y=y+.18
+    for side in (-1,1):
+        xx=x+side*.092
+        rod((xx,y+.055,roll_z-.053),(xx,axle_y,roll_z),.021,"stove glaze",16)
+        rod((xx,axle_y,roll_z),(xx,y+.058,roll_z+.061),.021,"stove glaze",16)
+    rod((x-.122,axle_y,roll_z),(x+.122,axle_y,roll_z),.012,"brass",24)
+    # Sweep the adhesive and its cardboard core as hollow annuli on the axle.
+    def spool(width,outer,inner,mat):
+        vertices=[]
+        for dx,r in ((-width/2,outer),(width/2,outer),(width/2,inner),(-width/2,inner)):
+            for j in range(48):
+                angle=j*math.tau/48
+                vertices.append((x+dx,axle_y+r*math.cos(angle),roll_z+r*math.sin(angle)))
+        faces=[(i*48+j,i*48+(j+1)%48,(i+1)%4*48+(j+1)%48,(i+1)%4*48+j)
+               for i in range(4) for j in range(48)]
+        mesh(vertices,faces,mat)
+    spool(.137,.102,.050,"tape")
+    spool(.143,.050,.043,"carton")
+    box(x,y+.056,z+.158,.163,.077,.036,"stove glaze")
+    box(x,y+.133,z+.168,.161,.008,.032,"tinplate")
+    for j in range(13):
+        xx=x-.077+j*.012
+        mesh([(xx,y+.139,z+.18),(xx+.011,y+.139,z+.18),(xx+.006,y+.145,z+.19)],[(0,2,1)],"tinplate")
+    strip=[(roll_z+.050,axle_y+.091),(z+.068,y+.202),(z+.15,y+.144),(z+.18,y+.144)]
+    for (za,ya),(zb,yb) in zip(strip,strip[1:]):
+        mesh([(x-.063,ya,za),(x-.063,yb,zb),(x+.063,yb,zb),(x+.063,ya,za)],[(0,1,2,3)],"tape")
+    hit(x,y+.132,z,.244,.264,.46)
     bays.append(shelf_bay("Travel packing table","carton",floor,.69,4.20,[25.97,26.93,27.88,28.79],1))
     # Open-front drip trays let a folded umbrella slide in from the aisle.
     for xx,zz,name,heading in [(16.8,.73,"Umbrella fitting rack","晴雨伞"),(13.52,-9.05,"Travel umbrella reserve","雨具补货")]:

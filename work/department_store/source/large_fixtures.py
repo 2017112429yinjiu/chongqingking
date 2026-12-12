@@ -301,14 +301,16 @@ def build(section, start_item, mesh, box, rod, turned, hit, floor_stock, mug):
         box(x,y+.70,z,2.15,.084,.69,"wood",True)
         for dx in (-.52,.44): mug(x+dx,y+.784,z+.05)
 
-    for i,x in enumerate((-11.38,-3.18)):
-        item("Tea room freestanding divider "+str(i+1))
-        z=-8.25
-        for dx in (-.83,.83):
-            box(x+dx,4.2,z,.31,.083,.64,"wood",True)
-        box(x,4.283,z,1.8,.66,.13,"wood",True)
-        box(x,4.38,z+.073,1.56,.46,.022,"weave")
-        lattice(x,4.943,z,1.74,1.09)
+    # A tea guest can take a seat facing the aisle, with an open approach
+    # to the tasting table and the loose-leaf dresser on its right.
+    item("Window tasting bench with cane back")
+    x,y,z=-11.38,4.2,-9.04
+    for dx in (-.88,.88):
+        box(x+dx,y,z,.12,.42,.48,"wood",True)
+    box(x,y+.40,z,2.04,.085,.54,"rubbed_edge",True)
+    box(x,y+.485,z,1.93,.055,.48,"weave",True)
+    box(x,y+.47,z-.28,2.02,.13,.10,"wood",True)
+    lattice(x,y+.60,z-.28,1.95,.66)
 
     item("Tea room - wall dresser for loose tea")
     x,y,z=-5.49,4.2,-11.35
@@ -345,7 +347,7 @@ def build(section, start_item, mesh, box, rod, turned, hit, floor_stock, mug):
             pts.extend([(xx,y+2.61,z+.35),(xx,y+2.29+.18*math.sin(t*math.pi),z+.35)])
         mesh(pts,[(j,j+1,j+3,j+2) for j in range(0,32,2)],"wood")
     box(x,y+2.59,z,5.00,.12,.85,"wood",True)
-    fascia("茗茶",x,y+2.33,z+.37,1.12,.30)
+    fascia("品茗间",x,y+2.33,z+.42,1.54,.30)
 
     item("Gallery - slatted waiting settle")
     x,y,z=-12.49,4.2,-.38

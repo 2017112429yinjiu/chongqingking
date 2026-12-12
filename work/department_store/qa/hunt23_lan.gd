@@ -18,6 +18,7 @@ var changed:=false
 var pose_seen:=false
 var painted:=false
 var applied:=false
+var asked_to_paint:=false
 var original: String
 var height:=0.0
 var early:=false
@@ -79,9 +80,17 @@ func run() -> void:
 		if mirror:
 			if original.is_empty(): original=mirror.form
 			if age>121 and mirror.form!=original and mirror.form!="mini": changed=true
-			if label==painter_name and changed and age>130 and not applied:
+			if label==painter_name and changed and age>130 and not mirror.used and mirror.form!="mini":
 				room.action("skill",0,0)
-				room.action("settle",0,0)
+			if label==painter_name and mirror.form=="mini" and not asked_to_paint:
+				var key:=InputEventKey.new()
+				key.physical_keycode=KEY_P
+				key.pressed=true
+				root.push_input(key,true)
+				key.pressed=false
+				root.push_input(key,true)
+				asked_to_paint=true
+			if label==painter_name and room.view.studio.visible and not applied:
 				room.action("pose",0,0)
 				room.fill_body(Color("#4f755c"),Vector3(.21,.72,.04))
 				room.paint(PackedVector2Array([Vector2(.1,.2),Vector2(.8,.6)]),Color(.60,.31,.14,.55),10,"PorcelainBody",Vector3(.7,.2,.3))
@@ -132,7 +141,7 @@ func run() -> void:
 		"paint_visible":painted,"pose_visible":pose_seen,"synced_ranking":board_ok,"observed_hover":hovered,"midround_change":changed,"magazine_refill":reloaded,"fists":empty,"master_recovers_weapon_at_45":early,"personal_speed_lines":gap_at_master,
 		"global_frenzy":global,"observed_double_jump_height":cat_peak,"whistle_bonus":row.get("whistle",-1),
 		"total":row.get("points",-1),"timeout_hiders_win":room.last_summary.get("reason","")=="时间到"}
-	var ok: bool=painted and pose_seen and board_ok and reloaded and hovered and changed and prep and opening and heard and spent and empty and early and gap_at_master and global and cat_peak>2.1 and result.whistle_bonus==20 and result.total>=120 and result.timeout_hiders_win
+	var ok: bool=painted and pose_seen and board_ok and reloaded and hovered and changed and prep and opening and heard and spent and empty and early and gap_at_master and global and cat_peak>2.1 and result.whistle_bonus==10 and result.total>=110 and result.timeout_hiders_win
 	result["ok"]=ok
 	FileAccess.open(out.path_join(label+".json"),FileAccess.WRITE).store_string(JSON.stringify(result,"  "))
 	if not ok: print("FAILED ",result)

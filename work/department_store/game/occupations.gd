@@ -17,7 +17,7 @@ static var definitions := {
 		"title":"快速装填", "binding":"F  快换弹匣",
 		"tip":"常态双倍射速，少弹时按 F 从备弹补满。冷却 %d 秒，最后 %d 秒进入无限弹。" % [QUICK_LOAD_CD,Rules.MASTER_FRENZY]},
 	"伪装师": {"hunter":false, "cooldown":0.0,
-		"title":"涂鸦与摆姿", "binding":"F  缩小   E  定身   P  画板",
+		"title":"涂鸦与摆姿", "binding":"F  缩小   P  定身画画",
 		"tip":"空格加单击取景色，Ctrl+1–6 换色。左键补纹，右拖环看，V 退远试藏。"},
 	"逃生专家": {"hunter":false, "cooldown":0.0,
 		"title":"撤离货区", "binding":"F  安全瞬移",

@@ -17,6 +17,7 @@ var close_distance := 0.0
 var close_points := 0
 var pose := 0
 var whistle_points := 0
+var whistle_score_at_remaining := INF
 var air_jump := false
 var gun_out := true
 var hp := 60
@@ -138,8 +139,11 @@ func dress(kind: String, color: Color) -> void:
 	set_strokes(strokes)
 
 
+func is_mini_painter(role: String) -> bool:
+	return role=="伪装师" and form=="mini" and not hunter and hp>0
+
 func may_paint(role: String) -> bool:
-	return role=="伪装师" and form=="mini" and not hunter and hp>0 and locked
+	return locked and is_mini_painter(role)
 
 
 func set_strokes(lines: Array) -> void:

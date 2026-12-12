@@ -80,7 +80,15 @@ func run() -> void:
 	check("four minute search opens",room.phase=="seek" and room.remaining>239 and room.remaining<=240,room.remaining)
 	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
 	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
-	check("successive whistles both score",c.whistle_points==10,c.whistle_points)
+	check("successive whistles score only once",c.whistle_points==5,c.whistle_points)
+	room.accept_action(v.peer_id,room.serial,"whistle",0,0)
+	check("another hider has an independent whistle award",v.whistle_points==5)
+	room.remaining=c.whistle_score_at_remaining+.001
+	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
+	check("no early award immediately before five seconds",c.whistle_points==5)
+	room.remaining=c.whistle_score_at_remaining
+	room.accept_action(c.peer_id,room.serial,"whistle",0,0)
+	check("five seconds awards the next five points",c.whistle_points==10)
 	await wait_frames(9)
 	var initial: float=c.position.y
 	room.accept_action(c.peer_id,room.serial,"jump",0,0)

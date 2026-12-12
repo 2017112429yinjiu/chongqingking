@@ -20,6 +20,7 @@ var hit_chime := AudioStreamPlayer.new()
 var recoil := 0.0
 var pause := PanelContainer.new()
 var studio:=preload("res://ui/camouflage_studio.gd").new()
+var paint_requested := false
 var paused := false
 var spirit := preload("res://spirit_view.gd").new()
 var pause_title := Label.new()
@@ -91,6 +92,7 @@ func attach(owner_room: Node) -> void:
 
 
 func lobby_camera() -> void:
+	paint_requested=false
 	studio.end()
 	feedback.reset()
 	spirit.clear()
@@ -102,6 +104,7 @@ func lobby_camera() -> void:
 
 
 func menu(open: bool) -> void:
+	paint_requested=false
 	if open and room.job=="验货员": room.action("release_skill",yaw,pitch)
 	if open: spirit.hide()
 	else: get_viewport().gui_release_focus()
@@ -191,12 +194,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				menu(not paused)
 				return
 			KEY_P:
-				if me and me.may_paint(room.job) and not spirit.visible and not paused:
-					paused=true
-					Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-					get_viewport().gui_release_focus()
-					desk.guide.hide()
-					studio.begin(me,yaw)
+				if me and me.is_mini_painter(room.job) and not spirit.visible and not paused:
+					paint_requested=true
+					if not me.locked: room.action("settle_to_paint",yaw,pitch)
 					get_viewport().set_input_as_handled()
 				return
 			KEY_1,KEY_2,KEY_3:
@@ -209,6 +209,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			room.action("whistle",yaw,pitch)
 			return
 		if event.physical_keycode==KEY_Q:
+			paint_requested=false
 			if spirit.visible: spirit.hide()
 			else: spirit.enter(eye,me)
 			return
@@ -228,6 +229,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		room.action("shot",yaw,pitch)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var keys := {KEY_E:"settle",KEY_R:"reload" if room.own_hunter else "turn",KEY_F:"skill",KEY_SPACE:"jump"}
+		if event.physical_keycode==KEY_E: paint_requested=false
 		if keys.has(event.physical_keycode): room.action(keys[event.physical_keycode],yaw,pitch)
 
 
@@ -270,6 +272,16 @@ func _process(delta: float) -> void:
 		for a: Actor in room.actors.values():
 			a.position = a.position.lerp(a.target_position,1-exp(-24*delta))
 	var me: Actor = room.actors.get(multiplayer.get_unique_id())
+	if paint_requested:
+		if not me or not me.is_mini_painter(room.job) or paused or spirit.visible:
+			paint_requested=false
+		elif me.locked:
+			paint_requested=false
+			paused=true
+			Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+			get_viewport().gui_release_focus()
+			desk.guide.hide()
+			studio.begin(me,yaw)
 	if studio.visible and (not me or not me.may_paint(room.job)): menu(false)
 	elif paused and me and me.hp<=0: menu(false)
 	if spirit.visible and (not me or not me.locked or me.hp<spirit.body_hp): spirit.hide()
@@ -390,7 +402,7 @@ func _process(delta: float) -> void:
 		ui.shells.display(me.ammo,infinite,me.reload_left/Actor.RELOAD_TIME)
 		ui.equipment.text="∞" if infinite else ("拳套" if punching else ("换弹 %.1f 秒"%me.reload_left if me.reload_left>0 else "%d  /  %d"%[me.ammo,me.reserve]))
 	elif ui.equipment.visible and me:
-		ui.equipment.text="♪  T  口哨  +%d" % Rules.WHISTLE_BONUS
+		ui.equipment.text="♪  T  口哨　每 %d 秒可得 %d 分" % [Rules.WHISTLE_SCORE_INTERVAL,Rules.WHISTLE_BONUS]
 	if picking():
 		ui.picker.assignment.text = "躲藏者　/　" + str(room.job)
 	if not blind and not picking() and not paused:
@@ -422,7 +434,7 @@ func update_actions(me: Actor, spectating: bool, aiming: bool) -> void:
 	var form: String = article.get("title","百货小猫" if me.form=="cat" else "五分之一小人")
 	var keys := ["E","起身","Q","灵魂出窍"] if me.locked else ["E","定身 / 悬停","R","转向","空格","二段跳"]
 	if not spirit.visible: keys.append_array(["Tab","排名"])
-	if me.may_paint(room.job): keys.append_array(["P","画身体"])
+	if me.is_mini_painter(room.job): keys.append_array(["P","画身体" if me.locked else "定身画画"])
 	elif not me.used:
 		var skill: String={"伪装师":"缩小","逃生专家":"安全瞬移","复制专家":"原地复制","模型专家":"随机变形"}.get(room.job,"")
 		if not skill.is_empty(): keys.append_array(["F",skill])
